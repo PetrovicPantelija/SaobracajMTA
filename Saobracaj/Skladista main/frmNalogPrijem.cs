@@ -53,6 +53,7 @@ namespace Saobracaj.Skladista_main
         {
             InitializeComponent();
             PodesiBrojcanaPolja();   // ISP-04, ISP-05, ISP-06
+            InitMagacinskiPredmet(); // količina po JM, brojevi kontejnera
             Status = status; // komercijalninalog, novi, lo
             Tip = tip; // prijem, otprema
             Vrsta = vrsta;//carinsko, komercijalno
@@ -535,6 +536,9 @@ namespace Saobracaj.Skladista_main
 
         private void button24_Click(object sender, EventArgs e)
         {
+            if (!C7SlobodanNaMB() || !KontejneriIspravni())
+                return;
+
             int? nalogodavac = null;
             int? carinskiPostupak = null;
             int? nacinPakovanja = null;
@@ -670,6 +674,7 @@ namespace Saobracaj.Skladista_main
 
                 VratiPodatkeMP();
             }
+            SnimiKontejnere();
 
 
             InsertSkladista ins = new InsertSkladista();
@@ -1018,6 +1023,7 @@ namespace Saobracaj.Skladista_main
 
                 txtNapomena.Text = dr["Napomena"].ToString();
                 txtSmestajniDokument.Text = dr["SmestajniDokument"].ToString();
+                UcitajKontejnere(id, dr["BrojKontejneraPrijem"].ToString()); // tabela kontejnera (MagacinskiPredmet.cs)
 
                 if (dr["Vaganje"] != DBNull.Value && Convert.ToInt32(dr["Vaganje"]) == 1)
                     chkVaganje.Checked = true;
@@ -1173,13 +1179,14 @@ namespace Saobracaj.Skladista_main
         private void FillMagacinskiBroj()
         {
             SqlConnection conn = new SqlConnection(connection);
+            bool komercijalno = JeKomercijalno && PostojiTabelaKomercijalnihBrojeva();
 
-            if (Vrsta == "Carinsko" || Vrsta == "Komercijalo")
+            if (Vrsta == "Carinsko" || komercijalno)
             {
                 string tabela = "";
                 if (Vrsta == "Carinsko")
                     tabela = "MagacinskiBrojCarinski";
-                if (Vrsta == "Komercijalo")
+                if (komercijalno)
                     tabela = "MagacinskiBrojKomercijalni";
                 //var partner5 = "Select ID, cast(ID as nvarchar(5))+' - '+Naziv as Naziv from MagacinskiBrojCarinski order by ID Desc";
 
@@ -1352,6 +1359,8 @@ namespace Saobracaj.Skladista_main
 
         private void btnNoviMP_Click(object sender, EventArgs e)
         {
+            if (!C7SlobodanNaMB())
+                return;
             InsertCarinskoSkladiste ins = new InsertCarinskoSkladiste();
             bool ima = false;
             int id = 0;
@@ -1381,7 +1390,9 @@ namespace Saobracaj.Skladista_main
             if (decimal.TryParse(txtVrednost.Text, out decimal parsedVrednost))
                 vrednost = parsedVrednost;
 
-            // ISP-12: ima = magacinski predmet za nalog postoji -> izmena; ne postoji -> upis (uslov je bio obrnut)
+            // ISP-12: ima = magacinski predmet za nalog postoji -> izmena; ne postoji -> upis (uslov je bio obrnut).
+            // Napomena: ova metoda nije vezana ni za jedno dugme. Magacinski predmet upisuje procedura
+            // UpdateRadniNalogDirektni iz Snimi (button24_Click, @UpisPodatakaUMP = 1 kad je Status LO).
             if (ima == false)
             { //cboValutaMP.SelectedValue.ToString()
 
@@ -2398,7 +2409,7 @@ namespace Saobracaj.Skladista_main
         }
         private void btnIzmeniStavku_Click(object sender, EventArgs e)
         {
-            if (!NHMIspravan())   // ISP-04
+            if (!NHMIspravan(true))   // ISP-04; nepromenjen NHM postojećeg naimenovanja prolazi
                 return;
             try
             {
