@@ -1451,11 +1451,11 @@ namespace Saobracaj.Izvoz
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            if (!ValidacijaSaIkonama())
-            {
-                MessageBox.Show("Molimo popunite označena polja.", "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return; // Prekida se izvršavanje ako nije validno
-            }
+            //if (!ValidacijaSaIkonama())
+            //{
+            //    MessageBox.Show("Molimo popunite označena polja.", "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            //    return; // Prekida se izvršavanje ako nije validno
+            //}
 
 
             InsertIzvoz ins = new InsertIzvoz();
@@ -1980,8 +1980,8 @@ namespace Saobracaj.Izvoz
 
             if (row.Cells["ID"].Value == null || row.Cells["ID"].Value == DBNull.Value) return;
 
-            if (!ValidacijaGrida(row))
-                return;
+            //if (!ValidacijaGrida(row))
+            //    return;
 
 
             int id = Convert.ToInt32(row.Cells["ID"].Value);
@@ -3105,12 +3105,23 @@ namespace Saobracaj.Izvoz
         private void button2_Click(object sender, EventArgs e)
         {
             InsertIzvozKonacna ins = new InsertIzvozKonacna();
-
+            if (!ValidacijaSaIkonama())
+            {
+                MessageBox.Show("Molimo popunite označena polja.", "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return; // Prekida se izvršavanje ako nije validno
+            }
             foreach (DataGridViewRow row in dataGridView1.Rows)
             {
                 // if (row.Selected)
                 // {
-                ProveriPodatkeDaLiSuPripreljeni(Convert.ToInt32(row.Cells[0].Value.ToString()));
+
+                if (!ValidacijaGrida(row))
+                    return;
+            }
+
+            foreach (DataGridViewRow row in dataGridView1.Rows)
+            {
+             
 
                 // koristimo samo ako je carinski postupak izabran kao / a korisnik se izjasnio da zeli ipak da popuni podatke
                 if (vratiNaDopunuPodataka == 1)
@@ -3535,6 +3546,39 @@ namespace Saobracaj.Izvoz
                 MessageBox.Show("Molimo vas da prvo selektujete ceo red u tabeli.", "Obaveštenje", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
+
+        private void cbo_TextUpdate(object sender, EventArgs e)
+        {
+            ComboBox cb = sender as ComboBox;
+            if (cb == null) return;
+
+            if (cb.DroppedDown)
+            {
+                // 1. Zapamti tačnu poziciju kursora i trenutno ukucan tekst
+                int caretPosition = cb.SelectionStart;
+                string typedText = cb.Text;
+
+                // Ako je ComboBox automatski selektovao ceo/preostali tekst (SuggestAppend ponašanje)
+                // uzimamo samo deo teksta do kursora koji je korisnik zaista ukucao
+                if (cb.SelectionLength > 0 && caretPosition > 0 && caretPosition <= typedText.Length)
+                {
+                    typedText = typedText.Substring(0, caretPosition);
+                }
+
+                // 2. Zatvori veliki padajući meni
+                cb.DroppedDown = false;
+
+                // 3. Vrati samo ukucani tekst bez auto-completed dodatka
+                cb.Text = typedText;
+
+                // 4. Resetuj selekciju - postavi kursor na kraj bez plave selekcije (highlights)
+                cb.SelectionStart = typedText.Length;
+                cb.SelectionLength = 0;
+            }
+        }
+
+
+      
     }
 
 

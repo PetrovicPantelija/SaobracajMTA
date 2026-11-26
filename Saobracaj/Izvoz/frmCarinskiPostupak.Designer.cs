@@ -80,6 +80,7 @@
             this.cboSpediterOdredisna.Name = "cboSpediterOdredisna";
             this.cboSpediterOdredisna.Size = new System.Drawing.Size(303, 24);
             this.cboSpediterOdredisna.TabIndex = 60;
+            this.cboSpediterOdredisna.TextUpdate += new System.EventHandler(this.cbo_TextUpdate);
             // 
             // lblKontaktOsobaOdredisna
             // 
@@ -102,6 +103,7 @@
             this.cboOdredisnaCarinarnica.Name = "cboOdredisnaCarinarnica";
             this.cboOdredisnaCarinarnica.Size = new System.Drawing.Size(305, 24);
             this.cboOdredisnaCarinarnica.TabIndex = 50;
+            this.cboOdredisnaCarinarnica.TextUpdate += new System.EventHandler(this.cbo_TextUpdate);
             // 
             // lblOdredisnaCarinarnica
             // 
@@ -133,6 +135,7 @@
             this.cboSpediterPolazna.Name = "cboSpediterPolazna";
             this.cboSpediterPolazna.Size = new System.Drawing.Size(303, 24);
             this.cboSpediterPolazna.TabIndex = 30;
+            this.cboSpediterPolazna.TextUpdate += new System.EventHandler(this.cbo_TextUpdate);
             // 
             // lblKontaktOsobaPolazna
             // 
@@ -155,6 +158,7 @@
             this.cboPolaznaCarinarnica.Name = "cboPolaznaCarinarnica";
             this.cboPolaznaCarinarnica.Size = new System.Drawing.Size(305, 24);
             this.cboPolaznaCarinarnica.TabIndex = 20;
+            this.cboPolaznaCarinarnica.TextUpdate += new System.EventHandler(this.cbo_TextUpdate);
             // 
             // label52
             // 
@@ -177,6 +181,7 @@
             this.cboCarinskiPUnutrasniTransport.Name = "cboCarinskiPUnutrasniTransport";
             this.cboCarinskiPUnutrasniTransport.Size = new System.Drawing.Size(308, 24);
             this.cboCarinskiPUnutrasniTransport.TabIndex = 10;
+            this.cboCarinskiPUnutrasniTransport.TextUpdate += new System.EventHandler(this.cbo_TextUpdate);
             // 
             // label1
             // 

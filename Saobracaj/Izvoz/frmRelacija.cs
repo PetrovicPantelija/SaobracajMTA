@@ -1375,6 +1375,35 @@ namespace Saobracaj.Izvoz
             return uspesno;
         }
 
+        private void cbo_TextUpdate(object sender, EventArgs e)
+        {
+            ComboBox cb = sender as ComboBox;
+            if (cb == null) return;
+
+            if (cb.DroppedDown)
+            {
+                // 1. Zapamti tačnu poziciju kursora i trenutno ukucan tekst
+                int caretPosition = cb.SelectionStart;
+                string typedText = cb.Text;
+
+                // Ako je ComboBox automatski selektovao ceo/preostali tekst (SuggestAppend ponašanje)
+                // uzimamo samo deo teksta do kursora koji je korisnik zaista ukucao
+                if (cb.SelectionLength > 0 && caretPosition > 0 && caretPosition <= typedText.Length)
+                {
+                    typedText = typedText.Substring(0, caretPosition);
+                }
+
+                // 2. Zatvori veliki padajući meni
+                cb.DroppedDown = false;
+
+                // 3. Vrati samo ukucani tekst bez auto-completed dodatka
+                cb.Text = typedText;
+
+                // 4. Resetuj selekciju - postavi kursor na kraj bez plave selekcije (highlights)
+                cb.SelectionStart = typedText.Length;
+                cb.SelectionLength = 0;
+            }
+        }
 
     }
 }
