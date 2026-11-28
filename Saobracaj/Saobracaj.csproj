@@ -643,6 +643,7 @@
     <Compile Include="Carinsko\InsertPrijemnicaCarinska.cs" />
     <Compile Include="Carinsko\InsertPrijemnicaCarinskaStavke.cs" />
     <Compile Include="Config.cs" />
+    <Compile Include="Dashboard\TerminalPrivDashboard.cs" />
     <Compile Include="Dokumenta\DokumentaTerminal.cs">
       <SubType>Form</SubType>
     </Compile>
