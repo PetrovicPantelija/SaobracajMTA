@@ -3598,6 +3598,7 @@
     </Compile>
     <Compile Include="Skladista main\CarinskoSkladistePregled.Otprema.cs">
       <DependentUpon>CarinskoSkladistePregled.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\Dokumenta\InterniPoslovi.cs">
       <SubType>Form</SubType>
@@ -3619,6 +3620,7 @@
     </Compile>
     <Compile Include="Skladista main\Dokumenta\Otprema.Palete.cs">
       <DependentUpon>Otprema.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\Dokumenta\Otpremnica.cs">
       <SubType>Form</SubType>
@@ -3628,6 +3630,7 @@
     </Compile>
     <Compile Include="Skladista main\Dokumenta\Otpremnica.Izlaz.cs">
       <DependentUpon>Otpremnica.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\Dokumenta\frmRazduzenje.cs">
       <SubType>Form</SubType>
@@ -3675,6 +3678,7 @@
     </Compile>
     <Compile Include="Skladista main\Dokumenta\Prijemnica.Kontejneri.cs">
       <DependentUpon>Prijemnica.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\GrupeForme.cs" />
     <Compile Include="Skladista main\TarifniBroj.cs" />
@@ -3688,12 +3692,15 @@
     </Compile>
     <Compile Include="Skladista main\frmNalogPrijem.KnjigaRbr.cs">
       <DependentUpon>frmNalogPrijem.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\frmNalogPrijem.ZamenaTarife.cs">
       <DependentUpon>frmNalogPrijem.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\frmNalogPrijem.VlasnikRobe.cs">
       <DependentUpon>frmNalogPrijem.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\frmVlasnikRobeNovi.cs">
       <SubType>Form</SubType>
@@ -3737,6 +3744,7 @@
     </Compile>
     <Compile Include="Skladista main\CarinskoSkladiste.Knjiga.cs">
       <DependentUpon>CarinskoSkladiste.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\frmCarinskaKnjiga.cs">
       <SubType>Form</SubType>
