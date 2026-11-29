@@ -43,6 +43,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
             {
                 textBox1.Text = "1008";
             }
+            PrimeniSava();   // redizajn Sava (VanredniPoslovi.Sava.cs)
         }
 
         private void VanredniPoslovi_Load(object sender, EventArgs e)
@@ -286,7 +287,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
 
             if (Vrsta == "Carinsko")
             {
-                var partner5 = "Select ID, Naziv from MagacinskiBrojCarinski order by ID Desc";
+                var partner5 = "Select ID, " + MagacinskiBrojOznaka.IzrazSaNazivom(connection, "ID", "Naziv") + " as Naziv from MagacinskiBrojCarinski order by ID Desc";
                 var partAD5 = new SqlDataAdapter(partner5, conn);
                 var partDS5 = new System.Data.DataSet();
                 partAD5.Fill(partDS5);

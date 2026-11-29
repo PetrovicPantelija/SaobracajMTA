@@ -26,6 +26,7 @@ namespace Saobracaj.Dashboard
 
         private const string NemaBrodara = "(bez brodara)";
         private const int OsvezavanjeMs = 60000;
+        private const int MinSirina = 1000, MinVisina = 750;   // KPI red + dva reda kartica po 250 px
 
         private List<Red> _redovi = new List<Red>();
         private DateTime _serverSada = DateTime.Now;
@@ -53,7 +54,6 @@ namespace Saobracaj.Dashboard
         private static readonly Font FText = new Font("Segoe UI", 9.5f);
         private static readonly Font FSmall = new Font("Segoe UI", 8.5f);
         private static readonly Font FNum = new Font("Segoe UI Semibold", 9.5f);
-        private static readonly Color Hatch1 = Color.FromArgb(120, SavaTheme.Primary);
 
         // ---------- animacija i miš ----------
         private readonly Timer _tajmer = new Timer { Interval = 16 };
@@ -62,7 +62,7 @@ namespace Saobracaj.Dashboard
         private DateTime _animStart = DateTime.MinValue;
         private float _anim = 1f;                             // 0..1 pojavljivanje i punjenje
         private float _hoverT;                                // 0..1 hover izabrane stavke
-        private string _hoverKey, _prethodniHover;
+        private string _hoverKey;
         private readonly List<KeyValuePair<RectangleF, string>> _hits = new List<KeyValuePair<RectangleF, string>>();
         private string _tipTekst;
 
@@ -71,15 +71,29 @@ namespace Saobracaj.Dashboard
         public TerminalPrivDashboard()
         {
             SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.OptimizedDoubleBuffer |
-                     ControlStyles.UserPaint | ControlStyles.ResizeRedraw, true);
+                     ControlStyles.UserPaint | ControlStyles.ResizeRedraw | ControlStyles.Selectable, true);
             BackColor = SavaTheme.Surface;
             AutoScroll = true;
-            AutoScrollMinSize = new Size(1000, 700);
+            AutoScrollMinSize = new Size(MinSirina, MinVisina);
             Name = "TerminalPrivDashboard";
 
             _tajmer.Tick += (s, e) => Korak();
-            _osvezavanje.Tick += (s, e) => { if (!IsDisposed && Visible) UcitajAsync(); };
-            _osvezavanje.Start();
+            _osvezavanje.Tick += (s, e) =>
+            {
+                if (IsDisposed || !Prikazan()) { _osvezavanje.Stop(); return; }
+                UcitajAsync();
+            };
+        }
+
+        // Glavni prozor početnu stranu sakrije i izvadi iz panela, ali je ne zatvara (NewMain.ShowHome pravi novu),
+        // pa se osvežava samo dok je kontrola stvarno na ekranu.
+        private bool Prikazan()
+        {
+            if (!Visible) return false;
+            Control c = this;
+            while (c.Parent != null) c = c.Parent;
+            var f = c as Form;
+            return f != null && f.TopLevel;
         }
 
         protected override void Dispose(bool disposing)
@@ -96,14 +110,25 @@ namespace Saobracaj.Dashboard
         protected override void OnLoad(EventArgs e)
         {
             base.OnLoad(e);
-            if (!DesignMode) UcitajAsync();
+            if (DesignMode) return;
+            UcitajAsync();
+            _osvezavanje.Start();
         }
 
         protected override void OnVisibleChanged(EventArgs e)
         {
             base.OnVisibleChanged(e);
-            if (Visible && !DesignMode && IsHandleCreated && (DateTime.Now - _osvezeno).TotalSeconds > 30)
-                UcitajAsync();
+            if (DesignMode || !IsHandleCreated) return;
+            if (!Prikazan()) { _osvezavanje.Stop(); return; }
+            _osvezavanje.Start();
+            if ((DateTime.Now - _osvezeno).TotalSeconds > 30) UcitajAsync();
+        }
+
+        // fokus na klik, da točkić miša pomera skrol na manjem ekranu
+        protected override void OnMouseDown(MouseEventArgs e)
+        {
+            base.OnMouseDown(e);
+            if (CanFocus && !Focused) Focus();
         }
 
         // ================= UČITAVANJE =================
@@ -247,6 +272,14 @@ namespace Saobracaj.Dashboard
         // lokalni napredak kartice i (stagger 70 ms)
         private float Lok(int i) { return Ease((_anim * 1.5f - i * 0.1f) / 0.6f); }
 
+        // napredak stavke k u kartici: kreće sa kašnjenjem (najviše pola trajanja), a za t = 1 je uvek 1,
+        // pa su i dugačke liste (mnogo brodara ili vrsta) na kraju animacije pune i potpuno vidljive
+        private static float Kasni(float t, int k, float korak)
+        {
+            float d = Math.Min(k * korak, 0.5f);
+            return Math.Max(0f, Math.Min(1f, (t - d) / (1f - d)));
+        }
+
         // ================= CRTANJE =================
         private static Color A(Color c, float a) { return Color.FromArgb((int)(255 * Math.Max(0, Math.Min(1, a))), c); }
 
@@ -306,7 +339,7 @@ namespace Saobracaj.Dashboard
             _hits.Clear();
 
             const float M = 24, G = 16;
-            float W = Math.Max(ClientSize.Width, 1000), H = Math.Max(ClientSize.Height, 700);
+            float W = Math.Max(ClientSize.Width, MinSirina), H = Math.Max(ClientSize.Height, MinVisina);
             float x0 = M, wUnutra = W - 2 * M;
 
             Zaglavlje(g, new RectangleF(x0, 14, wUnutra, 64));
@@ -347,8 +380,6 @@ namespace Saobracaj.Dashboard
             KarticaStarost(g, rStarost, 7);
             KarticaLista(g, rStanje, 8, "Stanje kontejnera", "po oznaci stanja", _stanja, "s:");
             KarticaLista(g, rGate, 9, "Gate in / gate out", "po vrsti pokreta", _gate, "g:");
-
-            AutoScrollMinSize = new Size(1000, (int)(yr3 + hRed + M));
         }
 
         private static string Procenat(int deo, int ukupno)
@@ -463,13 +494,13 @@ namespace Saobracaj.Dashboard
                 if (hov)
                     using (var pr = Zaobljen(red, 10)) using (var b = new SolidBrush(SavaTheme.HoverLight)) g.FillPath(b, pr);
 
-                float la = Math.Max(0, Math.Min(1, Lok(i) * 1.2f - k * 0.04f));
+                float la = Kasni(Lok(i), k, 0.04f);
                 Color tc = izabran ? SavaTheme.Primary : SavaTheme.Text;
                 Tekst(g, p.Key, izabran ? FNum : FText, A(tc, la), new RectangleF(u.X, y, lab - 8, rowH - 6), SfLevo);
 
                 var tr = new RectangleF(u.X + lab, y + 5, track, 14);
                 using (var pr = Zaobljen(tr, 7)) using (var b = new SolidBrush(A(SavaTheme.GridHeader, la))) g.FillPath(b, pr);
-                float w = Math.Max(14, track * p.Value / max) * Ease(_anim * 1.2f - k * 0.05f);
+                float w = Math.Max(14, track * p.Value / max) * Ease(Kasni(_anim, k, 0.05f));
                 if (w > 1)
                 {
                     var fr = new RectangleF(tr.X, tr.Y, Math.Max(w, 6), tr.Height);
@@ -579,7 +610,7 @@ namespace Saobracaj.Dashboard
                 var p = stubovi[k];
                 bool zadnjiOstalo = ostalo && k == stubovi.Count - 1;
                 float cx = u.X + sirina * k + sirina / 2;
-                float h = Math.Max(6, (bottom - top) * p.Value / max) * Ease(_anim * 1.2f - k * 0.05f);
+                float h = Math.Max(6, (bottom - top) * p.Value / max) * Ease(Kasni(_anim, k, 0.05f));
                 var st = new RectangleF(cx - stubW / 2, bottom - h, stubW, h);
                 string key = "v:" + p.Key;
                 bool hov = Hover(key);
@@ -619,7 +650,7 @@ namespace Saobracaj.Dashboard
             for (int k = 0; k < 5; k++)
             {
                 float cx = u.X + sirina * k + sirina / 2;
-                float h = Math.Max(6, (bottom - top) * _starost[k] / max) * Ease(_anim * 1.2f - k * 0.06f);
+                float h = Math.Max(6, (bottom - top) * _starost[k] / max) * Ease(Kasni(_anim, k, 0.06f));
                 var st = new RectangleF(cx - stubW / 2, bottom - h, stubW, h);
                 string key = "a:" + k;
                 bool hov = Hover(key);
@@ -658,14 +689,14 @@ namespace Saobracaj.Dashboard
             for (int k = 0; k < n; k++)
             {
                 var p = stavke[k];
-                float la = Math.Max(0, Math.Min(1, Lok(i) * 1.2f - k * 0.04f));
+                float la = Kasni(Lok(i), k, 0.04f);
                 string key = prefiks + p.Key;
                 bool hov = Hover(key);
                 Tekst(g, p.Key, FText, A(SavaTheme.Text, la), new RectangleF(u.X, y, u.Width - 90, 16), SfLevo);
                 Tekst(g, p.Value.ToString("N0") + "  " + Procenat(p.Value, _ukupno), FNum, A(SavaTheme.Text, la), new RectangleF(u.Right - 96, y, 96, 16), SfDesno);
                 var tr = new RectangleF(u.X, y + 19, u.Width, 8);
                 using (var pr = Zaobljen(tr, 4)) using (var b = new SolidBrush(A(SavaTheme.GridHeader, la))) g.FillPath(b, pr);
-                float w = Math.Max(8, u.Width * p.Value / max) * Ease(_anim * 1.2f - k * 0.05f);
+                float w = Math.Max(8, u.Width * p.Value / max) * Ease(Kasni(_anim, k, 0.05f));
                 if (w > 1)
                     using (var pr = Zaobljen(new RectangleF(tr.X, tr.Y, w, tr.Height), 4))
                     {
@@ -711,17 +742,20 @@ namespace Saobracaj.Dashboard
                     case "full":
                     case "empty":
                         using (var p = Zaobljen(new RectangleF(2.5f, 6f, 19f, 12f), 2f)) g.DrawPath(pen, p);
-                        if (naziv == "full")
+                        if (naziv == "full")            // pun: ispunjen
                         {
                             g.FillRectangle(br, 6f, 9.5f, 12f, 5f);
                         }
-                        else
+                        else if (naziv == "box")        // kontejner: rebra
                         {
                             g.DrawLine(pen, 8f, 8.5f, 8f, 15.5f);
                             g.DrawLine(pen, 12f, 8.5f, 12f, 15.5f);
                             g.DrawLine(pen, 16f, 8.5f, 16f, 15.5f);
                         }
-                        if (naziv == "empty") { }
+                        else                            // prazan: samo kratka linija pri dnu
+                        {
+                            g.DrawLine(pen, 7f, 15f, 17f, 15f);
+                        }
                         break;
                     case "gear":
                         g.DrawEllipse(pen, 7.5f, 7.5f, 9f, 9f);

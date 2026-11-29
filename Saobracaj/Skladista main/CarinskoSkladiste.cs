@@ -17,7 +17,9 @@ namespace Saobracaj.Skladista_main
         public CarinskoSkladiste()
         {
             InitializeComponent();
+            PrimeniSava();   // redizajn Sava (CarinskoSkladiste.Sava.cs)
             InitCarinskaKnjiga();   // RAZ-16 (CarinskoSkladiste.Knjiga.cs)
+            InitNerazduzeniC7();    // pregled nerazduženih C7 i skladištenje (CarinskoSkladiste.NerazduzeniC7.cs)
         }
 
         private void btnPrijemRobe_Click(object sender, EventArgs e)
@@ -49,7 +51,8 @@ namespace Saobracaj.Skladista_main
             var main = this.TopLevelControl as NewMain;
             if (main == null) return;
 
-            main.OtvoriFormuBezPrava(() => new MagacinskaKnjigaCarinska());
+            // magacinska knjiga carinskog skladišta je evidencija iz frmCarinskaKnjiga; dosadašnja tabela je na dugmetu „Kartica prometa“
+            main.OtvoriFormuBezPrava(() => new frmCarinskaKnjiga());
         }
 
         private void btnPregledLagera_Click(object sender, EventArgs e)

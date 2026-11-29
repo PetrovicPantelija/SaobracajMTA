@@ -111,6 +111,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
             PoveziEventeStavki();
             OcistiPanelStavke();
             PodesiIzlazPoPaletama();   // RAZ-13, RAZ-15 (Otprema.Palete.cs)
+            PrimeniSava();             // redizajn Sava (Otprema.Sava.cs)
         }
         private void VratiPodatke(int id)
         {
@@ -663,7 +664,7 @@ ORDER BY o.RB;";
 
             if (Vrsta == "Carinsko")
             {
-                var partner5 = @"Select MagacinskiBroj as ID, (Cast(MagacinskiBrojCarinski.ID as nvarchar(5))+' - ' + MagacinskiBrojCarinski.Naziv) as Naziv
+                var partner5 = @"Select MagacinskiBroj as ID, " + MagacinskiBrojOznaka.IzrazSaNazivom(connection, "MagacinskiBrojCarinski.ID", "MagacinskiBrojCarinski.Naziv") + @" as Naziv
 	From RadniNalogSkladista 
 	inner join RNCarinskoSkladistePrijemnica on RadniNalogSkladista.ID=RNCarinskoSkladistePrijemnica.RN 
 	inner join MagacinskiBrojCarinski on RadniNalogSkladista.MagacinskiBroj=MagacinskiBrojCarinski.ID

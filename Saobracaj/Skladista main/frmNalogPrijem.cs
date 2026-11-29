@@ -70,6 +70,7 @@ namespace Saobracaj.Skladista_main
             }
             UcitajMagacinskeBrojeve();   // ISP-09: lista magacinskih brojeva odmah pri otvaranju
             InitRaspored();              // grupe koje se skrivaju i pokazuju, tabela popunjava ostatak
+            PrimeniSava();               // redizajn Sava (frmNalogPrijem.Sava.cs)
 
         }
         private void podesiPolja(string Status)
@@ -81,10 +82,9 @@ namespace Saobracaj.Skladista_main
                 {
                     lblCarinskoSkladiste.Visible = txtCarinskoSkladiste.Visible = false;
                     lblMagacinskiBroj.Visible = cboMagacinskiBroj.Visible = btnMagacinskiBroj.Visible = false;
-                    lblVlasnikRobe.Visible = cboVlasnikRobe.Visible = false;
+                    // RAZ-07: vlasnik robe i PIB se vide i na komercijalnom nalogu (frmNalogPrijem.VlasnikRobe.cs)
                     lblOpisRobe.Visible = txtOpisRobe.Visible = false;
                     lblOstalaSkladista.Visible = cboOstalaSkladista.Visible = false;
-                    lblPIB.Visible = txtPIB.Visible = false;
                     lblPosebniUslovi.Visible = cboPosebniUslovi.Visible = false;
                     lblSmestajniDokument.Visible = txtSmestajniDokument.Visible = false;
                     if (Status.ToUpper() == "KOMERCIJALNINALOG" && LOPotvrdjen == 0)
@@ -187,10 +187,9 @@ namespace Saobracaj.Skladista_main
             {
                 lblCarinskoSkladiste.Visible = txtCarinskoSkladiste.Visible = false;
                 lblMagacinskiBroj.Visible = cboMagacinskiBroj.Visible = btnMagacinskiBroj.Visible = false;
-                lblVlasnikRobe.Visible = cboVlasnikRobe.Visible = false;
+                // RAZ-07: vlasnik robe i PIB se vide i na komercijalnom nalogu (frmNalogPrijem.VlasnikRobe.cs)
                 lblOpisRobe.Visible = txtOpisRobe.Visible = false;
                 lblOstalaSkladista.Visible = cboOstalaSkladista.Visible = false;
-                lblPIB.Visible = txtPIB.Visible = false;
                 lblPosebniUslovi.Visible = cboPosebniUslovi.Visible = false;
                 if (Status.ToUpper() == "KOMERCIJALNINALOG" && LOPotvrdjen == 0)
                 {
@@ -537,7 +536,7 @@ namespace Saobracaj.Skladista_main
 
         private void button24_Click(object sender, EventArgs e)
         {
-            if (!C7SlobodanNaMB() || !KontejneriIspravni() || !RbrKnjigeIspravan())
+            if (!C7SlobodanNaMB() || !KontejneriIspravni())
                 return;
 
             int? nalogodavac = null;
@@ -676,7 +675,7 @@ namespace Saobracaj.Skladista_main
                 VratiPodatkeMP();
             }
             SnimiKontejnere();
-            SnimiRbrKnjige();   // RAZ-17
+            SnimiIzabranogVlasnika();   // RAZ-07: komercijalni nalog (frmNalogPrijem.VlasnikRobe.cs)
             PrenesiVlasnikaNaNalog();   // RAZ-06 (frmNalogPrijem.MagacinskiPredmet.cs)
 
 
@@ -1069,15 +1068,27 @@ namespace Saobracaj.Skladista_main
                     {
                         while (dr.Read())
                         {
+                            // upit uvek vraća red (LEFT JOIN na nalog): dok magacinski predmet ne postoji, polja se
+                            // popunjavaju sa naloga, a broj C7 unet na nalogu se ne briše (27.11.2026)
+                            bool imaMP = dr["ID"] != DBNull.Value;
                             txtVlasnikRobe.Text = dr["NazivVlasnika"].ToString();
                             txtVlasnikSifra.Text = dr["SifraRobe"].ToString();
+                            if (!imaMP && txtVlasnikRobe.Text == "" && cboVlasnikRobe.SelectedIndex >= 0)
+                                txtVlasnikRobe.Text = cboVlasnikRobe.Text;
                             txtSklad.Text = dr["SifraSkladista"].ToString();
 
-                            txtMagacinskiBroj.Text = dr["MB"].ToString();
+                            int mb;
+                            if (int.TryParse(dr["MB"].ToString(), out mb) && mb > 0)
+                                PrikaziMagacinskiBroj(mb);
+                            else if (!imaMP && MagacinskiBroj.HasValue && MagacinskiBroj.Value > 0)
+                                PrikaziMagacinskiBroj(MagacinskiBroj.Value);
+                            else
+                                txtMagacinskiBroj.Text = dr["MB"].ToString();
                             txtVrstaCP.Text = dr["CarinskiPostupak"].ToString();
                             txtCI.Text = dr["CIOznaka"].ToString();
-                            txtSmestajniDokument.Text = dr["BrojJCI"].ToString();
-                            txtBrojJCI.Text = dr["BrojJCI"].ToString();
+                            if (dr["BrojJCI"].ToString().Trim() != "")
+                                txtSmestajniDokument.Text = dr["BrojJCI"].ToString();
+                            txtBrojJCI.Text = imaMP && dr["BrojJCI"].ToString().Trim() != "" ? dr["BrojJCI"].ToString() : txtSmestajniDokument.Text.Trim();
                             if(dr["Godina"] != null && dr["Godina"] != DBNull.Value)
                                 numGodina.Value = Convert.ToInt32(dr["Godina"].ToString());
                             txtMagacinskiPredmetID.Text = dr["ID"].ToString();
@@ -1095,7 +1106,6 @@ namespace Saobracaj.Skladista_main
                     }
                 }
             }
-            UcitajRbrKnjige();   // RAZ-17
         }
 
         int VratiNalogIDF()
@@ -1195,13 +1205,15 @@ namespace Saobracaj.Skladista_main
                 //var partner5 = "Select ID, cast(ID as nvarchar(5))+' - '+Naziv as Naziv from MagacinskiBrojCarinski order by ID Desc";
 
 
-                var partner5 = $"Select ID, cast(ID as nvarchar(5))+' - '+Naziv as Naziv from {tabela} order by ID Desc";
+                // carinski broj se prikazuje kao „broj/godina“ (MagacinskiBrojOznaka.cs); vrednost ostaje ID
+                string oznaka = Vrsta == "Carinsko" ? MagacinskiBrojOznaka.Izraz(connection, "ID") : "CONVERT(nvarchar(20), ID)";
+                var partner5 = $"Select ID, {oznaka} AS Oznaka, {oznaka} + ' - ' + Naziv as Naziv from {tabela} order by ID Desc";
                 var partAD5 = new SqlDataAdapter(partner5, conn);
                 var partDS5 = new System.Data.DataSet();
                 partAD5.Fill(partDS5);
                 // ISP-09: lista se uvek puni iznova (i novi broj se odmah vidi), pa se bira sačuvani broj
                 cboMagacinskiBroj.DataSource = partDS5.Tables[0];
-                cboMagacinskiBroj.DisplayMember = "ID";
+                cboMagacinskiBroj.DisplayMember = "Oznaka";
                 cboMagacinskiBroj.ValueMember = "ID";
                 if (MagacinskiBroj.HasValue && MagacinskiBroj > 0)
                     cboMagacinskiBroj.SelectedValue = MagacinskiBroj.Value;
@@ -1425,16 +1437,16 @@ namespace Saobracaj.Skladista_main
             // SKC-17: Visible je false i kad je samo grupa zatvorena; Vidljiva gleda da li forma sama sakriva panel
             if (cboMagacinskiBroj.SelectedValue != null && GrupeForme.Vidljiva(panelMP))
             {
-                // Uzimamo vrednost iz combobox-a kao string (ili int, zavisno od tipa)
-                string izabranaVrednost = cboMagacinskiBroj.SelectedValue.ToString();
-
-                // Upoređujemo sa trenutnom vrednošću u txtMagacinskiBroj
-                // (ako je txtMagacinskiBroj običan TextBox, koristite .Text)
-                if (txtMagacinskiBroj.Text != izabranaVrednost)
-                {
-                    txtMagacinskiBroj.Text = izabranaVrednost;
-                }
+                int izabrani;
+                if (int.TryParse(cboMagacinskiBroj.SelectedValue.ToString(), out izabrani))
+                    PrikaziMagacinskiBroj(izabrani);
             }
+        }
+
+        // MB u magacinskom predmetu: carinski broj kao „broj/godina“ (MagacinskiBrojOznaka.cs), komercijalni kao ranije
+        private void PrikaziMagacinskiBroj(int id)
+        {
+            txtMagacinskiBroj.Text = Vrsta == "Carinsko" ? MagacinskiBrojOznaka.Za(connection, id) : id.ToString();
         }
 
         private void btnPregled_Click(object sender, EventArgs e)
@@ -2331,9 +2343,21 @@ namespace Saobracaj.Skladista_main
                 {
                     MessageBox.Show("Neophodno je prvo snimiti podatke magacinskog predmeta");
                     return;
-                }    
+                }
 
-                int magacinskiID = int.TryParse(txtMagacinskiPredmetID.Text, out int magacinskiPredmet) ? magacinskiPredmet : 0;
+                // magacinski predmet mora postojati i pripadati ovom nalogu, inače bi red otišao pod predmet koji tabela ne prikazuje
+                if (!int.TryParse(txtMagacinskiPredmetID.Text, out int magacinskiID) || magacinskiID <= 0)
+                {
+                    MessageBox.Show("Magacinski predmet nije učitan (ID: " + txtMagacinskiPredmetID.Text + "). Kliknite Snimi, pa ponovo Dodaj.");
+                    return;
+                }
+                string greskaPredmeta = PredmetZaNaimenovanje(magacinskiID);
+                if (greskaPredmeta != null)
+                {
+                    MessageBox.Show(greskaPredmeta, "Dodaj naimenovanje", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+                int naimenovanjaPre = BrojNaimenovanja(magacinskiID);
                 InsertSkladista ins = new InsertSkladista();
 
                 string nhm = TarifniBrojNaimenovanja;   // RAZ-02: tarifni broj kao tekst
@@ -2371,7 +2395,17 @@ namespace Saobracaj.Skladista_main
 
                 ins.InsertCarinskoStavke(magacinskiID, nhm, naimenovanje, rb, jm, kolicina, koleta, bruto, neto, paleta, vrstaPaleta, vrednost, valuta, pdv, carina, napomena);
 
-                VratiCarinskeStavke();
+                // procedura InsertCarinskoStavke je u bazi svake firme posebno; red se proverava posle upisa, da Dodaj nikad ne ćuti
+                if (BrojNaimenovanja(magacinskiID) <= naimenovanjaPre)
+                {
+                    MessageBox.Show("Naimenovanje nije dodato.\n\nUpis je prošao bez greške, ali red za magacinski predmet " + magacinskiID +
+                        " (nalog " + txtID.Text.Trim() + ") nije u bazi. Uneti podaci su ostali u poljima.\n\n" +
+                        "Pokrenite skriptu NalogPrijem_Dodaj_Provera_2026_11.sql i pošaljite rezultat.",
+                        "Dodaj naimenovanje", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                VratiCarinskeStavke();   // tabela i totali magacinskog predmeta (koleta, bruto, neto, vrednost, valuta)
                 ResetujPoljaArtikli();
 
 
