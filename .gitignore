@@ -365,3 +365,4 @@ FodyWeavers.xsd
 
 # Instalacije koje pravi setup.iss (Inno Setup) - ne cuvaju se u git-u
 Output/*.exe
+/docs/Dashboard_TerminalPriv_Zadatak.md
