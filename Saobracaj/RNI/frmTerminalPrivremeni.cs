@@ -589,7 +589,7 @@ namespace Saobracaj.RNI
             }
 
             PorukaPokreti(brojMaersk, brojMSC, brojCMA, brojOOCL, brojHMM, brojHAPAG, brojFLEXBOX, brojCOSCO);
-            UcitajPodatke();
+            OsveziPodatke();
         }
 
         private void UpisiNovi()
@@ -605,10 +605,11 @@ namespace Saobracaj.RNI
                 return;
             }
 
+            int noviId;
             int brojMaersk, brojMSC, brojCMA, brojOOCL, brojHMM, brojHAPAG, brojFLEXBOX, brojCOSCO;
             try
             {
-                new insertTerminalPriv().InsTerminalPriv(red, true, out brojMaersk, out brojMSC, out brojCMA, out brojOOCL, out brojHMM, out brojHAPAG, out brojFLEXBOX, out brojCOSCO);
+                noviId = new insertTerminalPriv().InsTerminalPriv(red, true, out brojMaersk, out brojMSC, out brojCMA, out brojOOCL, out brojHMM, out brojHAPAG, out brojFLEXBOX, out brojCOSCO);
             }
             catch (Exception ex)
             {
@@ -618,7 +619,12 @@ namespace Saobracaj.RNI
 
             StatusZaUnosNovog = false;
             PorukaPokreti(brojMaersk, brojMSC, brojCMA, brojOOCL, brojHMM, brojHAPAG, brojFLEXBOX, brojCOSCO);
-            UcitajPodatke();
+
+            // filteri ostaju; novi zapis postaje izabran, ako ga filteri prikazuju
+            OsveziPodatke(noviId);
+            if (IzabraniId() != noviId)
+                MessageBox.Show("Zapis je sačuvan (ID " + noviId + "), ali ga trenutni filteri ne prikazuju. Prikazaće se posle 'Poništi filtere'.",
+                    "Novi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         // Štampaj potvrdu: sadržaj potvrde još nije definisan
@@ -683,7 +689,7 @@ namespace Saobracaj.RNI
                 return;
             }
 
-            UcitajPodatke();
+            OsveziPodatke();
         }
 
         private void gridGroupingControl1_TableControlCellClick(object sender, GridTableControlCellClickEventArgs e)
@@ -759,6 +765,8 @@ namespace Saobracaj.RNI
         // Osveži: podaci iz baze u istom gridu. Puni se postojeća tabela, a grid ostaje vezan za nju, pa
         // filteri, sortiranje i grupisanje ostaju (novi DataSource bi ih poništio, kao u UcitajPodatke).
         // Isti zapisi ostaju označeni, a polja na tabSplitterPage2 prikazuju osvežen izabrani zapis.
+        // Isto se radi posle svakog čuvanja (Promeni, Sačuvaj izmene, Obriši, Uvoz Excel, Arhiviraj):
+        // filteri se poništavaju samo dugmetom 'Poništi filtere'.
         // ---------------------------------------------------------------------------------
         private bool osvezavanjeUToku;   // grid za to vreme menja zapise; polja se popunjavaju na kraju
 
@@ -778,7 +786,8 @@ namespace Saobracaj.RNI
             OsveziPodatke();
         }
 
-        private void OsveziPodatke()
+        // izaberiId > 0: posle osvežavanja izabran je samo taj zapis (novi zapis), umesto dotad izabranih
+        private void OsveziPodatke(int izaberiId = 0)
         {
             DataTable nova;
             Cursor = Cursors.WaitCursor;
@@ -804,6 +813,12 @@ namespace Saobracaj.RNI
                 int id = IdZapisa(sr.Record);
                 if (id != 0)
                     oznaceniId.Add(id);
+            }
+            if (izaberiId > 0)
+            {
+                tekuciId = izaberiId;
+                oznaceniId.Clear();
+                oznaceniId.Add(izaberiId);
             }
 
             osvezavanjeUToku = true;
@@ -1146,7 +1161,7 @@ namespace Saobracaj.RNI
 
             MessageBox.Show("Izmene su sačuvane (" + sacuvano + ").", "Terminal privremeni", MessageBoxButtons.OK, MessageBoxIcon.Information);
             PorukaPokreti(ukMaersk, ukMSC, ukCMA, ukOOCL, ukHMM, ukHAPAG, ukFLEXBOX, ukCOSCO);
-            UcitajPodatke();
+            OsveziPodatke();   // filteri i označeni redovi ostaju (npr. posle grupne promene se nastavlja red po red)
         }
 
         // ---------------------------------------------------------------------------------
@@ -1166,7 +1181,12 @@ namespace Saobracaj.RNI
             {
                 forma.ShowDialog(this);
                 if (forma.Uvezeno > 0)
-                    UcitajPodatke();
+                {
+                    if (dt == null)
+                        UcitajPodatke();   // prvo učitavanje nije uspelo
+                    else
+                        OsveziPodatke();
+                }
             }
         }
 
@@ -1259,7 +1279,7 @@ namespace Saobracaj.RNI
                 return;
             }
 
-            UcitajPodatke();
+            OsveziPodatke();
             MessageBox.Show("Arhivirano zapisa: " + arhivirano, "Arhiviraj", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
