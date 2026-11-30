@@ -643,7 +643,9 @@
     <Compile Include="Carinsko\InsertPrijemnicaCarinska.cs" />
     <Compile Include="Carinsko\InsertPrijemnicaCarinskaStavke.cs" />
     <Compile Include="Config.cs" />
-    <Compile Include="Dashboard\TerminalPrivDashboard.cs" />
+    <Compile Include="Dashboard\TerminalPrivDashboard.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="Dokumenta\DokumentaTerminal.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -1738,6 +1740,7 @@
     </Compile>
     <Compile Include="Drumski\frmSeniranjeDokumenata.Sava.cs">
       <DependentUpon>frmSeniranjeDokumenata.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Drumski\frmSeniranjeDokumenata.Designer.cs">
       <DependentUpon>frmSeniranjeDokumenata.cs</DependentUpon>
@@ -1975,6 +1978,7 @@
     </Compile>
     <Compile Include="Izvoz\frmIzvozDokumenta.Sava.cs">
       <DependentUpon>frmIzvozDokumenta.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Izvoz\frmIzvozDokumenta.Designer.cs">
       <DependentUpon>frmIzvozDokumenta.cs</DependentUpon>
@@ -3116,6 +3120,7 @@
     </Compile>
     <Compile Include="RNI\frmScenarioSCI.Sava.cs">
       <DependentUpon>frmScenarioSCI.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="RNI\frmScenarioSCI.Designer.cs">
       <DependentUpon>frmScenarioSCI.cs</DependentUpon>
@@ -3605,6 +3610,7 @@
     </Compile>
     <Compile Include="Skladista main\CarinskoSkladistePregled.Sava.cs">
       <DependentUpon>CarinskoSkladistePregled.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\CarinskoSkladistePregled.Designer.cs">
       <DependentUpon>CarinskoSkladistePregled.cs</DependentUpon>
@@ -3618,6 +3624,7 @@
     </Compile>
     <Compile Include="Skladista main\Dokumenta\InterniPoslovi.Sava.cs">
       <DependentUpon>InterniPoslovi.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\Dokumenta\InterniPoslovi.Designer.cs">
       <DependentUpon>InterniPoslovi.cs</DependentUpon>
@@ -3627,6 +3634,7 @@
     </Compile>
     <Compile Include="Skladista main\Dokumenta\InterniPrenos.Sava.cs">
       <DependentUpon>InterniPrenos.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\Dokumenta\InterniPrenos.Designer.cs">
       <DependentUpon>InterniPrenos.cs</DependentUpon>
@@ -3643,23 +3651,28 @@
     </Compile>
     <Compile Include="Skladista main\Dokumenta\Prijemnica.IzNaloga.cs">
       <DependentUpon>Prijemnica.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\BrojC7.cs" />
     <Compile Include="Skladista main\MagacinskiBrojOznaka.cs" />
     <Compile Include="Skladista main\Dokumenta\Otprema.Raspored.cs">
       <DependentUpon>Otprema.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\Dokumenta\Otprema.Sava.cs">
       <DependentUpon>Otprema.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\Dokumenta\Prijemnica.Sava.cs">
       <DependentUpon>Prijemnica.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\Dokumenta\Otpremnica.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\Dokumenta\Otpremnica.Sava.cs">
       <DependentUpon>Otpremnica.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\Dokumenta\Otpremnica.Designer.cs">
       <DependentUpon>Otpremnica.cs</DependentUpon>
@@ -3676,6 +3689,7 @@
     </Compile>
     <Compile Include="Skladista main\Dokumenta\PregledLagera.Sava.cs">
       <DependentUpon>PregledLagera.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\Dokumenta\PregledLagera.Designer.cs">
       <DependentUpon>PregledLagera.cs</DependentUpon>
@@ -3685,6 +3699,7 @@
     </Compile>
     <Compile Include="Skladista main\Dokumenta\Pretovar.Sava.cs">
       <DependentUpon>Pretovar.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\Dokumenta\Pretovar.Designer.cs">
       <DependentUpon>Pretovar.cs</DependentUpon>
@@ -3742,6 +3757,7 @@
     </Compile>
     <Compile Include="Skladista main\frmNalogPrijem.Sava.cs">
       <DependentUpon>frmNalogPrijem.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\frmVlasnikRobeNovi.cs">
       <SubType>Form</SubType>
@@ -3751,6 +3767,7 @@
     </Compile>
     <Compile Include="Skladista main\Dokumenta\VanredniPoslovi.Sava.cs">
       <DependentUpon>VanredniPoslovi.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\Dokumenta\VanredniPoslovi.Designer.cs">
       <DependentUpon>VanredniPoslovi.cs</DependentUpon>
@@ -3760,6 +3777,7 @@
     </Compile>
     <Compile Include="Skladista main\frmMestoIsporuke.Sava.cs">
       <DependentUpon>frmMestoIsporuke.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\frmMestoIsporuke.Designer.cs">
       <DependentUpon>frmMestoIsporuke.cs</DependentUpon>
@@ -3775,6 +3793,7 @@
     </Compile>
     <Compile Include="Skladista main\frmVozac.Sava.cs">
       <DependentUpon>frmVozac.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\frmVozac.Designer.cs">
       <DependentUpon>frmVozac.cs</DependentUpon>
@@ -3785,6 +3804,7 @@
     </Compile>
     <Compile Include="Skladista main\KomercijalnoSkladiste.Sava.cs">
       <DependentUpon>KomercijalnoSkladiste.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\KomercijalnoSkladiste.Designer.cs">
       <DependentUpon>KomercijalnoSkladiste.cs</DependentUpon>
@@ -3794,6 +3814,7 @@
     </Compile>
     <Compile Include="Skladista main\CarinskoSkladiste.Sava.cs">
       <DependentUpon>CarinskoSkladiste.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\CarinskoSkladiste.Designer.cs">
       <DependentUpon>CarinskoSkladiste.cs</DependentUpon>
@@ -3807,6 +3828,7 @@
     </Compile>
     <Compile Include="Skladista main\CarinskoSkladiste.NerazduzeniC7.cs">
       <DependentUpon>CarinskoSkladiste.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\frmSkladistenjeC7.cs">
       <SubType>Form</SubType>
@@ -3816,6 +3838,7 @@
     </Compile>
     <Compile Include="Skladista main\KomercijalnoSkladistePregled.Sava.cs">
       <DependentUpon>KomercijalnoSkladistePregled.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\KomercijalnoSkladistePregled.Designer.cs">
       <DependentUpon>KomercijalnoSkladistePregled.cs</DependentUpon>
@@ -3825,9 +3848,11 @@
     </Compile>
     <Compile Include="Skladista main\MagacinskaKnjigaCarinska.Sava.cs">
       <DependentUpon>MagacinskaKnjigaCarinska.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\MagacinskaKnjigaCarinska.Kartica.cs">
       <DependentUpon>MagacinskaKnjigaCarinska.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\MagacinskaKnjigaCarinska.Designer.cs">
       <DependentUpon>MagacinskaKnjigaCarinska.cs</DependentUpon>
@@ -3837,6 +3862,7 @@
     </Compile>
     <Compile Include="Skladista main\NalogZaKomercijalni.Sava.cs">
       <DependentUpon>NalogZaKomercijalni.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\NalogZaKomercijalni.Designer.cs">
       <DependentUpon>NalogZaKomercijalni.cs</DependentUpon>
@@ -3852,6 +3878,7 @@
     </Compile>
     <Compile Include="Skladista main\OtpremaLager.Sava.cs">
       <DependentUpon>OtpremaLager.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\OtpremaLager.Designer.cs">
       <DependentUpon>OtpremaLager.cs</DependentUpon>
@@ -3867,6 +3894,7 @@
     </Compile>
     <Compile Include="Skladista main\PregledKomercijalnihNaloga.Sava.cs">
       <DependentUpon>PregledKomercijalnihNaloga.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\PregledKomercijalnihNaloga.Designer.cs">
       <DependentUpon>PregledKomercijalnihNaloga.cs</DependentUpon>
@@ -3876,6 +3904,7 @@
     </Compile>
     <Compile Include="Skladista main\RadniNaloziSkladista.Sava.cs">
       <DependentUpon>RadniNaloziSkladista.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\RadniNaloziSkladista.Designer.cs">
       <DependentUpon>RadniNaloziSkladista.cs</DependentUpon>
@@ -3885,6 +3914,7 @@
     </Compile>
     <Compile Include="Skladista main\SkladistaMain.Sava.cs">
       <DependentUpon>SkladistaMain.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\SkladistaMain.Designer.cs">
       <DependentUpon>SkladistaMain.cs</DependentUpon>
@@ -3894,6 +3924,7 @@
     </Compile>
     <Compile Include="Skladista main\TipSkladista.Sava.cs">
       <DependentUpon>TipSkladista.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\TipSkladista.Designer.cs">
       <DependentUpon>TipSkladista.cs</DependentUpon>
@@ -3903,6 +3934,7 @@
     </Compile>
     <Compile Include="Skladista main\ViljuskaristiPregled.Sava.cs">
       <DependentUpon>ViljuskaristiPregled.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\ViljuskaristiPregled.Designer.cs">
       <DependentUpon>ViljuskaristiPregled.cs</DependentUpon>
@@ -4057,6 +4089,7 @@
     </Compile>
     <Compile Include="Tehnologija\frmDefinisiPoziciju.Sava.cs">
       <DependentUpon>frmDefinisiPoziciju.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Tehnologija\frmDefinisiPoziciju.Designer.cs">
       <DependentUpon>frmDefinisiPoziciju.cs</DependentUpon>
@@ -4090,6 +4123,7 @@
     </Compile>
     <Compile Include="TerminalMap\frmRN12InterniPrenos.Sava.cs">
       <DependentUpon>frmRN12InterniPrenos.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="TerminalMap\frmRN12InterniPrenos.Designer.cs">
       <DependentUpon>frmRN12InterniPrenos.cs</DependentUpon>
@@ -4107,6 +4141,7 @@
     </Compile>
     <Compile Include="TerminalMap\TerminalMapFRM.Sava.cs">
       <DependentUpon>TerminalMapFRM.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="TerminalMap\TerminalMapFRM.Designer.cs">
       <DependentUpon>TerminalMapFRM.cs</DependentUpon>
@@ -4595,6 +4630,7 @@
     </Compile>
     <Compile Include="TrackModal\Sifarnici\frmTipPalete.Sava.cs">
       <DependentUpon>frmTipPalete.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="TrackModal\Sifarnici\frmTipPalete.Designer.cs">
       <DependentUpon>frmTipPalete.cs</DependentUpon>
@@ -4975,6 +5011,7 @@
     </Compile>
     <Compile Include="Uvoz\frmDodatneUsluge.Sava.cs">
       <DependentUpon>frmDodatneUsluge.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Uvoz\frmDodatneUsluge.Designer.cs">
       <DependentUpon>frmDodatneUsluge.cs</DependentUpon>
@@ -5008,6 +5045,7 @@
     </Compile>
     <Compile Include="Uvoz\frmKontejnerTekuce.Sava.cs">
       <DependentUpon>frmKontejnerTekuce.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Uvoz\frmKontejnerTekuce.Designer.cs">
       <DependentUpon>frmKontejnerTekuce.cs</DependentUpon>
@@ -5235,6 +5273,7 @@
     </Compile>
     <Compile Include="Uvoz\UvozDokumenta.Sava.cs">
       <DependentUpon>UvozDokumenta.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Uvoz\UvozDokumenta.Designer.cs">
       <DependentUpon>UvozDokumenta.cs</DependentUpon>
