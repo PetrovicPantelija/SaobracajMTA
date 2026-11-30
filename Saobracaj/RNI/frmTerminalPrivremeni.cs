@@ -903,7 +903,9 @@ namespace Saobracaj.RNI
             if (dynamicFilter != null)
                 dynamicFilter.UnWireGrid(this.gridGroupingControl1);
 
+            // EnableDateFilter: za datumske kolone lista je drvo godina > mesec > dan, uz meni "Date Filters"
             gridExcelFilter = new Syncfusion.GridHelperClasses.GridExcelFilter();
+            gridExcelFilter.EnableDateFilter = true;
             gridExcelFilter.WireGrid(this.gridGroupingControl1);
 
             dynamicFilter = new Syncfusion.GridHelperClasses.GridDynamicFilter();
