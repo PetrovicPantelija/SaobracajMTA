@@ -292,7 +292,7 @@ namespace Saobracaj.Izvoz
                 {
                     /// ,  string RegBrKamiona,   string ImeVozaca,   int Vozom
                     Dokumenta.InsertOtprema ins = new Dokumenta.InsertOtprema();
-                    ins.InsertOtp(Convert.ToDateTime(dtpDatumOtpreme.Text), Convert.ToInt32(cboStatusOtpreme.SelectedIndex), Convert.ToInt32(cboVozBuking.SelectedValue), txtRegBrKamiona.Text, txtImeVozaca.Text, Convert.ToDateTime(dtpVremeOdlaska.Value), 1, Convert.ToDateTime(DateTime.Now), KorisnikCene, txtNapomena.Text, 0, 0, 0, 0);
+                    ins.InsertOtp(dtpDatumOtpreme.Value, Convert.ToInt32(cboStatusOtpreme.SelectedIndex), Convert.ToInt32(cboVozBuking.SelectedValue), txtRegBrKamiona.Text, txtImeVozaca.Text, Convert.ToDateTime(dtpVremeOdlaska.Value), 1, Convert.ToDateTime(DateTime.Now), KorisnikCene, txtNapomena.Text, 0, 0, 0, 0);
                     status = false;
                     VratiPodatkeMax();
                 }
@@ -305,7 +305,7 @@ namespace Saobracaj.Izvoz
                     }
                     //int TipCenovnika ,int Komitent, double Cena , int VrstaManipulacije ,DateTime  Datum , string Korisnik
                     Dokumenta.InsertOtprema upd = new Dokumenta.InsertOtprema();
-                    upd.UpdOtpremaKontejnera(Convert.ToInt32(txtSifra.Text), Convert.ToDateTime(dtpDatumOtpreme.Text), Convert.ToInt32(cboStatusOtpreme.SelectedIndex), Convert.ToInt32(cboVozBuking.SelectedValue), txtRegBrKamiona.Text, txtImeVozaca.Text, Convert.ToDateTime(dtpVremeOdlaska.Value), 1, Convert.ToDateTime(DateTime.Now), KorisnikCene, txtNapomena.Text, 0, 0, 0, 0);
+                    upd.UpdOtpremaKontejnera(Convert.ToInt32(txtSifra.Text), dtpDatumOtpreme.Value, Convert.ToInt32(cboStatusOtpreme.SelectedIndex), Convert.ToInt32(cboVozBuking.SelectedValue), txtRegBrKamiona.Text, txtImeVozaca.Text, Convert.ToDateTime(dtpVremeOdlaska.Value), 1, Convert.ToDateTime(DateTime.Now), KorisnikCene, txtNapomena.Text, 0, 0, 0, 0);
                     status = false;
                 }
             }

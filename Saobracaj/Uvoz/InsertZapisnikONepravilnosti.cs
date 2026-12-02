@@ -89,6 +89,32 @@ namespace Saobracaj.Uvoz
             }
         }
 
+        // Izmena zapisnika naloga; ako ih ima više (duplikati iz ranijih upisa), svi dobijaju iste podatke.
+        public void UpdZapisnikONepravilnosti(int NalogID, string Napomena, string BrojKontejnera, int VrstaKontejnera, string BrojPlombe, string OstalePlombe)
+        {
+            using (SqlConnection conn = new SqlConnection(connection))
+            using (SqlCommand cmd = new SqlCommand(
+                "UPDATE ZapisnikONepravilnosti SET Napomena = @Napomena, BrojKontejnera = @BrojKontejnera, VrstaKontejnera = @VrstaKontejnera, " +
+                "BrojPlombe = @BrojPlombe, OstalePlombe = @OstalePlombe WHERE NalogID = @NalogID", conn))
+            {
+                cmd.Parameters.Add("@NalogID", SqlDbType.Int).Value = NalogID;
+                cmd.Parameters.Add("@Napomena", SqlDbType.NVarChar, 500).Value = Napomena;
+                cmd.Parameters.Add("@BrojKontejnera", SqlDbType.NVarChar, 50).Value = BrojKontejnera;
+                cmd.Parameters.Add("@VrstaKontejnera", SqlDbType.Int).Value = VrstaKontejnera;
+                cmd.Parameters.Add("@BrojPlombe", SqlDbType.NVarChar, 30).Value = BrojPlombe;
+                cmd.Parameters.Add("@OstalePlombe", SqlDbType.NVarChar, 50).Value = OstalePlombe;
+                try
+                {
+                    conn.Open();
+                    cmd.ExecuteNonQuery();
+                }
+                catch (SqlException ex)
+                {
+                    throw new Exception("Neuspešna izmena: " + ex.Message, ex);
+                }
+            }
+        }
+
         public void DelZapisnikONepravilnosti(int NalogID)
         {
             SqlConnection conn = new SqlConnection(connection);

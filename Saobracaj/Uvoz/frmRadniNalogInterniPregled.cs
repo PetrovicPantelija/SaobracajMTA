@@ -1975,7 +1975,13 @@ namespace Saobracaj.Uvoz
 
         private void button4_Click_1(object sender, EventArgs e)
         {
-            ZapisnikONepravilnosti zon = new ZapisnikONepravilnosti(txtNALOGID.Text);
+            int nalogID;
+            if (!int.TryParse(txtNALOGID.Text.Trim(), out nalogID) || nalogID <= 0)
+            {
+                MessageBox.Show("Izaberite nalog za koji se pravi zapisnik o nepravilnosti.", "Zapisnik", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            ZapisnikONepravilnosti zon = new ZapisnikONepravilnosti(nalogID.ToString());
             zon.Show();
         }
 

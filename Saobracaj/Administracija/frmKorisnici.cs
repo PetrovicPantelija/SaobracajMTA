@@ -20,7 +20,7 @@ namespace Saobracaj.Administracija
         }
         private void RefreshDataGrid()
         {
-            var select = " Select Korisnik, Password,  DeSifra from Korisnici";
+            var select = " Select Korisnik, DeSifra from Korisnici";
             // var select = "SELECT RkShippingItemPak.ShippingItemPakId as ID, RkShipping.ShippingNo as BarkodUtovara, RkShipping.BrojIstovara as BrojUtovara, RkShipping.DatumIstovara as DatumUtovara, RkShipping.BrojUtovara as BrojIstovara,  RkShipping.DatumUtovara as DatumIstovara , Saloni.MestoIsporuke, RkShippingItemPak.PaketName, RkShippingItemPak.LargoPakId, RkShippingItemPak.LargoNaziv, RkShippingItemPak.Paleta, RkShippingItemPak.Tezina,  RkShippingItemPak.LargoDimenzija  FROM [dbo].RkShippingItemPak inner join RkShipping on [dbo].RkShippingItemPak.ShipingIDz = RkShipping.[ShippingID] inner join SysKomitenti on RkShipping.KupacIDz = SysKomitenti.KomintentID inner join Saloni on RkShipping.SalonIDz = Saloni.SifraKomintentaMestoIsporuke where RkShipping.Vozilo  = '" + cboVozila.Text + "' and RkShipping.DatumUtovara = '" + cboDatumUtovara.Text + "' and RkShipping.DatumUtovara = '" + cboDatumUtovara.Text + "'";
             var s_connection =Saobracaj.Sifarnici.frmLogovanje.connectionString;
             SqlConnection myConnection = new SqlConnection(s_connection);
@@ -82,12 +82,34 @@ namespace Saobracaj.Administracija
 
         private void tsSave_Click(object sender, EventArgs e)
         {
-            if (status == true)
+            if (string.IsNullOrWhiteSpace(txtSifra.Text))
+            {
+                MessageBox.Show("Izaberite korisnika u tabeli ili kliknite Novi.", "Korisnici", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            try
             {
                 InsertKorisnici ins = new InsertKorisnici();
-                ins.InsKorisnici(txtSifra.Text, txtOpis.Text, 0, Convert.ToInt32(cboLargoKorisnik.SelectedValue));
+                if (status == true)
+                {
+                    ins.InsKorisnici(txtSifra.Text, txtOpis.Text, 0, Convert.ToInt32(cboLargoKorisnik.SelectedValue));
+                    status = false;
+                }
+                else
+                {
+                    int izmenjeno = ins.UpdateKorisnici(txtSifra.Text, txtOpis.Text, Convert.ToInt32(cboLargoKorisnik.SelectedValue));
+                    if (izmenjeno == 0)
+                    {
+                        MessageBox.Show("Korisnik „" + txtSifra.Text.Trim() + "“ ne postoji. Za novog korisnika kliknite Novi.", "Korisnici", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+                }
                 RefreshDataGrid();
-                status = false;
+                MessageBox.Show("Sačuvano.", "Korisnici", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Korisnici", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

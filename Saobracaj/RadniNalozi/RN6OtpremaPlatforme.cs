@@ -15,6 +15,7 @@ namespace Saobracaj.RadniNalozi
         private bool status = false;
         string KorisnikTekuci = Sifarnici.frmLogovanje.user;
         int BrojRN = 0;
+        Action osveziGV; // poslednji prikaz tabele, osvežava se posle Potvrdi završen
         private void ChangeTextBox()
         {
             this.BackColor = Color.White;
@@ -251,6 +252,7 @@ namespace Saobracaj.RadniNalozi
         }
         private void FillGV()
         {
+            osveziGV = FillGV;
 
             var select = " SELECT       [RNOtpremaPlatforme].ID, [Kamion] ,[Zavrsen] ,[DatumRasporeda]   " +
                 "   ,[BrojKontejnera]  ,TipKontenjera.NAziv as [VrstaKontejnera]      ,[NalogIzdao]   " +
@@ -281,6 +283,7 @@ namespace Saobracaj.RadniNalozi
 
         private void FillGVIZRNI()
         {
+            osveziGV = FillGVIZRNI;
 
             var select = " SELECT       [RNOtpremaPlatforme].ID, [Kamion] ,[Zavrsen] ,[DatumRasporeda]   " +
                 "   ,[BrojKontejnera]  ,TipKontenjera.NAziv as [VrstaKontejnera]      ,[NalogIzdao]   " +
@@ -311,6 +314,7 @@ namespace Saobracaj.RadniNalozi
 
         private void FillGVIzvozni()
         {
+            osveziGV = FillGVIzvozni;
 
             var select = " SELECT       [RNOtpremaPlatforme].ID, [Kamion] ,[Zavrsen] ,[DatumRasporeda]   " +
                  "   ,[BrojKontejnera]  ,TipKontenjera.NAziv as [VrstaKontejnera]      ,[NalogIzdao]   " +
@@ -723,17 +727,26 @@ namespace Saobracaj.RadniNalozi
 
         private void toolStripButton2_Click(object sender, EventArgs e)
         {
+            int potvrdjeno = 0;
             try
             {
                 InsertRN up = new InsertRN();
                 foreach (DataGridViewRow row in dataGridView1.Rows)
                 {
-                    if (row.Selected == true)
+                    if (row.Selected == true && !row.IsNewRow)
                     {
                         up.PotvrdiUradjenRN6(Convert.ToInt32(row.Cells[0].Value.ToString()), KorisnikTekuci);
+                        potvrdjeno++;
                     }
 
                 }
+                if (potvrdjeno == 0)
+                {
+                    MessageBox.Show("Izaberite radni nalog u tabeli.", "POTVRDI ZAVRŠEN", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+                osveziGV?.Invoke();
+                MessageBox.Show("Potvrđeno završenih radnih naloga: " + potvrdjeno + ".", "POTVRDI ZAVRŠEN", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {

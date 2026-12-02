@@ -23,6 +23,7 @@ namespace Saobracaj.RadniNalozi
         private bool status = false;
         string KorisnikTekuci = Saobracaj.Sifarnici.frmLogovanje.user.ToString();
         int BrojRN = 0;
+        Action osveziGV; // poslednji prikaz tabele, osvežava se posle Potvrdi završen
 
         private void ChangeTextBox()
         {
@@ -259,6 +260,7 @@ namespace Saobracaj.RadniNalozi
 
         private void FillGVPoVozu()
         {
+            osveziGV = FillGVPoVozu;
             var select = "select RNPrijemVoza.ID,BrojKontejnera, TipKontenjera.Naziv as VrstaKontejnera, DatumRasporeda, NalogIzdao, Voz.BrVoza, Voz.NazivVoza, " +
                 "NaSkladiste,Skladista.Naziv as Sklad,  PArtnerji.PaNaziv as Uvoznik, p2.PaNaziv as Brodar, VrstaManipulacije.Naziv as Usliga, BrojPlombe," +
                 " RNPrijemVoza.Napomena, RNPrijemVoza.PrijemID,RNPrijemVoza.NalogID, DatumRealizacijeVP, NalogRealizovaoVP, ZavrsenVP, NapomenaPlombe1, NapomenaPlombe2, " +
@@ -281,6 +283,7 @@ namespace Saobracaj.RadniNalozi
         }
         private void FillGVOtvoriIzRadnogNalogaInterni()
         {
+            osveziGV = FillGVOtvoriIzRadnogNalogaInterni;
             var select = "select RNPrijemVoza.ID,BrojKontejnera, TipKontenjera.Naziv as VrstaKontejnera, DatumRasporeda, NalogIzdao, " +
                 " Voz.BrVoza, Voz.NazivVoza, NaSkladiste,Skladista.Naziv as Sklad,  PArtnerji.PaNaziv as Uvoznik, p2.PaNaziv as Brodar, VrstaManipulacije.Naziv as Usliga, BrojPlombe, BrojPlombe2,  NapomenaPlombe1, NapomenaPlombe2, " +
                 " RNPrijemVoza.Napomena, RNPrijemVoza.PrijemID,RNPrijemVoza.NalogID, DatumRealizacije, NalogRealizovao, Zavrsen  from RNPrijemVoza " +
@@ -301,6 +304,7 @@ namespace Saobracaj.RadniNalozi
         }
         private void FillGV()
         {
+            osveziGV = FillGV;
             var select = "select RNPrijemVoza.ID,BrojKontejnera, TipKontenjera.Naziv as VrstaKontejnera, DatumRasporeda, NalogIzdao, " +
                 " Voz.BrVoza, Voz.NazivVoza, NaSkladiste,Skladista.Naziv as Sklad,  PArtnerji.PaNaziv as Uvoznik, p2.PaNaziv as Brodar, VrstaManipulacije.Naziv as Usliga, BrojPlombe, BrojPlombe2,  NapomenaPlombe1, NapomenaPlombe2, " +
                 " RNPrijemVoza.Napomena, RNPrijemVoza.PrijemID,RNPrijemVoza.NalogID, DatumRealizacije, NalogRealizovao, Zavrsen  from RNPrijemVoza " +
@@ -320,6 +324,7 @@ namespace Saobracaj.RadniNalozi
         }
         private void FillGVSamoPrijem()
         {
+            osveziGV = FillGVSamoPrijem;
             var select = "select RNPrijemVoza.ID,BrojKontejnera, TipKontenjera.Naziv as VrstaKontejnera, DatumRasporeda, NalogIzdao, Voz.BrVoza, NaSkladiste,Skladista.Naziv as Sklad,  PArtnerji.PaNaziv as Uvoznik, p2.PaNaziv as Brodar, VrstaManipulacije.Naziv as Usliga, BrojPlombe, RNPrijemVoza.Napomena, RNPrijemVoza.PrijemID,RNPrijemVoza.NalogID, DatumRealizacije, NalogRealizovao, Zavrsen  from RNPrijemVoza " +
 " inner join TipKontenjera on TipKontenjera.ID = RNPrijemVoza.VrstaKontejnera " +
 " inner join Voz on RNPrijemVoza.SaVoznogSredstva = Voz.ID " +
@@ -718,17 +723,26 @@ namespace Saobracaj.RadniNalozi
 
         private void toolStripButton2_Click(object sender, EventArgs e)
         {
+            int potvrdjeno = 0;
             try
             {
                 InsertRN up = new InsertRN();
                 foreach (DataGridViewRow row in dataGridView1.Rows)
                 {
-                    if (row.Selected == true)
+                    if (row.Selected == true && !row.IsNewRow)
                     {
                         up.PotvrdiUradjenRN1(Convert.ToInt32(row.Cells[0].Value.ToString()), KorisnikTekuci);
+                        potvrdjeno++;
                     }
-                    
+
                 }
+                if (potvrdjeno == 0)
+                {
+                    MessageBox.Show("Izaberite radni nalog u tabeli.", "Potvrdi završen", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+                osveziGV?.Invoke();
+                MessageBox.Show("Potvrđeno završenih radnih naloga: " + potvrdjeno + ".", "Potvrdi završen", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {

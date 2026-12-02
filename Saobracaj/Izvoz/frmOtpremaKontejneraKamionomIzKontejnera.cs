@@ -321,7 +321,7 @@ namespace Saobracaj.Izvoz
 
                     /// ,  string RegBrKamiona,   string ImeVozaca,   int Vozom
                     Dokumenta.InsertOtprema ins = new Dokumenta.InsertOtprema();
-                    ins.InsertOtp(Convert.ToDateTime(dtpDatumOtpreme.Text), Convert.ToInt32(cboStatusOtpreme.SelectedIndex), Convert.ToInt32(cboVozBuking.SelectedValue), txtRegBrKamiona.Text, txtImeVozaca.Text, Convert.ToDateTime(dtpVremeOdlaska.Value), 0, Convert.ToDateTime(DateTime.Now), KorisnikCene, txtNapomena.Text, 0, 0, Ciradatmp, ModulPorekla);
+                    ins.InsertOtp(dtpDatumOtpreme.Value, Convert.ToInt32(cboStatusOtpreme.SelectedIndex), Convert.ToInt32(cboVozBuking.SelectedValue), txtRegBrKamiona.Text, txtImeVozaca.Text, Convert.ToDateTime(dtpVremeOdlaska.Value), 0, Convert.ToDateTime(DateTime.Now), KorisnikCene, txtNapomena.Text, 0, 0, Ciradatmp, ModulPorekla);
                     status = false;
                     VratiPodatkeMax();
                     if (chkTerminal.Checked == true)

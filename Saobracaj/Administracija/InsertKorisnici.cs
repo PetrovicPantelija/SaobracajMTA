@@ -68,6 +68,34 @@ namespace Saobracaj.Administracija
             }
         }
 
+        // Izmena postojećeg korisnika (nema procedure za izmenu). Prazna lozinka se ne menja.
+        // Vraća broj izmenjenih redova: 0 znači da korisnik ne postoji.
+        public int UpdateKorisnici(string Korisnik, string Password, int DeSifra)
+        {
+            bool menjaLozinku = !string.IsNullOrEmpty(Password);
+            string sql = menjaLozinku
+                ? "UPDATE Korisnici SET Password = @Password, DeSifra = @DeSifra WHERE Korisnik = @Korisnik"
+                : "UPDATE Korisnici SET DeSifra = @DeSifra WHERE Korisnik = @Korisnik";
+
+            using (SqlConnection myConnection = new SqlConnection(Saobracaj.Sifarnici.frmLogovanje.connectionString))
+            using (SqlCommand myCommand = new SqlCommand(sql, myConnection))
+            {
+                myCommand.Parameters.Add("@Korisnik", SqlDbType.NChar, 50).Value = Korisnik;
+                myCommand.Parameters.Add("@DeSifra", SqlDbType.Int).Value = DeSifra;
+                if (menjaLozinku)
+                    myCommand.Parameters.Add("@Password", SqlDbType.NChar, 20).Value = Password;
+                try
+                {
+                    myConnection.Open();
+                    return myCommand.ExecuteNonQuery();
+                }
+                catch (SqlException ex)
+                {
+                    throw new Exception("Izmena korisnika neuspešna: " + ex.Message, ex);
+                }
+            }
+        }
+
         public void DeleteKorisnici(string Korisnik)
         {
             var s_connection = Saobracaj.Sifarnici.frmLogovanje.connectionString;

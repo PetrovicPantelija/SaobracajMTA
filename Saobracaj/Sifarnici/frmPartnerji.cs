@@ -376,9 +376,9 @@ namespace Saobracaj.Sifarnici
                         txtTelefon.Text = row.Cells[7].Value.ToString().Trim();
                         txtTR.Text = row.Cells[8].Value.ToString().Trim();
                         txtNapomena.Text = row.Cells[9].Value.ToString().Trim();
-                        txtMaticniBroj.Text = row.Cells[12].Value.ToString().Trim();
+                        txtMaticniBroj.Text = row.Cells[10].Value.ToString().Trim();
                         txtEmail.Text = row.Cells[11].Value.ToString().Trim();
-                        txtPIB.Text = row.Cells[10].Value.ToString().Trim();
+                        txtPIB.Text = row.Cells[12].Value.ToString().Trim();
                         txtUIC.Text = row.Cells[13].Value.ToString().Trim();
                         chkPrevoznik.Checked = Convert.ToBoolean(row.Cells[14].Value.ToString());
                         chkPosiljalac.Checked = Convert.ToBoolean(row.Cells[15].Value.ToString());
@@ -998,13 +998,13 @@ namespace Saobracaj.Sifarnici
                 {
                     //  txtNaziv.Text,  txtUlica.Text,  txtMesto.Text,  txtOblast.Text, txtPosta.Text ,txtDrzava.Text, txtTelefon.Text, txtTR.Text ,  txtNapomena.Text,txtMaticniBroj.Text,  txtEmail.Text,  txtPIB.Text
                     InsertPartnerji ins = new InsertPartnerji();
-                    ins.InsPartneri(txtNaziv.Text, txtUlica.Text, txtMesto.Text, txtPosta.Text, txtDrzava.Text, txtTelefon.Text, txtTR.Text, txtNapomena.Text, txtPIB.Text, txtEmail.Text, txtMaticniBroj.Text, txtUIC.Text, chkPrevoznik.Checked, chkPosiljalac.Checked, chkPrimalac.Checked, PomBrodar, PomVlasnik, PomSpediter, PomPlatilac, PomOrganizator, PomNalogodavac, PomUvoznik, txtMUAdresa.Text, txtMUKontakt.Text, txtUICDrzava.Text, txtTR2.Text, txtFaks.Text, PomIzvoznik, PomLogisticar, PomKamioner, PomAgentBrodara, Kupac, Obveznik, cboValuta.SelectedValue.ToString(), Dobavljac, referent, Convert.ToInt32(numFREC.Value),PomDrumskiPrevoz , txtERPID.Text);
+                    ins.InsPartneri(txtNaziv.Text, txtUlica.Text, txtMesto.Text, txtPosta.Text, txtDrzava.Text, txtTelefon.Text, txtTR.Text, txtNapomena.Text, txtMaticniBroj.Text, txtEmail.Text, txtPIB.Text, txtUIC.Text, chkPrevoznik.Checked, chkPosiljalac.Checked, chkPrimalac.Checked, PomBrodar, PomVlasnik, PomSpediter, PomPlatilac, PomOrganizator, PomNalogodavac, PomUvoznik, txtMUAdresa.Text, txtMUKontakt.Text, txtUICDrzava.Text, txtTR2.Text, txtFaks.Text, PomIzvoznik, PomLogisticar, PomKamioner, PomAgentBrodara, Kupac, Obveznik, cboValuta.SelectedValue.ToString(), Dobavljac, referent, Convert.ToInt32(numFREC.Value),PomDrumskiPrevoz , txtERPID.Text);
                 }
                 else
                 {
                 
                     InsertPartnerji upd = new InsertPartnerji();
-                    upd.UpdPartneri(Convert.ToInt32(txtSifra.Text), txtNaziv.Text, txtUlica.Text, txtMesto.Text, txtOblast.Text, txtPosta.Text, txtDrzava.Text, txtTelefon.Text, txtTR.Text, txtNapomena.Text, txtPIB.Text, txtEmail.Text, txtMaticniBroj.Text, txtUIC.Text, chkPrevoznik.Checked, chkPosiljalac.Checked, chkPrimalac.Checked, PomBrodar, PomVlasnik, PomSpediter, PomPlatilac, PomOrganizator, PomNalogodavac, PomUvoznik, txtMUAdresa.Text, txtMUKontakt.Text, txtUICDrzava.Text, txtTR2.Text, txtFaks.Text, PomIzvoznik, PomLogisticar, PomKamioner, PomAgentBrodara, Kupac, Obveznik, Dobavljac, cboValuta.SelectedValue.ToString(), Convert.ToInt32(numFREC.Value),PomDrumskiPrevoz, txtERPID.Text);
+                    upd.UpdPartneri(Convert.ToInt32(txtSifra.Text), txtNaziv.Text, txtUlica.Text, txtMesto.Text, txtOblast.Text, txtPosta.Text, txtDrzava.Text, txtTelefon.Text, txtTR.Text, txtNapomena.Text, txtMaticniBroj.Text, txtEmail.Text, txtPIB.Text, txtUIC.Text, chkPrevoznik.Checked, chkPosiljalac.Checked, chkPrimalac.Checked, PomBrodar, PomVlasnik, PomSpediter, PomPlatilac, PomOrganizator, PomNalogodavac, PomUvoznik, txtMUAdresa.Text, txtMUKontakt.Text, txtUICDrzava.Text, txtTR2.Text, txtFaks.Text, PomIzvoznik, PomLogisticar, PomKamioner, PomAgentBrodara, Kupac, Obveznik, Dobavljac, cboValuta.SelectedValue.ToString(), Convert.ToInt32(numFREC.Value),PomDrumskiPrevoz, txtERPID.Text);
                 }
                 status = false;
                 RefreshDataGrid();
