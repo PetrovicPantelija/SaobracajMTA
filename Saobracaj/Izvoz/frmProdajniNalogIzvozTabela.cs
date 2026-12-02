@@ -223,316 +223,323 @@ namespace Saobracaj.Izvoz
 
         private void gridGroupingControl1_TableControlCellClick(object sender, GridTableControlCellClickEventArgs e)
         {
-            int id = 0;
-            if (statusizmene == 2)
+            try
             {
-
-                if (gridGroupingControl1.Table.CurrentRecord != null)
+                int id = 0;
+                if (statusizmene == 2)
                 {
-                    id = Convert.ToInt32(gridGroupingControl1.Table.CurrentRecord.GetValue("ID"));
 
-                    InsertProdajniNalogIzvoz ipnk = new InsertProdajniNalogIzvoz();
-
-                    DialogResult result = MessageBox.Show(
-                    "Da li ste sigurni da želite da stornirate stavku?", // Message text
-                    "Potvrdite", // Title
-                    MessageBoxButtons.YesNoCancel, // Buttons
-                    MessageBoxIcon.Question // Icon
-                    );
-
-                    // Handle the result based on user selection
-                    if (result == DialogResult.Yes)
+                    if (gridGroupingControl1.Table.CurrentRecord != null)
                     {
-                        ipnk.UpdStornirajStavku(id);
-                        // Add logic to save changes here
-                    }
+                        id = Convert.ToInt32(gridGroupingControl1.Table.CurrentRecord.GetValue("ID"));
 
+                        InsertProdajniNalogIzvoz ipnk = new InsertProdajniNalogIzvoz();
 
-                    // txtSifra.Text = gridGroupingControl1.Table.CurrentRecord.GetValue("ID").ToString();
-                }
-            }
-            if (statusizmene == 0)
-            {
-                int IzborDrumski = 0;
-                int IzborADR = 0;
-                int IzborCerada = 1; // 1-platforma, 2 cerada
-                bool postojiScenario = false;
-                InsertProdajniNalogIzvoz drum = new InsertProdajniNalogIzvoz();
-                InsertProdajniNalogIzvoz scin = new InsertProdajniNalogIzvoz();
+                        DialogResult result = MessageBox.Show(
+                        "Da li ste sigurni da želite da stornirate stavku?", // Message text
+                        "Potvrdite", // Title
+                        MessageBoxButtons.YesNoCancel, // Buttons
+                        MessageBoxIcon.Question // Icon
+                        );
 
-                if (gridGroupingControl1.Table.CurrentRecord != null)
-                {
-                    id = Convert.ToInt32(gridGroupingControl1.Table.CurrentRecord.GetValue("ID"));
-
-                    //Pitanje za Drumski
-                    //Pitanje za ADR
-                    string a = gridGroupingControl1.Table.CurrentRecord.GetValue("ScenarioNaziv")?.ToString();
-                    postojiScenario = !string.IsNullOrWhiteSpace(gridGroupingControl1.Table.CurrentRecord.GetValue("ScenarioNaziv")?.ToString());
-                    int scenarioID = 0;
-
-                    //if (postojiScenario == false)
-                    //{ 
-                    DialogResult result = Saobracaj.Pomocni.CustomMessageBox.Show(
-                    "Da li je drumski prevoz U organizaciji Legeta", // Message text
-                    "Potvrdite" // Icon
-                    );
-
-                    if (result == DialogResult.Cancel)
-                    {
-                        return; // <--- AKO JE KLIKNUTO NA X, OVDE SE SVE PREKIDA
-                    }
-
-                    // Handle the result based on user selection
-                    if (result == DialogResult.Yes)
-                    {
-
-                        IzborDrumski = 1;
-
-                        drum.UpdDrumski(id, 1); // Promeni Drumski
-                        gridGroupingControl1.Table.CurrentRecord.SetValue("Drumski", 1);
-                        // Add logic to save changes here
-                    }
-                    else
-                    {
-                        IzborDrumski = 0;
-
-                        drum.UpdDrumski(id, 0); // Promeni Drumski
-                        gridGroupingControl1.Table.CurrentRecord.SetValue("Drumski", 0);
-                    }
-
-                    DialogResult result2 = Saobracaj.Pomocni.CustomMessageBox.Show(
-                   "Da li je u pitanju ADR roba", // Message text
-                   "Potvrdite"
-                   );
-
-                    if (result2 == DialogResult.Cancel)
-                    {
-                        return; 
-                    }
-                    // Handle the result based on user selection
-                    if (result2 == DialogResult.Yes)
-                    {
-
-                        IzborADR = 1;
-                        //ipnk.UpdStornirajStavku(id); // Promeni ADR
-                        // Add logic to save changes here
-                    }
-
-                        using (NalogIzvozaZaOtpremu ni = new NalogIzvozaZaOtpremu())
+                        // Handle the result based on user selection
+                        if (result == DialogResult.Yes)
                         {
-                           
-                            // Set the owner so it stays on top of the main form
-                            ni.StartPosition = FormStartPosition.CenterParent;
-                            var dr = ni.ShowDialog(this); // Modal dialog
-                            if (dr == DialogResult.OK)
-                            {
-                                int izbor = ni.IzabranaOpcija;
-                                string Izabrani = "";
-                            string SloziOznaku = "";
-
-                                if (izbor == 1)
-                                {
-                                    if (IzborADR == 0)
-                                    {
-                                        scenarioID = 13;
-                                        scin.UpdScenario(id, scenarioID, IzborDrumski); // 
-                                        Izabrani = "Izabrali ste Scenario:13 - PLATFORMA DIREKTNO PUN ";
-                                        IzborCerada = 1;
-                                         SloziOznaku = SloziOznaku + "I";
-                                        if (IzborDrumski == 1)
-                                        {
-                                            Izabrani += " sa Drumskim prevozom u organizaciji Legeta";
-                                            SloziOznaku = SloziOznaku + "-L";
-                                    }
-                                    }
-                                    else
-                                    {
-                                        scenarioID = 26;
-                                    SloziOznaku = SloziOznaku + "I-A";
-                                    Izabrani = "Izabrali ste Scenario:26 (ADR) - PLATFORMA DIREKTNO PUN";
-                                        scin.UpdScenario(id, scenarioID, IzborDrumski);
-                                        IzborCerada = 1;
-                                        if (IzborDrumski == 1)
-                                        {
-                                            Izabrani += " sa Drumskim prevozom u organizaciji Legeta";
-                                            SloziOznaku = SloziOznaku + "-L";
-                                    }
-                                    }
-
-                                }
-
-                                if (izbor == 2)
-                                {
-                                    if (IzborADR == 0)
-                                    {
-                                        scenarioID = 7;
-                                        scin.UpdScenario(id, scenarioID, IzborDrumski); //
-                                        Izabrani = "Izabrali ste Scenario 7 - PLATFORMA PRAZAN - PUN ";
-                                        IzborCerada = 1;
-                                    SloziOznaku = SloziOznaku + "II";
-                                    if (IzborDrumski == 1)
-                                        {
-                                            Izabrani += " sa Drumskim prevozom u organizaciji Legeta";
-                                             SloziOznaku = SloziOznaku + "-L";
-                                    }
-                                    }
-                                    else
-                                    {
-                                        scenarioID = 23;
-                                        scin.UpdScenario(id, scenarioID, IzborDrumski); //
-                                    SloziOznaku = SloziOznaku + "II-A";
-                                    Izabrani = "Izabrali ste Scenario 23 (ADR) - PLATFORMA PRAZAN - PUN ";
-                                        IzborCerada = 1;
-                                        if (IzborDrumski == 1)
-                                        {
-                                        SloziOznaku = SloziOznaku + "-L";
-                                        Izabrani += " sa Drumskim prevozom u organizaciji Legeta";
-                                        }
-                                    }
-
-                                }
-
-                                if (izbor == 3)
-                                {
-                                    if (IzborADR == 0)
-                                    {
-                                        scenarioID = 8;
-                                        scin.UpdScenario(id, scenarioID, IzborDrumski); //
-                                        Izabrani = "Izabrali ste Scenario 8 - CERADA PRETOVAR PUN ";
-                                        IzborCerada = 2;
-                                        SloziOznaku = SloziOznaku + "III";
-                                    if (IzborDrumski == 1)
-                                        {
-                                            Izabrani += " sa Drumskim prevozom u organizaciji Legeta";
-                                            SloziOznaku = SloziOznaku + "-L";
-                                    }
-                                    }
-                                    else
-                                    {
-                                        scenarioID = 24;
-                                        scin.UpdScenario(id, scenarioID, IzborDrumski); //
-                                        Izabrani = "Izabrali ste Scenario 24 (ADR) - CERADA PRETOVAR PUN ";
-                                        IzborCerada = 2;
-                                    SloziOznaku = SloziOznaku + "III-A";
-                                    if (IzborDrumski == 1)
-                                        {
-                                            Izabrani += " sa Drumskim prevozom u organizaciji Legeta";
-                                            SloziOznaku = SloziOznaku + "-L";
-                                    }
-                                    }
-
-                                }
-
-                                if (izbor == 4)
-                                {
-                                    if (IzborADR == 0)
-                                    {
-                                        scenarioID = 9;
-                                        scin.UpdScenario(id, scenarioID, IzborDrumski); //
-                                        Izabrani = "Izabrali ste Scenario 9 - CERADA SKLADISTE PUN";
-                                        IzborCerada = 2;
-                                    SloziOznaku = SloziOznaku + "IV";
-                                    if (IzborDrumski == 1)
-                                        {
-                                            Izabrani += " sa Drumskim prevozom u organizaciji Legeta";
-                                        SloziOznaku = SloziOznaku + "-L";
-                                    }
-
-                                    }
-                                    else
-                                    {
-                                        scenarioID = 25;
-                                        scin.UpdScenario(id, scenarioID, IzborDrumski); //
-                                        Izabrani = "Izabrali ste Scenario 25 (ADR) - CERADA SKLADISTE PUN";
-                                        IzborCerada = 2;
-                                    SloziOznaku = SloziOznaku + "IV-A";
-                                    if (IzborDrumski == 1)
-                                        {
-                                            Izabrani += " sa Drumskim prevozom u organizaciji Legeta";
-                                        SloziOznaku = SloziOznaku + "-L";
-                                    }
-                                    }
-                                }
-                            CustomOkMessageBox.Show("   Oznaka:   " + SloziOznaku + "\n" + Izabrani.ToString());
+                            ipnk.UpdStornirajStavku(id);
+                            // Add logic to save changes here
                         }
 
-                       
+
+                        // txtSifra.Text = gridGroupingControl1.Table.CurrentRecord.GetValue("ID").ToString();
                     }
+                }
+                if (statusizmene == 0)
+                {
+                    int IzborDrumski = 0;
+                    int IzborADR = 0;
+                    int IzborCerada = 1; // 1-platforma, 2 cerada
+                    bool postojiScenario = false;
+                    InsertProdajniNalogIzvoz drum = new InsertProdajniNalogIzvoz();
+                    InsertProdajniNalogIzvoz scin = new InsertProdajniNalogIzvoz();
 
-                  //  RefreshGridControl();
-
-
-                    // txtSifra.Text = gridGroupingControl1.Table.CurrentRecord.GetValue("ID").ToString();
-                    // }
-
-                    decimal unetaKolicina;
-
-                    var currentRec = gridGroupingControl1.Table.CurrentRecord;
-                    if (currentRec == null) return;
-
-                    decimal gornjaGranica = Convert.ToDecimal(currentRec.GetValue("Kolicina"));
-                    var val = currentRec?.GetValue("Scenario");
-                    int drumski = Convert.ToInt32(currentRec.GetValue("Drumski")); 
-
-                    if (scenarioID <= 0 && val != null && val != DBNull.Value)
+                    if (gridGroupingControl1.Table.CurrentRecord != null)
                     {
-                        int.TryParse(val.ToString(), out scenarioID);
-                    }
+                        id = Convert.ToInt32(gridGroupingControl1.Table.CurrentRecord.GetValue("ID"));
+
+                        //Pitanje za Drumski
+                        //Pitanje za ADR
+                        string a = gridGroupingControl1.Table.CurrentRecord.GetValue("ScenarioNaziv")?.ToString();
+                        postojiScenario = !string.IsNullOrWhiteSpace(gridGroupingControl1.Table.CurrentRecord.GetValue("ScenarioNaziv")?.ToString());
+                        int scenarioID = 0;
+
+                        //if (postojiScenario == false)
+                        //{ 
+                        DialogResult result = Saobracaj.Pomocni.CustomMessageBox.Show(
+                        "Da li je drumski prevoz U organizaciji Legeta", // Message text
+                        "Potvrdite" // Icon
+                        );
+
+                        if (result == DialogResult.Cancel)
+                        {
+                            return; // <--- AKO JE KLIKNUTO NA X, OVDE SE SVE PREKIDA
+                        }
+
+                        // Handle the result based on user selection
+                        if (result == DialogResult.Yes)
+                        {
+
+                            IzborDrumski = 1;
+
+                            drum.UpdDrumski(id, 1); // Promeni Drumski
+                            gridGroupingControl1.Table.CurrentRecord.SetValue("Drumski", 1);
+                            // Add logic to save changes here
+                        }
+                        else
+                        {
+                            IzborDrumski = 0;
+
+                            drum.UpdDrumski(id, 0); // Promeni Drumski
+                            gridGroupingControl1.Table.CurrentRecord.SetValue("Drumski", 0);
+                        }
+
+                        DialogResult result2 = Saobracaj.Pomocni.CustomMessageBox.Show(
+                       "Da li je u pitanju ADR roba", // Message text
+                       "Potvrdite"
+                       );
+
+                        if (result2 == DialogResult.Cancel)
+                        {
+                            return; 
+                        }
+                        // Handle the result based on user selection
+                        if (result2 == DialogResult.Yes)
+                        {
+
+                            IzborADR = 1;
+                            //ipnk.UpdStornirajStavku(id); // Promeni ADR
+                            // Add logic to save changes here
+                        }
+
+                            using (NalogIzvozaZaOtpremu ni = new NalogIzvozaZaOtpremu())
+                            {
+                           
+                                // Set the owner so it stays on top of the main form
+                                ni.StartPosition = FormStartPosition.CenterParent;
+                                var dr = ni.ShowDialog(this); // Modal dialog
+                                if (dr == DialogResult.OK)
+                                {
+                                    int izbor = ni.IzabranaOpcija;
+                                    string Izabrani = "";
+                                string SloziOznaku = "";
+
+                                    if (izbor == 1)
+                                    {
+                                        if (IzborADR == 0)
+                                        {
+                                            scenarioID = 13;
+                                            scin.UpdScenario(id, scenarioID, IzborDrumski); // 
+                                            Izabrani = "Izabrali ste Scenario:13 - PLATFORMA DIREKTNO PUN ";
+                                            IzborCerada = 1;
+                                             SloziOznaku = SloziOznaku + "I";
+                                            if (IzborDrumski == 1)
+                                            {
+                                                Izabrani += " sa Drumskim prevozom u organizaciji Legeta";
+                                                SloziOznaku = SloziOznaku + "-L";
+                                        }
+                                        }
+                                        else
+                                        {
+                                            scenarioID = 26;
+                                        SloziOznaku = SloziOznaku + "I-A";
+                                        Izabrani = "Izabrali ste Scenario:26 (ADR) - PLATFORMA DIREKTNO PUN";
+                                            scin.UpdScenario(id, scenarioID, IzborDrumski);
+                                            IzborCerada = 1;
+                                            if (IzborDrumski == 1)
+                                            {
+                                                Izabrani += " sa Drumskim prevozom u organizaciji Legeta";
+                                                SloziOznaku = SloziOznaku + "-L";
+                                        }
+                                        }
+
+                                    }
+
+                                    if (izbor == 2)
+                                    {
+                                        if (IzborADR == 0)
+                                        {
+                                            scenarioID = 7;
+                                            scin.UpdScenario(id, scenarioID, IzborDrumski); //
+                                            Izabrani = "Izabrali ste Scenario 7 - PLATFORMA PRAZAN - PUN ";
+                                            IzborCerada = 1;
+                                        SloziOznaku = SloziOznaku + "II";
+                                        if (IzborDrumski == 1)
+                                            {
+                                                Izabrani += " sa Drumskim prevozom u organizaciji Legeta";
+                                                 SloziOznaku = SloziOznaku + "-L";
+                                        }
+                                        }
+                                        else
+                                        {
+                                            scenarioID = 23;
+                                            scin.UpdScenario(id, scenarioID, IzborDrumski); //
+                                        SloziOznaku = SloziOznaku + "II-A";
+                                        Izabrani = "Izabrali ste Scenario 23 (ADR) - PLATFORMA PRAZAN - PUN ";
+                                            IzborCerada = 1;
+                                            if (IzborDrumski == 1)
+                                            {
+                                            SloziOznaku = SloziOznaku + "-L";
+                                            Izabrani += " sa Drumskim prevozom u organizaciji Legeta";
+                                            }
+                                        }
+
+                                    }
+
+                                    if (izbor == 3)
+                                    {
+                                        if (IzborADR == 0)
+                                        {
+                                            scenarioID = 8;
+                                            scin.UpdScenario(id, scenarioID, IzborDrumski); //
+                                            Izabrani = "Izabrali ste Scenario 8 - CERADA PRETOVAR PUN ";
+                                            IzborCerada = 2;
+                                            SloziOznaku = SloziOznaku + "III";
+                                        if (IzborDrumski == 1)
+                                            {
+                                                Izabrani += " sa Drumskim prevozom u organizaciji Legeta";
+                                                SloziOznaku = SloziOznaku + "-L";
+                                        }
+                                        }
+                                        else
+                                        {
+                                            scenarioID = 24;
+                                            scin.UpdScenario(id, scenarioID, IzborDrumski); //
+                                            Izabrani = "Izabrali ste Scenario 24 (ADR) - CERADA PRETOVAR PUN ";
+                                            IzborCerada = 2;
+                                        SloziOznaku = SloziOznaku + "III-A";
+                                        if (IzborDrumski == 1)
+                                            {
+                                                Izabrani += " sa Drumskim prevozom u organizaciji Legeta";
+                                                SloziOznaku = SloziOznaku + "-L";
+                                        }
+                                        }
+
+                                    }
+
+                                    if (izbor == 4)
+                                    {
+                                        if (IzborADR == 0)
+                                        {
+                                            scenarioID = 9;
+                                            scin.UpdScenario(id, scenarioID, IzborDrumski); //
+                                            Izabrani = "Izabrali ste Scenario 9 - CERADA SKLADISTE PUN";
+                                            IzborCerada = 2;
+                                        SloziOznaku = SloziOznaku + "IV";
+                                        if (IzborDrumski == 1)
+                                            {
+                                                Izabrani += " sa Drumskim prevozom u organizaciji Legeta";
+                                            SloziOznaku = SloziOznaku + "-L";
+                                        }
+
+                                        }
+                                        else
+                                        {
+                                            scenarioID = 25;
+                                            scin.UpdScenario(id, scenarioID, IzborDrumski); //
+                                            Izabrani = "Izabrali ste Scenario 25 (ADR) - CERADA SKLADISTE PUN";
+                                            IzborCerada = 2;
+                                        SloziOznaku = SloziOznaku + "IV-A";
+                                        if (IzborDrumski == 1)
+                                            {
+                                                Izabrani += " sa Drumskim prevozom u organizaciji Legeta";
+                                            SloziOznaku = SloziOznaku + "-L";
+                                        }
+                                        }
+                                    }
+                                CustomOkMessageBox.Show("   Oznaka:   " + SloziOznaku + "\n" + Izabrani.ToString());
+                            }
+
+                       
+                        }
+
+                      //  RefreshGridControl();
+
+
+                        // txtSifra.Text = gridGroupingControl1.Table.CurrentRecord.GetValue("ID").ToString();
+                        // }
+
+                        decimal unetaKolicina;
+
+                        var currentRec = gridGroupingControl1.Table.CurrentRecord;
+                        if (currentRec == null) return;
+
+                        decimal gornjaGranica = Convert.ToDecimal(currentRec.GetValue("Kolicina"));
+                        var val = currentRec?.GetValue("Scenario");
+                        int drumski = Convert.ToInt32(currentRec.GetValue("Drumski")); 
+
+                        if (scenarioID <= 0 && val != null && val != DBNull.Value)
+                        {
+                            int.TryParse(val.ToString(), out scenarioID);
+                        }
 
                    
 
 
-                    string korisnik_zaBazu = Sifarnici.frmLogovanje.user;
-                    int brojStavkePorudzbeniceID = id;
-                    //int brojStavkePorudzbeniceID = Convert.ToInt32(gridGroupingControl1.Table.CurrentRecord.GetValue("BrojDokumenta"));
-                    //if (Saobracaj.Pomocni.CustomTextBox.Show("Za koliko kontejnera želite da napravite grupni nalog? ", out unetaKolicina, gornjaGranica, "Potvrdite količinu") == DialogResult.OK)
-                    //{
-                    //    try
-                    //    {
+                        string korisnik_zaBazu = Sifarnici.frmLogovanje.user;
+                        int brojStavkePorudzbeniceID = id;
+                        //int brojStavkePorudzbeniceID = Convert.ToInt32(gridGroupingControl1.Table.CurrentRecord.GetValue("BrojDokumenta"));
+                        //if (Saobracaj.Pomocni.CustomTextBox.Show("Za koliko kontejnera želite da napravite grupni nalog? ", out unetaKolicina, gornjaGranica, "Potvrdite količinu") == DialogResult.OK)
+                        //{
+                        //    try
+                        //    {
 
-                    //        bool success = scin.UpdKolicinaStavkeVecFormirane(brojStavkePorudzbeniceID, unetaKolicina);
-                    //        if (!success) // jos jedna provera u bayi smem li updejtovati kolicinu
-                    //        {
-                    //            MessageBox.Show(
-                    //                "Uneta količina premašuje preostalu dozvoljenu količinu.",
-                    //                "Upozorenje",
-                    //                MessageBoxButtons.OK,
-                    //                MessageBoxIcon.Warning);
-                    //        }
+                        //        bool success = scin.UpdKolicinaStavkeVecFormirane(brojStavkePorudzbeniceID, unetaKolicina);
+                        //        if (!success) // jos jedna provera u bayi smem li updejtovati kolicinu
+                        //        {
+                        //            MessageBox.Show(
+                        //                "Uneta količina premašuje preostalu dozvoljenu količinu.",
+                        //                "Upozorenje",
+                        //                MessageBoxButtons.OK,
+                        //                MessageBoxIcon.Warning);
+                        //        }
 
-                    //        List<int> listNoviIDs = new List<int>();
-                    //        InsertIzvoz izv = new InsertIzvoz();
+                        //        List<int> listNoviIDs = new List<int>();
+                        //        InsertIzvoz izv = new InsertIzvoz();
 
-                    //        for (int i = 0; i < (int)unetaKolicina; i++)
-                    //        {
-                    //            int noviID = izv.InsIzvozPorudzbenica(brojStavkePorudzbeniceID, korisnik_zaBazu);
-                    //            listNoviIDs.Add(noviID);
-                    //        }
+                        //        for (int i = 0; i < (int)unetaKolicina; i++)
+                        //        {
+                        //            int noviID = izv.InsIzvozPorudzbenica(brojStavkePorudzbeniceID, korisnik_zaBazu);
+                        //            listNoviIDs.Add(noviID);
+                        //        }
 
-                    //        frmGrupniUnosPoljaIzvoz gpu = new frmGrupniUnosPoljaIzvoz(brojStavkePorudzbeniceID, listNoviIDs, scenarioID, drumski);
-                    //        gpu.ShowDialog();
-                    //    }
-                    //    catch (Exception ex)
-                    //    {
-                    //        MessageBox.Show("Greška pri upisu: " + ex.Message);
-                    //    }
-                    //    finally
-                    //    {
-                    //        // Osiguravamo da se Refresh desi na UI niti nakon svega
-                    //        this.BeginInvoke((MethodInvoker)delegate
-                    //        {
-                    //            RefreshGridControl();
-                    //        });
-                    //    }
-                    //}
+                        //        frmGrupniUnosPoljaIzvoz gpu = new frmGrupniUnosPoljaIzvoz(brojStavkePorudzbeniceID, listNoviIDs, scenarioID, drumski);
+                        //        gpu.ShowDialog();
+                        //    }
+                        //    catch (Exception ex)
+                        //    {
+                        //        MessageBox.Show("Greška pri upisu: " + ex.Message);
+                        //    }
+                        //    finally
+                        //    {
+                        //        // Osiguravamo da se Refresh desi na UI niti nakon svega
+                        //        this.BeginInvoke((MethodInvoker)delegate
+                        //        {
+                        //            RefreshGridControl();
+                        //        });
+                        //    }
+                        //}
 
-                    frmGrupniUnosPoljaIzvoz gpu = new frmGrupniUnosPoljaIzvoz(brojStavkePorudzbeniceID, scenarioID, drumski, IzborCerada);
-                    gpu.ShowDialog();
+                        frmGrupniUnosPoljaIzvoz gpu = new frmGrupniUnosPoljaIzvoz(brojStavkePorudzbeniceID, scenarioID, drumski, IzborCerada);
+                        gpu.ShowDialog();
+                    }
                 }
+
+
+
             }
-
-
-
+            catch (Exception ex)
+            {
+                MessageBox.Show("Storniranje stavke nije završeno: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
      
 

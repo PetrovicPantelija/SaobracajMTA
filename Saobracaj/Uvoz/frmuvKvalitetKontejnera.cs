@@ -226,6 +226,8 @@ namespace Saobracaj.Uvoz
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertuvKvalitetKontejnera ins = new InsertuvKvalitetKontejnera();
             ins.DeluvKvalitetKontejnera(Convert.ToInt32(txtID.Text));
             FillGV();

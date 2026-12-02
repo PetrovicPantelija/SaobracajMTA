@@ -150,7 +150,6 @@ namespace Saobracaj.Dokumenta
             conn.Open();
             SqlTransaction tran = conn.BeginTransaction();
             cmd.Transaction = tran;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -158,23 +157,13 @@ namespace Saobracaj.Dokumenta
                 tran = conn.BeginTransaction();
                 cmd.Transaction = tran;
             }
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis razduživanja");
+                throw new Exception("Neuspešan upis razduživanja: " + ex.Message, ex);
             }
             finally
             {
-                if (!error)
-                {
-                    tran.Commit();
-                    MessageBox.Show("Zaduživanje nije uspelo", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
                 conn.Close();
-                if (error)
-                {
-
-                }
             }
         }
         public void UpdAutomobiliPregledPrijava(int ID, int Zaposleni, DateTime DatumPrijave, DateTime DatumOdjave, int AutomobilId, int CistocaSpoljaZaduzivanje,
@@ -325,7 +314,6 @@ namespace Saobracaj.Dokumenta
             conn.Open();
             SqlTransaction tran = conn.BeginTransaction();
             cmd.Transaction = tran;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -335,22 +323,11 @@ namespace Saobracaj.Dokumenta
             }
             catch (SqlException ex)
             {
-                MessageBox.Show(ex.ToString());
-                throw new Exception("Neuspešna promena razduživanja");
+                throw new Exception("Neuspešna promena razduživanja: " + ex.Message, ex);
             }
             finally
             {
-                if (!error)
-                {
-                    tran.Commit();
-                    MessageBox.Show("Promena zaduživanja nije uspela", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
                 conn.Close();
-                if (error)
-                {
-
-                }
             }
         }
         public void DeleteAutomobiliPregledPrijava(int ID)
@@ -370,7 +347,6 @@ namespace Saobracaj.Dokumenta
             conn.Open();
             SqlTransaction tran = conn.BeginTransaction();
             cmd.Transaction = tran;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -380,23 +356,12 @@ namespace Saobracaj.Dokumenta
             }
             catch (SqlException ex)
             {
-                MessageBox.Show(ex.ToString());
-                throw new Exception("Brisanje neuspešno");
+                throw new Exception("Brisanje neuspešno: " + ex.Message, ex);
 
             }
             finally
             {
-                if (!error)
-                {
-                    tran.Commit();
-                    MessageBox.Show("Brisanje nije uspešno", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
                 conn.Close();
-                if (error)
-                {
-
-                }
             }
         }
     }

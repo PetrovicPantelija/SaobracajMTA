@@ -112,34 +112,13 @@ namespace Saobracaj.Dokumenta
         {
 
 
-            int statusurn = 0;
-            if (status == true)
+            try
             {
-
-                Dokumenta.InsertNalogZaPrevoz ins = new InsertNalogZaPrevoz();
-                if (chk1.Checked == true)
-                {
-                    statusurn = 1;
-                }
-                else if (chk2.Checked == true)
-                { statusurn = 2; }
-                else
-                {
-                    statusurn = 3;
-                }
-
-                ins.InsNalogZaPrevoz(txtBrojKontejnera1.Text, txtBrojKontejnera2.Text, Convert.ToDouble(txtUkupnaMasa.Value), txtRelacija1.Text, txtRelacija2.Text, Convert.ToDateTime(dtpDatumPrevoza.Value), cboVrstaRobe.Text, Convert.ToDouble(txtUkupnaMasa2.Text), Convert.ToInt32(cboPlatilac.SelectedValue), Convert.ToInt32(cboOrganizacionaJedinica.SelectedValue), Convert.ToInt32(txtUtovarnoMesto.SelectedValue), Convert.ToInt32(txtIstovarnoMesto.SelectedValue), txtKontaktOsoba.Text, txtNapomena.Text, Convert.ToDateTime(DateTime.Now), KorisnikCene, Convert.ToInt32(cboPrimalac.SelectedValue), Convert.ToInt32(statusurn), Convert.ToDateTime(dtpDatumUtovara.Value), Convert.ToDateTime(dtpPredvidjenDatumUtovara.Value), txtTipKontejnera.Text, txtTipKontejnera2.Text, 0, Convert.ToDouble(txtNetoMasaRobe.Value));
-
-                status = false;
-                VratiPodatkeMax();
-            }
-            else
-            {
-
-                if (status == false)
+                int statusurn = 0;
+                if (status == true)
                 {
 
-                    InsertNalogZaPrevoz upd = new InsertNalogZaPrevoz();
+                    Dokumenta.InsertNalogZaPrevoz ins = new InsertNalogZaPrevoz();
                     if (chk1.Checked == true)
                     {
                         statusurn = 1;
@@ -151,11 +130,40 @@ namespace Saobracaj.Dokumenta
                         statusurn = 3;
                     }
 
-                    upd.UpdNaloziZaPrevoz(Convert.ToInt32(txtSifra.Text), txtBrojKontejnera1.Text, txtBrojKontejnera2.Text, Convert.ToDouble(txtUkupnaMasa.Value), txtRelacija1.Text, txtRelacija2.Text, Convert.ToDateTime(dtpDatumPrevoza.Value), cboVrstaRobe.Text, Convert.ToDouble(txtUkupnaMasa2.Text), Convert.ToInt32(cboPlatilac.SelectedValue), Convert.ToInt32(cboOrganizacionaJedinica.SelectedValue), Convert.ToInt32(txtUtovarnoMesto.SelectedValue), Convert.ToInt32(txtIstovarnoMesto.SelectedValue), txtKontaktOsoba.Text, txtNapomena.Text, Convert.ToDateTime(DateTime.Now), KorisnikCene, Convert.ToInt32(cboPrimalac.SelectedValue), Convert.ToInt32(statusurn), Convert.ToDateTime(dtpDatumUtovara.Value), Convert.ToDateTime(dtpPredvidjenDatumUtovara.Value), txtTipKontejnera.Text, txtTipKontejnera2.Text, 0, Convert.ToDouble(txtNetoMasaRobe.Value));
+                    ins.InsNalogZaPrevoz(txtBrojKontejnera1.Text, txtBrojKontejnera2.Text, Convert.ToDouble(txtUkupnaMasa.Value), txtRelacija1.Text, txtRelacija2.Text, Convert.ToDateTime(dtpDatumPrevoza.Value), cboVrstaRobe.Text, Convert.ToDouble(txtUkupnaMasa2.Text), Convert.ToInt32(cboPlatilac.SelectedValue), Convert.ToInt32(cboOrganizacionaJedinica.SelectedValue), Convert.ToInt32(txtUtovarnoMesto.SelectedValue), Convert.ToInt32(txtIstovarnoMesto.SelectedValue), txtKontaktOsoba.Text, txtNapomena.Text, Convert.ToDateTime(DateTime.Now), KorisnikCene, Convert.ToInt32(cboPrimalac.SelectedValue), Convert.ToInt32(statusurn), Convert.ToDateTime(dtpDatumUtovara.Value), Convert.ToDateTime(dtpPredvidjenDatumUtovara.Value), txtTipKontejnera.Text, txtTipKontejnera2.Text, 0, Convert.ToDouble(txtNetoMasaRobe.Value));
 
                     status = false;
+                    VratiPodatkeMax();
                 }
+                else
+                {
 
+                    if (status == false)
+                    {
+
+                        InsertNalogZaPrevoz upd = new InsertNalogZaPrevoz();
+                        if (chk1.Checked == true)
+                        {
+                            statusurn = 1;
+                        }
+                        else if (chk2.Checked == true)
+                        { statusurn = 2; }
+                        else
+                        {
+                            statusurn = 3;
+                        }
+
+                        upd.UpdNaloziZaPrevoz(Convert.ToInt32(txtSifra.Text), txtBrojKontejnera1.Text, txtBrojKontejnera2.Text, Convert.ToDouble(txtUkupnaMasa.Value), txtRelacija1.Text, txtRelacija2.Text, Convert.ToDateTime(dtpDatumPrevoza.Value), cboVrstaRobe.Text, Convert.ToDouble(txtUkupnaMasa2.Text), Convert.ToInt32(cboPlatilac.SelectedValue), Convert.ToInt32(cboOrganizacionaJedinica.SelectedValue), Convert.ToInt32(txtUtovarnoMesto.SelectedValue), Convert.ToInt32(txtIstovarnoMesto.SelectedValue), txtKontaktOsoba.Text, txtNapomena.Text, Convert.ToDateTime(DateTime.Now), KorisnikCene, Convert.ToInt32(cboPrimalac.SelectedValue), Convert.ToInt32(statusurn), Convert.ToDateTime(dtpDatumUtovara.Value), Convert.ToDateTime(dtpPredvidjenDatumUtovara.Value), txtTipKontejnera.Text, txtTipKontejnera2.Text, 0, Convert.ToDouble(txtNetoMasaRobe.Value));
+
+                        status = false;
+                    }
+
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
         }
         private void VratiPodatkeMax()
@@ -303,16 +311,24 @@ namespace Saobracaj.Dokumenta
 
         private void btnUnesi_Click(object sender, EventArgs e)
         {
-            foreach (DataGridViewRow row in dataGridView3.Rows)
+            try
             {
-                InsertNalogZaPrevoz ins = new InsertNalogZaPrevoz();
-
-                if (row.Selected == true)
+                foreach (DataGridViewRow row in dataGridView3.Rows)
                 {
-                    ins.InsNalogZaPrevozTroskovi(Convert.ToInt32(txtSifra.Text), Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToDateTime(DateTime.Now), KorisnikCene, Convert.ToDouble(txtPopust.Value));
+                    InsertNalogZaPrevoz ins = new InsertNalogZaPrevoz();
+
+                    if (row.Selected == true)
+                    {
+                        ins.InsNalogZaPrevozTroskovi(Convert.ToInt32(txtSifra.Text), Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToDateTime(DateTime.Now), KorisnikCene, Convert.ToDouble(txtPopust.Value));
+                    }
                 }
+                RefreshDataGrid4();
             }
-            RefreshDataGrid4();
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, ">>", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void RefreshDataGrid4()
@@ -370,16 +386,24 @@ namespace Saobracaj.Dokumenta
 
         private void button1_Click(object sender, EventArgs e)
         {
-            foreach (DataGridViewRow row in dataGridView4.Rows)
+            try
             {
-                InsertNalogZaPrevoz upd = new InsertNalogZaPrevoz();
-
-                if (row.Selected == true)
+                foreach (DataGridViewRow row in dataGridView4.Rows)
                 {
-                    upd.UpdNalogZaPrevozTroskovi(Convert.ToInt32(row.Cells[5].Value.ToString()), Convert.ToDouble(txtPopust.Value));
+                    InsertNalogZaPrevoz upd = new InsertNalogZaPrevoz();
+
+                    if (row.Selected == true)
+                    {
+                        upd.UpdNalogZaPrevozTroskovi(Convert.ToInt32(row.Cells[5].Value.ToString()), Convert.ToDouble(txtPopust.Value));
+                    }
                 }
+                RefreshDataGrid4();
             }
-            RefreshDataGrid4();
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Popust", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void RefreshDataGridUkupno()
@@ -486,13 +510,30 @@ namespace Saobracaj.Dokumenta
 
         private void button2_Click(object sender, EventArgs e)
         {
-            DialogResult dialogResult = MessageBox.Show("Da li ste sigurni da želite da brišete?", "Izbor", MessageBoxButtons.YesNo);
+            int idStavke;
+            if (!int.TryParse(txtIDTroskaManipulacije.Text.Trim(), out idStavke) || idStavke <= 0)
+            {
+                MessageBox.Show("Izaberite stavku koja se briše.", "Briši stavku", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            DialogResult dialogResult = MessageBox.Show("Da li ste sigurni da želite da obrišete stavku troška " + idStavke + "? Briše se 1 stavka.", "Briši stavku",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
 
             if (dialogResult == DialogResult.Yes)
             {
-                InsertNalogZaPrevoz ins = new InsertNalogZaPrevoz();
-                ins.DelNalogZaPrevozTroskovi(Convert.ToInt32(txtIDTroskaManipulacije.Text));
-                RefreshDataGrid4();
+                try
+                {
+                    InsertNalogZaPrevoz ins = new InsertNalogZaPrevoz();
+                    ins.DelNalogZaPrevozTroskovi(idStavke);
+                    RefreshDataGrid4();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message, "Briši stavku", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+                MessageBox.Show("Stavka " + idStavke + " je obrisana.", "Briši stavku", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             else if (dialogResult == DialogResult.No)
             {

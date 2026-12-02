@@ -204,6 +204,8 @@ namespace Saobracaj.Carinko
 
         private void button20_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertMagacinskiBrojevi del = new InsertMagacinskiBrojevi();
             del.DelMagacinskiBrojevi(txtID.Text);
 

@@ -135,6 +135,18 @@ namespace Saobracaj.Theme
 
         public static void StyleButton(Button btn)
         {
+            if (btn.BackColor == SavaTheme.BezFunkcije)   // dugme bez funkcije ostaje narandžasto
+            {
+                btn.FlatStyle = FlatStyle.Flat;
+                btn.Font = DugmeFont;
+                btn.UseVisualStyleBackColor = false;
+                btn.ForeColor = SavaTheme.Text;
+                btn.FlatAppearance.BorderSize = 1;
+                btn.FlatAppearance.BorderColor = SavaTheme.BezFunkcije;
+                btn.FlatAppearance.MouseOverBackColor = SavaTheme.BezFunkcije;
+                return;
+            }
+
             if ((btn.Tag as string) == "grupa")   // traka grupe polja (GrupeForme): naslov dela forme, ne akcija
             {
                 btn.FlatStyle = FlatStyle.Flat;

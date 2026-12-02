@@ -116,6 +116,7 @@
             // 
             // tsSave
             // 
+            this.tsSave.BackColor = System.Drawing.Color.Orange;
             this.tsSave.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.tsSave.Image = ((System.Drawing.Image)(resources.GetObject("tsSave.Image")));
             this.tsSave.ImageTransparentColor = System.Drawing.Color.Magenta;
@@ -125,6 +126,7 @@
             // 
             // tsDelete
             // 
+            this.tsDelete.BackColor = System.Drawing.Color.Orange;
             this.tsDelete.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.tsDelete.Image = ((System.Drawing.Image)(resources.GetObject("tsDelete.Image")));
             this.tsDelete.ImageTransparentColor = System.Drawing.Color.Magenta;

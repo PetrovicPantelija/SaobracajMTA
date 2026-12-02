@@ -291,15 +291,23 @@ namespace Saobracaj.Drumski
 
         private void button1_Click(object sender, EventArgs e)
         {
-            InsertRadniNalogDrumski ins = new InsertRadniNalogDrumski();
-            string token = ins.SnimiToken(radniNalogDrumskiID);
-            int temp = PostaviVrednostZaposleni();
-            int? NajavuPoslaoKorisnik = temp == 0 ? (int?)null : temp;
-            ins.PoslateInstrukcije(radniNalogDrumskiID, NajavuPoslaoKorisnik);
+            try
+            {
+                InsertRadniNalogDrumski ins = new InsertRadniNalogDrumski();
+                string token = ins.SnimiToken(radniNalogDrumskiID);
+                int temp = PostaviVrednostZaposleni();
+                int? NajavuPoslaoKorisnik = temp == 0 ? (int?)null : temp;
+                ins.PoslateInstrukcije(radniNalogDrumskiID, NajavuPoslaoKorisnik);
 
-            linkLabel1.Text = $"http://legetvozaci.hibint.rs/upload/{token}";
-            linkLabel1.Visible = true;
+                linkLabel1.Text = $"http://legetvozaci.hibint.rs/upload/{token}";
+                linkLabel1.Visible = true;
 
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Pošalji", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
         private int PostaviVrednostZaposleni()
         {

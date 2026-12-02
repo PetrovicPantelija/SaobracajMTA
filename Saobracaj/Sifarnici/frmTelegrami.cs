@@ -470,6 +470,8 @@ namespace Saobracaj.Sifarnici
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertTelegrami telegrami = new InsertTelegrami();
             telegrami.DeleteTelegrami(Convert.ToInt32(txt_ID.Text));
             RefreshDG();
@@ -493,7 +495,7 @@ namespace Saobracaj.Sifarnici
             string result = Path.GetFileName(fileName);
             string targetPath = "";
 
-            targetPath = @"\\192.168.129.7\TA\Telegrami\" + FolderDestinacije + ID;
+            targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaTA") + @"Telegrami\" + FolderDestinacije + ID;
 
             string sourceFile = putanja;
             string destFile = System.IO.Path.Combine(targetPath, result);

@@ -152,18 +152,73 @@ namespace Saobracaj.Uvoz
 
         private void button21_Click(object sender, EventArgs e)
         {
-            InsertZapisnikONepravilnosti ins = new InsertZapisnikONepravilnosti();
-            
+            try
+            {
+                InsertZapisnikONepravilnosti ins = new InsertZapisnikONepravilnosti();
+
                 ins.InsZapisnikONepravilnosti(Convert.ToInt32(txtNalogID.Text.ToString().TrimEnd()), txtNapomena.Text, txtBrojKontejnera.Text, Convert.ToInt32(cboVrstaKontejnera.SelectedValue), txtBrojPlombe.Text, txtOstalePlombe.Text);
-           
-        
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            MessageBox.Show("Zapisnik o nepravilnosti je sačuvan.", "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void button20_Click(object sender, EventArgs e)
         {
-            InsertZapisnikONepravilnosti ins = new InsertZapisnikONepravilnosti();
-            ins.DelZapisnikONepravilnosti(Convert.ToInt32(txtNalogID.Text.ToString()));
-       
+            int nalogID;
+            if (!int.TryParse(txtNalogID.Text.Trim(), out nalogID) || nalogID <= 0)
+            {
+                MessageBox.Show("Nije izabran nalog čiji se zapisnik briše.", "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            int brojZapisnika;
+            try
+            {
+                using (SqlConnection con = new SqlConnection(connection))
+                using (SqlCommand cmd = new SqlCommand("SELECT COUNT(*) FROM ZapisnikONepravilnosti WHERE NalogID = @ID", con))
+                {
+                    cmd.Parameters.AddWithValue("@ID", nalogID);
+                    con.Open();
+                    brojZapisnika = Convert.ToInt32(cmd.ExecuteScalar());
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            if (brojZapisnika == 0)
+            {
+                MessageBox.Show("Za nalog " + nalogID + " nema zapisnika o nepravilnosti.", "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            if (MessageBox.Show("Da li ste sigurni da želite da obrišete sve zapisnike o nepravilnosti za nalog " + nalogID + "? Broj zapisnika: " + brojZapisnika + ".", "Obriši",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+                return;
+
+            try
+            {
+                InsertZapisnikONepravilnosti ins = new InsertZapisnikONepravilnosti();
+                ins.DelZapisnikONepravilnosti(nalogID);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            txtNapomena.Text = "";
+            txtBrojKontejnera.Text = "";
+            txtBrojPlombe.Text = "";
+            txtOstalePlombe.Text = "";
+            MessageBox.Show("Obrisano zapisnika: " + brojZapisnika + ".", "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void VratiNapomenu()

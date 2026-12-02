@@ -28,7 +28,6 @@ namespace Saobracaj.Administracija
             conn.Open();
             SqlTransaction tran = conn.BeginTransaction();
             cmd.Transaction = tran;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -42,16 +41,7 @@ namespace Saobracaj.Administracija
             }
             finally
             {
-                if (!error)
-                {
-                    tran.Commit();
-                    MessageBox.Show("Unos grupe uspešan", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
                 conn.Close();
-            }
-            if (error)
-            {
             }
         }
 
@@ -87,7 +77,6 @@ namespace Saobracaj.Administracija
             conn.Open();
             SqlTransaction tran = conn.BeginTransaction();
             cmd.Transaction = tran;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -101,16 +90,7 @@ namespace Saobracaj.Administracija
             }
             finally
             {
-                if (!error)
-                {
-                    tran.Commit();
-                    MessageBox.Show("Unos grupe uspešan", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
                 conn.Close();
-            }
-            if (error)
-            {
             }
         }
 
@@ -131,7 +111,6 @@ namespace Saobracaj.Administracija
             conn.Open();
             SqlTransaction tran = conn.BeginTransaction();
             cmd.Transaction = tran;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -145,16 +124,7 @@ namespace Saobracaj.Administracija
             }
             finally
             {
-                if (!error)
-                {
-                    tran.Commit();
-                    MessageBox.Show("Unos grupe uspešan", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
                 conn.Close();
-            }
-            if (error)
-            {
             }
         }
     }

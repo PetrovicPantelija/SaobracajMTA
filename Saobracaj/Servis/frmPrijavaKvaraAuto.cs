@@ -243,6 +243,8 @@ namespace Saobracaj.Servis
 
         private void tsb_Delete_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertPrijavaKvaraAuto prijavaKvaraAuto = new InsertPrijavaKvaraAuto();
             prijavaKvaraAuto.DeletePrijava(Convert.ToInt32(txt_Sifra.Text));
             RefreshDG();
@@ -267,7 +269,7 @@ namespace Saobracaj.Servis
             else
             {
                 string folder = txt_Sifra.Text.ToString().TrimEnd();
-                string path = @"\\192.168.129.7\TA\KvaroviAutoSlike\" + folder;
+                string path = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaTA") + @"KvaroviAutoSlike\" + folder;
                 string[] files = Directory.GetFiles(path);
                 if (files.Length == 0)
                 {
@@ -350,7 +352,7 @@ namespace Saobracaj.Servis
         private void button1_Click(object sender, EventArgs e)
         {
             string folder = txt_Sifra.Text.ToString().TrimEnd();
-            string path = @"\\192.168.129.7\TA\KvaroviAutoSlike\" + folder;
+            string path = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaTA") + @"KvaroviAutoSlike\" + folder;
             System.Diagnostics.Process.Start(path);
         }
 
@@ -368,7 +370,10 @@ namespace Saobracaj.Servis
                 }
                 RefreshDG();
             }
-            catch { }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Promena statusa nije uspela: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
 
         }
     }

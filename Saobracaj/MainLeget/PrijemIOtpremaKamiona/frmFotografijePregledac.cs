@@ -83,15 +83,15 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
 
             if (Tip == 1)
             {
-                targetPath = @"\\192.168.150.110\Pregledac\Tara\" + FolderDestinacije ;
+                targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.Pregledac") + @"Tara\" + FolderDestinacije ;
             }
             else if (Tip == 2)
             {
-                targetPath = @"\\192.168.150.110\Pregledac\Plomba\" + FolderDestinacije ;
+                targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.Pregledac") + @"Plomba\" + FolderDestinacije ;
             }
             else if (Tip == 3)
             {
-                targetPath = @"\\192.168.150.110\Pregledac\Kontejner\" + FolderDestinacije ;
+                targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.Pregledac") + @"Kontejner\" + FolderDestinacije ;
             }
          
 

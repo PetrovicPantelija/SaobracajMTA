@@ -232,6 +232,8 @@ namespace Saobracaj.Kapija
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             int iD = 0;
             if (txtID.Text != null && int.TryParse(txtID.Text, out int parsedID))
             {

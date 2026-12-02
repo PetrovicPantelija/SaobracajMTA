@@ -26,6 +26,9 @@ namespace Saobracaj.Theme
         public static readonly Color HoverLight = ColorTranslator.FromHtml("#EEF3F8");
         public static readonly Color DangerHover = ColorTranslator.FromHtml("#FBEAEA");
 
+        // Dugme koje još nema funkciju: u Designer-u ima ovu boju, a tema i stari kod forme je ne prefarbavaju
+        public static readonly Color BezFunkcije = Color.Orange;
+
         // Fontovi (polu-masni je posebna porodica "Segoe UI Semibold", ne FontStyle.Bold)
         public static readonly Font HeaderTitleFont = new Font("Segoe UI Semibold", 11f);
         public static readonly Font FormTitleFont = new Font("Segoe UI Semibold", 14f);

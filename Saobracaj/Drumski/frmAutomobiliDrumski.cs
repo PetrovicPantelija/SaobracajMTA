@@ -464,59 +464,67 @@ namespace Saobracaj.Dokumenta
         }
         private void tsSave_Click(object sender, EventArgs e)
         {
-
-                int noviID = -1;
-                int VlasnistvoLegeta = 0;
-                if (cboTipVozila.SelectedValue != null)
-                {
-                    VlasnistvoLegeta = Convert.ToInt32(cboTipVozila.SelectedValue);
-                }
-                int? selectedID = null;
-                if (dataGridView1.CurrentRow != null)
-                {
-                    selectedID = Convert.ToInt32(dataGridView1.CurrentRow.Cells["ID"].Value);
-                }
-
-                int? ZaposleniID = string.IsNullOrWhiteSpace(txtZaposleniID.Text.ToString()) ? (int?)null : Convert.ToInt32(txtZaposleniID.Text);
-                int? parnerID = null;
-                if (cboPrevoznik.SelectedValue != null && int.TryParse(cboPrevoznik.SelectedValue.ToString(), out int parsedPrevoznikID) && parsedPrevoznikID >-1)
-                {
-                parnerID = parsedPrevoznikID;
-                }
-            if (status == true)
+            try
             {
-                InsertAutomobili ins = new InsertAutomobili();
-                ins.InsAutomobili(ZaposleniID, txtRegBr.Text, null, null, null, null, null,
-                    null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
-                    null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
-                VlasnistvoLegeta, txtVozac.Text.Trim(), txtLKVozaca.Text.Trim(), txtVozacTelefon.Text.Trim(), 1, ZaposleniID, parnerID, out noviID);
-                status = false;
-                txtSifra.Text = noviID.ToString();
-            }
-            else if (!string.IsNullOrWhiteSpace(txtSifra.Text))
-            {
-                InsertAutomobili upd = new InsertAutomobili();
-                upd.UpdAutobili(Convert.ToInt32(txtSifra.Text), ZaposleniID, txtRegBr.Text, null, null, null, null, null,
-                    null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
-                    null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
-                    VlasnistvoLegeta, txtVozac.Text.Trim(), txtLKVozaca.Text.Trim(), txtVozacTelefon.Text.Trim(), parnerID);
-                noviID = Convert.ToInt32(txtSifra.Text);
-            }
-            RefreshDataGRid();
 
-            if (noviID > 0)
-            {
-                VratiPodatke(txtSifra.Text);
-                foreach (DataGridViewRow row in dataGridView1.Rows)
-                {
-                    if (Convert.ToInt32(row.Cells["ID"].Value) == noviID)
+                    int noviID = -1;
+                    int VlasnistvoLegeta = 0;
+                    if (cboTipVozila.SelectedValue != null)
                     {
-                        row.Selected = true;
-                        dataGridView1.CurrentCell = row.Cells[0];
-                        break;
+                        VlasnistvoLegeta = Convert.ToInt32(cboTipVozila.SelectedValue);
                     }
+                    int? selectedID = null;
+                    if (dataGridView1.CurrentRow != null)
+                    {
+                        selectedID = Convert.ToInt32(dataGridView1.CurrentRow.Cells["ID"].Value);
+                    }
+
+                    int? ZaposleniID = string.IsNullOrWhiteSpace(txtZaposleniID.Text.ToString()) ? (int?)null : Convert.ToInt32(txtZaposleniID.Text);
+                    int? parnerID = null;
+                    if (cboPrevoznik.SelectedValue != null && int.TryParse(cboPrevoznik.SelectedValue.ToString(), out int parsedPrevoznikID) && parsedPrevoznikID >-1)
+                    {
+                    parnerID = parsedPrevoznikID;
+                    }
+                if (status == true)
+                {
+                    InsertAutomobili ins = new InsertAutomobili();
+                    ins.InsAutomobili(ZaposleniID, txtRegBr.Text, null, null, null, null, null,
+                        null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+                        null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+                    VlasnistvoLegeta, txtVozac.Text.Trim(), txtLKVozaca.Text.Trim(), txtVozacTelefon.Text.Trim(), 1, ZaposleniID, parnerID, out noviID);
+                    status = false;
+                    txtSifra.Text = noviID.ToString();
                 }
-            }         
+                else if (!string.IsNullOrWhiteSpace(txtSifra.Text))
+                {
+                    InsertAutomobili upd = new InsertAutomobili();
+                    upd.UpdAutobili(Convert.ToInt32(txtSifra.Text), ZaposleniID, txtRegBr.Text, null, null, null, null, null,
+                        null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+                        null, null, null, null, null, null, null, null, null, null, null, null, null, null, null,
+                        VlasnistvoLegeta, txtVozac.Text.Trim(), txtLKVozaca.Text.Trim(), txtVozacTelefon.Text.Trim(), parnerID);
+                    noviID = Convert.ToInt32(txtSifra.Text);
+                }
+                RefreshDataGRid();
+
+                if (noviID > 0)
+                {
+                    VratiPodatke(txtSifra.Text);
+                    foreach (DataGridViewRow row in dataGridView1.Rows)
+                    {
+                        if (Convert.ToInt32(row.Cells["ID"].Value) == noviID)
+                        {
+                            row.Selected = true;
+                            dataGridView1.CurrentCell = row.Cells[0];
+                            break;
+                        }
+                    }
+                }         
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
         private void ResetujVrednostiPolja()
         {
@@ -529,18 +537,28 @@ namespace Saobracaj.Dokumenta
         }
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            int sifraID;
-            if (!string.IsNullOrWhiteSpace(txtSifra.Text) && int.TryParse(txtSifra.Text, out sifraID))
+            try
             {
-                InsertAutomobili ins = new InsertAutomobili();
-            ins.DeleteAutomobili(Convert.ToInt32(txtSifra.Text));
-            status = false;
-            ResetujVrednostiPolja();
-            RefreshDataGRid();
+                if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                    return;
+                int sifraID;
+                if (!string.IsNullOrWhiteSpace(txtSifra.Text) && int.TryParse(txtSifra.Text, out sifraID))
+                {
+                    InsertAutomobili ins = new InsertAutomobili();
+                ins.DeleteAutomobili(Convert.ToInt32(txtSifra.Text));
+                status = false;
+                ResetujVrednostiPolja();
+                RefreshDataGRid();
+                }
+                else
+                {
+                    MessageBox.Show("Selektuj red za brisanje.", "Upozorenje", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
             }
-            else
+            catch (Exception ex)
             {
-                MessageBox.Show("Selektuj red za brisanje.", "Upozorenje", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show(ex.Message, "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
         }
 

@@ -548,7 +548,7 @@ namespace Saobracaj.Uvoz
             string result = Path.GetFileName(fileName);
             string targetPath = "";
 
-            targetPath = @"\\192.168.150.110\Leget\Uvoz\" + FolderDestinacije + @"\Uvoz";
+            targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.Dokumenta") + @"Uvoz\" + FolderDestinacije + @"\Uvoz";
 
             string sourceFile = putanja;
             string destFile = System.IO.Path.Combine(targetPath, result);
@@ -584,7 +584,7 @@ namespace Saobracaj.Uvoz
             string result = Path.GetFileName(fileName);
             string targetPath = "";
 
-            targetPath = @"\\192.168.150.110\Leget\Uvoz\Voz\" + FolderDestinacije ;
+            targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.Dokumenta") + @"Uvoz\Voz\" + FolderDestinacije ;
 
             string sourceFile = putanja;
             string destFile = System.IO.Path.Combine(targetPath, result);
@@ -620,7 +620,7 @@ namespace Saobracaj.Uvoz
             string result = Path.GetFileName(fileName);
             string targetPath = "";
 
-            targetPath = @"\\192.168.150.110\Leget\Uvoz\Usluga\" + FolderDestinacije;
+            targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.Dokumenta") + @"Uvoz\Usluga\" + FolderDestinacije;
 
             string sourceFile = putanja;
             string destFile = System.IO.Path.Combine(targetPath, result);
@@ -672,51 +672,59 @@ namespace Saobracaj.Uvoz
 
         private void button4_Click(object sender, EventArgs e)
         {
-            //  if (status == true)
-            // {
-            InsertUvozDokumenta ins = new InsertUvozDokumenta();
+            try
+            {
+                //  if (status == true)
+                // {
+                InsertUvozDokumenta ins = new InsertUvozDokumenta();
            
 
-            if (chkZaVoz.Checked == true)
-            {
-                KopirajFajlPoTipuCeoVoz(txtPutanja.Text, txtPlanID.Text, 6);
-                ins.InsUvozDokumentaCeoVoz(Convert.ToInt32(txtPlanID.Text), txtPutanja.Text, Convert.ToInt32(cboTipDokumenta.SelectedValue));
-                RefreshDataGridCeoVoz();
-
-            }
-            else if (chkKontejner.Checked == true)
-            {
-                foreach (DataGridViewRow row in dataGridView4.Rows)
+                if (chkZaVoz.Checked == true)
                 {
-                    if (row.Selected)
+                    KopirajFajlPoTipuCeoVoz(txtPutanja.Text, txtPlanID.Text, 6);
+                    ins.InsUvozDokumentaCeoVoz(Convert.ToInt32(txtPlanID.Text), txtPutanja.Text, Convert.ToInt32(cboTipDokumenta.SelectedValue));
+                    RefreshDataGridCeoVoz();
+
+                }
+                else if (chkKontejner.Checked == true)
+                {
+                    foreach (DataGridViewRow row in dataGridView4.Rows)
                     {
-                        KopirajFajlPoTipu(txtPutanja.Text, row.Cells[0].Value.ToString(), 6);
-                        ins.InsUvozDokumenta(Convert.ToInt32(row.Cells[0].Value.ToString()), txtPutanja.Text,Convert.ToInt32(cboTipDokumenta.SelectedValue));
+                        if (row.Selected)
+                        {
+                            KopirajFajlPoTipu(txtPutanja.Text, row.Cells[0].Value.ToString(), 6);
+                            ins.InsUvozDokumenta(Convert.ToInt32(row.Cells[0].Value.ToString()), txtPutanja.Text,Convert.ToInt32(cboTipDokumenta.SelectedValue));
                         
 
+                        }
                     }
+                    RefreshDataGrid();
                 }
-                RefreshDataGrid();
-            }
-            else if (chkUsluge.Checked == true)
-            {
-                foreach (DataGridViewRow row in dataGridView5.Rows)
+                else if (chkUsluge.Checked == true)
                 {
-                    
-                    if (row.Selected)
+                    foreach (DataGridViewRow row in dataGridView5.Rows)
                     {
-                        KopirajFajlPoTipuUsluga(txtPutanja.Text, row.Cells[0].Value.ToString(), 6);
-                        ins.InsUvozDokumentaUsluga(Convert.ToInt32(row.Cells[0].Value.ToString()), txtPutanja.Text, Convert.ToInt32(cboTipDokumenta.SelectedValue));
+                    
+                        if (row.Selected)
+                        {
+                            KopirajFajlPoTipuUsluga(txtPutanja.Text, row.Cells[0].Value.ToString(), 6);
+                            ins.InsUvozDokumentaUsluga(Convert.ToInt32(row.Cells[0].Value.ToString()), txtPutanja.Text, Convert.ToInt32(cboTipDokumenta.SelectedValue));
 
 
+                        }
                     }
-                }
               
-                RefreshDataGridUsluga();
-            }
+                    RefreshDataGridUsluga();
+                }
           
 
           
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void dataGridView1_SelectionChanged(object sender, EventArgs e)
@@ -743,43 +751,108 @@ namespace Saobracaj.Uvoz
 
         private void button3_Click(object sender, EventArgs e)
         {
-            InsertUvozDokumenta ins = new InsertUvozDokumenta();
-            if (chkZaVoz.Checked == true)
+            try
             {
-              
-                ins.DelUvozDokumentaCeoVoz(Convert.ToInt32(txtSifra.Text));
-                RefreshDataGridCeoVoz();
-
-            }
-            else if (chkKontejner.Checked == true)
-            {
-                foreach (DataGridViewRow row in dataGridView1.Rows)
+                // OS-02: provera izbora i potvrda sa brojem dokumenata, poruka posle brisanja
+                int brojZaBrisanje = 0;
+                string poruka;
+                if (chkZaVoz.Checked == true)
                 {
-                    if (row.Selected)
+                    // izabrani dokument mora biti u tabeli dokumenata za ceo voz
+                    bool uTabeli = false;
+                    int dokumenataVoza = 0;
+                    foreach (DataGridViewRow row in dataGridView2.Rows)
                     {
-                        ins.DelUvozDokumenta(Convert.ToInt32(Convert.ToInt32(row.Cells[0].Value.ToString())));
+                        if (row.IsNewRow)
+                            continue;
+                        dokumenataVoza++;
+                        if (row.Cells[0].Value != null && row.Cells[0].Value.ToString() == txtSifra.Text.Trim())
+                            uTabeli = true;
                     }
+                    if (txtSifra.Text.Trim() == "" || !uTabeli)
+                    {
+                        MessageBox.Show("Izaberite dokument za ceo voz u tabeli.", "Izbriši", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        return;
+                    }
+                    brojZaBrisanje = 1;
+                    poruka = "Štiklirano je „" + chkZaVoz.Text + "“: briše se dokument celog voza (plan " + txtPlanID.Text.Trim() +
+                        "), koji važi za sve kontejnere tog voza.\n\nZa ovaj voz je upisano dokumenata za ceo voz: " + dokumenataVoza +
+                        ". Izbrisati izabrani dokument (ID " + txtSifra.Text.Trim() + ")?";
                 }
-                RefreshDataGrid();
-            }
-            else if (chkUsluge.Checked == true)
-            {
-                foreach (DataGridViewRow row in dataGridView3.Rows)
+                else if (chkKontejner.Checked == true)
                 {
-                    if (row.Selected)
-                    {
-                        ins.DelUvozDokumentaUsluga(Convert.ToInt32(row.Cells[0].Value.ToString()));
-                    }
+                    foreach (DataGridViewRow row in dataGridView1.Rows)
+                        if (row.Selected && !row.IsNewRow)
+                            brojZaBrisanje++;
+                    poruka = "Izbrisati izabrane dokumente kontejnera (" + brojZaBrisanje + ")?";
                 }
-            
-                RefreshDataGridUsluga();
+                else if (chkUsluge.Checked == true)
+                {
+                    foreach (DataGridViewRow row in dataGridView3.Rows)
+                        if (row.Selected && !row.IsNewRow)
+                            brojZaBrisanje++;
+                    poruka = "Izbrisati izabrane dokumente usluge (" + brojZaBrisanje + ")?";
+                }
+                else
+                {
+                    MessageBox.Show("Štiklirajte na šta se dokument odnosi (ceo voz, kontejneri ili usluga).", "Izbriši", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+                if (brojZaBrisanje == 0)
+                {
+                    MessageBox.Show("Nije izabran nijedan dokument za brisanje.", "Izbriši", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+                if (MessageBox.Show(poruka + "\n\nBrisanje ne može da se poništi.", "Izbriši", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+                    return;
+
+                InsertUvozDokumenta ins = new InsertUvozDokumenta();
+                int obrisano = 0;
+                if (chkZaVoz.Checked == true)
+                {
+
+                    ins.DelUvozDokumentaCeoVoz(Convert.ToInt32(txtSifra.Text));
+                    obrisano++;
+                    RefreshDataGridCeoVoz();
+
+                }
+                else if (chkKontejner.Checked == true)
+                {
+                    foreach (DataGridViewRow row in dataGridView1.Rows)
+                    {
+                        if (row.Selected)
+                        {
+                            ins.DelUvozDokumenta(Convert.ToInt32(Convert.ToInt32(row.Cells[0].Value.ToString())));
+                            obrisano++;
+                        }
+                    }
+                    RefreshDataGrid();
+                }
+                else if (chkUsluge.Checked == true)
+                {
+                    foreach (DataGridViewRow row in dataGridView3.Rows)
+                    {
+                        if (row.Selected)
+                        {
+                            ins.DelUvozDokumentaUsluga(Convert.ToInt32(row.Cells[0].Value.ToString()));
+                            obrisano++;
+                        }
+                    }
+
+                    RefreshDataGridUsluga();
+                }
+
+
+
+
+                status = true;
+                MessageBox.Show("Izbrisano dokumenata: " + obrisano + ".", "Izbriši", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
-
-
-
-
-            status = true;
-
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Izbriši", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void toolStripButton1_Click(object sender, EventArgs e)

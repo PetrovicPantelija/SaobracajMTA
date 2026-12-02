@@ -800,6 +800,8 @@ namespace Testiranje.Dokumeta
 
         private void button2_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertNaruceneManipulacije ins = new InsertNaruceneManipulacije();
             foreach (DataGridViewRow row in dataGridView3.Rows)
             {

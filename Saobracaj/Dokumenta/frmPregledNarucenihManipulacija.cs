@@ -859,45 +859,89 @@ namespace Saobracaj.Dokumenta
 
         private void button2_Click(object sender, EventArgs e)
         {
-            InsertNaruceneManipulacije ins = new InsertNaruceneManipulacije();
+            int brojIzabranih = 0;
             foreach (DataGridViewRow row in dataGridView3.Rows)
             {
-                if (row.Selected == true)
-                {
-
-                    ins.DeleteNarManipulacija(Convert.ToInt32(row.Cells[9].Value));
-
-                }
+                if (row.Selected == true && !row.IsNewRow)
+                    brojIzabranih++;
             }
-            RefreshDataGrid3();
+            if (brojIzabranih == 0)
+            {
+                MessageBox.Show("Izaberite usluge koje se brišu.", "Izbriši uslugu", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            if (MessageBox.Show("Da li ste sigurni da želite da obrišete izabrane naručene usluge? Broj usluga: " + brojIzabranih + ".", "Izbriši uslugu",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+                return;
+
+            int obrisano = 0;
+            try
+            {
+                InsertNaruceneManipulacije ins = new InsertNaruceneManipulacije();
+                foreach (DataGridViewRow row in dataGridView3.Rows)
+                {
+                    if (row.Selected == true && !row.IsNewRow)
+                    {
+
+                        ins.DeleteNarManipulacija(Convert.ToInt32(row.Cells[9].Value));
+                        obrisano++;
+
+                    }
+                }
+                RefreshDataGrid3();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Izbriši uslugu", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            MessageBox.Show("Obrisano usluga: " + obrisano + ".", "Izbriši uslugu", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void button3_Click(object sender, EventArgs e)
         {
-            InsertNaruceneManipulacije ins = new InsertNaruceneManipulacije();
-            foreach (DataGridViewRow row in dataGridView3.Rows)
+            try
             {
-                if (row.Selected == true)
+                InsertNaruceneManipulacije ins = new InsertNaruceneManipulacije();
+                foreach (DataGridViewRow row in dataGridView3.Rows)
                 {
+                    if (row.Selected == true)
+                    {
 
-                    ins.UpdateUradjeno(Convert.ToInt32(row.Cells[9].Value) , DateTime.Now);
+                        ins.UpdateUradjeno(Convert.ToInt32(row.Cells[9].Value) , DateTime.Now);
 
+                    }
                 }
+                RefreshDataGrid3();
             }
-            RefreshDataGrid3();
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Obeleži urađeno", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void button4_Click(object sender, EventArgs e)
         {
-            InsertNaruceneManipulacije ins = new InsertNaruceneManipulacije();
-            foreach (DataGridViewRow row in dataGridView3.Rows)
+            try
             {
-                if (row.Selected == true)
+                InsertNaruceneManipulacije ins = new InsertNaruceneManipulacije();
+                foreach (DataGridViewRow row in dataGridView3.Rows)
                 {
-                    ins.UpdateNijeUradjeno(Convert.ToInt32(row.Cells[9].Value), DateTime.Now);
+                    if (row.Selected == true)
+                    {
+                        ins.UpdateNijeUradjeno(Convert.ToInt32(row.Cells[9].Value), DateTime.Now);
+                    }
                 }
+                RefreshDataGrid3();
             }
-            RefreshDataGrid3();
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Obeleži nije urađeno", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void chkOtprema_CheckedChanged(object sender, EventArgs e)

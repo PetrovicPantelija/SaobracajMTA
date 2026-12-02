@@ -26,7 +26,6 @@ namespace Saobracaj.Dokumenta
             myConnection.Open();
             SqlTransaction myTransaction = myConnection.BeginTransaction();
             myCommand.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 myCommand.ExecuteNonQuery();
@@ -35,26 +34,15 @@ namespace Saobracaj.Dokumenta
                 myCommand.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis NHM brojeva");
+                throw new Exception("Neuspešan upis NHM brojeva: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos NHM broja je uspešno završena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 myConnection.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -76,7 +64,6 @@ namespace Saobracaj.Dokumenta
             myConnection.Open();
             SqlTransaction myTransaction = myConnection.BeginTransaction();
             myCommand.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 myCommand.ExecuteNonQuery();
@@ -85,26 +72,15 @@ namespace Saobracaj.Dokumenta
                 myCommand.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešno brisanje");
+                throw new Exception("Neuspešno brisanje: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos NHM broja je uspešno završena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 myConnection.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -126,7 +102,6 @@ namespace Saobracaj.Dokumenta
             myConnection.Open();
             SqlTransaction myTransaction = myConnection.BeginTransaction();
             myCommand.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 myCommand.ExecuteNonQuery();
@@ -135,26 +110,15 @@ namespace Saobracaj.Dokumenta
                 myCommand.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis brojeva");
+                throw new Exception("Neuspešan upis brojeva: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos  broja je uspešno završena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 myConnection.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
         public void ProveriTrainListTrainLista2(int ID)
@@ -175,7 +139,6 @@ namespace Saobracaj.Dokumenta
             myConnection.Open();
             SqlTransaction myTransaction = myConnection.BeginTransaction();
             myCommand.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 myCommand.ExecuteNonQuery();
@@ -184,26 +147,15 @@ namespace Saobracaj.Dokumenta
                 myCommand.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis NHM brojeva");
+                throw new Exception("Neuspešan upis NHM brojeva: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos NHM broja je uspešno završena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 myConnection.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -233,7 +185,6 @@ namespace Saobracaj.Dokumenta
             myConnection.Open();
             SqlTransaction myTransaction = myConnection.BeginTransaction();
             myCommand.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 myCommand.ExecuteNonQuery();
@@ -242,26 +193,15 @@ namespace Saobracaj.Dokumenta
                 myCommand.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis brojeva");
+                throw new Exception("Neuspešan upis brojeva: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos broja je uspešno završena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 myConnection.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -284,7 +224,6 @@ namespace Saobracaj.Dokumenta
             myConnection.Open();
             SqlTransaction myTransaction = myConnection.BeginTransaction();
             myCommand.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 myCommand.ExecuteNonQuery();
@@ -293,26 +232,15 @@ namespace Saobracaj.Dokumenta
                 myCommand.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis brojeva");
+                throw new Exception("Neuspešan upis brojeva: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos  broja je uspešno završena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 myConnection.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
         public void ProveriTrainListTrainLista2Ter(int ID)
@@ -333,7 +261,6 @@ namespace Saobracaj.Dokumenta
             myConnection.Open();
             SqlTransaction myTransaction = myConnection.BeginTransaction();
             myCommand.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 myCommand.ExecuteNonQuery();
@@ -342,26 +269,15 @@ namespace Saobracaj.Dokumenta
                 myCommand.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis NHM brojeva");
+                throw new Exception("Neuspešan upis NHM brojeva: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos NHM broja je uspešno završena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 myConnection.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -421,7 +337,6 @@ namespace Saobracaj.Dokumenta
             myConnection.Open();
             SqlTransaction myTransaction = myConnection.BeginTransaction();
             myCommand.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 myCommand.ExecuteNonQuery();
@@ -430,26 +345,15 @@ namespace Saobracaj.Dokumenta
                 myCommand.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis NHM brojeva");
+                throw new Exception("Neuspešan upis NHM brojeva: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos NHM broja je uspešno završena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 myConnection.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 

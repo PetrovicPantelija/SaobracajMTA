@@ -143,7 +143,7 @@ namespace Saobracaj.Dokumenta
         {
             try
             {
-                txtPutanja.Text = txtPutanja.Text.Replace("192.168.129.7", "\\\\192.168.129.7\\TA");
+                txtPutanja.Text = txtPutanja.Text.Replace("192.168.129.7", Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaTA").TrimEnd('\\'));
                 System.Diagnostics.Process.Start(txtPutanja.Text);
             }
             catch (Exception ex)

@@ -310,6 +310,8 @@ namespace Saobracaj.Testiranje
 
         private void btnIzbaciTrasa_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             Tehnologija.InsertTestoviPitanja upd = new Tehnologija.InsertTestoviPitanja();
             upd.DeleteTestoviPitanja(Convert.ToInt32(txtIDStavke.Text));
             GrupeTestovaPitanja();
@@ -317,6 +319,8 @@ namespace Saobracaj.Testiranje
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             Testiranje.InsertTestovi upd = new Testiranje.InsertTestovi();
             upd.DeleteTehnologija(Convert.ToInt32(txtIDStavke.Text));
             GrupeTestova();
@@ -331,6 +335,8 @@ namespace Saobracaj.Testiranje
 
         private void sfButton2_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             Testiranje.InsertTestovi ins = new Testiranje.InsertTestovi();
             ins.DelTestoviOdgovori(Convert.ToInt32(txtIDOdgovor.Text));
             RefreshOdgovori();

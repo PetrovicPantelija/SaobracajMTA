@@ -149,6 +149,7 @@
             // 
             // button20
             // 
+            this.button20.BackColor = System.Drawing.Color.Orange;
             this.button20.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.button20.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(248)))));
             this.button20.FlatAppearance.BorderSize = 0;
@@ -163,10 +164,11 @@
             this.button20.TabIndex = 15;
             this.button20.Text = "rrrrrrr1";
             this.button20.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
-            this.button20.UseVisualStyleBackColor = true;
+            this.button20.UseVisualStyleBackColor = false;
             // 
             // button21
             // 
+            this.button21.BackColor = System.Drawing.Color.Orange;
             this.button21.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.button21.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(248)))));
             this.button21.FlatAppearance.BorderSize = 0;
@@ -180,10 +182,11 @@
             this.button21.TabIndex = 14;
             this.button21.Text = "rrrrr2";
             this.button21.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
-            this.button21.UseVisualStyleBackColor = true;
+            this.button21.UseVisualStyleBackColor = false;
             // 
             // button22
             // 
+            this.button22.BackColor = System.Drawing.Color.Orange;
             this.button22.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.button22.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(248)))));
             this.button22.FlatAppearance.BorderSize = 0;
@@ -198,7 +201,7 @@
             this.button22.TabIndex = 13;
             this.button22.Text = "rrrrrrr3";
             this.button22.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
-            this.button22.UseVisualStyleBackColor = true;
+            this.button22.UseVisualStyleBackColor = false;
             // 
             // tsNew
             // 

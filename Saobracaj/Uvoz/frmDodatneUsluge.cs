@@ -57,7 +57,7 @@ namespace Saobracaj.Uvoz
                     if (control is System.Windows.Forms.Button buttons)
                     {
 
-                        buttons.BackColor = Color.FromArgb(90, 199, 249); // Example: Change background color  -- Svetlo plava
+                        if (buttons.BackColor != Saobracaj.Theme.SavaTheme.BezFunkcije) buttons.BackColor = Color.FromArgb(90, 199, 249); // Example: Change background color  -- Svetlo plava
                         buttons.ForeColor = Color.White;  //51; 51; 54  - Pozadina Bela
                         buttons.Font = new System.Drawing.Font("Helvetica", 9);  // Example: Change font
                         buttons.FlatStyle = FlatStyle.Flat;
@@ -323,61 +323,69 @@ namespace Saobracaj.Uvoz
 
         private void button4_Click(object sender, EventArgs e)
         {
-            int pom = 0;
-            int pomPotvrdiUradjen = 0;
-            if (chkPotvrdiUradjen.Checked == true)
+            try
             {
-                pomPotvrdiUradjen = 1;
-            }
-            InsertUvozKonacna uvK = new InsertUvozKonacna();
-            if (chkIzvoz.Checked == true)
-            {
-                try
+                int pom = 0;
+                int pomPotvrdiUradjen = 0;
+                if (chkPotvrdiUradjen.Checked == true)
                 {
-                    uvK.ZavrsiDodatnuUsluguIzvozZadata(Convert.ToInt32(txtNalogID.Text), Convert.ToInt32(txtKonkretnaMan.Text), Convert.ToDecimal(num1.Value), txtNapomena.Text, pomPotvrdiUradjen, Convert.ToDecimal(num2.Value));
+                    pomPotvrdiUradjen = 1;
+                }
+                InsertUvozKonacna uvK = new InsertUvozKonacna();
+                if (chkIzvoz.Checked == true)
+                {
+                    try
+                    {
+                        uvK.ZavrsiDodatnuUsluguIzvozZadata(Convert.ToInt32(txtNalogID.Text), Convert.ToInt32(txtKonkretnaMan.Text), Convert.ToDecimal(num1.Value), txtNapomena.Text, pomPotvrdiUradjen, Convert.ToDecimal(num2.Value));
+
+                    }
+                    catch
+                    {
+                        MessageBox.Show("Nije uspela promena usluge");
+                    }
+
 
                 }
-                catch
+                else if (chkUvoz.Checked == true)
                 {
-                    MessageBox.Show("Nije uspela promena usluge");
+                    try
+                    {
+                       uvK.ZavrsiDodatnuUsluguUvozZadata(Convert.ToInt32(txtNalogID.Text), Convert.ToInt32(txtKonkretnaMan.Text), Convert.ToDecimal(num1.Value), txtNapomena.Text, pomPotvrdiUradjen, Convert.ToDecimal(num2.Value));
+
+                    }
+                    catch
+                    {
+                        MessageBox.Show("Nije uspela promena usluge");
+                    }
+
                 }
-
-
-            }
-            else if (chkUvoz.Checked == true)
-            {
-                try
+                else if (chkDodatne.Checked == true)
                 {
-                   uvK.ZavrsiDodatnuUsluguUvozZadata(Convert.ToInt32(txtNalogID.Text), Convert.ToInt32(txtKonkretnaMan.Text), Convert.ToDecimal(num1.Value), txtNapomena.Text, pomPotvrdiUradjen, Convert.ToDecimal(num2.Value));
-
-                }
-                catch
-                {
-                    MessageBox.Show("Nije uspela promena usluge");
-                }
-
-            }
-            else if (chkDodatne.Checked == true)
-            {
                
 
-                    string kor = Sifarnici.frmLogovanje.user;
-                if (chkUvozniPosao.Checked == true )
-                {
+                        string kor = Sifarnici.frmLogovanje.user;
+                    if (chkUvozniPosao.Checked == true )
+                    {
 
-                    uvK.InsUbaciDodatnuUsluguUvoz(Convert.ToInt32(txtBrojOsnov.Text), Convert.ToInt32(cboUsluga.SelectedValue), Convert.ToDouble(num1.Value), txtNapomena.Text, kor.ToString().TrimEnd(), pomPotvrdiUradjen, Convert.ToDecimal(num2.Value));
+                        uvK.InsUbaciDodatnuUsluguUvoz(Convert.ToInt32(txtBrojOsnov.Text), Convert.ToInt32(cboUsluga.SelectedValue), Convert.ToDouble(num1.Value), txtNapomena.Text, kor.ToString().TrimEnd(), pomPotvrdiUradjen, Convert.ToDecimal(num2.Value));
                   
 
-                }
-                else
-                {
-                    uvK.InsUbaciDodatnuUsluguIzvoz(Convert.ToInt32(txtBrojOsnov.Text), Convert.ToInt32(cboUsluga.SelectedValue), Convert.ToDouble(num1.Value), txtNapomena.Text, kor, pomPotvrdiUradjen, Convert.ToDecimal(num2.Value));
-                }
+                    }
+                    else
+                    {
+                        uvK.InsUbaciDodatnuUsluguIzvoz(Convert.ToInt32(txtBrojOsnov.Text), Convert.ToInt32(cboUsluga.SelectedValue), Convert.ToDouble(num1.Value), txtNapomena.Text, kor, pomPotvrdiUradjen, Convert.ToDecimal(num2.Value));
+                    }
                    
           
 
-            }
+                }
          
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Sačuvaj promenu", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void VratiPodatkeZaUslugu(int ID)

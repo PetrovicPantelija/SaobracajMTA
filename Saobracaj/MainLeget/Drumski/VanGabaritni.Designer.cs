@@ -147,7 +147,7 @@
             // btnNalogFakturisanje
             // 
             this.btnNalogFakturisanje.AccessibleName = "Button";
-            this.btnNalogFakturisanje.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnNalogFakturisanje.BackColor = System.Drawing.Color.Orange;
             this.btnNalogFakturisanje.Font = new System.Drawing.Font("Segoe UI Semibold", 18F);
             this.btnNalogFakturisanje.ForeColor = System.Drawing.Color.White;
             this.btnNalogFakturisanje.ImageMargin = new System.Windows.Forms.Padding(20, 20, 20, 10);
@@ -155,7 +155,7 @@
             this.btnNalogFakturisanje.Location = new System.Drawing.Point(724, 377);
             this.btnNalogFakturisanje.Name = "btnNalogFakturisanje";
             this.btnNalogFakturisanje.Size = new System.Drawing.Size(311, 225);
-            this.btnNalogFakturisanje.Style.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnNalogFakturisanje.Style.BackColor = System.Drawing.Color.Orange;
             this.btnNalogFakturisanje.Style.FocusedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
             this.btnNalogFakturisanje.Style.FocusedForeColor = System.Drawing.Color.White;
             this.btnNalogFakturisanje.Style.ForeColor = System.Drawing.Color.White;

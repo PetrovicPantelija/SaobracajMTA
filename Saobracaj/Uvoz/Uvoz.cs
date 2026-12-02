@@ -1698,6 +1698,8 @@ namespace Saobracaj.Uvoz
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertUvoz uv = new InsertUvoz();
             uv.DelUvoz(Convert.ToInt32(txtID.Text));
             // FillGV();
@@ -1968,6 +1970,8 @@ namespace Saobracaj.Uvoz
 
         private void button3_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertUvozKonacna uvK = new InsertUvozKonacna();
 
             if (txtIDNHM.Text == "")
@@ -2027,6 +2031,8 @@ namespace Saobracaj.Uvoz
 
         private void button2_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             if (txtVrstaRobeHS.Text == "")
             {
                 MessageBox.Show("Morate selektovati stavku koju brisete");
@@ -2098,6 +2104,8 @@ namespace Saobracaj.Uvoz
 
         private void button5_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertUvozKonacna uvK = new InsertUvozKonacna();
             uvK.DelUvozNapomenePozicioniranja(Convert.ToInt32(txtNapomenaPoz.Text));
             FillDG4();
@@ -3461,7 +3469,7 @@ namespace Saobracaj.Uvoz
                 {
 
                     InsertRadniNalogInterni insRNI = new InsertRadniNalogInterni();
-                    insRNI.InsRadniNalogInterni(Convert.ToInt32(4), Convert.ToInt32(4), Convert.ToDateTime(DateTime.Now), Convert.ToDateTime("1.1.1900. 00:00:00"), "", Convert.ToInt32(0), "PlanUtovara", Convert.ToInt32(cboPlanUtovara.SelectedValue), KorisnikTekuci, "");
+                    insRNI.InsRadniNalogInterni(Convert.ToInt32(4), Convert.ToInt32(4), Convert.ToDateTime(DateTime.Now), new DateTime(1900, 1, 1), "", Convert.ToInt32(0), "PlanUtovara", Convert.ToInt32(cboPlanUtovara.SelectedValue), KorisnikTekuci, "");
 
                 }
                 else
@@ -3804,6 +3812,8 @@ namespace Saobracaj.Uvoz
 
         private void button20_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertUvoz uv = new InsertUvoz();
             uv.DelUvoz(Convert.ToInt32(txtID.Text));
         }
@@ -4181,7 +4191,7 @@ namespace Saobracaj.Uvoz
                 {
 
                     InsertRadniNalogInterni insRNI = new InsertRadniNalogInterni();
-                    insRNI.InsRadniNalogInterni(Convert.ToInt32(4), Convert.ToInt32(4), Convert.ToDateTime(DateTime.Now), Convert.ToDateTime("1.1.1900. 00:00:00"), "", Convert.ToInt32(0), "PlanUtovara", Convert.ToInt32(cboPlanUtovara.SelectedValue), KorisnikTekuci, "");
+                    insRNI.InsRadniNalogInterni(Convert.ToInt32(4), Convert.ToInt32(4), Convert.ToDateTime(DateTime.Now), new DateTime(1900, 1, 1), "", Convert.ToInt32(0), "PlanUtovara", Convert.ToInt32(cboPlanUtovara.SelectedValue), KorisnikTekuci, "");
 
                 }
                 else

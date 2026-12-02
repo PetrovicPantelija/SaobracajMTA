@@ -360,7 +360,6 @@ namespace Saobracaj.Dokumenta
             conn.Open();
             SqlTransaction tran = conn.BeginTransaction();
             cmd.Transaction = tran;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -370,22 +369,11 @@ namespace Saobracaj.Dokumenta
             }
             catch (SqlException ex)
             {
-                //throw new Exception("Neuspešan upis");
-                MessageBox.Show(ex.ToString());
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
             finally
             {
-                if (!error)
-                {
-                    tran.Commit();
-                    MessageBox.Show("Upis LOG-a nije uspelo", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
                 conn.Close();
-                if (error)
-                {
-
-                }
             }
         }
     }

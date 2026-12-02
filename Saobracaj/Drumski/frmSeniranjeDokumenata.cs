@@ -678,7 +678,7 @@ namespace Saobracaj.Drumski
         private void SnimiSkeniranaPrevoznica()
         {
             string nazivFajla = GenerisiNazivFajlaZaKontejner();
-            string destinacijaFolder = $@"\\192.168.150.110\Leget\Drumski\Dokumenta\SkeniranaPrevoznica\ID_{radniNalogID}";
+            string destinacijaFolder = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.Dokumenta") + $@"Drumski\Dokumenta\SkeniranaPrevoznica\ID_{radniNalogID}";
 
 
             try
@@ -735,7 +735,7 @@ namespace Saobracaj.Drumski
         private void SnimiSkeniranDokumentSkladista()
         {
             string nazivFajla = GenerisiNazivFajlaZaKontejner();
-            string destinacijaFolder = $@"\\192.168.150.110\Leget\Skladiste\Dokumenta\SkeniranaDokumenta\ID_{radniNalogID}";
+            string destinacijaFolder = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.Dokumenta") + $@"Skladiste\Dokumenta\SkeniranaDokumenta\ID_{radniNalogID}";
 
 
             try
@@ -799,7 +799,7 @@ namespace Saobracaj.Drumski
 
             // 1. Generiši naziv fajla
             string nazivFajla = GenerisiNazivFajlaZaKontejner();
-            string destinacijaFolder = $@"\\192.168.150.110\Leget\Drumski\Dokumenta\SkeniranaFaktura\ID_{radniNalogID}";
+            string destinacijaFolder = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.Dokumenta") + $@"Drumski\Dokumenta\SkeniranaFaktura\ID_{radniNalogID}";
 
 
             try

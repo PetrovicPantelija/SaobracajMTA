@@ -286,25 +286,32 @@ namespace Saobracaj.Izvoz
 
         private void tsSave_Click(object sender, EventArgs e)
         {
-            if (status == true)
+            try
             {
-                /// ,  string RegBrKamiona,   string ImeVozaca,   int Vozom
-                Dokumenta.InsertOtprema ins = new Dokumenta.InsertOtprema();
-                ins.InsertOtp(Convert.ToDateTime(dtpDatumOtpreme.Text), Convert.ToInt32(cboStatusOtpreme.SelectedIndex), Convert.ToInt32(cboVozBuking.SelectedValue), txtRegBrKamiona.Text, txtImeVozaca.Text, Convert.ToDateTime(dtpVremeOdlaska.Value), 1, Convert.ToDateTime(DateTime.Now), KorisnikCene, txtNapomena.Text, 0, 0, 0, 0);
-                status = false;
-                VratiPodatkeMax();
-            }
-            else
-            {
-                if (txtSifra.Text == "")
+                if (status == true)
                 {
-                    MessageBox.Show("Prvo formirati dokument - novi");
-                    return;
+                    /// ,  string RegBrKamiona,   string ImeVozaca,   int Vozom
+                    Dokumenta.InsertOtprema ins = new Dokumenta.InsertOtprema();
+                    ins.InsertOtp(Convert.ToDateTime(dtpDatumOtpreme.Text), Convert.ToInt32(cboStatusOtpreme.SelectedIndex), Convert.ToInt32(cboVozBuking.SelectedValue), txtRegBrKamiona.Text, txtImeVozaca.Text, Convert.ToDateTime(dtpVremeOdlaska.Value), 1, Convert.ToDateTime(DateTime.Now), KorisnikCene, txtNapomena.Text, 0, 0, 0, 0);
+                    status = false;
+                    VratiPodatkeMax();
                 }
-                //int TipCenovnika ,int Komitent, double Cena , int VrstaManipulacije ,DateTime  Datum , string Korisnik
-                Dokumenta.InsertOtprema upd = new Dokumenta.InsertOtprema();
-                upd.UpdOtpremaKontejnera(Convert.ToInt32(txtSifra.Text), Convert.ToDateTime(dtpDatumOtpreme.Text), Convert.ToInt32(cboStatusOtpreme.SelectedIndex), Convert.ToInt32(cboVozBuking.SelectedValue), txtRegBrKamiona.Text, txtImeVozaca.Text, Convert.ToDateTime(dtpVremeOdlaska.Value), 1, Convert.ToDateTime(DateTime.Now), KorisnikCene, txtNapomena.Text, 0, 0, 0, 0);
-                status = false;
+                else
+                {
+                    if (txtSifra.Text == "")
+                    {
+                        MessageBox.Show("Prvo formirati dokument - novi");
+                        return;
+                    }
+                    //int TipCenovnika ,int Komitent, double Cena , int VrstaManipulacije ,DateTime  Datum , string Korisnik
+                    Dokumenta.InsertOtprema upd = new Dokumenta.InsertOtprema();
+                    upd.UpdOtpremaKontejnera(Convert.ToInt32(txtSifra.Text), Convert.ToDateTime(dtpDatumOtpreme.Text), Convert.ToInt32(cboStatusOtpreme.SelectedIndex), Convert.ToInt32(cboVozBuking.SelectedValue), txtRegBrKamiona.Text, txtImeVozaca.Text, Convert.ToDateTime(dtpVremeOdlaska.Value), 1, Convert.ToDateTime(DateTime.Now), KorisnikCene, txtNapomena.Text, 0, 0, 0, 0);
+                    status = false;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Otprema nije sačuvana: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -336,27 +343,35 @@ namespace Saobracaj.Izvoz
 
         private void button1_Click(object sender, EventArgs e)
         {
-            int Usluga = VratiUsluguPoNalogu(txtNalogID.Text);
-            if (txtSifra.Text == "")
-            { return; }
-            else
+            try
             {
-                InsertIzvozKonacna ins = new InsertIzvozKonacna();
-                ins.PrenesiIzPlanUtovaraUOtpremaVoz(Convert.ToInt32(txtSifra.Text), Convert.ToInt32(cboPlanUtovara.SelectedValue));
-                VratiPodatkeMax();
-                RefreshDataGrid();
+                int Usluga = VratiUsluguPoNalogu(txtNalogID.Text);
+                if (txtSifra.Text == "")
+                { return; }
+                else
+                {
+                    InsertIzvozKonacna ins = new InsertIzvozKonacna();
+                    ins.PrenesiIzPlanUtovaraUOtpremaVoz(Convert.ToInt32(txtSifra.Text), Convert.ToInt32(cboPlanUtovara.SelectedValue));
+                    VratiPodatkeMax();
+                    RefreshDataGrid();
 
-            }
-            MessageBox.Show("Uspešno ste formirali GATE OUT VOZ za Plan");
+                }
+                MessageBox.Show("Uspešno ste formirali GATE OUT VOZ za Plan");
 
-            DialogResult dialogResult = MessageBox.Show("Da li želite da formirate RN za otpremu voza GATE OUT VOZ", "Radni nalozi?", MessageBoxButtons.YesNo);
-            if (dialogResult == DialogResult.Yes)
-            {
-                RadniNalozi.RN2OtpremaVoza rnpv = new RadniNalozi.RN2OtpremaVoza(KorisnikCene, cboVozBuking.SelectedValue.ToString(), Usluga.ToString(), txtSifra.Text);
-                rnpv.Show();
+                DialogResult dialogResult = MessageBox.Show("Da li želite da formirate RN za otpremu voza GATE OUT VOZ", "Radni nalozi?", MessageBoxButtons.YesNo);
+                if (dialogResult == DialogResult.Yes)
+                {
+                    RadniNalozi.RN2OtpremaVoza rnpv = new RadniNalozi.RN2OtpremaVoza(KorisnikCene, cboVozBuking.SelectedValue.ToString(), Usluga.ToString(), txtSifra.Text);
+                    rnpv.Show();
+                }
+                else if (dialogResult == DialogResult.No)
+                {
+                    return;
+                }
             }
-            else if (dialogResult == DialogResult.No)
+            catch (Exception ex)
             {
+                MessageBox.Show(ex.Message, "Prenesi stavke iz plana", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 

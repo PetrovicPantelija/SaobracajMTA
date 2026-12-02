@@ -857,12 +857,13 @@
             // 
             // btnVratiNalog
             // 
+            this.btnVratiNalog.BackColor = System.Drawing.Color.Orange;
             this.btnVratiNalog.Location = new System.Drawing.Point(194, 8);
             this.btnVratiNalog.Name = "btnVratiNalog";
             this.btnVratiNalog.Size = new System.Drawing.Size(71, 33);
             this.btnVratiNalog.TabIndex = 2;
             this.btnVratiNalog.Text = "Nazad";
-            this.btnVratiNalog.UseVisualStyleBackColor = true;
+            this.btnVratiNalog.UseVisualStyleBackColor = false;
             this.btnVratiNalog.Click += new System.EventHandler(this.btnVratiNalog_Click);
             // 
             // btnIzdajNalog
@@ -991,7 +992,7 @@
             // 
             // btnZapisnik
             // 
-            this.btnZapisnik.BackColor = System.Drawing.Color.DodgerBlue;
+            this.btnZapisnik.BackColor = System.Drawing.Color.Orange;
             this.btnZapisnik.ForeColor = System.Drawing.Color.White;
             this.btnZapisnik.Location = new System.Drawing.Point(546, 532);
             this.btnZapisnik.Name = "btnZapisnik";
@@ -1002,7 +1003,7 @@
             // 
             // btnStampajPrijemnicu
             // 
-            this.btnStampajPrijemnicu.BackColor = System.Drawing.Color.DodgerBlue;
+            this.btnStampajPrijemnicu.BackColor = System.Drawing.Color.Orange;
             this.btnStampajPrijemnicu.ForeColor = System.Drawing.Color.White;
             this.btnStampajPrijemnicu.Location = new System.Drawing.Point(719, 532);
             this.btnStampajPrijemnicu.Name = "btnStampajPrijemnicu";
@@ -1013,7 +1014,7 @@
             // 
             // btnPreuzmi
             // 
-            this.btnPreuzmi.BackColor = System.Drawing.Color.Red;
+            this.btnPreuzmi.BackColor = System.Drawing.Color.Orange;
             this.btnPreuzmi.ForeColor = System.Drawing.Color.White;
             this.btnPreuzmi.Location = new System.Drawing.Point(877, 532);
             this.btnPreuzmi.Name = "btnPreuzmi";

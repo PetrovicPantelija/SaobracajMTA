@@ -203,55 +203,63 @@ namespace Saobracaj.Izvoz
         private void button23_Click(object sender, EventArgs e)
         {
 
-            int Terminalske = 0;
-            int Administrativne = 0;
-            int Dodatne = 0;
-
-            if (chkTerminalske.Checked == true) { Terminalske = 1; }
-            if (chkAdministrativne.Checked == true) { Administrativne = 1; }
-            if (chkDodatne.Checked == true) { Dodatne = 1; }
-
-            if (this.gridGroupingControl1.Table.SelectedRecords.Count > 0)
+            try
             {
-                InsertIzvoz uv = new InsertIzvoz();
-                foreach (SelectedRecord selectedRecord in this.gridGroupingControl1.Table.SelectedRecords)
+                int Terminalske = 0;
+                int Administrativne = 0;
+                int Dodatne = 0;
+
+                if (chkTerminalske.Checked == true) { Terminalske = 1; }
+                if (chkAdministrativne.Checked == true) { Administrativne = 1; }
+                if (chkDodatne.Checked == true) { Dodatne = 1; }
+
+                if (this.gridGroupingControl1.Table.SelectedRecords.Count > 0)
                 {
-                    if (chkTerminalske.Checked == true && pomIzizvoza == 1)
+                    InsertIzvoz uv = new InsertIzvoz();
+                    foreach (SelectedRecord selectedRecord in this.gridGroupingControl1.Table.SelectedRecords)
                     {
-                        uv.KopirajKontejnerskeUslugeTerminalske(Convert.ToInt32(txtID.Text), Convert.ToInt32(selectedRecord.Record.GetValue("ID").ToString()), 1);
+                        if (chkTerminalske.Checked == true && pomIzizvoza == 1)
+                        {
+                            uv.KopirajKontejnerskeUslugeTerminalske(Convert.ToInt32(txtID.Text), Convert.ToInt32(selectedRecord.Record.GetValue("ID").ToString()), 1);
+
+                        }
+                        if (chkAdministrativne.Checked == true && pomIzizvoza == 1)
+                        {
+                            uv.KopirajKontejnerskeUslugeAdministrativne(Convert.ToInt32(txtID.Text), Convert.ToInt32(selectedRecord.Record.GetValue("ID").ToString()), 1);
+
+                        }
+                        if (chkDodatne.Checked == true && pomIzizvoza == 1)
+                        {
+                            uv.KopirajKontejnerskeUslugeDodatne(Convert.ToInt32(txtID.Text), Convert.ToInt32(selectedRecord.Record.GetValue("ID").ToString()), 1);
+
+                        }
+                        ///UvozKonacna
+                        if (chkTerminalske.Checked == true && pomIzizvoza == 2)
+                        {
+                            uv.KopirajKontejnerskeUslugeTerminalske(Convert.ToInt32(txtID.Text), Convert.ToInt32(selectedRecord.Record.GetValue("ID").ToString()), 2);
+
+                        }
+                        if (chkAdministrativne.Checked == true && pomIzizvoza == 2)
+                        {
+                            uv.KopirajKontejnerskeUslugeAdministrativne(Convert.ToInt32(txtID.Text), Convert.ToInt32(selectedRecord.Record.GetValue("ID").ToString()), 2);
+
+                        }
+                        if (chkDodatne.Checked == true && pomIzizvoza== 2)
+                        {
+
+                            uv.KopirajKontejnerskeUslugeDodatne(Convert.ToInt32(txtID.Text), Convert.ToInt32(selectedRecord.Record.GetValue("ID").ToString()), 2);
+                        }
+
+
+
 
                     }
-                    if (chkAdministrativne.Checked == true && pomIzizvoza == 1)
-                    {
-                        uv.KopirajKontejnerskeUslugeAdministrativne(Convert.ToInt32(txtID.Text), Convert.ToInt32(selectedRecord.Record.GetValue("ID").ToString()), 1);
-
-                    }
-                    if (chkDodatne.Checked == true && pomIzizvoza == 1)
-                    {
-                        uv.KopirajKontejnerskeUslugeDodatne(Convert.ToInt32(txtID.Text), Convert.ToInt32(selectedRecord.Record.GetValue("ID").ToString()), 1);
-
-                    }
-                    ///UvozKonacna
-                    if (chkTerminalske.Checked == true && pomIzizvoza == 2)
-                    {
-                        uv.KopirajKontejnerskeUslugeTerminalske(Convert.ToInt32(txtID.Text), Convert.ToInt32(selectedRecord.Record.GetValue("ID").ToString()), 2);
-
-                    }
-                    if (chkAdministrativne.Checked == true && pomIzizvoza == 2)
-                    {
-                        uv.KopirajKontejnerskeUslugeAdministrativne(Convert.ToInt32(txtID.Text), Convert.ToInt32(selectedRecord.Record.GetValue("ID").ToString()), 2);
-
-                    }
-                    if (chkDodatne.Checked == true && pomIzizvoza== 2)
-                    {
-
-                        uv.KopirajKontejnerskeUslugeDodatne(Convert.ToInt32(txtID.Text), Convert.ToInt32(selectedRecord.Record.GetValue("ID").ToString()), 2);
-                    }
-
-
-
-
                 }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Kopiraj", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
 
             

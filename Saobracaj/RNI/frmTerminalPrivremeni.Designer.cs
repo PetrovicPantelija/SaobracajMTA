@@ -890,7 +890,7 @@
             //
             // btnStampajPotvrdu (levo od 'Potvrdi promenu'; njegovo mesto je dobilo polje VOZAČ)
             //
-            this.btnStampajPotvrdu.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(90)))), ((int)(((byte)(199)))), ((int)(((byte)(249)))));
+            this.btnStampajPotvrdu.BackColor = System.Drawing.Color.Orange;
             this.btnStampajPotvrdu.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnStampajPotvrdu.Font = new System.Drawing.Font("Arial", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnStampajPotvrdu.ForeColor = System.Drawing.Color.White;

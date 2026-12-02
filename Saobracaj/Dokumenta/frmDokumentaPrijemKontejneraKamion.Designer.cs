@@ -77,6 +77,7 @@
             // 
             // tsNew
             // 
+            this.tsNew.BackColor = System.Drawing.Color.Orange;
             this.tsNew.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.tsNew.Image = ((System.Drawing.Image)(resources.GetObject("tsNew.Image")));
             this.tsNew.ImageTransparentColor = System.Drawing.Color.Magenta;
@@ -86,6 +87,7 @@
             // 
             // tsSave
             // 
+            this.tsSave.BackColor = System.Drawing.Color.Orange;
             this.tsSave.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.tsSave.Image = ((System.Drawing.Image)(resources.GetObject("tsSave.Image")));
             this.tsSave.ImageTransparentColor = System.Drawing.Color.Magenta;
@@ -95,6 +97,7 @@
             // 
             // tsDelete
             // 
+            this.tsDelete.BackColor = System.Drawing.Color.Orange;
             this.tsDelete.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.tsDelete.Image = ((System.Drawing.Image)(resources.GetObject("tsDelete.Image")));
             this.tsDelete.ImageTransparentColor = System.Drawing.Color.Magenta;
@@ -109,6 +112,7 @@
             // 
             // tsPrvi
             // 
+            this.tsPrvi.BackColor = System.Drawing.Color.Orange;
             this.tsPrvi.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.tsPrvi.Image = ((System.Drawing.Image)(resources.GetObject("tsPrvi.Image")));
             this.tsPrvi.ImageTransparentColor = System.Drawing.Color.Magenta;
@@ -118,6 +122,7 @@
             // 
             // tsNazad
             // 
+            this.tsNazad.BackColor = System.Drawing.Color.Orange;
             this.tsNazad.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.tsNazad.Image = ((System.Drawing.Image)(resources.GetObject("tsNazad.Image")));
             this.tsNazad.ImageTransparentColor = System.Drawing.Color.Magenta;
@@ -127,6 +132,7 @@
             // 
             // tsNapred
             // 
+            this.tsNapred.BackColor = System.Drawing.Color.Orange;
             this.tsNapred.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.tsNapred.Image = ((System.Drawing.Image)(resources.GetObject("tsNapred.Image")));
             this.tsNapred.ImageTransparentColor = System.Drawing.Color.Magenta;
@@ -136,6 +142,7 @@
             // 
             // tsPoslednja
             // 
+            this.tsPoslednja.BackColor = System.Drawing.Color.Orange;
             this.tsPoslednja.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
             this.tsPoslednja.Image = ((System.Drawing.Image)(resources.GetObject("tsPoslednja.Image")));
             this.tsPoslednja.ImageTransparentColor = System.Drawing.Color.Magenta;

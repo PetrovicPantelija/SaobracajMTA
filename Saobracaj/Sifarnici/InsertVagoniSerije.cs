@@ -45,7 +45,6 @@ namespace Saobracaj.Sifarnici
             conn.Open();
             SqlTransaction tran = conn.BeginTransaction();
             cmd.Transaction = tran;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -53,19 +52,13 @@ namespace Saobracaj.Sifarnici
                 tran = conn.BeginTransaction();
                 cmd.Transaction = tran;
             }
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis serije");
+                throw new Exception("Neuspešan upis serije: " + ex.Message, ex);
             }
             finally
             {
-                if (!error)
-                {
-                    tran.Commit();
-                    MessageBox.Show("Uspešan upis serije", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
                 conn.Close();
-                if (error) { }
             }
         }
         public void UpdVagoniSerije(int ID, string Serija, string BrojcanaSerija, int BrojOsovina)
@@ -111,7 +104,6 @@ namespace Saobracaj.Sifarnici
             myConnection.Open();
             SqlTransaction myTransaction = myConnection.BeginTransaction();
             myCommand.Transaction = myTransaction;
-            bool error = true;
 
             myCommand.Transaction = myTransaction;
 
@@ -122,19 +114,13 @@ namespace Saobracaj.Sifarnici
                 myTransaction = myConnection.BeginTransaction();
                 myCommand.Transaction = myTransaction;
             }
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešana promena");
+                throw new Exception("Neuspešana promena: " + ex.Message, ex);
             }
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Neuspesna promena", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
                 myConnection.Close();
-                if (error) { }
             }
         }
         public void DelVagoniSerije(int ID)
@@ -155,7 +141,6 @@ namespace Saobracaj.Sifarnici
             myConnection.Open();
             SqlTransaction myTransaction = myConnection.BeginTransaction();
             myCommand.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 myCommand.ExecuteNonQuery();
@@ -164,26 +149,15 @@ namespace Saobracaj.Sifarnici
                 myCommand.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis NHM brojeva");
+                throw new Exception("Neuspešan upis NHM brojeva: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos NHM broja je uspešno završena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 myConnection.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
     }

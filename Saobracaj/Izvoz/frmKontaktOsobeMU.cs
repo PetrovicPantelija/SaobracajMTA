@@ -361,32 +361,67 @@ namespace Saobracaj.Izvoz
 
         private void tsSave_Click(object sender, EventArgs e)
         {
-            int pomOperater = 0;
-            if (chkOperatika.Checked == true)
+            if (status == false && txtPaKOZapSt.Text.Trim() == "")
             {
-                pomOperater = 1;
+                MessageBox.Show("Izaberite kontakt osobu koja se menja ili kliknite Novi.", "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
             }
 
-            if (status == true)
+            try
             {
+                int pomOperater = 0;
+                if (chkOperatika.Checked == true)
+                {
+                    pomOperater = 1;
+                }
 
-                Sifarnici.InsertKontaktOsobeMU ins = new Sifarnici.InsertKontaktOsobeMU();
-                ins.InsKontaktOsoba(Convert.ToInt32(txtPaKOSifra.SelectedValue), txtPaKOIme.Text, txtPaKOPriimek.Text, txtPaKOOddelek.Text, txtPaKOTel.Text, txtPaKOMail.Text, txtPaKOOpomba.Text, pomOperater);
+                if (status == true)
+                {
+
+                    Sifarnici.InsertKontaktOsobeMU ins = new Sifarnici.InsertKontaktOsobeMU();
+                    ins.InsKontaktOsoba(Convert.ToInt32(txtPaKOSifra.SelectedValue), txtPaKOIme.Text, txtPaKOPriimek.Text, txtPaKOOddelek.Text, txtPaKOTel.Text, txtPaKOMail.Text, txtPaKOOpomba.Text, pomOperater);
+                }
+                else
+                {
+                    Sifarnici.InsertKontaktOsobeMU upd = new Sifarnici.InsertKontaktOsobeMU();
+                    upd.UpdKontaktOsoba(Convert.ToInt32(txtPaKOZapSt.Text), Convert.ToInt32(txtPaKOSifra.SelectedValue), txtPaKOIme.Text, txtPaKOPriimek.Text, txtPaKOOddelek.Text, txtPaKOTel.Text, txtPaKOMail.Text, txtPaKOOpomba.Text, pomOperater);
+                }
+                RefreshDataGrid();
             }
-            else
+            catch (Exception ex)
             {
-                Sifarnici.InsertKontaktOsobeMU upd = new Sifarnici.InsertKontaktOsobeMU();
-                upd.UpdKontaktOsoba(Convert.ToInt32(txtPaKOZapSt.Text), Convert.ToInt32(txtPaKOSifra.SelectedValue), txtPaKOIme.Text, txtPaKOPriimek.Text, txtPaKOOddelek.Text, txtPaKOTel.Text, txtPaKOMail.Text, txtPaKOOpomba.Text, pomOperater);
+                MessageBox.Show(ex.Message, "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
-            RefreshDataGrid();
         }
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
+            int zapSt;
+            if (!int.TryParse(txtPaKOZapSt.Text.Trim(), out zapSt) || zapSt <= 0)
+            {
+                MessageBox.Show("Izaberite kontakt osobu koja se briše.", "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
 
-            Sifarnici.InsertKontaktOsobeMU upd = new Sifarnici.InsertKontaktOsobeMU();
-            upd.DelKontaktOsoba(Convert.ToInt32(txtPaKOZapSt.Text));
-            RefreshDataGrid();
+            if (MessageBox.Show("Da li ste sigurni da želite da obrišete kontakt osobu " + (txtPaKOIme.Text.Trim() + " " + txtPaKOPriimek.Text.Trim()).Trim() + " (" + zapSt + ")? Briše se 1 zapis.", "Obriši",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+                return;
+
+            try
+            {
+                Sifarnici.InsertKontaktOsobeMU upd = new Sifarnici.InsertKontaktOsobeMU();
+                upd.DelKontaktOsoba(zapSt);
+                txtPaKOZapSt.Text = "";
+                RefreshDataGrid();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            MessageBox.Show("Kontakt osoba (" + zapSt + ") je obrisana.", "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void dataGridView1_SelectionChanged(object sender, EventArgs e)

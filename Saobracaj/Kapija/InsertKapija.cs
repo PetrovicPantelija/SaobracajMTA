@@ -118,9 +118,8 @@ namespace Saobracaj.Kapija
 
             catch (SqlException ex)
             {
-                //throw new Exception("Neuspešan upis");
-                MessageBox.Show("Greška u SQL izvršavanju: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                myTransaction.Rollback(); // Ne zaboravi i rollback
+                myTransaction.Rollback();
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
@@ -173,9 +172,9 @@ namespace Saobracaj.Kapija
                 error = false;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
 
             finally
@@ -227,9 +226,9 @@ namespace Saobracaj.Kapija
                 error = false;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
 
             finally
@@ -356,9 +355,9 @@ namespace Saobracaj.Kapija
                 error = false;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
 
             finally
@@ -398,7 +397,6 @@ namespace Saobracaj.Kapija
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -407,26 +405,15 @@ namespace Saobracaj.Kapija
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešana izmena ");
+                throw new Exception("Neuspešana izmena: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Izmena uspešno završena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -454,7 +441,6 @@ namespace Saobracaj.Kapija
             conn.Open();
             SqlTransaction tran = conn.BeginTransaction();
             cmd.Transaction = tran;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -462,22 +448,13 @@ namespace Saobracaj.Kapija
                 tran = conn.BeginTransaction();
                 cmd.Transaction = tran;
             }
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
             finally
             {
-                if (!error)
-                {
-                    tran.Commit();
-                    MessageBox.Show("Ažuriranje radnog naloga broja je uspešno završeno", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
                 conn.Close();
-            }
-            if (error)
-            {
             }
         }
     }

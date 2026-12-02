@@ -692,6 +692,7 @@
             // button26
             // 
             this.button26.AutoSize = true;
+            this.button26.BackColor = System.Drawing.Color.Orange;
             this.button26.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.button26.Dock = System.Windows.Forms.DockStyle.Left;
             this.button26.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(248)))));
@@ -707,7 +708,7 @@
             this.button26.TabIndex = 19;
             this.button26.Text = "Promeni pun";
             this.button26.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
-            this.button26.UseVisualStyleBackColor = true;
+            this.button26.UseVisualStyleBackColor = false;
             // 
             // button25
             // 
@@ -733,6 +734,7 @@
             // button24
             // 
             this.button24.AutoSize = true;
+            this.button24.BackColor = System.Drawing.Color.Orange;
             this.button24.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.button24.Dock = System.Windows.Forms.DockStyle.Left;
             this.button24.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(248)))));
@@ -748,7 +750,7 @@
             this.button24.TabIndex = 17;
             this.button24.Text = "Promeni prazan";
             this.button24.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
-            this.button24.UseVisualStyleBackColor = true;
+            this.button24.UseVisualStyleBackColor = false;
             // 
             // button23
             // 

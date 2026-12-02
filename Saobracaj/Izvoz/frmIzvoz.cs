@@ -1281,6 +1281,8 @@ namespace Saobracaj.Izvoz
 
         private void button3_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertIzvoz uvK = new InsertIzvoz();
             uvK.DelIzvozNHM(Convert.ToInt32(txtIDNHM.Text));
             FillDG2();
@@ -1327,6 +1329,8 @@ namespace Saobracaj.Izvoz
 
         private void button2_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertIzvoz uvK = new InsertIzvoz();
             uvK.DelIzvozVrstaRobeHS(Convert.ToInt32(txtVrstaRobeHS.Text));
             FillDG3();
@@ -1367,6 +1371,8 @@ namespace Saobracaj.Izvoz
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
 
 
 
@@ -2769,27 +2775,41 @@ namespace Saobracaj.Izvoz
 
         private void toolStripButton5_Click(object sender, EventArgs e)
         {
-            InsertIzvozKonacna ins = new InsertIzvozKonacna();
-            ins.PrenesiUPlanUtovaraIzvoz(Convert.ToInt32(txtID.Text), PlanZaPrebacivanje);
+            try
+            {
+                InsertIzvozKonacna ins = new InsertIzvozKonacna();
+                ins.PrenesiUPlanUtovaraIzvoz(Convert.ToInt32(txtID.Text), PlanZaPrebacivanje);
 
-            Uvoz.InsertRadniNalogInterni ins2 = new Uvoz.InsertRadniNalogInterni();
-            //ins.InsRadniNalogInterni(Convert.ToInt32(1), Convert.ToInt32(4), Convert.ToDateTime(DateTime.Now), Convert.ToDateTime("1.1.1900. 00:00:00"), "", Convert.ToInt32(0), "PlanUtovara", Convert.ToInt32(txtNadredjeni.Text), KorisnikTekuci, "");
-            ins2.InsRadniNalogInterniIzvoz(Convert.ToInt32(4), Convert.ToInt32(4), Convert.ToDateTime(DateTime.Now), Convert.ToDateTime("1.1.1900. 00:00:00"), "", Convert.ToInt32(0), "PlanUtovaraT", Convert.ToInt32(PlanZaPrebacivanje), tKorisnik, "");
+                Uvoz.InsertRadniNalogInterni ins2 = new Uvoz.InsertRadniNalogInterni();
+                //ins.InsRadniNalogInterni(Convert.ToInt32(1), Convert.ToInt32(4), Convert.ToDateTime(DateTime.Now), new DateTime(1900, 1, 1), "", Convert.ToInt32(0), "PlanUtovara", Convert.ToInt32(txtNadredjeni.Text), KorisnikTekuci, "");
+                ins2.InsRadniNalogInterniIzvoz(Convert.ToInt32(4), Convert.ToInt32(4), Convert.ToDateTime(DateTime.Now), new DateTime(1900, 1, 1), "", Convert.ToInt32(0), "PlanUtovaraT", Convert.ToInt32(PlanZaPrebacivanje), tKorisnik, "");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Postavljanje u plan i izdavanje RN nije završeno: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void toolStripButton7_Click(object sender, EventArgs e)
         {
-            InsertIzvoz uvK = new InsertIzvoz();
-            uvK.InsUbaciUsluguKonacna(Convert.ToInt32(txtID.Text), 69, 0, 1, 4, Convert.ToInt32(cboBrodar.SelectedValue), 0, "GATE OUT EMPTY", 12, "GATE OUT KAMION TERMINAL");
-            FillDG8();
+            try
+            {
+                InsertIzvoz uvK = new InsertIzvoz();
+                uvK.InsUbaciUsluguKonacna(Convert.ToInt32(txtID.Text), 69, 0, 1, 4, Convert.ToInt32(cboBrodar.SelectedValue), 0, "GATE OUT EMPTY", 12, "GATE OUT KAMION TERMINAL");
+                FillDG8();
 
 
-            InsertIzvozKonacna ins = new InsertIzvozKonacna();
-            ins.PrenesiUPlanUtovaraIzvozBrodar(Convert.ToInt32(txtID.Text), PlanZaPrebacivanje);
+                InsertIzvozKonacna ins = new InsertIzvozKonacna();
+                ins.PrenesiUPlanUtovaraIzvozBrodar(Convert.ToInt32(txtID.Text), PlanZaPrebacivanje);
 
-            Uvoz.InsertRadniNalogInterni ins2 = new Uvoz.InsertRadniNalogInterni();
-            //ins.InsRadniNalogInterni(Convert.ToInt32(1), Convert.ToInt32(4), Convert.ToDateTime(DateTime.Now), Convert.ToDateTime("1.1.1900. 00:00:00"), "", Convert.ToInt32(0), "PlanUtovara", Convert.ToInt32(txtNadredjeni.Text), KorisnikTekuci, "");
-            ins2.InsRadniNalogInterniIzvoz(Convert.ToInt32(4), Convert.ToInt32(4), Convert.ToDateTime(DateTime.Now), Convert.ToDateTime("1.1.1900. 00:00:00"), "", Convert.ToInt32(0), "PlanUtovaraT", Convert.ToInt32(PlanZaPrebacivanje), tKorisnik, "");
+                Uvoz.InsertRadniNalogInterni ins2 = new Uvoz.InsertRadniNalogInterni();
+                //ins.InsRadniNalogInterni(Convert.ToInt32(1), Convert.ToInt32(4), Convert.ToDateTime(DateTime.Now), new DateTime(1900, 1, 1), "", Convert.ToInt32(0), "PlanUtovara", Convert.ToInt32(txtNadredjeni.Text), KorisnikTekuci, "");
+                ins2.InsRadniNalogInterniIzvoz(Convert.ToInt32(4), Convert.ToInt32(4), Convert.ToDateTime(DateTime.Now), new DateTime(1900, 1, 1), "", Convert.ToInt32(0), "PlanUtovaraT", Convert.ToInt32(PlanZaPrebacivanje), tKorisnik, "");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("SC116 (konačna, usluga, plan) nije završen: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void cboKrajnjaDestinacija_SelectedIndexChanged(object sender, EventArgs e)

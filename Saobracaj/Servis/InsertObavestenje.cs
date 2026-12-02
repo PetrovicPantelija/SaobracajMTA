@@ -69,7 +69,6 @@ namespace Saobracaj.Administracija
             conn.Open();
             SqlTransaction tran = conn.BeginTransaction();
             cmd.Transaction = tran;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -79,21 +78,11 @@ namespace Saobracaj.Administracija
             }
             catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
             finally
             {
-                if (!error)
-                {
-                    tran.Commit();
-                    MessageBox.Show("Unos NHM broja je uspešno završena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
                 conn.Close();
-            }
-            if (error)
-            {
-
             }
         }
 
@@ -159,7 +148,6 @@ namespace Saobracaj.Administracija
             conn.Open();
             SqlTransaction tran = conn.BeginTransaction();
             cmd.Transaction = tran;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -169,21 +157,11 @@ namespace Saobracaj.Administracija
             }
             catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
             finally
             {
-                if (!error)
-                {
-                    tran.Commit();
-                    MessageBox.Show("Unos NHM broja je uspešno završena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
                 conn.Close();
-            }
-            if (error)
-            {
-
             }
         }
         public void DelObavestenje(int ID)
@@ -204,7 +182,6 @@ namespace Saobracaj.Administracija
             conn.Open();
             SqlTransaction tran = conn.BeginTransaction();
             cmd.Transaction = tran;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -214,21 +191,11 @@ namespace Saobracaj.Administracija
             }
             catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
             finally
             {
-                if (!error)
-                {
-                    tran.Commit();
-                    MessageBox.Show("Unos NHM broja je uspešno završena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
                 conn.Close();
-            }
-            if (error)
-            {
-
             }
         }
     }

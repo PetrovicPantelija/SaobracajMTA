@@ -246,6 +246,7 @@ namespace Saobracaj.Uvoz
             // 
             // button25
             // 
+            this.button25.BackColor = System.Drawing.Color.Orange;
             this.button25.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.button25.Dock = System.Windows.Forms.DockStyle.Left;
             this.button25.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(248)))));
@@ -261,7 +262,7 @@ namespace Saobracaj.Uvoz
             this.button25.TabIndex = 18;
             this.button25.Text = "Refresh";
             this.button25.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
-            this.button25.UseVisualStyleBackColor = true;
+            this.button25.UseVisualStyleBackColor = false;
             // 
             // button24
             // 

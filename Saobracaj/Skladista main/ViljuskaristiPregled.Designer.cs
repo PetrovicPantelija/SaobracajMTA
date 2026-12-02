@@ -61,6 +61,7 @@
             // button1
             // 
             this.button1.AutoSize = true;
+            this.button1.BackColor = System.Drawing.Color.Orange;
             this.button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.button1.Dock = System.Windows.Forms.DockStyle.Left;
             this.button1.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(248)))));
@@ -76,7 +77,7 @@
             this.button1.TabIndex = 27;
             this.button1.Text = "Potvrdi skladistar usluge";
             this.button1.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
-            this.button1.UseVisualStyleBackColor = true;
+            this.button1.UseVisualStyleBackColor = false;
             // 
             // button3
             // 

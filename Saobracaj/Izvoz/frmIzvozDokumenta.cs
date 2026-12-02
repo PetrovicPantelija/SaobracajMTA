@@ -195,7 +195,7 @@ namespace Saobracaj.Izvoz
             string result = Path.GetFileName(fileName);
             string targetPath = "";
 
-            targetPath = @"\\192.168.150.110\Leget\IZVOZ\" + FolderDestinacije + @"\Izvoz";
+            targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.Dokumenta") + @"IZVOZ\" + FolderDestinacije + @"\Izvoz";
 
             string sourceFile = putanja;
             string destFile = System.IO.Path.Combine(targetPath, result);
@@ -231,7 +231,7 @@ namespace Saobracaj.Izvoz
             string result = Path.GetFileName(fileName);
             string targetPath = "";
 
-            targetPath = @"\\192.168.150.110\Leget\IZVOZBUKING\" + FolderDestinacije + @"\Izvoz";
+            targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.Dokumenta") + @"IZVOZBUKING\" + FolderDestinacije + @"\Izvoz";
 
             string sourceFile = putanja;
             string destFile = System.IO.Path.Combine(targetPath, result);
@@ -267,7 +267,7 @@ namespace Saobracaj.Izvoz
             string result = Path.GetFileName(fileName);
             string targetPath = "";
 
-            targetPath = @"\\192.168.150.110\Leget\IZVOZVOZ\" + FolderDestinacije + @"\Izvoz";
+            targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.Dokumenta") + @"IZVOZVOZ\" + FolderDestinacije + @"\Izvoz";
 
             string sourceFile = putanja;
             string destFile = System.IO.Path.Combine(targetPath, result);
@@ -318,36 +318,52 @@ namespace Saobracaj.Izvoz
 
         private void button4_Click(object sender, EventArgs e)
         {
-            //UVodimo novo polje kod insert u tabelu
-            // 1- Point kontejneru
-            //    2- Point bukingu
-            //   3 - Point vozu
-            //  if (status == true)
-            // {
-            InsertIzvozDokumenta ins = new InsertIzvozDokumenta();
-            KopirajFajlPoTipu(txtPutanja.Text, txtSifraUvoza.Text, 6);
-            // uzmi vrednost iz combo
-            int? tipDokValue = null;
-            if (cboTipDokumenta1.SelectedValue != null &&
-                int.TryParse(cboTipDokumenta1.SelectedValue.ToString(), out int tipID) &&
-                tipID > 0)
+            try
             {
-                tipDokValue = tipID;
+                //UVodimo novo polje kod insert u tabelu
+                // 1- Point kontejneru
+                //    2- Point bukingu
+                //   3 - Point vozu
+                //  if (status == true)
+                // {
+                InsertIzvozDokumenta ins = new InsertIzvozDokumenta();
+                KopirajFajlPoTipu(txtPutanja.Text, txtSifraUvoza.Text, 6);
+                // uzmi vrednost iz combo
+                int? tipDokValue = null;
+                if (cboTipDokumenta1.SelectedValue != null &&
+                    int.TryParse(cboTipDokumenta1.SelectedValue.ToString(), out int tipID) &&
+                    tipID > 0)
+                {
+                    tipDokValue = tipID;
+                }
+                ins.InsIzvozDokumenta(Convert.ToInt32(txtSifraUvoza.Text), txtPutanja.Text, 1, tipDokValue);
+                RefreshDataGrid();
+
+                status = true;
+                //  }
+                //  else
+                //  {
+
+                //  }
             }
-            ins.InsIzvozDokumenta(Convert.ToInt32(txtSifraUvoza.Text), txtPutanja.Text, 1, tipDokValue);
-            RefreshDataGrid();
-
-            status = true;
-            //  }
-            //  else
-            //  {
-
-            //  }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void button3_Click(object sender, EventArgs e)
         {
-            ObrisiDokument(txtSifra, RefreshDataGrid);
+            try
+            {
+                ObrisiDokument(txtSifra, RefreshDataGrid);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Izbriši", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         // Svaki tab briše dokument izabran u svojoj tabeli (Kontejner: txtSifra, Buking: txtSifra2, Voz: txtSifra3);
@@ -429,56 +445,88 @@ namespace Saobracaj.Izvoz
 
         private void button7_Click(object sender, EventArgs e)
         {
-            //  if (status == true)
-            // {
-            // 2 - buking
-            InsertIzvozDokumenta ins = new InsertIzvozDokumenta();
-            KopirajFajlPoTipu2(txtPutanja2.Text, txtSifraUvoza2.Text, 6);
-            // uzmi vrednost iz combo
-            int? tipDokValue = null;
-            if (cboTipDokumenta2.SelectedValue != null &&
-                int.TryParse(cboTipDokumenta2.SelectedValue.ToString(), out int tipID) &&
-                tipID > 0)
+            try
             {
-                tipDokValue = tipID;
+                //  if (status == true)
+                // {
+                // 2 - buking
+                InsertIzvozDokumenta ins = new InsertIzvozDokumenta();
+                KopirajFajlPoTipu2(txtPutanja2.Text, txtSifraUvoza2.Text, 6);
+                // uzmi vrednost iz combo
+                int? tipDokValue = null;
+                if (cboTipDokumenta2.SelectedValue != null &&
+                    int.TryParse(cboTipDokumenta2.SelectedValue.ToString(), out int tipID) &&
+                    tipID > 0)
+                {
+                    tipDokValue = tipID;
+                }
+                ins.InsIzvozDokumenta(Convert.ToInt32(txtSifraUvoza2.Text), txtPutanja2.Text, 2, tipDokValue);
+                RefreshDataGrid2();
+
+                status = true;
+                //  }
+                //  else
+                //  {
+
+                //  }
             }
-            ins.InsIzvozDokumenta(Convert.ToInt32(txtSifraUvoza2.Text), txtPutanja2.Text, 2, tipDokValue);
-            RefreshDataGrid2();
-
-            status = true;
-            //  }
-            //  else
-            //  {
-
-            //  }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void button11_Click(object sender, EventArgs e)
         {
-            //Po vozu
-            InsertIzvozDokumenta ins = new InsertIzvozDokumenta();
-            KopirajFajlPoTipu3(txtPutanja3.Text, txtSifraUvoza3.Text, 3);
-            int? tipDokValue = null;
-            if (cboTipDokumenta3.SelectedValue != null &&
-                int.TryParse(cboTipDokumenta3.SelectedValue.ToString(), out int tipID) &&
-                tipID > 0)
+            try
             {
-                tipDokValue = tipID;
-            }
-            ins.InsIzvozDokumenta(Convert.ToInt32(txtSifraUvoza3.Text), txtPutanja3.Text, 3, tipDokValue);
-            RefreshDataGrid3();
+                //Po vozu
+                InsertIzvozDokumenta ins = new InsertIzvozDokumenta();
+                KopirajFajlPoTipu3(txtPutanja3.Text, txtSifraUvoza3.Text, 3);
+                int? tipDokValue = null;
+                if (cboTipDokumenta3.SelectedValue != null &&
+                    int.TryParse(cboTipDokumenta3.SelectedValue.ToString(), out int tipID) &&
+                    tipID > 0)
+                {
+                    tipDokValue = tipID;
+                }
+                ins.InsIzvozDokumenta(Convert.ToInt32(txtSifraUvoza3.Text), txtPutanja3.Text, 3, tipDokValue);
+                RefreshDataGrid3();
 
-            status = true;
+                status = true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void button5_Click(object sender, EventArgs e)
         {
-            ObrisiDokument(txtSifra2, RefreshDataGrid2);
+            try
+            {
+                ObrisiDokument(txtSifra2, RefreshDataGrid2);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Izbriši", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void button9_Click(object sender, EventArgs e)
         {
-            ObrisiDokument(txtSifra3, RefreshDataGrid3);
+            try
+            {
+                ObrisiDokument(txtSifra3, RefreshDataGrid3);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Izbriši", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void dataGridView2_SelectionChanged(object sender, EventArgs e)

@@ -59,7 +59,7 @@ namespace Saobracaj.Dokumenta
                 {
                     if (control is System.Windows.Forms.Button buttons)
                     {
-                        buttons.BackColor = Color.FromArgb(90, 199, 249); // Example: Change background color  -- Svetlo plava
+                        if (buttons.BackColor != Saobracaj.Theme.SavaTheme.BezFunkcije) buttons.BackColor = Color.FromArgb(90, 199, 249); // Example: Change background color  -- Svetlo plava
                         buttons.ForeColor = Color.White;  //51; 51; 54  - Pozadina Bela
                         buttons.Font = new System.Drawing.Font("Helvetica", 9);  // Example: Change font
                         buttons.FlatStyle = FlatStyle.Flat;
@@ -145,7 +145,7 @@ namespace Saobracaj.Dokumenta
                 {
                     if (control is System.Windows.Forms.Button buttons)
                     {
-                        buttons.BackColor = Color.FromArgb(90, 199, 249); // Example: Change background color  -- Svetlo plava
+                        if (buttons.BackColor != Saobracaj.Theme.SavaTheme.BezFunkcije) buttons.BackColor = Color.FromArgb(90, 199, 249); // Example: Change background color  -- Svetlo plava
                         buttons.ForeColor = Color.White;  //51; 51; 54  - Pozadina Bela
                         buttons.Font = new System.Drawing.Font("Helvetica", 9);  // Example: Change font
                         buttons.FlatStyle = FlatStyle.Flat;
@@ -595,73 +595,165 @@ namespace Saobracaj.Dokumenta
 
         private void tsSave_Click(object sender, EventArgs e)
         {
-            int pomDirektni_indirektni = 0;
-
-            if (chkVrstaKamiona.Checked == true)
+            if (status == false && txtSifra.Text.Trim() == "")
             {
-                pomDirektni_indirektni = 1;
-            }
-            else
-            {
-                pomDirektni_indirektni = 0;
+                MessageBox.Show("Nema izabranog prijema. Za novi prijem kliknite Novi.", "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
             }
 
-            string sp = cboStatusPrijema.Text;
-            int ini = cboStatusPrijema.SelectedIndex;
-            int ini2 = Convert.ToInt32(cboStatusPrijema.SelectedValue);
-            if (chkVoz.Checked == true)
+            try
             {
-                //Promene ako je voz
-                if (status == true)
+                int pomDirektni_indirektni = 0;
+
+                if (chkVrstaKamiona.Checked == true)
                 {
-                    /// ,  string RegBrKamiona,   string ImeVozaca,   int Vozom
-                    Saobracaj.Dokumeta.InsertPrijemKontejneraVoz ins = new Saobracaj.Dokumeta.InsertPrijemKontejneraVoz();
-                    ins.InsertPrijemKontVoz(Convert.ToDateTime(dtpDatumPrijema.Text), Convert.ToInt32(cboStatusPrijema.SelectedIndex), Convert.ToInt32(cboBukingPrijema.SelectedValue), Convert.ToDateTime(dtpVremeDolaska.Value), Convert.ToDateTime(DateTime.Now), KorisnikCene, "", "", 1, txtNapomena.Text, Convert.ToInt32(cboPredefinisanePoruke.SelectedValue), 0, pomDirektni_indirektni, 0, 0, 0);
-                    status = false;
-                    VratiPodatkeMax();
+                    pomDirektni_indirektni = 1;
                 }
                 else
                 {
-                    //int TipCenovnika ,int Komitent, double Cena , int VrstaManipulacije ,DateTime  Datum , string Korisnik
-                    Saobracaj.Dokumeta.InsertPrijemKontejneraVoz upd = new Saobracaj.Dokumeta.InsertPrijemKontejneraVoz();
-                    upd.UpdPrijemKontejneraVoz(Convert.ToInt32(txtSifra.Text), Convert.ToDateTime(dtpDatumPrijema.Text), Convert.ToInt32(cboStatusPrijema.SelectedIndex), Convert.ToInt32(cboBukingPrijema.SelectedValue), Convert.ToDateTime(dtpVremeDolaska.Value), Convert.ToDateTime(DateTime.Now), KorisnikCene, "", "", 1, txtNapomena.Text, Convert.ToInt32(cboPredefinisanePoruke.SelectedValue), 0, pomDirektni_indirektni, 0, 0, 0);
-                    status = false;
+                    pomDirektni_indirektni = 0;
                 }
-            }
-            else
-            {
-                if (status == true)
+
+                string sp = cboStatusPrijema.Text;
+                int ini = cboStatusPrijema.SelectedIndex;
+                int ini2 = Convert.ToInt32(cboStatusPrijema.SelectedValue);
+                if (chkVoz.Checked == true)
                 {
-                    /// ,  string RegBrKamiona,   string ImeVozaca,   int Vozom
-                    Saobracaj.Dokumeta.InsertPrijemKontejneraVoz ins = new Saobracaj.Dokumeta.InsertPrijemKontejneraVoz();
-                    ins.InsertPrijemKontVoz(Convert.ToDateTime(dtpDatumPrijema.Text), Convert.ToInt32(cboStatusPrijema.SelectedIndex), Convert.ToInt32(cboBukingPrijema.SelectedValue), Convert.ToDateTime(dtpVremeDolaska.Value), Convert.ToDateTime(DateTime.Now), KorisnikCene, txtRegBrKamiona.Text, txtImeVozaca.Text, 0, txtNapomena.Text, Convert.ToInt32(cboPredefinisanePoruke.SelectedValue), 0, pomDirektni_indirektni, 0, 0, 0);
-                    status = false;
-                    VratiPodatkeMax();
+                    //Promene ako je voz
+                    if (status == true)
+                    {
+                        /// ,  string RegBrKamiona,   string ImeVozaca,   int Vozom
+                        Saobracaj.Dokumeta.InsertPrijemKontejneraVoz ins = new Saobracaj.Dokumeta.InsertPrijemKontejneraVoz();
+                        ins.InsertPrijemKontVoz(Convert.ToDateTime(dtpDatumPrijema.Text), Convert.ToInt32(cboStatusPrijema.SelectedIndex), Convert.ToInt32(cboBukingPrijema.SelectedValue), Convert.ToDateTime(dtpVremeDolaska.Value), Convert.ToDateTime(DateTime.Now), KorisnikCene, "", "", 1, txtNapomena.Text, Convert.ToInt32(cboPredefinisanePoruke.SelectedValue), 0, pomDirektni_indirektni, 0, 0, 0);
+                        status = false;
+                        VratiPodatkeMax();
+                    }
+                    else
+                    {
+                        //int TipCenovnika ,int Komitent, double Cena , int VrstaManipulacije ,DateTime  Datum , string Korisnik
+                        Saobracaj.Dokumeta.InsertPrijemKontejneraVoz upd = new Saobracaj.Dokumeta.InsertPrijemKontejneraVoz();
+                        upd.UpdPrijemKontejneraVoz(Convert.ToInt32(txtSifra.Text), Convert.ToDateTime(dtpDatumPrijema.Text), Convert.ToInt32(cboStatusPrijema.SelectedIndex), Convert.ToInt32(cboBukingPrijema.SelectedValue), Convert.ToDateTime(dtpVremeDolaska.Value), Convert.ToDateTime(DateTime.Now), KorisnikCene, "", "", 1, txtNapomena.Text, Convert.ToInt32(cboPredefinisanePoruke.SelectedValue), 0, pomDirektni_indirektni, 0, 0, 0);
+                        status = false;
+                    }
                 }
                 else
                 {
-                    //int TipCenovnika ,int Komitent, double Cena , int VrstaManipulacije ,DateTime  Datum , string Korisnik
-                    Saobracaj.Dokumeta.InsertPrijemKontejneraVoz upd = new Saobracaj.Dokumeta.InsertPrijemKontejneraVoz();
-                    upd.UpdPrijemKontejneraVoz(Convert.ToInt32(txtSifra.Text), Convert.ToDateTime(dtpDatumPrijema.Text), Convert.ToInt32(cboStatusPrijema.SelectedIndex), Convert.ToInt32(cboBukingPrijema.SelectedValue), Convert.ToDateTime(dtpVremeDolaska.Value), Convert.ToDateTime(DateTime.Now), KorisnikCene, txtRegBrKamiona.Text, txtImeVozaca.Text, 0, txtNapomena.Text, Convert.ToInt32(cboPredefinisanePoruke.SelectedValue), 0, pomDirektni_indirektni, 0, 0, 0);
-                    status = false;
+                    if (status == true)
+                    {
+                        /// ,  string RegBrKamiona,   string ImeVozaca,   int Vozom
+                        Saobracaj.Dokumeta.InsertPrijemKontejneraVoz ins = new Saobracaj.Dokumeta.InsertPrijemKontejneraVoz();
+                        ins.InsertPrijemKontVoz(Convert.ToDateTime(dtpDatumPrijema.Text), Convert.ToInt32(cboStatusPrijema.SelectedIndex), Convert.ToInt32(cboBukingPrijema.SelectedValue), Convert.ToDateTime(dtpVremeDolaska.Value), Convert.ToDateTime(DateTime.Now), KorisnikCene, txtRegBrKamiona.Text, txtImeVozaca.Text, 0, txtNapomena.Text, Convert.ToInt32(cboPredefinisanePoruke.SelectedValue), 0, pomDirektni_indirektni, 0, 0, 0);
+                        status = false;
+                        VratiPodatkeMax();
+                    }
+                    else
+                    {
+                        //int TipCenovnika ,int Komitent, double Cena , int VrstaManipulacije ,DateTime  Datum , string Korisnik
+                        Saobracaj.Dokumeta.InsertPrijemKontejneraVoz upd = new Saobracaj.Dokumeta.InsertPrijemKontejneraVoz();
+                        upd.UpdPrijemKontejneraVoz(Convert.ToInt32(txtSifra.Text), Convert.ToDateTime(dtpDatumPrijema.Text), Convert.ToInt32(cboStatusPrijema.SelectedIndex), Convert.ToInt32(cboBukingPrijema.SelectedValue), Convert.ToDateTime(dtpVremeDolaska.Value), Convert.ToDateTime(DateTime.Now), KorisnikCene, txtRegBrKamiona.Text, txtImeVozaca.Text, 0, txtNapomena.Text, Convert.ToInt32(cboPredefinisanePoruke.SelectedValue), 0, pomDirektni_indirektni, 0, 0, 0);
+                        status = false;
+                    }
+
+
                 }
-
-
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
         }
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            DialogResult dialogResult = MessageBox.Show("Da li ste sigurni da brišete sve podatke?", "Brisanje celog prijem", MessageBoxButtons.YesNo);
+            int id;
+            if (!int.TryParse(txtSifra.Text.Trim(), out id) || id <= 0)
+            {
+                MessageBox.Show("Izaberite prijem koji se briše.", "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            int brojStavki;
+            int brojRN;
+            try
+            {
+                brojStavki = PrebrojZapise("SELECT COUNT(*) FROM PrijemKontejneraVozStavke WHERE IdNadredjenog = @ID", id);
+                brojRN = PrebrojZapise("SELECT COUNT(*) FROM RNPrijemVoza WHERE PrijemID = @ID", id)
+                       + PrebrojZapise("SELECT COUNT(*) FROM RNPrijemPlatforme WHERE PrijemID = @ID", id);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            if (brojRN > 0)
+            {
+                MessageBox.Show("Prijem " + id + " ima radne naloge prijema (RN1/RN4): " + brojRN + ". Prvo obrišite radne naloge, pa prijem.", "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            DialogResult dialogResult = MessageBox.Show("Da li ste sigurni da želite da obrišete prijem " + id + " i sve njegove stavke (" + brojStavki + ")?", "Obriši",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
             if (dialogResult == DialogResult.Yes)
             {
-                Saobracaj.Dokumeta.InsertPrijemKontejneraVoz upd = new Saobracaj.Dokumeta.InsertPrijemKontejneraVoz();
-                upd.DeletePrijemKontejneraVoz(Convert.ToInt32(txtSifra.Text));
-                MessageBox.Show("Izbrisani su podaci zaglavlja i pripadajuće stavke");
-                RefreshDataGrid();
+                try
+                {
+                    Saobracaj.Dokumeta.InsertPrijemKontejneraVoz upd = new Saobracaj.Dokumeta.InsertPrijemKontejneraVoz();
+                    upd.DeletePrijemKontejneraVoz(id);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message, "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                IsprazniPosleBrisanja();
+                MessageBox.Show("Izbrisani su podaci zaglavlja i pripadajuće stavke (prijem " + id + ").", "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
-            else if (dialogResult == DialogResult.No)
+        }
+
+        // Posle brisanja zaglavlja forma se prazni, da Sačuvaj ne bi menjao obrisan zapis.
+        private void IsprazniPosleBrisanja()
+        {
+            status = false;
+            txtSifra.Text = "";
+            txtStavka.Text = "";
+            txtRB.Text = "";
+            txtBrojKontejnera.Text = "";
+            txtVagon.Text = "";
+            txtRegBrKamiona.Text = "";
+            txtImeVozaca.Text = "";
+            txtNapomena.Text = "";
+            dataGridView1.DataSource = null;
+        }
+
+        // Da li je kontejner već u listi stavki na formi (kolona BrojKontejnera u tabeli stavki).
+        private bool KontejnerVecUStavkama(string brojKontejnera)
+        {
+            if (!dataGridView1.Columns.Contains("BrojKontejnera"))
+                return false;
+
+            foreach (DataGridViewRow row in dataGridView1.Rows)
             {
+                if (row.IsNewRow)
+                    continue;
+                object vrednost = row.Cells["BrojKontejnera"].Value;
+                if (vrednost != null && string.Equals(vrednost.ToString().Trim(), brojKontejnera, StringComparison.OrdinalIgnoreCase))
+                    return true;
+            }
+            return false;
+        }
+
+        // Broj zapisa za upit sa parametrom @ID (koristi se pre brisanja).
+        private static int PrebrojZapise(string upit, int id)
+        {
+            using (SqlConnection con = new SqlConnection(Saobracaj.Sifarnici.frmLogovanje.connectionString))
+            using (SqlCommand cmd = new SqlCommand(upit, con))
+            {
+                cmd.Parameters.AddWithValue("@ID", id);
+                con.Open();
+                return Convert.ToInt32(cmd.ExecuteScalar());
             }
         }
 
@@ -674,9 +766,36 @@ namespace Saobracaj.Dokumenta
         
             else
             {
-                Saobracaj.Dokumeta.InsertPrijemKontejneraVozStavke ins = new Saobracaj.Dokumeta.InsertPrijemKontejneraVozStavke();
-                ins.InsertPrijemKontVozStavke(Convert.ToInt32(txtSifra.Text), txtBrojKontejnera.Text, txtVagon.Text, Convert.ToDouble(txtGranica.Value), Convert.ToDouble(txtBrojOsovina.Value), Convert.ToDouble(txtSopstvenaMasa.Value), Convert.ToDouble(txtTara.Value), Convert.ToDouble(txtNeto.Value), Convert.ToInt32(cboPosiljalac.SelectedValue), Convert.ToInt32(cboPrimalac.SelectedValue), Convert.ToInt32(cboVlasnikKontejnera.SelectedValue), Convert.ToInt32(cboTipKontejnera.SelectedValue), Convert.ToInt32(cboVrstaRobe.SelectedValue), Convert.ToInt32(cboBukingOtpreme.SelectedValue), Convert.ToInt32(cboStatusKontejnera.SelectedValue), txtBrojPlombe.Text, Convert.ToInt32(txtPlaniraniLager.Text), Convert.ToInt32(cboBukingOtpreme.SelectedValue), Convert.ToDateTime(dtpVremeDolaska.Value), Convert.ToDateTime(dtpDatumPrijema.Value), Convert.ToDateTime(dtpPeriodSkladistenjaDo.Value), Convert.ToDateTime(DateTime.Now), KorisnikCene, txtBrojPlombe2.Text, Convert.ToInt32(cboOrganizator.SelectedValue), txtBukingBrodar.Text, txtNapomenaS.Text, Convert.ToDateTime(dtpPerodSkladistenjaOd.Value), Convert.ToDateTime(dtpPeriodSkladistenjaDo.Value), Convert.ToDouble(bttoRobe.Value), Convert.ToInt32(txtKontejnerID.Text), Convert.ToDouble(bttoKontejnera.Value), txtNapomenaS2.Text, Convert.ToInt32(cbPostupak.SelectedValue), 0, 0, "", "", "", Convert.ToInt32(txtNalogID.Text), 0);
-                RefreshDataGrid();
+                string brojKontejnera = txtBrojKontejnera.Text.Trim();
+                if (brojKontejnera == "")
+                {
+                    MessageBox.Show("Unesite broj kontejnera.", "Ubaci", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+                if (KontejnerVecUStavkama(brojKontejnera))
+                {
+                    MessageBox.Show("Kontejner " + brojKontejnera + " je već u stavkama ovog prijema.", "Ubaci", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                button1.Enabled = false;
+                try
+                {
+                    Saobracaj.Dokumeta.InsertPrijemKontejneraVozStavke ins = new Saobracaj.Dokumeta.InsertPrijemKontejneraVozStavke();
+                    ins.InsertPrijemKontVozStavke(Convert.ToInt32(txtSifra.Text), txtBrojKontejnera.Text, txtVagon.Text, Convert.ToDouble(txtGranica.Value), Convert.ToDouble(txtBrojOsovina.Value), Convert.ToDouble(txtSopstvenaMasa.Value), Convert.ToDouble(txtTara.Value), Convert.ToDouble(txtNeto.Value), Convert.ToInt32(cboPosiljalac.SelectedValue), Convert.ToInt32(cboPrimalac.SelectedValue), Convert.ToInt32(cboVlasnikKontejnera.SelectedValue), Convert.ToInt32(cboTipKontejnera.SelectedValue), Convert.ToInt32(cboVrstaRobe.SelectedValue), Convert.ToInt32(cboBukingOtpreme.SelectedValue), Convert.ToInt32(cboStatusKontejnera.SelectedValue), txtBrojPlombe.Text, Convert.ToInt32(txtPlaniraniLager.Text), Convert.ToInt32(cboBukingOtpreme.SelectedValue), Convert.ToDateTime(dtpVremeDolaska.Value), Convert.ToDateTime(dtpDatumPrijema.Value), Convert.ToDateTime(dtpPeriodSkladistenjaDo.Value), Convert.ToDateTime(DateTime.Now), KorisnikCene, txtBrojPlombe2.Text, Convert.ToInt32(cboOrganizator.SelectedValue), txtBukingBrodar.Text, txtNapomenaS.Text, Convert.ToDateTime(dtpPerodSkladistenjaOd.Value), Convert.ToDateTime(dtpPeriodSkladistenjaDo.Value), Convert.ToDouble(bttoRobe.Value), Convert.ToInt32(txtKontejnerID.Text), Convert.ToDouble(bttoKontejnera.Value), txtNapomenaS2.Text, Convert.ToInt32(cbPostupak.SelectedValue), 0, 0, "", "", "", Convert.ToInt32(txtNalogID.Text), 0);
+                    RefreshDataGrid();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message, "Ubaci", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+                finally
+                {
+                    button1.Enabled = true;
+                }
+
+                MessageBox.Show("Kontejner " + brojKontejnera + " je ubačen u stavke prijema.", "Ubaci", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
 

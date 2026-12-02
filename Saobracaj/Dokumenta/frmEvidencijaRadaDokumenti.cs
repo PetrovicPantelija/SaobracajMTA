@@ -231,7 +231,7 @@ namespace Saobracaj.Dokumenta
             string result = Path.GetFileName(fileName);
             string targetPath = "";
 
-            targetPath = @"\\192.168.129.7\TA\Racuni\" + FolderDestinacije + @"\Racuni";
+            targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaTA") + @"Racuni\" + FolderDestinacije + @"\Racuni";
 
             string sourceFile = putanja;
             string destFile = System.IO.Path.Combine(targetPath, result);
@@ -296,7 +296,7 @@ namespace Saobracaj.Dokumenta
                     {
                         txtSifra.Text = row.Cells[0].Value.ToString();
                         txtPutanja.Text = row.Cells[2].Value.ToString();
-                        txtPutanja.Text = txtPutanja.Text.Replace("192.168.129.7", "\\\\192.168.129.7\\TA");
+                        txtPutanja.Text = txtPutanja.Text.Replace("192.168.129.7", Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaTA").TrimEnd('\\'));
 
                     }
                 }
@@ -356,7 +356,7 @@ namespace Saobracaj.Dokumenta
             {
                 MessageBox.Show("Nije uspela selekcija stavki");
             }
-            string path = Path.Combine(@"//192.168.129.7/TA/Racuni/", txtSifra.Text + "/");
+            string path = Path.Combine(Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaTA") + @"Racuni\", txtSifra.Text + "/");
             //txtPutanja.Text = "\\192.168.1.6\";
             DirectoryInfo dir_info = new DirectoryInfo(path);
             txtPutanja.Text = dir_info.FullName;

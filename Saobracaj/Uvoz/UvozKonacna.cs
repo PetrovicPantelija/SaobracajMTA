@@ -814,6 +814,8 @@ namespace Saobracaj.Uvoz
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertUvozKonacna uv = new InsertUvozKonacna();
             uv.DelUvozKonacna(Convert.ToInt32(txtID.Text));
             txtID.Text = "0";
@@ -1393,7 +1395,7 @@ namespace Saobracaj.Uvoz
         private void button1_Click(object sender, EventArgs e)
         {
             InsertUvozKonacnaZaglavlje ins = new InsertUvozKonacnaZaglavlje();
-            ins.InsUvozKonacnaZaglavlje(Convert.ToInt32(cboVoz.SelectedValue), txtNapomenaZaglavlje.Text, 1, "", Convert.ToDateTime("1.1.1900"), "", "", 0);
+            ins.InsUvozKonacnaZaglavlje(Convert.ToInt32(cboVoz.SelectedValue), txtNapomenaZaglavlje.Text, 1, "", new DateTime(1900, 1, 1), "", "", 0);
             //refreshStavke(); - Dodati
         }
 
@@ -1550,6 +1552,8 @@ namespace Saobracaj.Uvoz
 
         private void button6_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
 
             if (txtIDNHM.Text == "")
             {
@@ -1577,6 +1581,8 @@ namespace Saobracaj.Uvoz
 
         private void button4_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             if (txtVrstaRobeHS.Text == "")
             {
                 MessageBox.Show("Selektujte stavku za brisanje");
@@ -1772,11 +1778,13 @@ namespace Saobracaj.Uvoz
         private void button2_Click(object sender, EventArgs e)
         {
             InsertUvozKonacnaZaglavlje upd = new InsertUvozKonacnaZaglavlje();
-            upd.UpdUvozKonacnaZaglavlje(Convert.ToInt32(txtNadredjeni.Text), Convert.ToInt32(cboVoz.SelectedValue), txtNapomenaZaglavlje.Text, 1, "", Convert.ToDateTime("1.1.1900"), "", "");
+            upd.UpdUvozKonacnaZaglavlje(Convert.ToInt32(txtNadredjeni.Text), Convert.ToInt32(cboVoz.SelectedValue), txtNapomenaZaglavlje.Text, 1, "", new DateTime(1900, 1, 1), "", "");
         }
 
         private void button3_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertUvozKonacnaZaglavlje del = new InsertUvozKonacnaZaglavlje();
             del.DelUvozKonacnaZaglavlje(Convert.ToInt32(txtNadredjeni.Text));
         }
@@ -2227,6 +2235,8 @@ namespace Saobracaj.Uvoz
 
         private void button8_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertUvozKonacna uvK = new InsertUvozKonacna();
             uvK.DelUvozKonacnaNapomenePozicioniranja(Convert.ToInt32(txtNapomenaPoz.Text));
             FillDG4();
@@ -2744,7 +2754,7 @@ namespace Saobracaj.Uvoz
                 {
 
                     InsertRadniNalogInterni ins = new InsertRadniNalogInterni();
-                    ins.InsRadniNalogInterni(Convert.ToInt32(1), Convert.ToInt32(4), Convert.ToDateTime(DateTime.Now), Convert.ToDateTime("1.1.1900. 00:00:00"), "", Convert.ToInt32(0), "PlanUtovara", Convert.ToInt32(txtNadredjeni.Text), KorisnikTekuci, "");
+                    ins.InsRadniNalogInterni(Convert.ToInt32(1), Convert.ToInt32(4), Convert.ToDateTime(DateTime.Now), new DateTime(1900, 1, 1), "", Convert.ToInt32(0), "PlanUtovara", Convert.ToInt32(txtNadredjeni.Text), KorisnikTekuci, "");
 
                 }
                 else
@@ -2764,7 +2774,7 @@ namespace Saobracaj.Uvoz
                 {
 
                     InsertRadniNalogInterni ins = new InsertRadniNalogInterni();
-                    ins.InsRadniNalogInterni(Convert.ToInt32(4), Convert.ToInt32(4), Convert.ToDateTime(DateTime.Now), Convert.ToDateTime("1.1.1900. 00:00:00"), "", Convert.ToInt32(0), "PlanUtovara", Convert.ToInt32(txtNadredjeni.Text), KorisnikTekuci, "");
+                    ins.InsRadniNalogInterni(Convert.ToInt32(4), Convert.ToInt32(4), Convert.ToDateTime(DateTime.Now), new DateTime(1900, 1, 1), "", Convert.ToInt32(0), "PlanUtovara", Convert.ToInt32(txtNadredjeni.Text), KorisnikTekuci, "");
 
                 }
                 else
@@ -3891,7 +3901,7 @@ namespace Saobracaj.Uvoz
                 {
 
                     InsertRadniNalogInterni ins = new InsertRadniNalogInterni();
-                    ins.InsRadniNalogInterni(Convert.ToInt32(1), Convert.ToInt32(4), Convert.ToDateTime(DateTime.Now), Convert.ToDateTime("1.1.1900. 00:00:00"), "", Convert.ToInt32(0), "PlanUtovara", Convert.ToInt32(txtNadredjeni.Text), KorisnikTekuci, "");
+                    ins.InsRadniNalogInterni(Convert.ToInt32(1), Convert.ToInt32(4), Convert.ToDateTime(DateTime.Now), new DateTime(1900, 1, 1), "", Convert.ToInt32(0), "PlanUtovara", Convert.ToInt32(txtNadredjeni.Text), KorisnikTekuci, "");
 
                 }
                 else
@@ -3911,7 +3921,7 @@ namespace Saobracaj.Uvoz
                 {
 
                     InsertRadniNalogInterni ins = new InsertRadniNalogInterni();
-                    ins.InsRadniNalogInterni(Convert.ToInt32(4), Convert.ToInt32(4), Convert.ToDateTime(DateTime.Now), Convert.ToDateTime("1.1.1900. 00:00:00"), "", Convert.ToInt32(0), "PlanUtovara", Convert.ToInt32(txtNadredjeni.Text), KorisnikTekuci, "");
+                    ins.InsRadniNalogInterni(Convert.ToInt32(4), Convert.ToInt32(4), Convert.ToDateTime(DateTime.Now), new DateTime(1900, 1, 1), "", Convert.ToInt32(0), "PlanUtovara", Convert.ToInt32(txtNadredjeni.Text), KorisnikTekuci, "");
 
                 }
                 else

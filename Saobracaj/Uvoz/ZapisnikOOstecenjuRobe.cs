@@ -222,6 +222,8 @@ namespace Saobracaj.Uvoz
 
         private void button20_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertZapisnikOOstecenju ins = new InsertZapisnikOOstecenju();
             ins.DelZapisnikOOstecenju(Convert.ToInt32(txtNalogID.Text.ToString()));
         }

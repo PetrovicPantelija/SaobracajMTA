@@ -103,6 +103,7 @@
             // lblHangar
             // 
             this.lblHangar.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right;
+            this.lblHangar.BackColor = System.Drawing.Color.Orange;
             this.lblHangar.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblHangar.ForeColor = System.Drawing.Color.White;
             this.lblHangar.Name = "lblHangar";

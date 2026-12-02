@@ -489,6 +489,8 @@ namespace Saobracaj.Mobile
 
         private void metroButton3_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrane stavke?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertOpste del = new InsertOpste();
             del.DeleteZaposleniZapis(Convert.ToInt32(txtSifra.Text));
             RefreshDataGrid();

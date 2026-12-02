@@ -30,9 +30,9 @@ namespace Saobracaj.Dokumenta.TrainList
                 {
                     success = command.ExecuteNonQuery();
                 }
-                catch (SqlException)
+                catch (SqlException ex)
                 {
-                    throw new Exception("ERROR!");
+                    throw new Exception("ERROR: " + ex.Message, ex);
                 }
             }
             return success;
@@ -56,9 +56,9 @@ namespace Saobracaj.Dokumenta.TrainList
                 {
                     success = command.ExecuteNonQuery();
                 }
-                catch (SqlException)
+                catch (SqlException ex)
                 {
-                    throw new Exception("ERROR!");
+                    throw new Exception("ERROR: " + ex.Message, ex);
                 }
             }
             return success;
@@ -80,9 +80,9 @@ namespace Saobracaj.Dokumenta.TrainList
                 {
                     success = command.ExecuteNonQuery();
                 }
-                catch (SqlException)
+                catch (SqlException ex)
                 {
-                    throw new Exception("ERROR!");
+                    throw new Exception("ERROR: " + ex.Message, ex);
                 }
             }
             return success;
@@ -109,9 +109,9 @@ namespace Saobracaj.Dokumenta.TrainList
                         }
                     }
                 }
-                catch (SqlException)
+                catch (SqlException ex)
                 {
-                    throw new Exception("ERROR!");
+                    throw new Exception("ERROR: " + ex.Message, ex);
                 }
             }
             return returnThese;
@@ -139,9 +139,9 @@ namespace Saobracaj.Dokumenta.TrainList
                         }
                     }
                 }
-                catch (SqlException)
+                catch (SqlException ex)
                 {
-                    throw new Exception("ERROR!");
+                    throw new Exception("ERROR: " + ex.Message, ex);
                 }
             }
             return returnThese;

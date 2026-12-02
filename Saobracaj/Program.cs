@@ -29,6 +29,10 @@ namespace Saobracaj
            // SkinManager.ApplicationVisualTheme = "Office2016Colourful";
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            // Greška koju forma ne uhvati (npr. neuspešan upis u bazu) prikazuje se porukom, a program radi dalje
+            Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
+            Application.ThreadException += (s, e) =>
+                MessageBox.Show(e.Exception.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
             if (companyosn.ToString() == "Leget")
             {
                 Application.Run(new Sifarnici.frmLogovanjeSecond());

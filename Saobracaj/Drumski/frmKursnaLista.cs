@@ -244,6 +244,8 @@ namespace Saobracaj.Drumski
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertKurs del = new InsertKurs();
             del.DelKurs(Convert.ToInt32(txtSifra.Text.TrimEnd()));
 

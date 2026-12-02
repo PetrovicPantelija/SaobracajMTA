@@ -836,57 +836,65 @@ namespace Saobracaj.Dokumenta
 
         private void btnUnesi_Click(object sender, EventArgs e)
         {
-            if (txtSifra.Text == "")
-            { MessageBox.Show("Morate oformiti dokument"); return; }
-            int IzPrijema = 0;
-            int Direktna = 0;
-            int PunPrazan = 0;
-
-            if (chkPunPrazan.Checked == true)
+            try
             {
-                PunPrazan = 1;
+                if (txtSifra.Text == "")
+                { MessageBox.Show("Morate oformiti dokument"); return; }
+                int IzPrijema = 0;
+                int Direktna = 0;
+                int PunPrazan = 0;
 
-            }
+                if (chkPunPrazan.Checked == true)
+                {
+                    PunPrazan = 1;
 
-
-            if (chkPrijem.Checked == true)
-            { IzPrijema = 1; }
-            else
-            {
-                IzPrijema = 0;
-            }
-            if (chkDirektna.Checked == true)
-            {
-                Direktna = 1;
-            }
-            else
-            {
-                Direktna = 0;
-            }
+                }
 
 
-            foreach (DataGridViewRow row in dataGridView1.Rows)
-            {
-                InsertNaruceneManipulacije ins = new InsertNaruceneManipulacije();
+                if (chkPrijem.Checked == true)
+                { IzPrijema = 1; }
+                else
+                {
+                    IzPrijema = 0;
+                }
+                if (chkDirektna.Checked == true)
+                {
+                    Direktna = 1;
+                }
+                else
+                {
+                    Direktna = 0;
+                }
 
-                if (row.Selected == true)
-                    foreach (DataGridViewRow row2 in dataGridView2.Rows)
-                    {
-                        if (chkVoz.Checked == true && row2.Selected == true)
+
+                foreach (DataGridViewRow row in dataGridView1.Rows)
+                {
+                    InsertNaruceneManipulacije ins = new InsertNaruceneManipulacije();
+
+                    if (row.Selected == true)
+                        foreach (DataGridViewRow row2 in dataGridView2.Rows)
                         {
-                            ins.InsertNarManipulacije(Convert.ToInt32(cboPrijemVozom.SelectedValue), 0, row.Cells[0].Value.ToString(), Convert.ToInt32(row2.Cells[0].Value.ToString()), 0, Convert.ToDateTime(dtpVremeOd.Text), Convert.ToDateTime(dtpVremeDo.Text), Convert.ToDateTime(DateTime.Now), KorisnikCene, Convert.ToInt32(txtSifra.Text), Convert.ToInt32(cboPlatilac.SelectedValue), IzPrijema, Direktna, PunPrazan, Convert.ToInt32(cboSkladiste.SelectedValue), Convert.ToInt32(cboPozicija.SelectedValue));
+                            if (chkVoz.Checked == true && row2.Selected == true)
+                            {
+                                ins.InsertNarManipulacije(Convert.ToInt32(cboPrijemVozom.SelectedValue), 0, row.Cells[0].Value.ToString(), Convert.ToInt32(row2.Cells[0].Value.ToString()), 0, Convert.ToDateTime(dtpVremeOd.Text), Convert.ToDateTime(dtpVremeDo.Text), Convert.ToDateTime(DateTime.Now), KorisnikCene, Convert.ToInt32(txtSifra.Text), Convert.ToInt32(cboPlatilac.SelectedValue), IzPrijema, Direktna, PunPrazan, Convert.ToInt32(cboSkladiste.SelectedValue), Convert.ToInt32(cboPozicija.SelectedValue));
+                            }
+                            else if (chkVoz.Checked == false && row2.Selected == true)
+                            {
+                                ins.InsertNarManipulacije(0, Convert.ToInt32(cboPrijemKamionom.SelectedValue), row.Cells[0].Value.ToString(), Convert.ToInt32(row2.Cells[0].Value.ToString()), 0, Convert.ToDateTime(dtpVremeOd.Text), Convert.ToDateTime(dtpVremeDo.Text), Convert.ToDateTime(DateTime.Now), KorisnikCene, Convert.ToInt32(txtSifra.Text), Convert.ToInt32(cboPlatilac.SelectedValue), IzPrijema, Direktna, PunPrazan, Convert.ToInt32(cboSkladiste.SelectedValue), Convert.ToInt32(cboPozicija.SelectedValue));
+                            }
                         }
-                        else if (chkVoz.Checked == false && row2.Selected == true)
-                        {
-                            ins.InsertNarManipulacije(0, Convert.ToInt32(cboPrijemKamionom.SelectedValue), row.Cells[0].Value.ToString(), Convert.ToInt32(row2.Cells[0].Value.ToString()), 0, Convert.ToDateTime(dtpVremeOd.Text), Convert.ToDateTime(dtpVremeDo.Text), Convert.ToDateTime(DateTime.Now), KorisnikCene, Convert.ToInt32(txtSifra.Text), Convert.ToInt32(cboPlatilac.SelectedValue), IzPrijema, Direktna, PunPrazan, Convert.ToInt32(cboSkladiste.SelectedValue), Convert.ToInt32(cboPozicija.SelectedValue));
-                        }
-                    }
 
-                // ins.UpdateOstaleStavke(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row.Cells[1].Value.ToString()), row.Cells[5].Value.ToString(), row.Cells[6].Value.ToString(), Convert.ToDouble(row.Cells[7].Value.ToString()), Convert.ToDouble(row.Cells[8].Value.ToString()), Convert.ToDouble(row.Cells[9].Value.ToString()), Convert.ToDouble(row.Cells[10].Value.ToString()), Convert.ToDouble(row.Cells[11].Value.ToString()), Convert.ToDouble(row.Cells[12].Value.ToString()), Convert.ToDouble(row.Cells[13].Value.ToString()), Convert.ToDouble(row.Cells[14].Value.ToString()), row.Cells[15].Value.ToString(), row.Cells[18].Value.ToString(), row.Cells[19].Value.ToString(), Convert.ToDouble(row.Cells[20].Value.ToString()), row.Cells[23].Value.ToString(), row.Cells[24].Value.ToString());
+                    // ins.UpdateOstaleStavke(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row.Cells[1].Value.ToString()), row.Cells[5].Value.ToString(), row.Cells[6].Value.ToString(), Convert.ToDouble(row.Cells[7].Value.ToString()), Convert.ToDouble(row.Cells[8].Value.ToString()), Convert.ToDouble(row.Cells[9].Value.ToString()), Convert.ToDouble(row.Cells[10].Value.ToString()), Convert.ToDouble(row.Cells[11].Value.ToString()), Convert.ToDouble(row.Cells[12].Value.ToString()), Convert.ToDouble(row.Cells[13].Value.ToString()), Convert.ToDouble(row.Cells[14].Value.ToString()), row.Cells[15].Value.ToString(), row.Cells[18].Value.ToString(), row.Cells[19].Value.ToString(), Convert.ToDouble(row.Cells[20].Value.ToString()), row.Cells[23].Value.ToString(), row.Cells[24].Value.ToString());
+                }
+                RefreshDataGrid3();
+                //RefreshDataGrid3();
+                //RefreshDataGridIma();
             }
-            RefreshDataGrid3();
-            //RefreshDataGrid3();
-            //RefreshDataGridIma();
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, ">>", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void label21_Click(object sender, EventArgs e)
@@ -1045,28 +1053,47 @@ namespace Saobracaj.Dokumenta
 
         private void button2_Click(object sender, EventArgs e)
         {
-            DialogResult dialogResult = MessageBox.Show("Da li ste sigurni da želite da brišete?", "Izbor", MessageBoxButtons.YesNo);
+            int brojIzabranih = 0;
+            foreach (DataGridViewRow row in dataGridView3.Rows)
+            {
+                if (row.Selected == true && !row.IsNewRow)
+                    brojIzabranih++;
+            }
+            if (brojIzabranih == 0)
+            {
+                MessageBox.Show("Izaberite usluge koje se brišu.", "Izbriši uslugu", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            DialogResult dialogResult = MessageBox.Show("Da li ste sigurni da želite da obrišete izabrane naručene usluge? Broj usluga: " + brojIzabranih + ".", "Izbriši uslugu",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
 
             if (dialogResult == DialogResult.Yes)
             {
-                InsertNaruceneManipulacije ins = new InsertNaruceneManipulacije();
-                foreach (DataGridViewRow row in dataGridView3.Rows)
+                int obrisano = 0;
+                try
                 {
-                    if (row.Selected == true)
+                    InsertNaruceneManipulacije ins = new InsertNaruceneManipulacije();
+                    foreach (DataGridViewRow row in dataGridView3.Rows)
                     {
+                        if (row.Selected == true && !row.IsNewRow)
+                        {
 
-                        ins.DeleteNarManipulacija(Convert.ToInt32(row.Cells[9].Value));
+                            ins.DeleteNarManipulacija(Convert.ToInt32(row.Cells[9].Value));
+                            obrisano++;
 
+                        }
                     }
+                    RefreshDataGrid3();
                 }
-                RefreshDataGrid3();
-            }
-            else if (dialogResult == DialogResult.No)
-            {
-                //do something else
-            }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message, "Izbriši uslugu", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
 
-
+                MessageBox.Show("Obrisano usluga: " + obrisano + ".", "Izbriši uslugu", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
         }
 
         private void button3_Click(object sender, EventArgs e)
@@ -1433,38 +1460,54 @@ namespace Saobracaj.Dokumenta
         }
         private void toolStripButton2_Click(object sender, EventArgs e)
         {
-            //Panta
-            foreach (DataGridViewRow row in dataGridView3.Rows)
+            try
             {
-                Saobracaj.Dokumenta.InsertPromet ins = new Saobracaj.Dokumenta.InsertPromet();
-                int pom1 = 1;
-                //int pom2 = 0;
-                int pom3 = 1;
-                string s1 = "MSP";
-                string s2 = "MSP";
-                int OznSled = 0;
-
-                //Vrati trenutno skladiste
-
-                if (row.Selected == true)
+                //Panta
+                foreach (DataGridViewRow row in dataGridView3.Rows)
                 {
-                    string poms = row.Cells[2].Value.ToString();
-                    int pozicija = Convert.ToInt32(cboPozicija.SelectedValue);
-                    OznSled = VratiOznakuSledivosti(row.Cells[0].Value.ToString(), row.Cells[1].Value.ToString());
-                    ins.InsProm(Convert.ToDateTime(dtpVremeOd.Value), s1,Convert.ToInt32(txtSifra.Text), row.Cells[1].Value.ToString(), s2, pom3, pom1, Convert.ToInt32(cboSkladiste.SelectedValue), Convert.ToInt32(cboPozicija.SelectedValue), Convert.ToInt32(cboSkladIz.SelectedValue), Convert.ToInt32(cboPozIz.SelectedValue), OznSled.ToString(), Convert.ToDateTime(DateTime.Now), KorisnikCene, 0, 0, Convert.ToDateTime(dtpVremeDo.Value));
+                    Saobracaj.Dokumenta.InsertPromet ins = new Saobracaj.Dokumenta.InsertPromet();
+                    int pom1 = 1;
+                    //int pom2 = 0;
+                    int pom3 = 1;
+                    string s1 = "MSP";
+                    string s2 = "MSP";
+                    int OznSled = 0;
 
-                    //ins.UpdateZatvoren(Convert.ToInt32(row.Cells[1].Value.ToString()));
-                    PotvrdiUradjenaManipulacija();
+                    //Vrati trenutno skladiste
 
+                    if (row.Selected == true)
+                    {
+                        string poms = row.Cells[2].Value.ToString();
+                        int pozicija = Convert.ToInt32(cboPozicija.SelectedValue);
+                        OznSled = VratiOznakuSledivosti(row.Cells[0].Value.ToString(), row.Cells[1].Value.ToString());
+                        ins.InsProm(Convert.ToDateTime(dtpVremeOd.Value), s1,Convert.ToInt32(txtSifra.Text), row.Cells[1].Value.ToString(), s2, pom3, pom1, Convert.ToInt32(cboSkladiste.SelectedValue), Convert.ToInt32(cboPozicija.SelectedValue), Convert.ToInt32(cboSkladIz.SelectedValue), Convert.ToInt32(cboPozIz.SelectedValue), OznSled.ToString(), Convert.ToDateTime(DateTime.Now), KorisnikCene, 0, 0, Convert.ToDateTime(dtpVremeDo.Value));
+
+                        //ins.UpdateZatvoren(Convert.ToInt32(row.Cells[1].Value.ToString()));
+                        PotvrdiUradjenaManipulacija();
+
+                    }
                 }
+                RefreshDataGrid3();
             }
-            RefreshDataGrid3();
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "POTVRDI URADJENA USLUGA SA PROMETOM", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void toolStripButton3_Click(object sender, EventArgs e)
         {
-            PotvrdiUradjenaManipulacija();
-            RefreshDataGrid3();
+            try
+            {
+                PotvrdiUradjenaManipulacija();
+                RefreshDataGrid3();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "POTVRDI URADJENA USLUGA BEZ PROMETA", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void button4_Click(object sender, EventArgs e)

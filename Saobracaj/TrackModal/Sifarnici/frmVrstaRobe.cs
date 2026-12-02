@@ -195,6 +195,8 @@ namespace Testiranje.Sifarnici
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertVrstaRobe upd = new InsertVrstaRobe();
             upd.DeleteVrstaRobe(Convert.ToInt32(txtSifra.Text));
             RefreshDataGrid();

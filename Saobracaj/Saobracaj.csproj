@@ -183,6 +183,12 @@
       <HintPath>..\packages\Newtonsoft.Json.13.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
       <Private>True</Private>
     </Reference>
+    <Reference Include="Microsoft.Web.WebView2.Core, Version=1.0.4370.26, Culture=neutral, PublicKeyToken=2a8ab48044d2601e, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Web.WebView2.1.0.4370.26\lib\net462\Microsoft.Web.WebView2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.WebView2.WinForms, Version=1.0.4370.26, Culture=neutral, PublicKeyToken=2a8ab48044d2601e, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Web.WebView2.1.0.4370.26\lib\net462\Microsoft.Web.WebView2.WinForms.dll</HintPath>
+    </Reference>
     <Reference Include="OpenPop">
       <HintPath>..\packages\OpenPop.NET.2.0.6.1120\lib\net40\OpenPop.dll</HintPath>
     </Reference>
@@ -3806,6 +3812,10 @@
       <DependentUpon>KomercijalnoSkladiste.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Skladista main\KomercijalnoSkladiste.Mapa3D.cs">
+      <DependentUpon>KomercijalnoSkladiste.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Skladista main\KomercijalnoSkladiste.Designer.cs">
       <DependentUpon>KomercijalnoSkladiste.cs</DependentUpon>
     </Compile>
@@ -3820,6 +3830,10 @@
       <DependentUpon>CarinskoSkladiste.cs</DependentUpon>
     </Compile>
     <Compile Include="Skladista main\CarinskoSkladiste.Knjiga.cs">
+      <DependentUpon>CarinskoSkladiste.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\CarinskoSkladiste.Mapa3D.cs">
       <DependentUpon>CarinskoSkladiste.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
@@ -4118,6 +4132,21 @@
     <Compile Include="Tehnologija\InsertTehnologija.cs" />
     <Compile Include="Tehnologija\InsertTerminalOperacije.cs" />
     <Compile Include="Tehnologija\InsertTestoviPitanja.cs" />
+    <Compile Include="Mapa3D\Mapa3DDijalozi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Mapa3D\Mapa3DFRM.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Mapa3D\Mapa3DFRM.Panel.cs">
+      <DependentUpon>Mapa3DFRM.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Mapa3D\Mapa3DPodaci.cs" />
+    <Compile Include="Mapa3D\Mapa3DUvoz.cs" />
+    <Compile Include="Mapa3D\Mapa3DDugme.cs" />
+    <Compile Include="Mapa3D\Mapa3DPoljeVeza.cs" />
+    <Compile Include="Mapa3D\SlikaTerminala.cs" />
     <Compile Include="TerminalMap\frmRN12InterniPrenos.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -6948,6 +6977,9 @@
     <EmbeddedResource Include="TerminalMap\frmRN12InterniPrenos.resx">
       <DependentUpon>frmRN12InterniPrenos.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Mapa3D\TerminalSlika.png">
+      <LogicalName>Saobracaj.Mapa3D.TerminalSlika.png</LogicalName>
+    </EmbeddedResource>
     <EmbeddedResource Include="TerminalMap\TerminalMapFRM.resx">
       <DependentUpon>TerminalMapFRM.cs</DependentUpon>
     </EmbeddedResource>
@@ -8125,6 +8157,33 @@
       <Link>pdfium.dll</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Content Include="Mapa3D\Skladiste-3D-polja-sa-slike.csv">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Mapa3D\web\index.html">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Mapa3D\web\app.js">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Mapa3D\web\elementi.js">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Mapa3D\web\sadrzaj.js">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Mapa3D\web\three.module.js">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Mapa3D\web\three.core.js">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Mapa3D\web\OrbitControls.js">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Mapa3D\web\three-LICENSE.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="Dokumenta\map.html" />
     <Content Include="itextsharp.dll" />
     <None Include="Resources\baner.png" />
@@ -8240,11 +8299,13 @@
     <Error Condition="!Exists('..\packages\System.Text.Json.6.0.2\build\System.Text.Json.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\System.Text.Json.6.0.2\build\System.Text.Json.targets'))" />
     <Error Condition="!Exists('..\packages\Microsoft.SqlServer.Types.160.1000.6\build\net462\Microsoft.SqlServer.Types.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.SqlServer.Types.160.1000.6\build\net462\Microsoft.SqlServer.Types.props'))" />
     <Error Condition="!Exists('..\packages\PdfiumViewer.Native.x86.v8-xfa.2018.4.8.256\build\PdfiumViewer.Native.x86.v8-xfa.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\PdfiumViewer.Native.x86.v8-xfa.2018.4.8.256\build\PdfiumViewer.Native.x86.v8-xfa.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.Web.WebView2.1.0.4370.26\build\Microsoft.Web.WebView2.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Web.WebView2.1.0.4370.26\build\Microsoft.Web.WebView2.targets'))" />
   </Target>
   <Import Project="..\packages\EntityFramework.6.4.4\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.targets')" />
   <Import Project="..\packages\Stub.System.Data.SQLite.Core.NetFramework.1.0.115.5\build\net46\Stub.System.Data.SQLite.Core.NetFramework.targets" Condition="Exists('..\packages\Stub.System.Data.SQLite.Core.NetFramework.1.0.115.5\build\net46\Stub.System.Data.SQLite.Core.NetFramework.targets')" />
   <Import Project="..\packages\Microsoft.Data.SqlClient.SNI.4.0.0\build\net46\Microsoft.Data.SqlClient.SNI.targets" Condition="Exists('..\packages\Microsoft.Data.SqlClient.SNI.4.0.0\build\net46\Microsoft.Data.SqlClient.SNI.targets')" />
   <Import Project="..\packages\System.Text.Json.6.0.2\build\System.Text.Json.targets" Condition="Exists('..\packages\System.Text.Json.6.0.2\build\System.Text.Json.targets')" />
+  <Import Project="..\packages\Microsoft.Web.WebView2.1.0.4370.26\build\Microsoft.Web.WebView2.targets" Condition="Exists('..\packages\Microsoft.Web.WebView2.1.0.4370.26\build\Microsoft.Web.WebView2.targets')" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">

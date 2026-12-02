@@ -358,40 +358,49 @@ namespace Saobracaj.Drumski
 
         private void stornirajToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
-            if (dataGridView1.SelectedRows == null || dataGridView1.SelectedRows.Count == 0)
+            try
             {
+
+                if (dataGridView1.SelectedRows == null || dataGridView1.SelectedRows.Count == 0)
+                {
+                    return;
+                }
+
+
+                DataGridViewRow selektovaniRed = dataGridView1.CurrentRow;
+                if (selektovaniRed == null || selektovaniRed.Index < 0)
+                {
+                    return;
+                }
+
+                int idProtokola = Convert.ToInt32(dataGridView1.CurrentRow.Cells["ID"].Value);
+
+                DialogResult result = MessageBox.Show(
+                                        "Da li ste sigurni da želite da stornirate protokol ID " + idProtokola + "?\nStornira se 1 zapis.",
+                                        "Storniraj",
+                                        MessageBoxButtons.YesNo,
+                                        MessageBoxIcon.Warning,
+                                        MessageBoxDefaultButton.Button2
+                                    );
+
+                // Ako korisnik klikne na 'No' (ili zatvori prozor), samo prekida se izvršavanje
+                if (result != DialogResult.Yes)
+                {
+                    return;
+                }
+
+                InsertProtokolTransportnogNaloga ins = new InsertProtokolTransportnogNaloga();
+                ins.DelProtokolRadniNalogDrumski(idProtokola);
+
+                // Opciono: poruka o uspehu ili osvežavanje prikaza
+                MessageBox.Show("Protokol je uspešno storniran.", "Obaveštenje", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                RefreshDataGrid1();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Storniraj", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-
-
-            DataGridViewRow selektovaniRed = dataGridView1.CurrentRow;
-            if (selektovaniRed == null || selektovaniRed.Index < 0)
-            {
-                return;
-            }
-
-            int idProtokola = Convert.ToInt32(dataGridView1.CurrentRow.Cells["ID"].Value);
-
-            DialogResult result = MessageBox.Show(
-                                    "Da li ste sigurni da želite da stornirate protokol?",
-                                    "Potvrda storniranja",
-                                    MessageBoxButtons.YesNo,
-                                    MessageBoxIcon.Question
-                                );
-
-            // Ako korisnik klikne na 'No' (ili zatvori prozor), samo prekida se izvršavanje
-            if (result != DialogResult.Yes)
-            {
-                return;
-            }
-
-            InsertProtokolTransportnogNaloga ins = new InsertProtokolTransportnogNaloga();
-            ins.DelProtokolRadniNalogDrumski(idProtokola);
-
-            // Opciono: poruka o uspehu ili osvežavanje prikaza
-            MessageBox.Show("Protokol je uspešno storniran.", "Obaveštenje", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            RefreshDataGrid1();
         }
     }
 }

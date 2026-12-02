@@ -106,23 +106,23 @@ namespace Saobracaj.Dokumenta
             /*
             if (Tip == 1)
             {
-                targetPath = @"\\192.168.1.6\Saobracaj\" + FolderDestinacije + @"\TovarniList";
+                targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaKontejneri") + FolderDestinacije + @"\TovarniList";
             }
             else if (Tip == 2)
             {
-                targetPath = @"\\192.168.1.6\Saobracaj\" + FolderDestinacije + @"\CIM";
+                targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaKontejneri") + FolderDestinacije + @"\CIM";
             }
             else if (Tip == 3)
             {
-                targetPath = @"\\192.168.1.6\Saobracaj\" + FolderDestinacije + @"\CIT23";
+                targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaKontejneri") + FolderDestinacije + @"\CIT23";
             }
             else if (Tip == 4)
             {
-                targetPath = @"\\192.168.1.6\Saobracaj\" + FolderDestinacije + @"\Racuni";
+                targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaKontejneri") + FolderDestinacije + @"\Racuni";
             }
             else if (Tip == 5)
             {
-                targetPath = @"\\192.168.1.6\Saobracaj\" + FolderDestinacije + @"\PrijemnaTeretnica";
+                targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaKontejneri") + FolderDestinacije + @"\PrijemnaTeretnica";
             }
             else
             {
@@ -163,17 +163,25 @@ namespace Saobracaj.Dokumenta
 
         private void button4_Click(object sender, EventArgs e)
         {
-            if (status == true)
+            try
             {
-                Saobracaj.Dokumenta.InsertDokumentaPrijemKontejneraVoz ins = new Saobracaj.Dokumenta.InsertDokumentaPrijemKontejneraVoz();
-                KopirajFajlPoTipu(txtPutanja.Text, txtSifraVozila.Text, 6);
-                ins.InsPrijemDokumenta(Convert.ToInt32(txtSifraVozila.Text), txtPutanja.Text);
-                RefreshDataGrid();
-                status = true;
-            }
-            else
-            {
+                if (status == true)
+                {
+                    Saobracaj.Dokumenta.InsertDokumentaPrijemKontejneraVoz ins = new Saobracaj.Dokumenta.InsertDokumentaPrijemKontejneraVoz();
+                    KopirajFajlPoTipu(txtPutanja.Text, txtSifraVozila.Text, 6);
+                    ins.InsPrijemDokumenta(Convert.ToInt32(txtSifraVozila.Text), txtPutanja.Text);
+                    RefreshDataGrid();
+                    status = true;
+                }
+                else
+                {
 
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
         }
 
@@ -206,14 +214,32 @@ namespace Saobracaj.Dokumenta
 
         private void button3_Click(object sender, EventArgs e)
         {
-            DialogResult dialogResult = MessageBox.Show("Da li ste sigurni da želite da brišete?", "Izbor", MessageBoxButtons.YesNo);
+            int idDokumenta;
+            if (!int.TryParse(txtSifra.Text.Trim(), out idDokumenta) || idDokumenta <= 0)
+            {
+                MessageBox.Show("Izaberite dokument koji se briše.", "Izbriši", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            DialogResult dialogResult = MessageBox.Show("Da li ste sigurni da želite da obrišete dokument " + idDokumenta + " (" + txtPutanja.Text.Trim() + ")? Briše se 1 dokument.", "Izbriši",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
 
             if (dialogResult == DialogResult.Yes)
             {
-                Saobracaj.Dokumenta.InsertDokumentaPrijemKontejneraVoz del = new Saobracaj.Dokumenta.InsertDokumentaPrijemKontejneraVoz();
+                try
+                {
+                    Saobracaj.Dokumenta.InsertDokumentaPrijemKontejneraVoz del = new Saobracaj.Dokumenta.InsertDokumentaPrijemKontejneraVoz();
 
-                del.DelPrijemDokumenta(Convert.ToInt32(txtSifra.Text));
-                RefreshDataGrid();
+                    del.DelPrijemDokumenta(idDokumenta);
+                    txtSifra.Text = "";
+                    RefreshDataGrid();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message, "Izbriši", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+                MessageBox.Show("Dokument " + idDokumenta + " je obrisan.", "Izbriši", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             else if (dialogResult == DialogResult.No)
             {

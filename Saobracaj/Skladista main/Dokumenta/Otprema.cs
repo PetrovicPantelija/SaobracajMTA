@@ -780,49 +780,57 @@ Where MagacinskiBroj=" + MagacinskiBroj, conn))
 
         private void btnMbSave_Click(object sender, EventArgs e)
         {
-            InsertSkladista ins = new InsertSkladista();
-
-            if (Vrsta == "Carinsko")
+            try
             {
-                if (string.IsNullOrWhiteSpace(txtMbID.Text))
+                InsertSkladista ins = new InsertSkladista();
+
+                if (Vrsta == "Carinsko")
                 {
-                    using (SqlConnection conn = new SqlConnection(connection))
+                    if (string.IsNullOrWhiteSpace(txtMbID.Text))
                     {
-                        conn.Open();
-                        using (SqlCommand cmd = new SqlCommand("select Max(ID)+1 from MagacinskiBrojCarinski", conn))
+                        using (SqlConnection conn = new SqlConnection(connection))
                         {
-                            SqlDataReader dr = cmd.ExecuteReader();
-                            while (dr.Read())
+                            conn.Open();
+                            using (SqlCommand cmd = new SqlCommand("select Max(ID)+1 from MagacinskiBrojCarinski", conn))
                             {
-                                MagacinskiBroj = Convert.ToInt32(dr[0].ToString());
-                                if (MagacinskiBroj != 0)
+                                SqlDataReader dr = cmd.ExecuteReader();
+                                while (dr.Read())
                                 {
-                                    Aktivan = 1;
+                                    MagacinskiBroj = Convert.ToInt32(dr[0].ToString());
+                                    if (MagacinskiBroj != 0)
+                                    {
+                                        Aktivan = 1;
+                                    }
                                 }
                             }
                         }
+
+                        ins.InsertMagacinskiBrojCarinski(MagacinskiBroj, txtMbNaziv.Text.Trim());
+                        FillMagacinskiBroj();
+                        cboMagacinskiBroj.SelectedValue = MagacinskiBroj;
+
                     }
-
-                    ins.InsertMagacinskiBrojCarinski(MagacinskiBroj, txtMbNaziv.Text.Trim());
-                    FillMagacinskiBroj();
-                    cboMagacinskiBroj.SelectedValue = MagacinskiBroj;
-
-                }
-                else
-                {
-                    int mbId = Convert.ToInt32(txtMbID.Text.Trim());
-
-                    ins.UpdateMagacinskiBrojCarinski(mbId, txtMbNaziv.Text.Trim());
-                    FillMagacinskiBroj();
-                    MagacinskiBroj = mbId;
-                    cboMagacinskiBroj.SelectedValue = MagacinskiBroj;
-                    if (MagacinskiBroj != 0)
+                    else
                     {
-                        Aktivan = 1;
-                    }
-                }
+                        int mbId = Convert.ToInt32(txtMbID.Text.Trim());
 
-                panel5.Visible = false;
+                        ins.UpdateMagacinskiBrojCarinski(mbId, txtMbNaziv.Text.Trim());
+                        FillMagacinskiBroj();
+                        MagacinskiBroj = mbId;
+                        cboMagacinskiBroj.SelectedValue = MagacinskiBroj;
+                        if (MagacinskiBroj != 0)
+                        {
+                            Aktivan = 1;
+                        }
+                    }
+
+                    panel5.Visible = false;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
         }
 
@@ -875,6 +883,37 @@ Where MagacinskiBroj=" + MagacinskiBroj, conn))
         int Formiran = 0;
 
 
+        // OS-03: dodatne usluge naloga se brišu i ponovo upisuju u jednoj transakciji (iste procedure kao
+        // InsertSkladista.DeleteDodatneUsluge i InsertDodatneUsluge); greška u sredini vraća usluge kakve su bile pre snimanja.
+        private void SnimiDodatneUslugeTransakcijom(int idUsluge, int rn)
+        {
+            using (SqlConnection conn = new SqlConnection(connection))
+            {
+                conn.Open();
+                using (SqlTransaction tran = conn.BeginTransaction())
+                {
+                    using (SqlCommand cmd = new SqlCommand("DeleteRnCarinskoSkladisteDodatneUsluge", conn, tran))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.Add("@RN", SqlDbType.Int).Value = rn;
+                        cmd.ExecuteNonQuery();
+                    }
+                    foreach (DataRow row in dtUsluge.Rows)
+                    {
+                        using (SqlCommand cmd = new SqlCommand("InsertRnCarinskoSkladisteDodatneUsluge", conn, tran))
+                        {
+                            cmd.CommandType = CommandType.StoredProcedure;
+                            cmd.Parameters.Add("@ID", SqlDbType.Int).Value = idUsluge;
+                            cmd.Parameters.Add("@RN", SqlDbType.Int).Value = rn;
+                            cmd.Parameters.Add("@Usluga", SqlDbType.Int).Value = Convert.ToInt32(row["UslugaID"]);
+                            cmd.ExecuteNonQuery();
+                        }
+                    }
+                    tran.Commit();
+                }
+            }
+        }
+
         private void btnSnimi_Click(object sender, EventArgs e)
         {
             //OTPREMA
@@ -898,13 +937,8 @@ Where MagacinskiBroj=" + MagacinskiBroj, conn))
                             }
                         }
                     }
-                    ins.DeleteDodatneUsluge(Convert.ToInt32(txtID.Text));
-
-                    foreach (DataRow row in dtUsluge.Rows)
-                    {
-                        int valueMember = Convert.ToInt32(row["UslugaID"]);
-                        ins.InsertDodatneUsluge(idUsluge, Convert.ToInt32(txtID.Text), valueMember);
-                    }
+                    // OS-03: brisanje i ponovni upis dodatnih usluga u jednoj transakciji
+                    SnimiDodatneUslugeTransakcijom(idUsluge, Convert.ToInt32(txtID.Text));
 
                     ins.UpdateRadniNalog(Convert.ToInt32(txtID.Text), "Kreiran", DateTime.Now, Korisnik, Vrsta, Tip, textBox1.Text.ToString().TrimEnd(), MagacinskiBroj, Convert.ToInt32(cboNalogodavac.SelectedValue),
                         Convert.ToInt32(cboCarinskiPostupak.SelectedValue), txtOpisPosla.Text.ToString().TrimEnd(), Convert.ToInt32(cboVlasnikRobe.SelectedValue), txtVrstaRobe.Text.ToString().TrimEnd(),
@@ -1068,13 +1102,8 @@ Where MagacinskiBroj=" + MagacinskiBroj, conn))
                             }
                         }
                     }
-                    ins.DeleteDodatneUsluge(Convert.ToInt32(txtID.Text));
-
-                    foreach (DataRow row in dtUsluge.Rows)
-                    {
-                        int valueMember = Convert.ToInt32(row["UslugaID"]);
-                        ins.InsertDodatneUsluge(idUsluge, Convert.ToInt32(txtID.Text), valueMember);
-                    }
+                    // OS-03: brisanje i ponovni upis dodatnih usluga u jednoj transakciji
+                    SnimiDodatneUslugeTransakcijom(idUsluge, Convert.ToInt32(txtID.Text));
 
                     ins.UpdateRadniNalog(Convert.ToInt32(txtID.Text), "Kreiran", DateTime.Now, Korisnik, Vrsta, Tip, textBox1.Text.ToString().TrimEnd(), MagacinskiBroj, Convert.ToInt32(cboNalogodavac.SelectedValue),
                         Convert.ToInt32(cboCarinskiPostupak.SelectedValue), txtOpisPosla.Text.ToString().TrimEnd(), Convert.ToInt32(cboVlasnikRobe.SelectedValue), txtVrstaRobe.Text.ToString().TrimEnd(),

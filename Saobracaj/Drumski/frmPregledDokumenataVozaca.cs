@@ -664,6 +664,8 @@ namespace Saobracaj.Drumski
             // Klik na dugme Obriši
             if (dgv.Columns[e.ColumnIndex].Name == "Obrisi")
             {
+                if (MessageBox.Show("Obrisati izabrani dokument?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                    return;
                 var ins = new InsertFakture();
                 int dokumentID = Convert.ToInt32(row["DokumentID"]);
                 string putanja = row["FilePath"].ToString();

@@ -60,7 +60,7 @@ namespace Saobracaj.Dokumenta
                 {
                     if (control is System.Windows.Forms.Button buttons)
                     {
-                        buttons.BackColor = Color.FromArgb(90, 199, 249); // Example: Change background color  -- Svetlo plava
+                        if (buttons.BackColor != Saobracaj.Theme.SavaTheme.BezFunkcije) buttons.BackColor = Color.FromArgb(90, 199, 249); // Example: Change background color  -- Svetlo plava
                         buttons.ForeColor = Color.White;  //51; 51; 54  - Pozadina Bela
                         buttons.Font = new System.Drawing.Font("Helvetica", 9);  // Example: Change font
                         buttons.FlatStyle = FlatStyle.Flat;
@@ -469,197 +469,213 @@ namespace Saobracaj.Dokumenta
         private void tsSave_Click(object sender, EventArgs e)
         {
 
-            if (status == true)
+            try
             {
+                if (status == true)
+                {
 
-                Sifarnici.InsertCIR ins = new Sifarnici.InsertCIR();
-                int MaterijalCelik = 0;
-                int MaterijalAlumni = 0;
-                int incoming = 0;
-                int Pun = 0;
-                int Plomba1 = 0;
-                int Plomba2 = 0;
-                int Damaged = 0;
-                int Ispravan = 0;
-                int Prevoz = 0;
-                int Prijem = 0;
-                int Interni = 0;
+                    Sifarnici.InsertCIR ins = new Sifarnici.InsertCIR();
+                    int MaterijalCelik = 0;
+                    int MaterijalAlumni = 0;
+                    int incoming = 0;
+                    int Pun = 0;
+                    int Plomba1 = 0;
+                    int Plomba2 = 0;
+                    int Damaged = 0;
+                    int Ispravan = 0;
+                    int Prevoz = 0;
+                    int Prijem = 0;
+                    int Interni = 0;
 
-                if (chkMaterijalCelik.Checked == true)
-                {
-                    MaterijalCelik = 1;
-                }
+                    if (chkMaterijalCelik.Checked == true)
+                    {
+                        MaterijalCelik = 1;
+                    }
 
-                if (chkAlumini.Checked == true)
-                {
-                    MaterijalAlumni = 1;
-                }
-                if (chkincoming.Checked == true)
-                {
-                    incoming = 1;
-                }
-                if (chkPun.Checked == true)
-                {
-                    Pun = 1;
-                }
-                if (chkPlomba1.Checked == true)
-                {
-                    Plomba1 = 1;
-                }
-                if (chkPlomba2.Checked == true)
-                {
-                    Plomba2 = 1;
-                }
-                if (chkDemaged.Checked == true)
-                {
-                    Damaged = 1;
-                }
-                if (chkIspravan.Checked == true)
-                {
-                    Ispravan = 1;
-                }
-                if (chkPrevoz.Checked == true)
-                {
-                    Prevoz = 1;
-                }
-                if (chkPrijem.Checked == true)
-                {
-                    Prijem = 1;
-                }
+                    if (chkAlumini.Checked == true)
+                    {
+                        MaterijalAlumni = 1;
+                    }
+                    if (chkincoming.Checked == true)
+                    {
+                        incoming = 1;
+                    }
+                    if (chkPun.Checked == true)
+                    {
+                        Pun = 1;
+                    }
+                    if (chkPlomba1.Checked == true)
+                    {
+                        Plomba1 = 1;
+                    }
+                    if (chkPlomba2.Checked == true)
+                    {
+                        Plomba2 = 1;
+                    }
+                    if (chkDemaged.Checked == true)
+                    {
+                        Damaged = 1;
+                    }
+                    if (chkIspravan.Checked == true)
+                    {
+                        Ispravan = 1;
+                    }
+                    if (chkPrevoz.Checked == true)
+                    {
+                        Prevoz = 1;
+                    }
+                    if (chkPrijem.Checked == true)
+                    {
+                        Prijem = 1;
+                    }
 
-                if (chkInterni.Checked == true)
-                {
-                    Interni = 1;
-                }
+                    if (chkInterni.Checked == true)
+                    {
+                        Interni = 1;
+                    }
 
-                double TezinaPom = 0;
-                TezinaPom = Convert.ToDouble(txtBruto.Text);
+                    double TezinaPom = 0;
+                    TezinaPom = Convert.ToDouble(txtBruto.Text);
 
-                ins.InsCIR(Convert.ToInt32(txtSize.Value), Convert.ToInt32(cboTipKontejnera.SelectedValue), MaterijalCelik, MaterijalAlumni, incoming, Pun, Convert.ToDouble(txtBruto.Text), txtBrojKontejnera.Text, Plomba1, Plomba2, Convert.ToDateTime(dtpDatumIn.Value), txtVagon.Text, txtTruckIn.Text, Damaged, Ispravan, Prevoz, txtContainerresponsible.Text, txtprimedbe.Text, txtReceived.Text, txtInspected.Text, txtDelivery.Text, Convert.ToDateTime(DateTime.Now), KorisnikCene, Prijem, Convert.ToInt32(txtDokument.Text), Convert.ToDouble(txtDuzina.Value), Convert.ToDouble(txtSirina.Value), Convert.ToDouble(txtDuzina.Value), txtPlomba.Text, txtPlomba2.Text, Interni, Convert.ToDouble(txtNosivost.Value), txtRNTIP.Text, Convert.ToInt32(RNID.Text), Convert.ToInt32(txtNALOGID.Text), Convert.ToInt32(cboNaSkladistePregledac.SelectedValue));
-                if (Prijem == 1)
-                {
-                    ins.UpdateCIRPrijem(Convert.ToInt32(txtDokument.Text));
+                    ins.InsCIR(Convert.ToInt32(txtSize.Value), Convert.ToInt32(cboTipKontejnera.SelectedValue), MaterijalCelik, MaterijalAlumni, incoming, Pun, Convert.ToDouble(txtBruto.Text), txtBrojKontejnera.Text, Plomba1, Plomba2, Convert.ToDateTime(dtpDatumIn.Value), txtVagon.Text, txtTruckIn.Text, Damaged, Ispravan, Prevoz, txtContainerresponsible.Text, txtprimedbe.Text, txtReceived.Text, txtInspected.Text, txtDelivery.Text, Convert.ToDateTime(DateTime.Now), KorisnikCene, Prijem, Convert.ToInt32(txtDokument.Text), Convert.ToDouble(txtDuzina.Value), Convert.ToDouble(txtSirina.Value), Convert.ToDouble(txtDuzina.Value), txtPlomba.Text, txtPlomba2.Text, Interni, Convert.ToDouble(txtNosivost.Value), txtRNTIP.Text, Convert.ToInt32(RNID.Text), Convert.ToInt32(txtNALOGID.Text), Convert.ToInt32(cboNaSkladistePregledac.SelectedValue));
+                    if (Prijem == 1)
+                    {
+                        ins.UpdateCIRPrijem(Convert.ToInt32(txtDokument.Text));
+                    }
+                    else
+                    {
+                        ins.UpdateCIROtprema(Convert.ToInt32(txtDokument.Text));
+                    }
+                    status = false;
+                    VratiPodatkeMax();
                 }
                 else
                 {
-                    ins.UpdateCIROtprema(Convert.ToInt32(txtDokument.Text));
+                    Sifarnici.InsertCIR upd = new Sifarnici.InsertCIR();
+                    int MaterijalCelik = 0;
+                    int MaterijalAlumni = 0;
+                    int incoming = 0;
+                    int Pun = 0;
+                    int Plomba1 = 0;
+                    int Plomba2 = 0;
+                    int Damaged = 0;
+                    int Ispravan = 0;
+                    int Prevoz = 0;
+                    int Prijem = 0;
+                    int Interni = 0;
+
+                    if (chkMaterijalCelik.Checked == true)
+                    {
+                        MaterijalCelik = 1;
+                    }
+
+                    if (chkAlumini.Checked == true)
+                    {
+                        MaterijalAlumni = 1;
+                    }
+                    if (chkincoming.Checked == true)
+                    {
+                        incoming = 1;
+                    }
+                    if (chkPun.Checked == true)
+                    {
+                        Pun = 1;
+                    }
+                    if (chkPlomba1.Checked == true)
+                    {
+                        Plomba1 = 1;
+                    }
+                    if (chkPlomba2.Checked == true)
+                    {
+                        Plomba2 = 1;
+                    }
+                    if (chkDemaged.Checked == true)
+                    {
+                        Damaged = 1;
+                    }
+                    if (chkIspravan.Checked == true)
+                    {
+                        Ispravan = 1;
+                    }
+                    if (chkPrevoz.Checked == true)
+                    {
+                        Prevoz = 1;
+                    }
+                    if (chkPrijem.Checked == true)
+                    {
+                        Prijem = 1;
+                    }
+
+                    if (chkInterni.Checked == true)
+                    {
+                        Interni = 1;
+                    }
+                    double TezinaPom = 0;
+                    TezinaPom = Convert.ToDouble(txtBruto.Text);
+
+                    upd.UpdCIR(Convert.ToInt32(txtSifra.Text), Convert.ToInt32(txtSize.Value), Convert.ToInt32(cboTipKontejnera.SelectedValue), MaterijalCelik, MaterijalAlumni, incoming, Pun, Convert.ToDouble(txtBruto.Text), txtBrojKontejnera.Text, Plomba1, Plomba2, Convert.ToDateTime(dtpDatumIn.Value), txtVagon.Text, txtTruckIn.Text, Damaged, Ispravan, Prevoz, txtContainerresponsible.Text, txtprimedbe.Text, txtReceived.Text, txtInspected.Text, txtDelivery.Text, Convert.ToDateTime(DateTime.Now), KorisnikCene, Prijem, Convert.ToInt32(txtDokument.Text), Convert.ToDouble(txtDuzina.Value), Convert.ToDouble(txtSirina.Value), Convert.ToDouble(txtDuzina.Value), txtPlomba.Text, txtPlomba2.Text,Interni, Convert.ToDouble(txtNosivost.Value),txtRNTIP.Text, Convert.ToInt32(RNID.Text), Convert.ToInt32(txtNALOGID.Text), Convert.ToInt32(cboNaSkladistePregledac.SelectedValue));
+
+                    status = false;
                 }
-                status = false;
-                VratiPodatkeMax();
             }
-            else
+            catch (Exception ex)
             {
-                Sifarnici.InsertCIR upd = new Sifarnici.InsertCIR();
-                int MaterijalCelik = 0;
-                int MaterijalAlumni = 0;
-                int incoming = 0;
-                int Pun = 0;
-                int Plomba1 = 0;
-                int Plomba2 = 0;
-                int Damaged = 0;
-                int Ispravan = 0;
-                int Prevoz = 0;
-                int Prijem = 0;
-                int Interni = 0;
-
-                if (chkMaterijalCelik.Checked == true)
-                {
-                    MaterijalCelik = 1;
-                }
-
-                if (chkAlumini.Checked == true)
-                {
-                    MaterijalAlumni = 1;
-                }
-                if (chkincoming.Checked == true)
-                {
-                    incoming = 1;
-                }
-                if (chkPun.Checked == true)
-                {
-                    Pun = 1;
-                }
-                if (chkPlomba1.Checked == true)
-                {
-                    Plomba1 = 1;
-                }
-                if (chkPlomba2.Checked == true)
-                {
-                    Plomba2 = 1;
-                }
-                if (chkDemaged.Checked == true)
-                {
-                    Damaged = 1;
-                }
-                if (chkIspravan.Checked == true)
-                {
-                    Ispravan = 1;
-                }
-                if (chkPrevoz.Checked == true)
-                {
-                    Prevoz = 1;
-                }
-                if (chkPrijem.Checked == true)
-                {
-                    Prijem = 1;
-                }
-
-                if (chkInterni.Checked == true)
-                {
-                    Interni = 1;
-                }
-                double TezinaPom = 0;
-                TezinaPom = Convert.ToDouble(txtBruto.Text);
-
-                upd.UpdCIR(Convert.ToInt32(txtSifra.Text), Convert.ToInt32(txtSize.Value), Convert.ToInt32(cboTipKontejnera.SelectedValue), MaterijalCelik, MaterijalAlumni, incoming, Pun, Convert.ToDouble(txtBruto.Text), txtBrojKontejnera.Text, Plomba1, Plomba2, Convert.ToDateTime(dtpDatumIn.Value), txtVagon.Text, txtTruckIn.Text, Damaged, Ispravan, Prevoz, txtContainerresponsible.Text, txtprimedbe.Text, txtReceived.Text, txtInspected.Text, txtDelivery.Text, Convert.ToDateTime(DateTime.Now), KorisnikCene, Prijem, Convert.ToInt32(txtDokument.Text), Convert.ToDouble(txtDuzina.Value), Convert.ToDouble(txtSirina.Value), Convert.ToDouble(txtDuzina.Value), txtPlomba.Text, txtPlomba2.Text,Interni, Convert.ToDouble(txtNosivost.Value),txtRNTIP.Text, Convert.ToInt32(RNID.Text), Convert.ToInt32(txtNALOGID.Text), Convert.ToInt32(cboNaSkladistePregledac.SelectedValue));
-
-                status = false;
+                MessageBox.Show(ex.Message, "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
-            if (txtSifra.Text == "")
+            try
             {
-                MessageBox.Show("Niste uneli zaglavlje");
+                if (txtSifra.Text == "")
+                {
+                    MessageBox.Show("Niste uneli zaglavlje");
+                }
+                else
+                {
+                    Sifarnici.InsertCIR ins = new Sifarnici.InsertCIR();
+                    ins.InsCIRGreske(Convert.ToInt32(txtSifra.Text), Convert.ToInt32(cboOstecenja.SelectedValue), Convert.ToInt32(cboDeo.SelectedValue), Convert.ToDateTime(DateTime.Now), KorisnikCene);
+                    //RefreshDataGrid();
+                }
+
+                var select = "  select CIrGreske.ID as ID, Greske.Naziv as GreskaNaziv,  Delovi.Naziv as DeoNaziv from CIRGreske inner join Greske " +
+                " on Greske.ID = CIrGreske.IDGreske " +
+                "inner join Delovi on CIRGreske.IDDela = Delovi.ID" +
+                " where IDNadredjenog = " + txtSifra.Text;
+
+                var s_connection = Saobracaj.Sifarnici.frmLogovanje.connectionString;
+                SqlConnection myConnection = new SqlConnection(s_connection);
+                var c = new SqlConnection(s_connection);
+                var dataAdapter = new SqlDataAdapter(select, c);
+
+                var commandBuilder = new SqlCommandBuilder(dataAdapter);
+                var ds = new DataSet();
+                dataAdapter.Fill(ds);
+                dataGridView2.ReadOnly = false;
+                dataGridView2.DataSource = ds.Tables[0];
+
+                PodesiDatagridView(dataGridView2);
+
+                DataGridViewColumn column = dataGridView2.Columns[0];
+                dataGridView2.Columns[0].HeaderText = "ID";
+                dataGridView2.Columns[0].Width = 50;
+                // dataGridView2.Columns[0].Visible = false;
+
+                DataGridViewColumn column2 = dataGridView2.Columns[1];
+                dataGridView2.Columns[1].HeaderText = "Greška";
+                dataGridView2.Columns[1].Width = 140;
+
+                DataGridViewColumn column3 = dataGridView2.Columns[2];
+                dataGridView2.Columns[2].HeaderText = "Deo";
+                dataGridView2.Columns[2].Width = 140;
             }
-            else
+            catch (Exception ex)
             {
-                Sifarnici.InsertCIR ins = new Sifarnici.InsertCIR();
-                ins.InsCIRGreske(Convert.ToInt32(txtSifra.Text), Convert.ToInt32(cboOstecenja.SelectedValue), Convert.ToInt32(cboDeo.SelectedValue), Convert.ToDateTime(DateTime.Now), KorisnikCene);
-                //RefreshDataGrid();
+                MessageBox.Show(ex.Message, "Ubaci", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
-
-            var select = "  select CIrGreske.ID as ID, Greske.Naziv as GreskaNaziv,  Delovi.Naziv as DeoNaziv from CIRGreske inner join Greske " +
-            " on Greske.ID = CIrGreske.IDGreske " +
-            "inner join Delovi on CIRGreske.IDDela = Delovi.ID" +
-            " where IDNadredjenog = " + txtSifra.Text;
-
-            var s_connection = Saobracaj.Sifarnici.frmLogovanje.connectionString;
-            SqlConnection myConnection = new SqlConnection(s_connection);
-            var c = new SqlConnection(s_connection);
-            var dataAdapter = new SqlDataAdapter(select, c);
-
-            var commandBuilder = new SqlCommandBuilder(dataAdapter);
-            var ds = new DataSet();
-            dataAdapter.Fill(ds);
-            dataGridView2.ReadOnly = false;
-            dataGridView2.DataSource = ds.Tables[0];
-
-            PodesiDatagridView(dataGridView2);
-
-            DataGridViewColumn column = dataGridView2.Columns[0];
-            dataGridView2.Columns[0].HeaderText = "ID";
-            dataGridView2.Columns[0].Width = 50;
-            // dataGridView2.Columns[0].Visible = false;
-
-            DataGridViewColumn column2 = dataGridView2.Columns[1];
-            dataGridView2.Columns[1].HeaderText = "Greška";
-            dataGridView2.Columns[1].Width = 140;
-
-            DataGridViewColumn column3 = dataGridView2.Columns[2];
-            dataGridView2.Columns[2].HeaderText = "Deo";
-            dataGridView2.Columns[2].Width = 140;
         }
 
         private void toolStripLabel1_Click(object sender, EventArgs e)
@@ -1070,41 +1086,59 @@ namespace Saobracaj.Dokumenta
 
         private void button3_Click(object sender, EventArgs e)
         {
-            DialogResult dialogResult = MessageBox.Show("Da li ste sigurni da želite da brišete?", "Izbor", MessageBoxButtons.YesNo);
+            int idGreske;
+            if (!int.TryParse(txtIDGreske.Text.Trim(), out idGreske) || idGreske <= 0)
+            {
+                MessageBox.Show("Izaberite grešku koja se briše.", "Izbriši", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            DialogResult dialogResult = MessageBox.Show("Da li ste sigurni da želite da obrišete grešku " + idGreske + " sa CIR-a? Briše se 1 greška.", "Izbriši",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
 
             if (dialogResult == DialogResult.Yes)
             {
-                Sifarnici.InsertCIR ins = new Sifarnici.InsertCIR();
-                ins.DelCIRGreske(Convert.ToInt32(txtIDGreske.Text));
+                try
+                {
+                    Sifarnici.InsertCIR ins = new Sifarnici.InsertCIR();
+                    ins.DelCIRGreske(idGreske);
 
-                var select = "  select CIrGreske.ID as ID, Greske.Naziv as GreskaNaziv,  Delovi.Naziv as DeoNaziv from CIRGreske inner join Greske " +
-                " on Greske.ID = CIrGreske.IDGreske " +
-                "inner join Delovi on CIRGreske.IDDela = Delovi.ID" +
-                " where IDNadredjenog = " + txtSifra.Text;
+                    var select = "  select CIrGreske.ID as ID, Greske.Naziv as GreskaNaziv,  Delovi.Naziv as DeoNaziv from CIRGreske inner join Greske " +
+                    " on Greske.ID = CIrGreske.IDGreske " +
+                    "inner join Delovi on CIRGreske.IDDela = Delovi.ID" +
+                    " where IDNadredjenog = " + txtSifra.Text;
 
-                var s_connection = Saobracaj.Sifarnici.frmLogovanje.connectionString;
-                SqlConnection myConnection = new SqlConnection(s_connection);
-                var c = new SqlConnection(s_connection);
-                var dataAdapter = new SqlDataAdapter(select, c);
+                    var s_connection = Saobracaj.Sifarnici.frmLogovanje.connectionString;
+                    SqlConnection myConnection = new SqlConnection(s_connection);
+                    var c = new SqlConnection(s_connection);
+                    var dataAdapter = new SqlDataAdapter(select, c);
 
-                var commandBuilder = new SqlCommandBuilder(dataAdapter);
-                var ds = new DataSet();
-                dataAdapter.Fill(ds);
-                dataGridView2.ReadOnly = false;
-                dataGridView2.DataSource = ds.Tables[0];
+                    var commandBuilder = new SqlCommandBuilder(dataAdapter);
+                    var ds = new DataSet();
+                    dataAdapter.Fill(ds);
+                    dataGridView2.ReadOnly = false;
+                    dataGridView2.DataSource = ds.Tables[0];
 
-                DataGridViewColumn column = dataGridView2.Columns[0];
-                dataGridView2.Columns[0].HeaderText = "ID";
-                dataGridView2.Columns[0].Width = 50;
-                // dataGridView2.Columns[0].Visible = false;
+                    DataGridViewColumn column = dataGridView2.Columns[0];
+                    dataGridView2.Columns[0].HeaderText = "ID";
+                    dataGridView2.Columns[0].Width = 50;
+                    // dataGridView2.Columns[0].Visible = false;
 
-                DataGridViewColumn column2 = dataGridView2.Columns[1];
-                dataGridView2.Columns[1].HeaderText = "Greška";
-                dataGridView2.Columns[1].Width = 140;
+                    DataGridViewColumn column2 = dataGridView2.Columns[1];
+                    dataGridView2.Columns[1].HeaderText = "Greška";
+                    dataGridView2.Columns[1].Width = 140;
 
-                DataGridViewColumn column3 = dataGridView2.Columns[2];
-                dataGridView2.Columns[2].HeaderText = "Deo";
-                dataGridView2.Columns[2].Width = 140;
+                    DataGridViewColumn column3 = dataGridView2.Columns[2];
+                    dataGridView2.Columns[2].HeaderText = "Deo";
+                    dataGridView2.Columns[2].Width = 140;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message, "Izbriši", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                MessageBox.Show("Greška " + idGreske + " je obrisana.", "Izbriši", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
             }
             else if (dialogResult == DialogResult.No)
@@ -1395,25 +1429,33 @@ namespace Saobracaj.Dokumenta
 
         private void toolStripButton1_Click(object sender, EventArgs e)
         {
-            string tmpStanje;
-            string tmpOstecenja;
-            if (chkPun.Checked == true)
-                tmpStanje = "PUN";
-            else
+            try
             {
-                tmpStanje = "PRAZAN";
-            }
-            if (chkIspravan.Checked == true)
-            {
-                tmpOstecenja = "ISPRAVAN" + " "  + txtSifra.Text + " - CIR" ;
-            }
-            else
-            {
-                tmpOstecenja = "OSTECEN" + " " + txtSifra.Text + " - CIR";
-            }
-            Saobracaj.RadniNalozi.InsertRN up = new Saobracaj.RadniNalozi.InsertRN();
+                string tmpStanje;
+                string tmpOstecenja;
+                if (chkPun.Checked == true)
+                    tmpStanje = "PUN";
+                else
+                {
+                    tmpStanje = "PRAZAN";
+                }
+                if (chkIspravan.Checked == true)
+                {
+                    tmpOstecenja = "ISPRAVAN" + " "  + txtSifra.Text + " - CIR" ;
+                }
+                else
+                {
+                    tmpOstecenja = "OSTECEN" + " " + txtSifra.Text + " - CIR";
+                }
+                Saobracaj.RadniNalozi.InsertRN up = new Saobracaj.RadniNalozi.InsertRN();
           
-                    up.UpdateKontejnerIzCira(txtBrojKontejnera.Text,tmpStanje, txtOstecenje.Text,Convert.ToInt32(cboKvalitet.SelectedValue), Convert.ToInt32(txtSifra.Text));
+                        up.UpdateKontejnerIzCira(txtBrojKontejnera.Text,tmpStanje, txtOstecenje.Text,Convert.ToInt32(cboKvalitet.SelectedValue), Convert.ToInt32(txtSifra.Text));
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Ažuriraj tekući kontejner", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
             
 
             }

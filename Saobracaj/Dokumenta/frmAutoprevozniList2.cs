@@ -277,78 +277,136 @@ namespace Saobracaj.Dokumenta
         }
         private void tsSave_Click(object sender, EventArgs e)
         {
-            if (status == true)
+            try
             {
-                Saobracaj.Dokumenta.InsertAutoprevozniList ins = new InsertAutoprevozniList();
-                ins.InsAutoprevozniList(Convert.ToInt32(txtPutniNalogID.Text), Convert.ToInt32(txtNalogZaPrevozID.Text), Convert.ToInt32(txtRadniNalogID.Text), Convert.ToInt32(cboPlatilac.SelectedValue), txtKontaktOsoba.Text, Convert.ToInt32(cboVozilo.SelectedValue), Convert.ToDateTime(dtpDatumPrevoza.Value), txtUtovarnoMesto.Text, txtIstovarnoMesto.Text, Convert.ToInt32(cboPrimalac.SelectedValue), txtUgovor.Text, txtPonuda.Text, txtMestoIzdavanja.Text, DateTime.Now);
-                status = false;
-                VratiPodatkeMax();
-            }
-            else
-            {
-
                 if (status == true)
                 {
-                    Saobracaj.Dokumenta.InsertAutoprevozniList upd = new InsertAutoprevozniList();
-                    upd.UpdAutoprevozniList(Convert.ToInt32(txtSifra.Text), Convert.ToInt32(txtPutniNalogID.Text), Convert.ToInt32(txtNalogZaPrevozID.Text), Convert.ToInt32(txtRadniNalogID.Text), Convert.ToInt32(cboPlatilac.SelectedValue), txtKontaktOsoba.Text, Convert.ToInt32(cboVozilo.SelectedValue), Convert.ToDateTime(dtpDatumPrevoza.Value), txtUtovarnoMesto.Text, txtIstovarnoMesto.Text, Convert.ToInt32(cboPrimalac.SelectedValue), txtUgovor.Text, txtPonuda.Text, txtMestoIzdavanja.Text, DateTime.Now);
+                    Saobracaj.Dokumenta.InsertAutoprevozniList ins = new InsertAutoprevozniList();
+                    ins.InsAutoprevozniList(Convert.ToInt32(txtPutniNalogID.Text), Convert.ToInt32(txtNalogZaPrevozID.Text), Convert.ToInt32(txtRadniNalogID.Text), Convert.ToInt32(cboPlatilac.SelectedValue), txtKontaktOsoba.Text, Convert.ToInt32(cboVozilo.SelectedValue), Convert.ToDateTime(dtpDatumPrevoza.Value), txtUtovarnoMesto.Text, txtIstovarnoMesto.Text, Convert.ToInt32(cboPrimalac.SelectedValue), txtUgovor.Text, txtPonuda.Text, txtMestoIzdavanja.Text, DateTime.Now);
                     status = false;
+                    VratiPodatkeMax();
                 }
+                else
+                {
+
+                    if (status == true)
+                    {
+                        Saobracaj.Dokumenta.InsertAutoprevozniList upd = new InsertAutoprevozniList();
+                        upd.UpdAutoprevozniList(Convert.ToInt32(txtSifra.Text), Convert.ToInt32(txtPutniNalogID.Text), Convert.ToInt32(txtNalogZaPrevozID.Text), Convert.ToInt32(txtRadniNalogID.Text), Convert.ToInt32(cboPlatilac.SelectedValue), txtKontaktOsoba.Text, Convert.ToInt32(cboVozilo.SelectedValue), Convert.ToDateTime(dtpDatumPrevoza.Value), txtUtovarnoMesto.Text, txtIstovarnoMesto.Text, Convert.ToInt32(cboPrimalac.SelectedValue), txtUgovor.Text, txtPonuda.Text, txtMestoIzdavanja.Text, DateTime.Now);
+                        status = false;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
         }
 
         private void button6_Click(object sender, EventArgs e)
         {
-            Saobracaj.Dokumenta.InsertAutoprevozniList ins = new InsertAutoprevozniList();
-            ins.InsAutoprevozniListKameni(Convert.ToInt32(txtSifra.Text), txtRelacijaOd.Text, txtRelacijaDo.Text, txtBrojOtpravljanja.Text, Convert.ToDouble(txtBrojVagona.Value), Convert.ToDouble(txtNetoMasa.Value), dtpDatumIstovara.Value);
+            try
+            {
+                Saobracaj.Dokumenta.InsertAutoprevozniList ins = new InsertAutoprevozniList();
+                ins.InsAutoprevozniListKameni(Convert.ToInt32(txtSifra.Text), txtRelacijaOd.Text, txtRelacijaDo.Text, txtBrojOtpravljanja.Text, Convert.ToDouble(txtBrojVagona.Value), Convert.ToDouble(txtNetoMasa.Value), dtpDatumIstovara.Value);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Unesi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
         }
 
         private void button5_Click(object sender, EventArgs e)
         {
-            Saobracaj.Dokumenta.InsertAutoprevozniList ins = new InsertAutoprevozniList();
-            ins.UpdAutoprevozniListKameni(Convert.ToInt32(txtStavkaKameni.Text), Convert.ToInt32(txtSifra.Text), txtRelacijaOd.Text, txtRelacijaDo.Text, txtBrojOtpravljanja.Text, Convert.ToDouble(txtBrojVagona.Value), Convert.ToDouble(txtNetoMasa.Value), dtpDatumIstovara.Value);
+            try
+            {
+                Saobracaj.Dokumenta.InsertAutoprevozniList ins = new InsertAutoprevozniList();
+                ins.UpdAutoprevozniListKameni(Convert.ToInt32(txtStavkaKameni.Text), Convert.ToInt32(txtSifra.Text), txtRelacijaOd.Text, txtRelacijaDo.Text, txtBrojOtpravljanja.Text, Convert.ToDouble(txtBrojVagona.Value), Convert.ToDouble(txtNetoMasa.Value), dtpDatumIstovara.Value);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Promeni", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void button4_Click(object sender, EventArgs e)
         {
-            Saobracaj.Dokumenta.InsertAutoprevozniList ins = new InsertAutoprevozniList();
-            ins.DelAutoprevozniListGeneralni(Convert.ToInt32(txtStavkaKameni.Text));
+            try
+            {
+                if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                    return;
+                Saobracaj.Dokumenta.InsertAutoprevozniList ins = new InsertAutoprevozniList();
+                ins.DelAutoprevozniListGeneralni(Convert.ToInt32(txtStavkaKameni.Text));
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Izbriši", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void button3_Click(object sender, EventArgs e)
         {
-            if (txtSifra.Text == "")
+            try
             {
-                MessageBox.Show("Niste uneli zaglavlje");
+                if (txtSifra.Text == "")
+                {
+                    MessageBox.Show("Niste uneli zaglavlje");
+                }
+                else
+                {
+                    InsertAutoprevozniList ins = new InsertAutoprevozniList();
+                    ins.InsAutoprevozniListGeneralni(Convert.ToInt32(txtSifra.Text), txtKorisnik.Text, txtTovarniList.Text, txtRačun.Text, Convert.ToDouble(txtDencano.Value), Convert.ToDouble(txtKolsko.Value), Convert.ToDouble(txtPrihodDencano.Value), Convert.ToDouble(txtPrihodOstalo.Value), txtPrimedba.Text, txtPotpisao.Text);
+                }
             }
-            else
+            catch (Exception ex)
             {
-                InsertAutoprevozniList ins = new InsertAutoprevozniList();
-                ins.InsAutoprevozniListGeneralni(Convert.ToInt32(txtSifra.Text), txtKorisnik.Text, txtTovarniList.Text, txtRačun.Text, Convert.ToDouble(txtDencano.Value), Convert.ToDouble(txtKolsko.Value), Convert.ToDouble(txtPrihodDencano.Value), Convert.ToDouble(txtPrihodOstalo.Value), txtPrimedba.Text, txtPotpisao.Text);
+                MessageBox.Show(ex.Message, "Unesi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
         }
 
         private void button2_Click(object sender, EventArgs e)
         {
-            InsertAutoprevozniList ins = new InsertAutoprevozniList();
-            ins.UpdAutoprevozniListGeneralni(Convert.ToInt32(txtStavkaGeneralni.Text), Convert.ToInt32(txtSifra.Text), txtKorisnik.Text, txtTovarniList.Text, txtRačun.Text, Convert.ToDouble(txtDencano.Value), Convert.ToDouble(txtKolsko.Value), Convert.ToDouble(txtPrihodDencano.Value), Convert.ToDouble(txtPrihodOstalo.Value), txtPrimedba.Text, txtPotpisao.Text);
+            try
+            {
+                InsertAutoprevozniList ins = new InsertAutoprevozniList();
+                ins.UpdAutoprevozniListGeneralni(Convert.ToInt32(txtStavkaGeneralni.Text), Convert.ToInt32(txtSifra.Text), txtKorisnik.Text, txtTovarniList.Text, txtRačun.Text, Convert.ToDouble(txtDencano.Value), Convert.ToDouble(txtKolsko.Value), Convert.ToDouble(txtPrihodDencano.Value), Convert.ToDouble(txtPrihodOstalo.Value), txtPrimedba.Text, txtPotpisao.Text);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Promeni", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
 
-            DialogResult dialogResult = MessageBox.Show("Da li ste sigurni da želite da brišete?", "Izbor", MessageBoxButtons.YesNo);
-
-            if (dialogResult == DialogResult.Yes)
+            try
             {
-                InsertAutoprevozniList del = new InsertAutoprevozniList();
-                del.DelAutoprevozniListGeneralni(Convert.ToInt32(txtStavkaGeneralni.Text));
+                DialogResult dialogResult = MessageBox.Show("Da li ste sigurni da želite da brišete?", "Izbor", MessageBoxButtons.YesNo);
+
+                if (dialogResult == DialogResult.Yes)
+                {
+                    InsertAutoprevozniList del = new InsertAutoprevozniList();
+                    del.DelAutoprevozniListGeneralni(Convert.ToInt32(txtStavkaGeneralni.Text));
+                }
+
+                else if (dialogResult == DialogResult.No)
+                {
+                    //do something else
+                }
             }
-
-            else if (dialogResult == DialogResult.No)
+            catch (Exception ex)
             {
-                //do something else
+                MessageBox.Show(ex.Message, "Izbriši", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
         }
 

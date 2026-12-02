@@ -386,6 +386,8 @@ namespace Saobracaj.Pantheon_Export
 
         private void btnObrisi_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertPatheonExport ins = new InsertPatheonExport();
             ins.DelUlFakPostav(IDPostav);
             FillGV();

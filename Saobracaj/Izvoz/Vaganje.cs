@@ -292,71 +292,78 @@ namespace Saobracaj.Izvoz
 
         private void button21_Click(object sender, EventArgs e)
         {
+            try
+            {
            
-            if (zavrsenoVaganje == true || PoveriDaLiJeUradjena() == 1)
-            {
-                MessageBox.Show("Nije dozvoljeno snimanje kada je usluga vaganja završena!");
-                return;
-            }
+                if (zavrsenoVaganje == true || PoveriDaLiJeUradjena() == 1)
+                {
+                    MessageBox.Show("Nije dozvoljeno snimanje kada je usluga vaganja završena!");
+                    return;
+                }
 
-            if (txtTara.Value > txtBruto.Value)
-            {
-                MessageBox.Show("Tara ne može biti veća od bruto težine.");
-                return;
-            }
-            PreracunajNeto();
+                if (txtTara.Value > txtBruto.Value)
+                {
+                    MessageBox.Show("Tara ne može biti veća od bruto težine.");
+                    return;
+                }
+                PreracunajNeto();
 
-            if (status == true)
-            {
-                InsertIzvoz ins = new InsertIzvoz();
-                ins.InsVaganje(Convert.ToInt32(txtKontID.Text), txtVozilo.Text, txtKontejner.Text.ToString().TrimEnd(), txtVagarskaPotvrda.Text.ToString().TrimEnd(), Convert.ToDecimal(txtBruto.Text),
-                    Convert.ToDecimal(txtTara.Text), Convert.ToDecimal(txtNeto.Text), Convert.ToDateTime(dtpDatumMerenja.Value), Sifarnici.frmLogovanje.user, txtRoba.Text);
-                status = false;
+                if (status == true)
+                {
+                    InsertIzvoz ins = new InsertIzvoz();
+                    ins.InsVaganje(Convert.ToInt32(txtKontID.Text), txtVozilo.Text, txtKontejner.Text.ToString().TrimEnd(), txtVagarskaPotvrda.Text.ToString().TrimEnd(), Convert.ToDecimal(txtBruto.Text),
+                        Convert.ToDecimal(txtTara.Text), Convert.ToDecimal(txtNeto.Text), Convert.ToDateTime(dtpDatumMerenja.Value), Sifarnici.frmLogovanje.user, txtRoba.Text);
+                    status = false;
                
-            }
-            else
-            {
-                //int TipCenovnika ,int Komitent, double Cena , int VrstaManipulacije ,DateTime  Datum , string Korisnik
-                InsertIzvoz upd = new InsertIzvoz();
-                upd.UpdVaganje(Convert.ToInt32(txtID.Text), Convert.ToInt32(txtKontID.Text), txtVozilo.Text, txtKontejner.Text.ToString().TrimEnd(), txtVagarskaPotvrda.Text.ToString().TrimEnd(), Convert.ToDecimal(txtBruto.Text),
-                    Convert.ToDecimal(txtTara.Text), Convert.ToDecimal(txtNeto.Text), Convert.ToDateTime(dtpDatumMerenja.Value), Sifarnici.frmLogovanje.user, txtRoba.Text);
-            }
-            if (chkCirada.Checked == true)
-            {
-                InsertIzvoz upd = new InsertIzvoz();
-                upd.UpdateIzvozKonacnaCirada(Convert.ToInt32(txtKontID.Text), Convert.ToDecimal(txtNeto.Text));
-            }
-            else
-            {
-                InsertIzvoz upd = new InsertIzvoz();
-                upd.UpdateIzvozKonacnaPlatforma(Convert.ToInt32(txtKontID.Text), Convert.ToDecimal(txtNeto.Text));
-            }
+                }
+                else
+                {
+                    //int TipCenovnika ,int Komitent, double Cena , int VrstaManipulacije ,DateTime  Datum , string Korisnik
+                    InsertIzvoz upd = new InsertIzvoz();
+                    upd.UpdVaganje(Convert.ToInt32(txtID.Text), Convert.ToInt32(txtKontID.Text), txtVozilo.Text, txtKontejner.Text.ToString().TrimEnd(), txtVagarskaPotvrda.Text.ToString().TrimEnd(), Convert.ToDecimal(txtBruto.Text),
+                        Convert.ToDecimal(txtTara.Text), Convert.ToDecimal(txtNeto.Text), Convert.ToDateTime(dtpDatumMerenja.Value), Sifarnici.frmLogovanje.user, txtRoba.Text);
+                }
+                if (chkCirada.Checked == true)
+                {
+                    InsertIzvoz upd = new InsertIzvoz();
+                    upd.UpdateIzvozKonacnaCirada(Convert.ToInt32(txtKontID.Text), Convert.ToDecimal(txtNeto.Text));
+                }
+                else
+                {
+                    InsertIzvoz upd = new InsertIzvoz();
+                    upd.UpdateIzvozKonacnaPlatforma(Convert.ToInt32(txtKontID.Text), Convert.ToDecimal(txtNeto.Text));
+                }
 
 
-            UpisiLog(Convert.ToInt32(txtKontID.Text));
-            FillGV();
+                UpisiLog(Convert.ToInt32(txtKontID.Text));
+                FillGV();
 
 
-            /*
-            var s_connection = Saobracaj.Sifarnici.frmLogovanje.connectionString;
-            SqlConnection con = new SqlConnection(s_connection);
+                /*
+                var s_connection = Saobracaj.Sifarnici.frmLogovanje.connectionString;
+                SqlConnection con = new SqlConnection(s_connection);
 
-            con.Open();
+                con.Open();
 
-            SqlCommand cmd = new SqlCommand("Select ID From Vaganje Where IzvozKonacnaID='" + txtKontID.Text + "'", con);
+                SqlCommand cmd = new SqlCommand("Select ID From Vaganje Where IzvozKonacnaID='" + txtKontID.Text + "'", con);
 
-            SqlDataReader dr = cmd.ExecuteReader();
-            if (dr.HasRows)
-            {
-                MessageBox.Show("Kontejner je već vagan!");
-                return;
-            }
-            else
-            {
+                SqlDataReader dr = cmd.ExecuteReader();
+                if (dr.HasRows)
+                {
+                    MessageBox.Show("Kontejner je već vagan!");
+                    return;
+                }
+                else
+                {
                
+                }
+                con.Close();
+               */
             }
-            con.Close();
-           */
+            catch (Exception ex)
+            {
+                MessageBox.Show("Vaganje nije sačuvano: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
 

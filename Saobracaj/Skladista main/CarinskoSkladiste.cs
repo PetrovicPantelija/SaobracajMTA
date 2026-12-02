@@ -20,6 +20,7 @@ namespace Saobracaj.Skladista_main
             PrimeniSava();   // redizajn Sava (CarinskoSkladiste.Sava.cs)
             InitCarinskaKnjiga();   // RAZ-16 (CarinskoSkladiste.Knjiga.cs)
             InitNerazduzeniC7();    // pregled nerazduženih C7 i skladištenje (CarinskoSkladiste.NerazduzeniC7.cs)
+            Init3DMapa();           // pločica 3D mapa polja (CarinskoSkladiste.Mapa3D.cs)
         }
 
         private void btnPrijemRobe_Click(object sender, EventArgs e)

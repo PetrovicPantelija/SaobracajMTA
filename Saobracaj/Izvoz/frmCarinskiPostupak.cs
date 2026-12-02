@@ -195,66 +195,73 @@ namespace Saobracaj.Izvoz
 
         private void button21_Click(object sender, EventArgs e)
         {
-            InsertIzvoz ins = new InsertIzvoz();
-
-            if (!ValidacijaSaIkonama())
+            try
             {
-                MessageBox.Show("Molimo popunite označena polja.", "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return; // Prekida se izvršavanje ako nije validno
+                InsertIzvoz ins = new InsertIzvoz();
+
+                if (!ValidacijaSaIkonama())
+                {
+                    MessageBox.Show("Molimo popunite označena polja.", "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return; // Prekida se izvršavanje ako nije validno
+                }
+
+                int? carinskiPostupakUUnutrasnjemTranzitu = null;
+                int? polaznaCarinarnica = null;
+                int? spediterPolazna = null;
+                string kontaktOsobaPolazna = null;
+                int? odredisnaCarinarnica = null;
+                int? spediterOdredisna = null;
+                string kontaktOsobaOdrdisna = null;
+
+
+                if (int.TryParse(Convert.ToString(cboCarinskiPUnutrasniTransport.SelectedValue), out int cpostupak))
+                {
+                    carinskiPostupakUUnutrasnjemTranzitu = cpostupak;
+                }
+
+                if (int.TryParse(Convert.ToString(cboPolaznaCarinarnica.SelectedValue), out int polazna))
+                {
+                    polaznaCarinarnica = polazna;
+                }
+
+                if (int.TryParse(Convert.ToString(cboSpediterPolazna.SelectedValue), out int polaznaS))
+                {
+                    spediterPolazna = polaznaS;
+                }
+
+
+
+                //if (int.TryParse(Convert.ToString(cboOdredisnaCarinarnica.SelectedValue), out int odredisna))
+                //{
+                //    odredisnaCarinarnica = odredisna;
+                //}
+                if (int.TryParse(Convert.ToString(cboOdredisnaCarinarnica.SelectedValue), out int odredisna))
+                {
+                    odredisnaCarinarnica = odredisna;
+                }
+
+                //if (int.TryParse(Convert.ToString(cboSpediterOdredisna.SelectedValue), out int odredisnaS))
+                //{
+                //    spediterOdredisna = odredisnaS;
+                //}
+                if (int.TryParse(Convert.ToString(cboSpediterOdredisna.SelectedValue), out int odredisnaS))
+                {
+                    spediterOdredisna = odredisnaS;
+                }
+                if (scenario != 25)
+                {
+                    kontaktOsobaPolazna = string.IsNullOrWhiteSpace(txtKontaktSpeditera.Text) ? null : txtKontaktSpeditera.Text.Trim();
+                    kontaktOsobaOdrdisna = string.IsNullOrWhiteSpace(txtKontaktSpediteraOdredisna.Text) ? null : txtKontaktSpediteraOdredisna.Text.Trim();
+                }
+
+
+                ins.UpdateIzvozPorudzbenicaCarina(noviIDs, carinskiPostupakUUnutrasnjemTranzitu, polaznaCarinarnica, spediterPolazna, kontaktOsobaPolazna, odredisnaCarinarnica, spediterOdredisna, kontaktOsobaOdrdisna);
+                MessageBox.Show("Uspešno snimljeno!");
             }
-
-            int? carinskiPostupakUUnutrasnjemTranzitu = null;
-            int? polaznaCarinarnica = null;
-            int? spediterPolazna = null;
-            string kontaktOsobaPolazna = null;
-            int? odredisnaCarinarnica = null;
-            int? spediterOdredisna = null;
-            string kontaktOsobaOdrdisna = null;
-
-
-            if (int.TryParse(cboCarinskiPUnutrasniTransport.SelectedValue.ToString(), out int cpostupak))
+            catch (Exception ex)
             {
-                carinskiPostupakUUnutrasnjemTranzitu = cpostupak;
+                MessageBox.Show("Carinski postupak nije sačuvan: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-
-            if (int.TryParse(cboPolaznaCarinarnica.SelectedValue.ToString(), out int polazna))
-            {
-                polaznaCarinarnica = polazna;
-            }
-
-            if (int.TryParse(cboSpediterPolazna.SelectedValue.ToString(), out int polaznaS))
-            {
-                spediterPolazna = polaznaS;
-            }
-
-
-
-            //if (int.TryParse(cboOdredisnaCarinarnica.SelectedValue.ToString(), out int odredisna))
-            //{
-            //    odredisnaCarinarnica = odredisna;
-            //}
-            if (cboOdredisnaCarinarnica.SelectedValue != null)
-            {
-                odredisnaCarinarnica = (int)cboOdredisnaCarinarnica.SelectedValue;
-            }
-
-            //if (int.TryParse(cboSpediterOdredisna.SelectedValue.ToString(), out int odredisnaS))
-            //{
-            //    spediterOdredisna = odredisnaS;
-            //}
-            if (cboSpediterOdredisna.SelectedValue != null)
-            {
-                spediterOdredisna = (int)cboSpediterOdredisna.SelectedValue;
-            }
-            if (scenario != 25)
-            {
-                kontaktOsobaPolazna = string.IsNullOrWhiteSpace(txtKontaktSpeditera.Text) ? null : txtKontaktSpeditera.Text.Trim();
-                kontaktOsobaOdrdisna = string.IsNullOrWhiteSpace(txtKontaktSpediteraOdredisna.Text) ? null : txtKontaktSpediteraOdredisna.Text.Trim();
-            }
-
-
-            ins.UpdateIzvozPorudzbenicaCarina(noviIDs, carinskiPostupakUUnutrasnjemTranzitu, polaznaCarinarnica, spediterPolazna, kontaktOsobaPolazna, odredisnaCarinarnica, spediterOdredisna, kontaktOsobaOdrdisna);
-            MessageBox.Show("Uspešno snimljeno!");
         }
 
         private void button1_Click(object sender, EventArgs e)

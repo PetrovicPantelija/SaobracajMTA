@@ -88,6 +88,8 @@ namespace Saobracaj.Dokumenta
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertPrekovremeniRad del = new InsertPrekovremeniRad();
             del.DeletePrekovremeniRad(Convert.ToInt32(txtSifra.Text));
             RefreshDataGrid1();

@@ -255,6 +255,8 @@ namespace Saobracaj.Drumski
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertVrstaVozila del = new InsertVrstaVozila();
             del.DelVrstaUsluga(Convert.ToInt32(txtSifra.Text.TrimEnd()));
 

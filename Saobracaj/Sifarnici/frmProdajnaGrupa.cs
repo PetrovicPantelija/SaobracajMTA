@@ -87,6 +87,8 @@ namespace Saobracaj.Sifarnici
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertProdSkup ins = new InsertProdSkup();
             ins.DeleteProdSkup(Convert.ToInt32(txtSifra.Text));
             status = false;

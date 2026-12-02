@@ -1698,7 +1698,7 @@ namespace Saobracaj.Drumski
                         string nazivFajla = string.Join("_", cleanName.Split(Path.GetInvalidFileNameChars())) + ekstenzija;
 
                         // Putanja na server
-                        string targetPath = $@"\\192.168.150.110\Leget\Drumski\Dokumenta\ID_{radniNalogDrumskiID}";
+                        string targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.Dokumenta") + $@"Drumski\Dokumenta\ID_{radniNalogDrumskiID}";
                         string destinacija = Path.Combine(targetPath, nazivFajla);
 
                         try
@@ -2493,337 +2493,345 @@ namespace Saobracaj.Drumski
        
         private void btnNajava_Click(object sender, EventArgs e)
         {
-            if (dataGridView3.SelectedRows.Count == 0)
+            try
             {
-                MessageBox.Show("Morate selektovati makar jedan red!", "Upozorenje", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            List<int> idjeviZaNajavu = new List<int>();
-
-            foreach (DataGridViewRow row in dataGridView3.SelectedRows)
-            {
-                string idString = row.Cells["ID"].Value?.ToString();
-
-                if (int.TryParse(idString, out int id))
+                if (dataGridView3.SelectedRows.Count == 0)
                 {
-                    idjeviZaNajavu.Add(id);
-                }
-            }
-
-            if (idjeviZaNajavu.Count == 0)
-            {
-                MessageBox.Show("Nijedan od selektovanih redova nema validan ID.", "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-
-            int prviID = idjeviZaNajavu.First();
-            int? poslataNajava = ProveriDaLiJeNajavaPoslata(prviID);
-
-            if (poslataNajava > 0)
-            {
-                DialogResult result = MessageBox.Show(
-                    "Najava za ovaj nalog je već poslata.\nDa li želite da je ponovo pošaljete?",
-                    "Upozorenje",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question);
-
-                if (result == DialogResult.No)
+                    MessageBox.Show("Morate selektovati makar jedan red!", "Upozorenje", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
-            }
-
-            int temp = PostaviVrednostZaposleni();
-            int? NajavuPoslaoKorisnik = temp == 0 ? (int?)null : temp;
-
-
-            DataTable detaljnaTabela = DobaviDetaljeZaNajavu(idjeviZaNajavu);
-
-            // grupisanje po zajedničkim zaglavljima
-            //var grupe = detaljnaTabela.AsEnumerable()
-            //  .GroupBy(r =>
-            //  {
-            //      int uvoz = r["Uvoz"] != DBNull.Value ? Convert.ToInt32(r["Uvoz"]) : -1;
-
-            //      return new
-            //      {
-            //          Tip = (uvoz == 1 || uvoz == 2 || uvoz == 4) ? "Uvoz" :
-            //                (uvoz == 0 || uvoz == 3 || uvoz == 5) ? "Izvoz" : "Nepoznato",
-            //          Klijent = r["Nalogodavac"]?.ToString(),
-            //          DatumPreuzimanjaPraznog = (uvoz == 1 || uvoz == 2 || uvoz == 4)
-            //              ? r["DtPreuzimanjaPraznogKontejnera"]?.ToString() : "",
-            //          OdredisnaCarina = (uvoz == 1 || uvoz == 2 || uvoz == 4)
-            //              ? r["OdredisnaCarina"]?.ToString() : "",
-            //          DatumIstovara = r["DatumIstovara"]?.ToString(),
-            //          MestoUtovara = (uvoz == 0 || uvoz == 3 || uvoz == 5)
-            //              ? r["MestoUtovara"]?.ToString() : ""
-            //      };
-            //  })
-            //  .ToList();
-            //StringBuilder htmlBuilder = new StringBuilder();
-            //htmlBuilder.AppendLine("<html><body>");
-
-            //foreach (var grupa in grupe)
-            //{
-            //    DataTable grupaTabela = grupa.CopyToDataTable();
-
-            //    //  Podaci iz baze
-            //    string nalogodavac = dataGridView3.SelectedRows[0].Cells["Nalogodavac"].Value?.ToString() ?? "";
-
-
-            //    if (detaljnaTabela.Rows.Count == 0)
-            //    {
-            //        MessageBox.Show("Nema detaljnih podataka za odabrane naloge.");
-            //        return;
-            //    }
-
-            //    DataRow prviRed = grupa.First();
-            //    int Uvoz = prviRed["Uvoz"] != DBNull.Value ? Convert.ToInt32(prviRed["Uvoz"].ToString()) : -1;
-            //    string datumUtovaraIstovara = "";
-            //    string utovarIstovar = "";
-            //    string datumPreuzimanjaPraznog = "";
-            //    string carinjenje = "";
-            //    string carinarnica = "";
-            //    string mestoUtovaraIstovara = "";
-            //    string mestoUtovara = "";
-            //    string mestoIstovara = "";
-            //    string bookingBrodara = "";
-            //    string datumUtovara = "";
-            //    string datumIstovara = "";
-
-            //    string cena = prviRed["Cena"] != DBNull.Value ? prviRed["Cena"].ToString() : "";
-            //    string valuta = prviRed["Valuta"] != DBNull.Value ? prviRed["Valuta"].ToString() : "";
-
-            //    datumPreuzimanjaPraznog = prviRed["DtPreuzimanjaPraznogKontejnera"] != DBNull.Value ? prviRed["DtPreuzimanjaPraznogKontejnera"].ToString() : "";
-            //    //izvoz
-            //    if (Uvoz == 0 || Uvoz == 3 || Uvoz == 5)
-            //    {
-            //        //datumUtovaraIstovara = prviRed["Datumistovara"] != DBNull.Value ? prviRed["DatumIstovara"].ToString() : "";
-            //        datumUtovaraIstovara = prviRed["DatumUtovara"] != DBNull.Value ? prviRed["DatumUtovara"].ToString() : "";
-            //        utovarIstovar = " utovaru";
-            //        mestoUtovaraIstovara = prviRed["MestoUtovara"] != DBNull.Value ? prviRed["MestoUtovara"].ToString() : "";
-            //        carinjenje = "Izvozno ";
-            //        carinarnica = prviRed["polaznaCarinarnica"] != DBNull.Value ? prviRed["polaznaCarinarnica"].ToString() : "";
-
-            //        htmlBuilder.AppendLine("<p>Poštovani,</p>");
-            //        htmlBuilder.AppendLine($"<p>Podaci vozila koje će utovarati za <b>{nalogodavac}</b>.</p>");
-            //        htmlBuilder.AppendLine($"<p>Na {utovarIstovar} je  <b>{datumUtovaraIstovara}</b> u  {mestoUtovaraIstovara}</p>");
-
-            //        htmlBuilder.AppendLine($"<p style='color:red; font-weight:bold;'>Molimo vas notirajte, cena za ovu relaciju je {cena} {valuta}</p>");
-            //    }
-            //    //uvoz
-            //    else if (Uvoz == 1 || Uvoz == 2 || Uvoz == 4)
-            //    {
-            //        datumIstovara = prviRed["DatumIstovara"] != DBNull.Value ? prviRed["DatumIstovara"].ToString() : "";
-            //        datumUtovara = prviRed["DatumUtovara"] != DBNull.Value ? prviRed["DatumUtovara"].ToString() : "";
-            //        mestoUtovara = prviRed["MestoUtovara"] != DBNull.Value ? prviRed["MestoUtovara"].ToString() : "";
-            //        mestoIstovara = prviRed["MestoIstovara"] != DBNull.Value ? prviRed["MestoIstovara"].ToString() : "";
-            //        carinarnica = prviRed["odredisnaCarina"] != DBNull.Value ? prviRed["odredisnaCarina"].ToString() : "";
-            //        datumPreuzimanjaPraznog = prviRed["DtPreuzimanjaPraznogKontejnera"] != DBNull.Value ? prviRed["DtPreuzimanjaPraznogKontejnera"].ToString() : "";
-
-            //        htmlBuilder.AppendLine("<p>Poštovani,</p>");
-            //        htmlBuilder.AppendLine($"<p>Podaci vozila koje će pretovarati robu za <b>{nalogodavac}</b>.</p>");
-            //        //htmlBuilder.AppendLine($"<p>Kontejner preuzima {datumPreuzimanjaPraznog}</p>");
-            //        //htmlBuilder.AppendLine($"<p>Kontejner preuzima {datumUtovara}</p>");
-            //        //htmlBuilder.AppendLine($"<p>Na {carinarnica} je {datumUtovaraIstovara} </p>");
-            //        htmlBuilder.AppendLine($"<p>Vozilo na utovaru {mestoUtovara} {datumUtovara} , na {carinarnica} se očekuje {datumPreuzimanjaPraznog}. Istovar {mestoIstovara} {datumIstovara}.</p>");
-
-            //        htmlBuilder.AppendLine($"<p style='color:red; font-weight:bold;'>Molimo vas notirajte, cena za ovu relaciju je {cena} {valuta}</p>");
-            //    }
-            //    bookingBrodara = prviRed["bookingBrodara"] != DBNull.Value ? prviRed["bookingBrodara"].ToString() : "";
-
-
-            //    string napomenaZaPozicioniranje = prviRed["NapomenaZaPozicioniranje"] != DBNull.Value ? prviRed["NapomenaZaPozicioniranje"].ToString() : "";
-
-            //    //htmlBuilder.AppendLine("<p>Poštovani,</p>");
-            //    //htmlBuilder.AppendLine($"<p>Podaci vozila koje preuzima kontejner za <b>{nalogodavac}</b>.</p>");
-            //    //htmlBuilder.AppendLine($"<p>Na {utovarIstovar} je  <b>{datumUtovaraIstovara}</b> u  {mestoUtovaraIstovara}</p>");
-            //    //htmlBuilder.AppendLine($"<p>buking {bookingBrodara}<b></b>");
-            //    //htmlBuilder.AppendLine($"<p>{carinjenje} carinjenje <b>  {carinarnica}</b></p>");
-
-            //    //htmlBuilder.AppendLine($"<p style='color:red; font-weight:bold;'>Molimo vas notirajte, cena za ovu relaciju je {cena} EUR</p>");
-
-
-
-
-            //    //htmlBuilder.AppendLine("<p>Poštovani,</p>");
-            //    //htmlBuilder.AppendLine($"<p>Podaci vozila koje preuzima kontejner za <b>{nalogodavac}</b>.</p>");
-            //    //htmlBuilder.AppendLine($"<p>Na {utovarIstovar} je  <b>{datumUtovaraIstovara}</b> u  {mestoUtovaraIstovara}</p>");
-
-            //    //htmlBuilder.AppendLine($"<p style='color:red; font-weight:bold;'>Molimo vas notirajte, cena za ovu relaciju je {cena} EUR</p>");
-            //    // --- 2. Iteracija kroz SVE Redove (Radne Naloge) ---
-
-            //    foreach (var row in grupa)
-            //    {
-
-            //        // Podaci o vozilu
-            //        string kontejnerString = row["BrojKontejnera"] != DBNull.Value ? row["BrojKontejnera"].ToString() : "";
-            //        string kontejner2 = row["BrojKontejnera2"] != DBNull.Value ? row["BrojKontejnera2"].ToString() : "";
-            //        string tipKontejnera = row["TipKontejnera"] != DBNull.Value ? row["TipKontejnera"].ToString() : "";
-            //        if (!string.IsNullOrEmpty(kontejner2))
-            //            kontejnerString += ", " + kontejner2;
-
-            //        string tipVozila = row["TipVozila"] != DBNull.Value ? row["TipVozila"].ToString() : "";
-            //        string tablice = row["Kamion"] != DBNull.Value ? row["Kamion"].ToString() : "";
-            //        int kamionID = GetInt(row, "KamionID");
-            //        int tipTransporta = GetInt(row, "TipTransporta");
-            //        //// Dohvatanje vozača
-            //        (string vozac, string brLK, string telefon) = DobaviVozaca(kamionID);
-
-            //        //htmlBuilder.AppendLine($"<p>{tipKontejnera} </p>");
-
-            //        // --- Generisanje HTML Tabele sa Detaljima o Vozilu ---
-            //        htmlBuilder.AppendLine("<table border='1' cellpadding='4' cellspacing='0' style='border-collapse: collapse; font-family: Arial; font-size: 14px; margin-bottom: 25px;'>");
-            //        htmlBuilder.AppendLine($"<tr><td><b>Kontejner:</b></td><td><b>{kontejnerString}</b></td></tr>");
-            //        htmlBuilder.AppendLine($"<tr><td><b>Kamion - vrsta:</b></td><td>{tipVozila}</td></tr>");
-            //        htmlBuilder.AppendLine($"<tr><td><b>Kamion - tablice:</b></td><td>{tablice}</td></tr>");
-            //        htmlBuilder.AppendLine($"<tr><td><b>Vozač:</b></td><td>{vozac}</td></tr>");
-            //        htmlBuilder.AppendLine($"<tr><td><b>BR. L.K:</b></td><td>{brLK}</td></tr>");
-            //        htmlBuilder.AppendLine($"<tr><td><b>MOB VOZAČA:</b></td><td>{telefon}</td></tr>");
-            //        htmlBuilder.AppendLine("</table>");
-            var grupe = detaljnaTabela.AsEnumerable()
-        .GroupBy(r => new
-        {
-            Uvoz = Convert.ToInt32(r["Uvoz"]),
-            Nalogodavac = r["Nalogodavac"]?.ToString(),
-            DatumUtovara = r["DatumUtovara"]?.ToString(),
-            DatumIstovara = r["DatumIstovara"]?.ToString(),
-            MestoUtovara = r["MestoUtovara"]?.ToString(),
-            MestoIstovara = r["MestoIstovara"]?.ToString(),
-            OdredisnaCarinarnicaID = r["OdredisnaCarinaID"]?.ToString(),
-            PolaznaCarinaID = r["PolaznaCarinaID"]?.ToString(),
-            DtPreuzimanja = r["DtPreuzimanjaPraznogKontejnera"]?.ToString(),
-            Cena = r["Cena"]?.ToString(),
-            Valuta = r["Valuta"]?.ToString()
-        })
-        .ToList();
-
-            StringBuilder htmlBuilder = new StringBuilder();
-            htmlBuilder.AppendLine("<html><body>");
-
-            foreach (var grupa in grupe)
-            {
-                List<DataRow> redovi = grupa.ToList();
-                DataRow prviRed = redovi.First();
-
-                int Uvoz = Convert.ToInt32(prviRed["Uvoz"]);
-                bool jeIzvoz = (Uvoz == 0 || Uvoz == 3 || Uvoz == 5);
-                bool jeUvoz = (Uvoz == 1 || Uvoz == 2 || Uvoz == 4);
-
-                string nalogodavac = prviRed["Nalogodavac"]?.ToString();
-                string mestoUtovara = prviRed["MestoUtovara"]?.ToString();
-                string mestoIstovara = prviRed["MestoIstovara"]?.ToString();
-                string datumUtovara = prviRed["DatumUtovara"]?.ToString();
-                string datumIstovara = prviRed["DatumIstovara"]?.ToString();
-                string odredisnaCarina = prviRed["OdredisnaCarina"]?.ToString();
-                string polaznaCarina = prviRed["polaznaCarinarnica"]?.ToString();
-                string datumPreuzimanja = prviRed["DtPreuzimanjaPraznogKontejnera"]?.ToString();
-                string cena = prviRed["Cena"]?.ToString();
-                string valuta = prviRed["Valuta"]?.ToString();
-                int odredisnaCarinaid =prviRed["OdredisnaCarinaID"] == DBNull.Value ? 0 : Convert.ToInt32(prviRed["OdredisnaCarinaID"]);
-                int polaznaCarinaid = prviRed["PolaznaCarinaID"] == DBNull.Value ? 0: Convert.ToInt32(prviRed["PolaznaCarinaID"]);
-                bool imaCarinarnicu = ( odredisnaCarinaid > 0  || polaznaCarinaid > 0);
-
-                // ===== ZAGLAVLJE =====
-                htmlBuilder.AppendLine("<p>Poštovani,</p>");
-
-                // IZVOZ
-                if (jeIzvoz && imaCarinarnicu)
-                {
-                    htmlBuilder.AppendLine(
-                        $"<p>Podaci vozila koje će prevoziti robu za <b>{nalogodavac}</b>.</p> " +
-                        $"<p>&nbsp; </p>" +
-                        $"<p>Na utovaru je {datumUtovara} {mestoUtovara} . </p>" +
-                        $"<p>Na istovaru je {datumIstovara} u {mestoIstovara}. </p>" +
-                        $"<p>&nbsp; </p>" +
-                        $"<p>Na {polaznaCarina} je {datumPreuzimanja}.</p>");
-                }
-                else if (jeIzvoz && !imaCarinarnicu)
-                {
-                    htmlBuilder.AppendLine(
-                        $"<p>Podaci vozila koje će utovariti robu za <b>{nalogodavac}</b>. </p>" +
-                        $"<p>&nbsp; </p>" +
-                        $"<p>Na utovaru je  {datumUtovara} {mestoUtovara}. </p>" +
-                        $"<p>Na istovaru je {datumIstovara} u {mestoIstovara}.</p>"+
-                        $"<p> &nbsp;</p>");
                 }
 
-                // UVOZ
-                else if (jeUvoz && imaCarinarnicu)
+                List<int> idjeviZaNajavu = new List<int>();
+
+                foreach (DataGridViewRow row in dataGridView3.SelectedRows)
                 {
-                    htmlBuilder.AppendLine(
-                        $"<p>Podaci vozila koje će pretovariti robu za <b>{nalogodavac}</b>. </p>" +
-                        $"<p>&nbsp; </p>" +
-                        $"Vozilo na utovaru {mestoUtovara} {datumUtovara}, " +
-                        $"na {odredisnaCarina} se očekuje {datumPreuzimanja}. " +
-                        $"Istovar {mestoIstovara} {datumIstovara}.</p>"+
-                        $"<p>&nbsp; </p>" );
-                }
-                else if (jeUvoz && !imaCarinarnicu)
-                {
-                    htmlBuilder.AppendLine(
-                        $"<p>Podaci vozila koje će utovarati robu za <b>{nalogodavac}</b>.</p> " +
-                         $"<p>&nbsp; </p>" +
-                        $"<p>Na utovaru je {datumUtovara} u {mestoUtovara}. </p>" +
-                        $"<p>Na istovaru je {datumIstovara} u {mestoIstovara}.</p>"+
-                        $"<p>&nbsp; </p>");
-                }
+                    string idString = row.Cells["ID"].Value?.ToString();
 
-                htmlBuilder.AppendLine(
-                    $"<p style='color:red; font-weight:bold;'>Molimo vas notirajte, cena za ovu relaciju je {cena} {valuta}</p>");
-
-                // ===== TABELE – JEDNA PO REDU =====
-                foreach (var row in redovi)
-                {
-                    string kontejner = row["BrojKontejnera"]?.ToString();
-                    string tipVozila = row["TipVozila"]?.ToString();
-                    string kamion = row["Kamion"]?.ToString();
-                    string brojPosiljke = row["BrojPosiljke"]?.ToString() ?? "";
-
-                    int kamionID = GetInt(row, "KamionID");
-                    (string vozac, string brLK, string telefon) = DobaviVozaca(kamionID);
-
-                    htmlBuilder.AppendLine(
-                        "<table border='1' cellpadding='4' cellspacing='0' " +
-                        "style='border-collapse: collapse; font-family: Arial; font-size: 14px; margin-bottom: 15px;'>");
-
-                    htmlBuilder.AppendLine($"<tr><td><b>Kontejner:</b></td><td>{kontejner}</td></tr>");
-                    htmlBuilder.AppendLine($"<tr><td><b>Broj posiljke:</b></td><td>{brojPosiljke}</td></tr>");
-                    htmlBuilder.AppendLine($"<tr><td><b>Kamion - vrsta:</b></td><td>{tipVozila}</td></tr>");
-                    htmlBuilder.AppendLine($"<tr><td><b>Kamion - tablice:</b></td><td>{kamion}</td></tr>");
-                    htmlBuilder.AppendLine($"<tr><td><b>Vozač:</b></td><td>{vozac}</td></tr>");
-                    htmlBuilder.AppendLine($"<tr><td><b>BR. L.K:</b></td><td>{brLK}</td></tr>");
-                    htmlBuilder.AppendLine($"<tr><td><b>MOB VOZAČA:</b></td><td>{telefon}</td></tr>");
-
-                    htmlBuilder.AppendLine("</table>");
-
-
-
-                    // --- UPDATE i INSERT Logika ---
-                    int ID = GetInt(row, "ID");
-                    if (ID > 0)
+                    if (int.TryParse(idString, out int id))
                     {
-                        InsertRadniNalogDrumski ins = new InsertRadniNalogDrumski();
-                        ins.UpdateRadniNalogDrumskiPoslataNajava(ID, NajavuPoslaoKorisnik);
-
-                        InsertFakture insf = new InsertFakture();
-                        int? vecPostojiFaktura = ProveriPostojanjeRadnogNaloga(ID);
-
-                        if (vecPostojiFaktura == 0)
-                            insf.InsFaktura(ID);
+                        idjeviZaNajavu.Add(id);
                     }
                 }
 
-                //// razdvajanje grupa u HTML-u
-                //htmlBuilder.AppendLine("<hr style='margin:30px 0; border:1px dashed gray;'>");
+                if (idjeviZaNajavu.Count == 0)
+                {
+                    MessageBox.Show("Nijedan od selektovanih redova nema validan ID.", "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                int prviID = idjeviZaNajavu.First();
+                int? poslataNajava = ProveriDaLiJeNajavaPoslata(prviID);
+
+                if (poslataNajava > 0)
+                {
+                    DialogResult result = MessageBox.Show(
+                        "Najava za ovaj nalog je već poslata.\nDa li želite da je ponovo pošaljete?",
+                        "Upozorenje",
+                        MessageBoxButtons.YesNo,
+                        MessageBoxIcon.Question);
+
+                    if (result == DialogResult.No)
+                        return;
+                }
+
+                int temp = PostaviVrednostZaposleni();
+                int? NajavuPoslaoKorisnik = temp == 0 ? (int?)null : temp;
+
+
+                DataTable detaljnaTabela = DobaviDetaljeZaNajavu(idjeviZaNajavu);
+
+                // grupisanje po zajedničkim zaglavljima
+                //var grupe = detaljnaTabela.AsEnumerable()
+                //  .GroupBy(r =>
+                //  {
+                //      int uvoz = r["Uvoz"] != DBNull.Value ? Convert.ToInt32(r["Uvoz"]) : -1;
+
+                //      return new
+                //      {
+                //          Tip = (uvoz == 1 || uvoz == 2 || uvoz == 4) ? "Uvoz" :
+                //                (uvoz == 0 || uvoz == 3 || uvoz == 5) ? "Izvoz" : "Nepoznato",
+                //          Klijent = r["Nalogodavac"]?.ToString(),
+                //          DatumPreuzimanjaPraznog = (uvoz == 1 || uvoz == 2 || uvoz == 4)
+                //              ? r["DtPreuzimanjaPraznogKontejnera"]?.ToString() : "",
+                //          OdredisnaCarina = (uvoz == 1 || uvoz == 2 || uvoz == 4)
+                //              ? r["OdredisnaCarina"]?.ToString() : "",
+                //          DatumIstovara = r["DatumIstovara"]?.ToString(),
+                //          MestoUtovara = (uvoz == 0 || uvoz == 3 || uvoz == 5)
+                //              ? r["MestoUtovara"]?.ToString() : ""
+                //      };
+                //  })
+                //  .ToList();
+                //StringBuilder htmlBuilder = new StringBuilder();
+                //htmlBuilder.AppendLine("<html><body>");
+
+                //foreach (var grupa in grupe)
+                //{
+                //    DataTable grupaTabela = grupa.CopyToDataTable();
+
+                //    //  Podaci iz baze
+                //    string nalogodavac = dataGridView3.SelectedRows[0].Cells["Nalogodavac"].Value?.ToString() ?? "";
+
+
+                //    if (detaljnaTabela.Rows.Count == 0)
+                //    {
+                //        MessageBox.Show("Nema detaljnih podataka za odabrane naloge.");
+                //        return;
+                //    }
+
+                //    DataRow prviRed = grupa.First();
+                //    int Uvoz = prviRed["Uvoz"] != DBNull.Value ? Convert.ToInt32(prviRed["Uvoz"].ToString()) : -1;
+                //    string datumUtovaraIstovara = "";
+                //    string utovarIstovar = "";
+                //    string datumPreuzimanjaPraznog = "";
+                //    string carinjenje = "";
+                //    string carinarnica = "";
+                //    string mestoUtovaraIstovara = "";
+                //    string mestoUtovara = "";
+                //    string mestoIstovara = "";
+                //    string bookingBrodara = "";
+                //    string datumUtovara = "";
+                //    string datumIstovara = "";
+
+                //    string cena = prviRed["Cena"] != DBNull.Value ? prviRed["Cena"].ToString() : "";
+                //    string valuta = prviRed["Valuta"] != DBNull.Value ? prviRed["Valuta"].ToString() : "";
+
+                //    datumPreuzimanjaPraznog = prviRed["DtPreuzimanjaPraznogKontejnera"] != DBNull.Value ? prviRed["DtPreuzimanjaPraznogKontejnera"].ToString() : "";
+                //    //izvoz
+                //    if (Uvoz == 0 || Uvoz == 3 || Uvoz == 5)
+                //    {
+                //        //datumUtovaraIstovara = prviRed["Datumistovara"] != DBNull.Value ? prviRed["DatumIstovara"].ToString() : "";
+                //        datumUtovaraIstovara = prviRed["DatumUtovara"] != DBNull.Value ? prviRed["DatumUtovara"].ToString() : "";
+                //        utovarIstovar = " utovaru";
+                //        mestoUtovaraIstovara = prviRed["MestoUtovara"] != DBNull.Value ? prviRed["MestoUtovara"].ToString() : "";
+                //        carinjenje = "Izvozno ";
+                //        carinarnica = prviRed["polaznaCarinarnica"] != DBNull.Value ? prviRed["polaznaCarinarnica"].ToString() : "";
+
+                //        htmlBuilder.AppendLine("<p>Poštovani,</p>");
+                //        htmlBuilder.AppendLine($"<p>Podaci vozila koje će utovarati za <b>{nalogodavac}</b>.</p>");
+                //        htmlBuilder.AppendLine($"<p>Na {utovarIstovar} je  <b>{datumUtovaraIstovara}</b> u  {mestoUtovaraIstovara}</p>");
+
+                //        htmlBuilder.AppendLine($"<p style='color:red; font-weight:bold;'>Molimo vas notirajte, cena za ovu relaciju je {cena} {valuta}</p>");
+                //    }
+                //    //uvoz
+                //    else if (Uvoz == 1 || Uvoz == 2 || Uvoz == 4)
+                //    {
+                //        datumIstovara = prviRed["DatumIstovara"] != DBNull.Value ? prviRed["DatumIstovara"].ToString() : "";
+                //        datumUtovara = prviRed["DatumUtovara"] != DBNull.Value ? prviRed["DatumUtovara"].ToString() : "";
+                //        mestoUtovara = prviRed["MestoUtovara"] != DBNull.Value ? prviRed["MestoUtovara"].ToString() : "";
+                //        mestoIstovara = prviRed["MestoIstovara"] != DBNull.Value ? prviRed["MestoIstovara"].ToString() : "";
+                //        carinarnica = prviRed["odredisnaCarina"] != DBNull.Value ? prviRed["odredisnaCarina"].ToString() : "";
+                //        datumPreuzimanjaPraznog = prviRed["DtPreuzimanjaPraznogKontejnera"] != DBNull.Value ? prviRed["DtPreuzimanjaPraznogKontejnera"].ToString() : "";
+
+                //        htmlBuilder.AppendLine("<p>Poštovani,</p>");
+                //        htmlBuilder.AppendLine($"<p>Podaci vozila koje će pretovarati robu za <b>{nalogodavac}</b>.</p>");
+                //        //htmlBuilder.AppendLine($"<p>Kontejner preuzima {datumPreuzimanjaPraznog}</p>");
+                //        //htmlBuilder.AppendLine($"<p>Kontejner preuzima {datumUtovara}</p>");
+                //        //htmlBuilder.AppendLine($"<p>Na {carinarnica} je {datumUtovaraIstovara} </p>");
+                //        htmlBuilder.AppendLine($"<p>Vozilo na utovaru {mestoUtovara} {datumUtovara} , na {carinarnica} se očekuje {datumPreuzimanjaPraznog}. Istovar {mestoIstovara} {datumIstovara}.</p>");
+
+                //        htmlBuilder.AppendLine($"<p style='color:red; font-weight:bold;'>Molimo vas notirajte, cena za ovu relaciju je {cena} {valuta}</p>");
+                //    }
+                //    bookingBrodara = prviRed["bookingBrodara"] != DBNull.Value ? prviRed["bookingBrodara"].ToString() : "";
+
+
+                //    string napomenaZaPozicioniranje = prviRed["NapomenaZaPozicioniranje"] != DBNull.Value ? prviRed["NapomenaZaPozicioniranje"].ToString() : "";
+
+                //    //htmlBuilder.AppendLine("<p>Poštovani,</p>");
+                //    //htmlBuilder.AppendLine($"<p>Podaci vozila koje preuzima kontejner za <b>{nalogodavac}</b>.</p>");
+                //    //htmlBuilder.AppendLine($"<p>Na {utovarIstovar} je  <b>{datumUtovaraIstovara}</b> u  {mestoUtovaraIstovara}</p>");
+                //    //htmlBuilder.AppendLine($"<p>buking {bookingBrodara}<b></b>");
+                //    //htmlBuilder.AppendLine($"<p>{carinjenje} carinjenje <b>  {carinarnica}</b></p>");
+
+                //    //htmlBuilder.AppendLine($"<p style='color:red; font-weight:bold;'>Molimo vas notirajte, cena za ovu relaciju je {cena} EUR</p>");
+
+
+
+
+                //    //htmlBuilder.AppendLine("<p>Poštovani,</p>");
+                //    //htmlBuilder.AppendLine($"<p>Podaci vozila koje preuzima kontejner za <b>{nalogodavac}</b>.</p>");
+                //    //htmlBuilder.AppendLine($"<p>Na {utovarIstovar} je  <b>{datumUtovaraIstovara}</b> u  {mestoUtovaraIstovara}</p>");
+
+                //    //htmlBuilder.AppendLine($"<p style='color:red; font-weight:bold;'>Molimo vas notirajte, cena za ovu relaciju je {cena} EUR</p>");
+                //    // --- 2. Iteracija kroz SVE Redove (Radne Naloge) ---
+
+                //    foreach (var row in grupa)
+                //    {
+
+                //        // Podaci o vozilu
+                //        string kontejnerString = row["BrojKontejnera"] != DBNull.Value ? row["BrojKontejnera"].ToString() : "";
+                //        string kontejner2 = row["BrojKontejnera2"] != DBNull.Value ? row["BrojKontejnera2"].ToString() : "";
+                //        string tipKontejnera = row["TipKontejnera"] != DBNull.Value ? row["TipKontejnera"].ToString() : "";
+                //        if (!string.IsNullOrEmpty(kontejner2))
+                //            kontejnerString += ", " + kontejner2;
+
+                //        string tipVozila = row["TipVozila"] != DBNull.Value ? row["TipVozila"].ToString() : "";
+                //        string tablice = row["Kamion"] != DBNull.Value ? row["Kamion"].ToString() : "";
+                //        int kamionID = GetInt(row, "KamionID");
+                //        int tipTransporta = GetInt(row, "TipTransporta");
+                //        //// Dohvatanje vozača
+                //        (string vozac, string brLK, string telefon) = DobaviVozaca(kamionID);
+
+                //        //htmlBuilder.AppendLine($"<p>{tipKontejnera} </p>");
+
+                //        // --- Generisanje HTML Tabele sa Detaljima o Vozilu ---
+                //        htmlBuilder.AppendLine("<table border='1' cellpadding='4' cellspacing='0' style='border-collapse: collapse; font-family: Arial; font-size: 14px; margin-bottom: 25px;'>");
+                //        htmlBuilder.AppendLine($"<tr><td><b>Kontejner:</b></td><td><b>{kontejnerString}</b></td></tr>");
+                //        htmlBuilder.AppendLine($"<tr><td><b>Kamion - vrsta:</b></td><td>{tipVozila}</td></tr>");
+                //        htmlBuilder.AppendLine($"<tr><td><b>Kamion - tablice:</b></td><td>{tablice}</td></tr>");
+                //        htmlBuilder.AppendLine($"<tr><td><b>Vozač:</b></td><td>{vozac}</td></tr>");
+                //        htmlBuilder.AppendLine($"<tr><td><b>BR. L.K:</b></td><td>{brLK}</td></tr>");
+                //        htmlBuilder.AppendLine($"<tr><td><b>MOB VOZAČA:</b></td><td>{telefon}</td></tr>");
+                //        htmlBuilder.AppendLine("</table>");
+                var grupe = detaljnaTabela.AsEnumerable()
+            .GroupBy(r => new
+            {
+                Uvoz = Convert.ToInt32(r["Uvoz"]),
+                Nalogodavac = r["Nalogodavac"]?.ToString(),
+                DatumUtovara = r["DatumUtovara"]?.ToString(),
+                DatumIstovara = r["DatumIstovara"]?.ToString(),
+                MestoUtovara = r["MestoUtovara"]?.ToString(),
+                MestoIstovara = r["MestoIstovara"]?.ToString(),
+                OdredisnaCarinarnicaID = r["OdredisnaCarinaID"]?.ToString(),
+                PolaznaCarinaID = r["PolaznaCarinaID"]?.ToString(),
+                DtPreuzimanja = r["DtPreuzimanjaPraznogKontejnera"]?.ToString(),
+                Cena = r["Cena"]?.ToString(),
+                Valuta = r["Valuta"]?.ToString()
+            })
+            .ToList();
+
+                StringBuilder htmlBuilder = new StringBuilder();
+                htmlBuilder.AppendLine("<html><body>");
+
+                foreach (var grupa in grupe)
+                {
+                    List<DataRow> redovi = grupa.ToList();
+                    DataRow prviRed = redovi.First();
+
+                    int Uvoz = Convert.ToInt32(prviRed["Uvoz"]);
+                    bool jeIzvoz = (Uvoz == 0 || Uvoz == 3 || Uvoz == 5);
+                    bool jeUvoz = (Uvoz == 1 || Uvoz == 2 || Uvoz == 4);
+
+                    string nalogodavac = prviRed["Nalogodavac"]?.ToString();
+                    string mestoUtovara = prviRed["MestoUtovara"]?.ToString();
+                    string mestoIstovara = prviRed["MestoIstovara"]?.ToString();
+                    string datumUtovara = prviRed["DatumUtovara"]?.ToString();
+                    string datumIstovara = prviRed["DatumIstovara"]?.ToString();
+                    string odredisnaCarina = prviRed["OdredisnaCarina"]?.ToString();
+                    string polaznaCarina = prviRed["polaznaCarinarnica"]?.ToString();
+                    string datumPreuzimanja = prviRed["DtPreuzimanjaPraznogKontejnera"]?.ToString();
+                    string cena = prviRed["Cena"]?.ToString();
+                    string valuta = prviRed["Valuta"]?.ToString();
+                    int odredisnaCarinaid =prviRed["OdredisnaCarinaID"] == DBNull.Value ? 0 : Convert.ToInt32(prviRed["OdredisnaCarinaID"]);
+                    int polaznaCarinaid = prviRed["PolaznaCarinaID"] == DBNull.Value ? 0: Convert.ToInt32(prviRed["PolaznaCarinaID"]);
+                    bool imaCarinarnicu = ( odredisnaCarinaid > 0  || polaznaCarinaid > 0);
+
+                    // ===== ZAGLAVLJE =====
+                    htmlBuilder.AppendLine("<p>Poštovani,</p>");
+
+                    // IZVOZ
+                    if (jeIzvoz && imaCarinarnicu)
+                    {
+                        htmlBuilder.AppendLine(
+                            $"<p>Podaci vozila koje će prevoziti robu za <b>{nalogodavac}</b>.</p> " +
+                            $"<p>&nbsp; </p>" +
+                            $"<p>Na utovaru je {datumUtovara} {mestoUtovara} . </p>" +
+                            $"<p>Na istovaru je {datumIstovara} u {mestoIstovara}. </p>" +
+                            $"<p>&nbsp; </p>" +
+                            $"<p>Na {polaznaCarina} je {datumPreuzimanja}.</p>");
+                    }
+                    else if (jeIzvoz && !imaCarinarnicu)
+                    {
+                        htmlBuilder.AppendLine(
+                            $"<p>Podaci vozila koje će utovariti robu za <b>{nalogodavac}</b>. </p>" +
+                            $"<p>&nbsp; </p>" +
+                            $"<p>Na utovaru je  {datumUtovara} {mestoUtovara}. </p>" +
+                            $"<p>Na istovaru je {datumIstovara} u {mestoIstovara}.</p>"+
+                            $"<p> &nbsp;</p>");
+                    }
+
+                    // UVOZ
+                    else if (jeUvoz && imaCarinarnicu)
+                    {
+                        htmlBuilder.AppendLine(
+                            $"<p>Podaci vozila koje će pretovariti robu za <b>{nalogodavac}</b>. </p>" +
+                            $"<p>&nbsp; </p>" +
+                            $"Vozilo na utovaru {mestoUtovara} {datumUtovara}, " +
+                            $"na {odredisnaCarina} se očekuje {datumPreuzimanja}. " +
+                            $"Istovar {mestoIstovara} {datumIstovara}.</p>"+
+                            $"<p>&nbsp; </p>" );
+                    }
+                    else if (jeUvoz && !imaCarinarnicu)
+                    {
+                        htmlBuilder.AppendLine(
+                            $"<p>Podaci vozila koje će utovarati robu za <b>{nalogodavac}</b>.</p> " +
+                             $"<p>&nbsp; </p>" +
+                            $"<p>Na utovaru je {datumUtovara} u {mestoUtovara}. </p>" +
+                            $"<p>Na istovaru je {datumIstovara} u {mestoIstovara}.</p>"+
+                            $"<p>&nbsp; </p>");
+                    }
+
+                    htmlBuilder.AppendLine(
+                        $"<p style='color:red; font-weight:bold;'>Molimo vas notirajte, cena za ovu relaciju je {cena} {valuta}</p>");
+
+                    // ===== TABELE – JEDNA PO REDU =====
+                    foreach (var row in redovi)
+                    {
+                        string kontejner = row["BrojKontejnera"]?.ToString();
+                        string tipVozila = row["TipVozila"]?.ToString();
+                        string kamion = row["Kamion"]?.ToString();
+                        string brojPosiljke = row["BrojPosiljke"]?.ToString() ?? "";
+
+                        int kamionID = GetInt(row, "KamionID");
+                        (string vozac, string brLK, string telefon) = DobaviVozaca(kamionID);
+
+                        htmlBuilder.AppendLine(
+                            "<table border='1' cellpadding='4' cellspacing='0' " +
+                            "style='border-collapse: collapse; font-family: Arial; font-size: 14px; margin-bottom: 15px;'>");
+
+                        htmlBuilder.AppendLine($"<tr><td><b>Kontejner:</b></td><td>{kontejner}</td></tr>");
+                        htmlBuilder.AppendLine($"<tr><td><b>Broj posiljke:</b></td><td>{brojPosiljke}</td></tr>");
+                        htmlBuilder.AppendLine($"<tr><td><b>Kamion - vrsta:</b></td><td>{tipVozila}</td></tr>");
+                        htmlBuilder.AppendLine($"<tr><td><b>Kamion - tablice:</b></td><td>{kamion}</td></tr>");
+                        htmlBuilder.AppendLine($"<tr><td><b>Vozač:</b></td><td>{vozac}</td></tr>");
+                        htmlBuilder.AppendLine($"<tr><td><b>BR. L.K:</b></td><td>{brLK}</td></tr>");
+                        htmlBuilder.AppendLine($"<tr><td><b>MOB VOZAČA:</b></td><td>{telefon}</td></tr>");
+
+                        htmlBuilder.AppendLine("</table>");
+
+
+
+                        // --- UPDATE i INSERT Logika ---
+                        int ID = GetInt(row, "ID");
+                        if (ID > 0)
+                        {
+                            InsertRadniNalogDrumski ins = new InsertRadniNalogDrumski();
+                            ins.UpdateRadniNalogDrumskiPoslataNajava(ID, NajavuPoslaoKorisnik);
+
+                            InsertFakture insf = new InsertFakture();
+                            int? vecPostojiFaktura = ProveriPostojanjeRadnogNaloga(ID);
+
+                            if (vecPostojiFaktura == 0)
+                                insf.InsFaktura(ID);
+                        }
+                    }
+
+                    //// razdvajanje grupa u HTML-u
+                    //htmlBuilder.AppendLine("<hr style='margin:30px 0; border:1px dashed gray;'>");
+                }
+                htmlBuilder.AppendLine("</body></html>");
+
+                // Kopiraj kao HTML u clipboard
+                SetClipboardHtml(htmlBuilder.ToString());
+                System.Threading.Thread.Sleep(100);
+                MessageBox.Show("Podaci su kopirani u clipboard.");
+
+                RefreshDataGrid3();
             }
-            htmlBuilder.AppendLine("</body></html>");
-
-            // Kopiraj kao HTML u clipboard
-            SetClipboardHtml(htmlBuilder.ToString());
-            System.Threading.Thread.Sleep(100);
-            MessageBox.Show("Podaci su kopirani u clipboard.");
-
-            RefreshDataGrid3();
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Najava vozila", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private int GetInt(DataRow row, string colName)

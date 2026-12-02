@@ -257,40 +257,47 @@ namespace Saobracaj.Izvoz
 
         private void gridGroupingControl1_TableControlCellClick_1(object sender, GridTableControlCellClickEventArgs e)
         {
-            int id = 0;
-            if (statusizmene == 2)
+            try
             {
-                InsertProdajniNalogIzvoz ins = new InsertProdajniNalogIzvoz();
-                if (gridGroupingControl1.Table.CurrentRecord != null)
+                int id = 0;
+                if (statusizmene == 2)
                 {
-                    id = Convert.ToInt32(gridGroupingControl1.Table.CurrentRecord.GetValue("ID"));
-
-                    //InsertProdajniNalogIzvoz ipnk = new InsertProdajniNalogIzvoz();
-                    string   editabilno = (gridGroupingControl1.Table.CurrentRecord.GetValue("DozvoljeneIzmene")).ToString();
-                    if (editabilno == "Da")
+                    InsertProdajniNalogIzvoz ins = new InsertProdajniNalogIzvoz();
+                    if (gridGroupingControl1.Table.CurrentRecord != null)
                     {
-                        DialogResult result = System.Windows.Forms.MessageBox.Show(
-                        "Da li ste sigurni da želite da otkažete stavku?", // Message text
-                        "Potvrdite", // Title
-                        MessageBoxButtons.YesNoCancel, // Buttons
-                        MessageBoxIcon.Question // Icon
-                        );
+                        id = Convert.ToInt32(gridGroupingControl1.Table.CurrentRecord.GetValue("ID"));
 
-                        // Handle the result based on user selection
-                        if (result == DialogResult.Yes)
+                        //InsertProdajniNalogIzvoz ipnk = new InsertProdajniNalogIzvoz();
+                        string   editabilno = (gridGroupingControl1.Table.CurrentRecord.GetValue("DozvoljeneIzmene")).ToString();
+                        if (editabilno == "Da")
                         {
+                            DialogResult result = System.Windows.Forms.MessageBox.Show(
+                            "Da li ste sigurni da želite da otkažete stavku?", // Message text
+                            "Potvrdite", // Title
+                            MessageBoxButtons.YesNoCancel, // Buttons
+                            MessageBoxIcon.Question // Icon
+                            );
 
-                            ins.DelPorudzbenice(id);
-                            this.BeginInvoke(new Action(() => {
-                                RefreshGridControl();
-                            }));
+                            // Handle the result based on user selection
+                            if (result == DialogResult.Yes)
+                            {
+
+                                ins.DelPorudzbenice(id);
+                                this.BeginInvoke(new Action(() => {
+                                    RefreshGridControl();
+                                }));
+                            }
+                        }
+                        else
+                        {
+                            MessageBox.Show("Ovu porudžbenicu nije moguće otkazati jer su za nju već formirani kontejneri! ");
                         }
                     }
-                    else
-                    {
-                        MessageBox.Show("Ovu porudžbenicu nije moguće otkazati jer su za nju već formirani kontejneri! ");
-                    }
                 }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Otkazivanje stavke nije završeno: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

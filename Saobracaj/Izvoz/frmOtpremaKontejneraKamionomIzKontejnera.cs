@@ -295,110 +295,117 @@ namespace Saobracaj.Izvoz
 
         private void tsSave_Click(object sender, EventArgs e)
         {
-            int Ciradatmp = 0;
-            int ModulPorekla = 0;
-            if (chkUvoz.Checked == true)
+            try
             {
-                ModulPorekla = 1;
-            }
-
-            if (chkIzvoz.Checked == true)
-            {
-                ModulPorekla = 2;
-            }
-
-            if (chkTerminal.Checked == true)
-            {
-                ModulPorekla = 4;
-            }
-            if (chkCirada.Checked == true)
-                Ciradatmp = 1;
-
-            if (status == true)
-            {
-
-                /// ,  string RegBrKamiona,   string ImeVozaca,   int Vozom
-                Dokumenta.InsertOtprema ins = new Dokumenta.InsertOtprema();
-                ins.InsertOtp(Convert.ToDateTime(dtpDatumOtpreme.Text), Convert.ToInt32(cboStatusOtpreme.SelectedIndex), Convert.ToInt32(cboVozBuking.SelectedValue), txtRegBrKamiona.Text, txtImeVozaca.Text, Convert.ToDateTime(dtpVremeOdlaska.Value), 0, Convert.ToDateTime(DateTime.Now), KorisnikCene, txtNapomena.Text, 0, 0, Ciradatmp, ModulPorekla);
-                status = false;
-                VratiPodatkeMax();
-                if (chkTerminal.Checked == true)
-                { ProglasiFormiranomTerminal(Convert.ToInt32(txtNalogID.Text)); }
-               
-            }
-
-            if (txtKontejnerID.Text != "" && txtNalogID.Text != "")
-            {
-                // KAP-08: bez zaglavlja otpreme (Novi) prenos izvoza/terminala pada na praznoj šifri,
-                // a drugi klik na Sačuvaj ponovo prenosi isti kontejner i ponovo nudi RN6
-                if (!chkUvoz.Checked && !int.TryParse(txtSifra.Text, out _))
-                {
-                    MessageBox.Show("Otprema nije formirana. Kliknite Novi, pa Sačuvaj.");
-                    return;
-                }
-                string kljucPrenosa = txtSifra.Text + "|" + txtKontejnerID.Text + "|" + txtNalogID.Text;
-                if (prenetoUOtpremu == kljucPrenosa)
-                {
-                    MessageBox.Show("Kontejner je već prenet u ovu otpremu.");
-                    return;
-                }
-                prenetoUOtpremu = kljucPrenosa;
-
-                int Usluga = VratiUsluguPoNalogu(txtNalogID.Text);
+                int Ciradatmp = 0;
+                int ModulPorekla = 0;
                 if (chkUvoz.Checked == true)
                 {
-                    
-                    InsertIzvozKonacna ins = new InsertIzvozKonacna();
-                    ins.PrenesiKontejnerUOtpremuKamionomUvoz(Convert.ToInt32(txtKontejnerID.Text), Convert.ToInt32(txtNalogID.Text));
-                    // RefreshDataGrid();
-                    MessageBox.Show("Uspešno ste formirali Otpremu kamionom");
-                    DialogResult dialogResult = MessageBox.Show("Da li želite da formirate RN 6 za otpremu platforme", "Radni nalozi?", MessageBoxButtons.YesNo);
-                    if (dialogResult == DialogResult.Yes)
-                    {
-                        //Kontejner
-                        RadniNalozi.RN6OtpremaPlatforme rnop = new RadniNalozi.RN6OtpremaPlatforme(txtSifra.Text, KorisnikCene, txtNalogID.Text, txtRegBrKamiona.Text, 0, txtNalogID.Text,kontejner );
-                        rnop.Show();
-                    }
-                    else if (dialogResult == DialogResult.No)
-                    {
-                        return;
-                    }
+                    ModulPorekla = 1;
+                }
 
-                    //FORMIRATI RADNI NALOG
-                }
-                else if (chkIzvoz.Checked == true)
+                if (chkIzvoz.Checked == true)
                 {
-                    InsertIzvozKonacna ins = new InsertIzvozKonacna();
-                    //Prakticno napravi stavku
-                    ins.PrenesiKontejnerUOtpremuKamionomIzvoz(Convert.ToInt32(txtSifra.Text), Convert.ToInt32(txtKontejnerID.Text), Convert.ToInt32(txtNalogID.Text));
-                    // RefreshDataGrid();
-                    MessageBox.Show("Uspešno ste formirali Otpremu kamionom");
-                    DialogResult dialogResult = MessageBox.Show("Da li želite da formirate RN 6 OTPREMA PLATFORME", "Radni nalozi?", MessageBoxButtons.YesNo);
-                    if (dialogResult == DialogResult.Yes)
+                    ModulPorekla = 2;
+                }
+
+                if (chkTerminal.Checked == true)
+                {
+                    ModulPorekla = 4;
+                }
+                if (chkCirada.Checked == true)
+                    Ciradatmp = 1;
+
+                if (status == true)
+                {
+
+                    /// ,  string RegBrKamiona,   string ImeVozaca,   int Vozom
+                    Dokumenta.InsertOtprema ins = new Dokumenta.InsertOtprema();
+                    ins.InsertOtp(Convert.ToDateTime(dtpDatumOtpreme.Text), Convert.ToInt32(cboStatusOtpreme.SelectedIndex), Convert.ToInt32(cboVozBuking.SelectedValue), txtRegBrKamiona.Text, txtImeVozaca.Text, Convert.ToDateTime(dtpVremeOdlaska.Value), 0, Convert.ToDateTime(DateTime.Now), KorisnikCene, txtNapomena.Text, 0, 0, Ciradatmp, ModulPorekla);
+                    status = false;
+                    VratiPodatkeMax();
+                    if (chkTerminal.Checked == true)
+                    { ProglasiFormiranomTerminal(Convert.ToInt32(txtNalogID.Text)); }
+               
+                }
+
+                if (txtKontejnerID.Text != "" && txtNalogID.Text != "")
+                {
+                    // KAP-08: bez zaglavlja otpreme (Novi) prenos izvoza/terminala pada na praznoj šifri,
+                    // a drugi klik na Sačuvaj ponovo prenosi isti kontejner i ponovo nudi RN6
+                    if (!chkUvoz.Checked && !int.TryParse(txtSifra.Text, out _))
                     {
-                       // string OtpremaID, string Korisnik, string Usluga, string Kamion, int Uvoz
-                        RadniNalozi.RN6OtpremaPlatforme ppl = new RadniNalozi.RN6OtpremaPlatforme(txtSifra.Text, KorisnikCene,  Usluga.ToString(), txtRegBrKamiona.Text, 1, txtNalogID.Text, kontejner);
-                        ppl.Show();
-                    }
-                    else if (dialogResult == DialogResult.No)
-                    {
+                        MessageBox.Show("Otprema nije formirana. Kliknite Novi, pa Sačuvaj.");
                         return;
                     }
-                }
-                else if (chkTerminal.Checked == true)
-                {
-                    InsertIzvozKonacna ins = new InsertIzvozKonacna();
-                    //Prakticno napravi stavku
-                    ins.PrenesiKontejnerUOtpremuKamionomIzvoz(Convert.ToInt32(txtSifra.Text), Convert.ToInt32(txtKontejnerID.Text), Convert.ToInt32(txtNalogID.Text));
-                    // RefreshDataGrid();
-                    DialogResult dialogResult = MessageBox.Show("Uspešno ste formirali Otpremu kamionom, Da li želite da formirate RN za kalmaristu?", "Radni nalozi" ,MessageBoxButtons.YesNo);
-                    if (dialogResult == DialogResult.Yes)
+                    string kljucPrenosa = txtSifra.Text + "|" + txtKontejnerID.Text + "|" + txtNalogID.Text;
+                    if (prenetoUOtpremu == kljucPrenosa)
                     {
-                        PrenesiRN7();
+                        MessageBox.Show("Kontejner je već prenet u ovu otpremu.");
+                        return;
                     }
-                }
+                    prenetoUOtpremu = kljucPrenosa;
+
+                    int Usluga = VratiUsluguPoNalogu(txtNalogID.Text);
+                    if (chkUvoz.Checked == true)
+                    {
+                    
+                        InsertIzvozKonacna ins = new InsertIzvozKonacna();
+                        ins.PrenesiKontejnerUOtpremuKamionomUvoz(Convert.ToInt32(txtKontejnerID.Text), Convert.ToInt32(txtNalogID.Text));
+                        // RefreshDataGrid();
+                        MessageBox.Show("Uspešno ste formirali Otpremu kamionom");
+                        DialogResult dialogResult = MessageBox.Show("Da li želite da formirate RN 6 za otpremu platforme", "Radni nalozi?", MessageBoxButtons.YesNo);
+                        if (dialogResult == DialogResult.Yes)
+                        {
+                            //Kontejner
+                            RadniNalozi.RN6OtpremaPlatforme rnop = new RadniNalozi.RN6OtpremaPlatforme(txtSifra.Text, KorisnikCene, txtNalogID.Text, txtRegBrKamiona.Text, 0, txtNalogID.Text,kontejner );
+                            rnop.Show();
+                        }
+                        else if (dialogResult == DialogResult.No)
+                        {
+                            return;
+                        }
+
+                        //FORMIRATI RADNI NALOG
+                    }
+                    else if (chkIzvoz.Checked == true)
+                    {
+                        InsertIzvozKonacna ins = new InsertIzvozKonacna();
+                        //Prakticno napravi stavku
+                        ins.PrenesiKontejnerUOtpremuKamionomIzvoz(Convert.ToInt32(txtSifra.Text), Convert.ToInt32(txtKontejnerID.Text), Convert.ToInt32(txtNalogID.Text));
+                        // RefreshDataGrid();
+                        MessageBox.Show("Uspešno ste formirali Otpremu kamionom");
+                        DialogResult dialogResult = MessageBox.Show("Da li želite da formirate RN 6 OTPREMA PLATFORME", "Radni nalozi?", MessageBoxButtons.YesNo);
+                        if (dialogResult == DialogResult.Yes)
+                        {
+                           // string OtpremaID, string Korisnik, string Usluga, string Kamion, int Uvoz
+                            RadniNalozi.RN6OtpremaPlatforme ppl = new RadniNalozi.RN6OtpremaPlatforme(txtSifra.Text, KorisnikCene,  Usluga.ToString(), txtRegBrKamiona.Text, 1, txtNalogID.Text, kontejner);
+                            ppl.Show();
+                        }
+                        else if (dialogResult == DialogResult.No)
+                        {
+                            return;
+                        }
+                    }
+                    else if (chkTerminal.Checked == true)
+                    {
+                        InsertIzvozKonacna ins = new InsertIzvozKonacna();
+                        //Prakticno napravi stavku
+                        ins.PrenesiKontejnerUOtpremuKamionomIzvoz(Convert.ToInt32(txtSifra.Text), Convert.ToInt32(txtKontejnerID.Text), Convert.ToInt32(txtNalogID.Text));
+                        // RefreshDataGrid();
+                        DialogResult dialogResult = MessageBox.Show("Uspešno ste formirali Otpremu kamionom, Da li želite da formirate RN za kalmaristu?", "Radni nalozi" ,MessageBoxButtons.YesNo);
+                        if (dialogResult == DialogResult.Yes)
+                        {
+                            PrenesiRN7();
+                        }
+                    }
 
                 
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Otprema nije sačuvana: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

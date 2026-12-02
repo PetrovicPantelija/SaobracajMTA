@@ -221,6 +221,8 @@ namespace Saobracaj.Uvoz
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertCarinarnice ins = new InsertCarinarnice();
             ins.DelCarinarnice(Convert.ToInt32(txtID.Text.ToString()));
             FillGV();

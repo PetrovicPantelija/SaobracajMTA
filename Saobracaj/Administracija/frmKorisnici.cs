@@ -93,6 +93,8 @@ namespace Saobracaj.Administracija
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertKorisnici ins = new InsertKorisnici();
             ins.DeleteKorisnici(txtSifra.Text);
             RefreshDataGrid();

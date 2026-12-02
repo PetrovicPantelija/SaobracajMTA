@@ -16,6 +16,7 @@ namespace Saobracaj.Skladista_main
         {
             InitializeComponent();
             PrimeniSava();   // redizajn Sava (KomercijalnoSkladiste.Sava.cs)
+            Init3DMapa();    // pločica 3D mapa polja (KomercijalnoSkladiste.Mapa3D.cs)
         }
 
         private void btnPrijemRobe_Click(object sender, EventArgs e)

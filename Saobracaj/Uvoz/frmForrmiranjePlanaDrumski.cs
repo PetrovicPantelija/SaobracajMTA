@@ -225,7 +225,7 @@ namespace Saobracaj.Uvoz
                     if (row.Selected)
                     {
                         InsertRadniNalogInterni ins = new InsertRadniNalogInterni();
-                        ins.InsRadniNalogInterni(Convert.ToInt32(1), Convert.ToInt32(6), Convert.ToDateTime(DateTime.Now), Convert.ToDateTime("1.1.1900. 00:00:00"), "", Convert.ToInt32(0), "PlanUtovaraDrumski", Convert.ToInt32(row.Cells[0].Value.ToString()), "sa", "sa");
+                        ins.InsRadniNalogInterni(Convert.ToInt32(1), Convert.ToInt32(6), Convert.ToDateTime(DateTime.Now), new DateTime(1900, 1, 1), "", Convert.ToInt32(0), "PlanUtovaraDrumski", Convert.ToInt32(row.Cells[0].Value.ToString()), "sa", "sa");
                     }
                 }
             }

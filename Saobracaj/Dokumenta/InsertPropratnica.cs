@@ -48,7 +48,6 @@ namespace Saobracaj.Dokumenta
             conn.Open();
             SqlTransaction tran = conn.BeginTransaction();
             cmd.Transaction = tran;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -56,22 +55,13 @@ namespace Saobracaj.Dokumenta
                 tran = conn.BeginTransaction();
                 cmd.Transaction = tran;
             }
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis propratnice u Bazu");
+                throw new Exception("Neuspešan upis propratnice u Bazu: " + ex.Message, ex);
             }
             finally
             {
-                if (!error)
-                {
-                    tran.Commit();
-                    MessageBox.Show("Nije uspeo upis propratnice", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
                 conn.Close();
-                if (error)
-                {
-
-                }
             }
         }
         public void UpdPropratnica(int ID, int IdNajave, string Napomena, int Zaduzen, int ZaduzenaFirma)
@@ -120,7 +110,6 @@ namespace Saobracaj.Dokumenta
             conn.Open();
             SqlTransaction tran = conn.BeginTransaction();
             cmd.Transaction = tran;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -128,22 +117,13 @@ namespace Saobracaj.Dokumenta
                 tran = conn.BeginTransaction();
                 cmd.Transaction = tran;
             }
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešana poromena Propratnice");
+                throw new Exception("Neuspešana poromena Propratnice: " + ex.Message, ex);
             }
             finally
             {
-                if (!error)
-                {
-                    tran.Commit();
-                    MessageBox.Show("Nije uspela promena propratnice", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
                 conn.Close();
-                if (error)
-                {
-
-                }
             }
         }
         public void DeletePropratnica(int ID)
@@ -162,7 +142,6 @@ namespace Saobracaj.Dokumenta
             conn.Open();
             SqlTransaction tran = conn.BeginTransaction();
             cmd.Transaction = tran;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -170,22 +149,13 @@ namespace Saobracaj.Dokumenta
                 tran = conn.BeginTransaction();
                 cmd.Transaction = tran;
             }
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Brisanje nije uspelo");
+                throw new Exception("Brisanje nije uspelo: " + ex.Message, ex);
             }
             finally
             {
-                if (!error)
-                {
-                    tran.Commit();
-                    MessageBox.Show("Brusanje propratnice uspešno završeno", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
                 conn.Close();
-                if (error)
-                {
-
-                }
             }
         }
     }

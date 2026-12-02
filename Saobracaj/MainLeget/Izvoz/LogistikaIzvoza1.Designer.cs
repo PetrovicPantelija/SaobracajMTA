@@ -85,7 +85,7 @@
             // btnLogistikaIzvozaPM6
             // 
             this.btnLogistikaIzvozaPM6.AccessibleName = "Button";
-            this.btnLogistikaIzvozaPM6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnLogistikaIzvozaPM6.BackColor = System.Drawing.Color.Orange;
             this.btnLogistikaIzvozaPM6.Font = new System.Drawing.Font("Segoe UI Semibold", 18F);
             this.btnLogistikaIzvozaPM6.ForeColor = System.Drawing.Color.White;
             this.btnLogistikaIzvozaPM6.ImageMargin = new System.Windows.Forms.Padding(20, 20, 20, 10);
@@ -93,7 +93,7 @@
             this.btnLogistikaIzvozaPM6.Location = new System.Drawing.Point(670, 346);
             this.btnLogistikaIzvozaPM6.Name = "btnLogistikaIzvozaPM6";
             this.btnLogistikaIzvozaPM6.Size = new System.Drawing.Size(288, 225);
-            this.btnLogistikaIzvozaPM6.Style.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnLogistikaIzvozaPM6.Style.BackColor = System.Drawing.Color.Orange;
             this.btnLogistikaIzvozaPM6.Style.ForeColor = System.Drawing.Color.White;
             this.btnLogistikaIzvozaPM6.Style.Image = ((System.Drawing.Image)(resources.GetObject("resource.Image1")));
             this.btnLogistikaIzvozaPM6.TabIndex = 497;
@@ -106,7 +106,7 @@
             // 
             this.btnLogistikaIzvozaPM5.AccessibleName = "Button";
             this.btnLogistikaIzvozaPM5.AllowWrapText = true;
-            this.btnLogistikaIzvozaPM5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnLogistikaIzvozaPM5.BackColor = System.Drawing.Color.Orange;
             this.btnLogistikaIzvozaPM5.Font = new System.Drawing.Font("Segoe UI Semibold", 18F);
             this.btnLogistikaIzvozaPM5.ForeColor = System.Drawing.Color.White;
             this.btnLogistikaIzvozaPM5.ImageMargin = new System.Windows.Forms.Padding(20, 20, 20, 10);
@@ -114,7 +114,7 @@
             this.btnLogistikaIzvozaPM5.Location = new System.Drawing.Point(361, 346);
             this.btnLogistikaIzvozaPM5.Name = "btnLogistikaIzvozaPM5";
             this.btnLogistikaIzvozaPM5.Size = new System.Drawing.Size(288, 225);
-            this.btnLogistikaIzvozaPM5.Style.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnLogistikaIzvozaPM5.Style.BackColor = System.Drawing.Color.Orange;
             this.btnLogistikaIzvozaPM5.Style.ForeColor = System.Drawing.Color.White;
             this.btnLogistikaIzvozaPM5.Style.Image = ((System.Drawing.Image)(resources.GetObject("resource.Image2")));
             this.btnLogistikaIzvozaPM5.TabIndex = 496;
@@ -126,7 +126,7 @@
             // btnLogistikaIzvozaPM4
             // 
             this.btnLogistikaIzvozaPM4.AccessibleName = "Button";
-            this.btnLogistikaIzvozaPM4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnLogistikaIzvozaPM4.BackColor = System.Drawing.Color.Orange;
             this.btnLogistikaIzvozaPM4.Font = new System.Drawing.Font("Segoe UI Semibold", 18F);
             this.btnLogistikaIzvozaPM4.ForeColor = System.Drawing.Color.White;
             this.btnLogistikaIzvozaPM4.ImageMargin = new System.Windows.Forms.Padding(20, 20, 20, 10);
@@ -134,7 +134,7 @@
             this.btnLogistikaIzvozaPM4.Location = new System.Drawing.Point(53, 346);
             this.btnLogistikaIzvozaPM4.Name = "btnLogistikaIzvozaPM4";
             this.btnLogistikaIzvozaPM4.Size = new System.Drawing.Size(288, 225);
-            this.btnLogistikaIzvozaPM4.Style.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnLogistikaIzvozaPM4.Style.BackColor = System.Drawing.Color.Orange;
             this.btnLogistikaIzvozaPM4.Style.ForeColor = System.Drawing.Color.White;
             this.btnLogistikaIzvozaPM4.Style.Image = ((System.Drawing.Image)(resources.GetObject("resource.Image3")));
             this.btnLogistikaIzvozaPM4.TabIndex = 495;
@@ -147,7 +147,7 @@
             // 
             this.btnLogistikaIzvozaPM3.AccessibleName = "Button";
             this.btnLogistikaIzvozaPM3.AllowWrapText = true;
-            this.btnLogistikaIzvozaPM3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnLogistikaIzvozaPM3.BackColor = System.Drawing.Color.Orange;
             this.btnLogistikaIzvozaPM3.Font = new System.Drawing.Font("Segoe UI Semibold", 18F);
             this.btnLogistikaIzvozaPM3.ForeColor = System.Drawing.Color.White;
             this.btnLogistikaIzvozaPM3.ImageMargin = new System.Windows.Forms.Padding(20, 20, 20, 10);
@@ -155,7 +155,7 @@
             this.btnLogistikaIzvozaPM3.Location = new System.Drawing.Point(670, 105);
             this.btnLogistikaIzvozaPM3.Name = "btnLogistikaIzvozaPM3";
             this.btnLogistikaIzvozaPM3.Size = new System.Drawing.Size(288, 225);
-            this.btnLogistikaIzvozaPM3.Style.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnLogistikaIzvozaPM3.Style.BackColor = System.Drawing.Color.Orange;
             this.btnLogistikaIzvozaPM3.Style.ForeColor = System.Drawing.Color.White;
             this.btnLogistikaIzvozaPM3.Style.Image = ((System.Drawing.Image)(resources.GetObject("resource.Image4")));
             this.btnLogistikaIzvozaPM3.TabIndex = 494;

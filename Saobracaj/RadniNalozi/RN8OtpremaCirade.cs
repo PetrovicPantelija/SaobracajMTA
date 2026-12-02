@@ -334,6 +334,8 @@ namespace Saobracaj.RadniNalozi
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             if (txtID.Text != "")
             {
                 InsertRN rn = new InsertRN();

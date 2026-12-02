@@ -168,9 +168,15 @@ namespace Saobracaj.Izvoz
             dynamicFilter.WireGrid(this.gridGroupingControl1);
         }
 
+        // LI-08: bez izabranih stavki poruka; greška pri formiranju naloga se prikazuje
         private void button23_Click(object sender, EventArgs e)
         {
-            if (this.gridGroupingControl1.Table.SelectedRecords.Count > 0)
+            if (this.gridGroupingControl1.Table.SelectedRecords.Count == 0)
+            {
+                MessageBox.Show("Izaberite stavke.", "Formiranje naloga", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            try
             {
                 InsertUvoz isu = new InsertUvoz();
                 int uvoz = 0;
@@ -197,58 +203,69 @@ namespace Saobracaj.Izvoz
                 isu.KreirajRadniNalogDrumski(stavke, uvoz);
                 RefreshGrid();
             }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Radni nalog nije formiran: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
-            int uvoz = 0;
-            InsertUvoz isu = new InsertUvoz();
-            List<(int kontejnerID, int manipulacijaID, int IKID, int Cirada, int Scenario)> stavkeBezNaloga = new List<(int, int, int, int, int)>();
-            HashSet<int> nalogIds = new HashSet<int>();
-
-            foreach (SelectedRecord selectedRecord in this.gridGroupingControl1.Table.SelectedRecords)
+            try
             {
-                object nalogIdValue = selectedRecord.Record.GetValue("NalogID");
-                int nalogId = 0;
-                if (nalogIdValue != null && int.TryParse(nalogIdValue.ToString(), out int parsedId))
+                int uvoz = 0;
+                InsertUvoz isu = new InsertUvoz();
+                List<(int kontejnerID, int manipulacijaID, int IKID, int Cirada, int Scenario)> stavkeBezNaloga = new List<(int, int, int, int, int)>();
+                HashSet<int> nalogIds = new HashSet<int>();
+
+                foreach (SelectedRecord selectedRecord in this.gridGroupingControl1.Table.SelectedRecords)
                 {
-                    nalogId = parsedId;
+                    object nalogIdValue = selectedRecord.Record.GetValue("NalogID");
+                    int nalogId = 0;
+                    if (nalogIdValue != null && int.TryParse(nalogIdValue.ToString(), out int parsedId))
+                    {
+                        nalogId = parsedId;
+                    }
+
+                    if (nalogId != 0)
+                    {
+                        nalogIds.Add(nalogId);
+                    }
+                    else
+                    {
+                        int IKID = Convert.ToInt32(selectedRecord.Record.GetValue("IKID"));
+                        int kontejnerID = Convert.ToInt32(selectedRecord.Record.GetValue("KontejnerID"));
+                        int manipulacijaID = Convert.ToInt32(selectedRecord.Record.GetValue("ManipulacijaID"));
+                        int cirada = Convert.ToInt32(selectedRecord.Record.GetValue("Cirada"));
+                        int scenario = Convert.ToInt32(selectedRecord.Record.GetValue("Scenario"));
+                        stavkeBezNaloga.Add((kontejnerID, manipulacijaID, IKID,cirada, scenario ));
+                    }
                 }
 
-                if (nalogId != 0)
+                if (nalogIds.Count > 1)
                 {
-                    nalogIds.Add(nalogId);
+                    MessageBox.Show("Stavke se mogu dodati samo u jedan nalog. Selektovano je više različitih naloga.",
+                                    "Greška", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
                 }
-                else
+
+                if (nalogIds.Count == 1 && stavkeBezNaloga.Count > 0)
                 {
-                    int IKID = Convert.ToInt32(selectedRecord.Record.GetValue("IKID"));
-                    int kontejnerID = Convert.ToInt32(selectedRecord.Record.GetValue("KontejnerID"));
-                    int manipulacijaID = Convert.ToInt32(selectedRecord.Record.GetValue("ManipulacijaID"));
-                    int cirada = Convert.ToInt32(selectedRecord.Record.GetValue("Cirada"));
-                    int scenario = Convert.ToInt32(selectedRecord.Record.GetValue("Scenario"));
-                    stavkeBezNaloga.Add((kontejnerID, manipulacijaID, IKID,cirada, scenario ));
-                }
-            }
+                    int nalogId = nalogIds.First();
 
-            if (nalogIds.Count > 1)
-            {
-                MessageBox.Show("Stavke se mogu dodati samo u jedan nalog. Selektovano je više različitih naloga.",
-                                "Greška", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            if (nalogIds.Count == 1 && stavkeBezNaloga.Count > 0)
-            {
-                int nalogId = nalogIds.First();
-
-                DialogResult result = MessageBox.Show($"Da li želite da dodate stavke u postojeći nalog ID: {nalogId}?",
-                                                      "Potvrda", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                    DialogResult result = MessageBox.Show($"Da li želite da dodate stavke u postojeći nalog ID: {nalogId}?",
+                                                          "Potvrda", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
                
-                if (result == DialogResult.Yes)
-                {
-                    isu.UpdateRadniNalogDrumski(stavkeBezNaloga, nalogId, uvoz);
-                    RefreshGrid();
+                    if (result == DialogResult.Yes)
+                    {
+                        isu.UpdateRadniNalogDrumski(stavkeBezNaloga, nalogId, uvoz);
+                        RefreshGrid();
+                    }
                 }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Dopuna naloga nije završena: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

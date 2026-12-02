@@ -159,33 +159,62 @@ namespace Saobracaj.Sifarnici
 
         private void btnSave_Click(object sender, EventArgs e)
         {
-            Sifarnici.InsertPartnerjiFirme ins = new Sifarnici.InsertPartnerjiFirme();
-
-            if (status == true)
+            try
             {
+                Sifarnici.InsertPartnerjiFirme ins = new Sifarnici.InsertPartnerjiFirme();
+
+                if (status == true)
+                {
 
                 
-              int newId = ins.InsParnerjiFirme(Convert.ToInt32(txtPartnerID.SelectedValue), Convert.ToInt32(txtSifraApp.Text), txtFirma.Text);
-            }
-            else
-            {
-                if (int.TryParse(txtID.Text, out int id))
-                {
-                    ins.UpdPartneriFirme(id,Convert.ToInt32(txtPartnerID.SelectedValue), Convert.ToInt32(txtSifraApp.Text), txtFirma.Text);
+                  int newId = ins.InsParnerjiFirme(Convert.ToInt32(txtPartnerID.SelectedValue), Convert.ToInt32(txtSifraApp.Text), txtFirma.Text);
                 }
                 else
                 {
-                    MessageBox.Show("Niste selektovali nijedan red za promenu vrednosti!");
-                }
+                    if (int.TryParse(txtID.Text, out int id))
+                    {
+                        ins.UpdPartneriFirme(id,Convert.ToInt32(txtPartnerID.SelectedValue), Convert.ToInt32(txtSifraApp.Text), txtFirma.Text);
+                    }
+                    else
+                    {
+                        MessageBox.Show("Niste selektovali nijedan red za promenu vrednosti!");
+                    }
                
+                }
+                RefreshDataGridPoPartneru();
             }
-            RefreshDataGridPoPartneru();
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void btnDelete_Click(object sender, EventArgs e)
         {
-            Sifarnici.InsertPartnerjiFirme del = new Sifarnici.InsertPartnerjiFirme();
-            del.DelPartneriFirme(Convert.ToInt32(txtID.Text));
+            int id;
+            if (string.IsNullOrWhiteSpace(txtID.Text) || !int.TryParse(txtID.Text.Trim(), out id) || id <= 0)
+            {
+                MessageBox.Show("Izaberite firmu u tabeli koja se briše.", "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            if (MessageBox.Show("Da li ste sigurni da želite da obrišete firmu partnera ID " + id + " (" + txtFirma.Text.Trim() + ")?\nBriše se 1 zapis.", "Obriši",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+                return;
+
+            try
+            {
+                Sifarnici.InsertPartnerjiFirme del = new Sifarnici.InsertPartnerjiFirme();
+                del.DelPartneriFirme(id);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            MessageBox.Show("Firma partnera je obrisana.", "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Information);
             if(SveFirme == 0)
                 RefreshDataGridPoPartneru();
             else

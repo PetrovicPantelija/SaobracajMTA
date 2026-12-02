@@ -570,6 +570,8 @@ namespace Testiranje.Dokumeta
 
         private void button3_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             Dokumeta.InsertPutniNalogRuta upd = new InsertPutniNalogRuta();
 
             foreach (DataGridViewRow row in dataGridView2.Rows)
@@ -649,6 +651,8 @@ namespace Testiranje.Dokumeta
 
         private void button6_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             Dokumeta.InsertPutniNalogGume upd = new InsertPutniNalogGume();
 
             foreach (DataGridViewRow row in dataGridView4.Rows)
@@ -727,6 +731,8 @@ namespace Testiranje.Dokumeta
 
         private void button9_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             Dokumeta.InsertPutniNalogGorivo upd = new InsertPutniNalogGorivo();
 
             foreach (DataGridViewRow row in dataGridView5.Rows)
@@ -865,6 +871,8 @@ namespace Testiranje.Dokumeta
 
         private void button19_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             Dokumeta.InsertPutniNalogKvarovi ins = new InsertPutniNalogKvarovi();
             ins.DeletePutniNalogKvarovi(Convert.ToInt32(txtSifra.Text));
 

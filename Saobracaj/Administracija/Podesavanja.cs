@@ -188,6 +188,9 @@ namespace Saobracaj.Administracija
             }
             vrednosti["Putanje.TerminalSlike"] = RNI.frmTerminalPrivremeniSlike.OsnovniFolder;
             vrednosti["Putanje.TerminalDokumenta"] = RNI.frmTerminalPrivremeniDokumenta.OsnovniFolder;
+            vrednosti["Putanje.Dokumenta"] = KorenFirme();
+            foreach (var kv in PodrazumevanePutanje)
+                vrednosti[kv.Key] = kv.Value;
 
             using (var con = new SqlConnection(Konekcija))
             {
@@ -220,6 +223,49 @@ namespace Saobracaj.Administracija
         private static string SaKosomCrtom(string putanja)
         {
             return putanja.EndsWith("\\") ? putanja : putanja + "\\";
+        }
+
+        // ------------------------------------------------------------------ mrežni folderi
+        // Koreni foldera za dokumenta i slike. Dok ključ nije unet (ili tabela ne postoji) važi
+        // dosadašnja adresa iz koda; Putanje.Dokumenta podrazumevano uzima Dokumenta iz Config.cs.
+        private static readonly Dictionary<string, string> PodrazumevanePutanje = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            { "Putanje.DokumentaTA",         @"\\192.168.129.7\TA\" },
+            { "Putanje.DokumentaKontejneri", @"\\192.168.1.6\Saobracaj\" },
+            { "Putanje.SlikeUsluga",         @"\\192.168.99.10\Leget\" },
+            { "Putanje.Uputstva",            @"\\192.168.99.10\Leget\Upustva\" },
+            { "Putanje.UputstvaTrackModal",  @"\\192.168.100.2\mta\HELP\" },
+            { "Putanje.Pregledac",           @"\\192.168.150.110\Pregledac\" },
+        };
+
+        // Koren foldera iz podešavanja, uvek sa kosom crtom na kraju
+        public static string Putanja(string kljuc)
+        {
+            return SaKosomCrtom(Get(kljuc, PodrazumevanaPutanja(kljuc)));
+        }
+
+        private static string PodrazumevanaPutanja(string kljuc)
+        {
+            if (string.Equals(kljuc, "Putanje.Dokumenta", StringComparison.OrdinalIgnoreCase))
+                return KorenFirme();
+            if (PodrazumevanePutanje.TryGetValue(kljuc, out string p))
+                return p;
+            throw new ArgumentException("Nepoznat ključ putanje: " + kljuc);
+        }
+
+        private static string KorenFirme()
+        {
+            try
+            {
+                CompanyConfiguration c = ConfigManager.GetCompanyConfiguration(Sifarnici.frmLogovanje.company);
+                if (c != null && !string.IsNullOrWhiteSpace(c.Dokumenta))
+                    return c.Dokumenta;
+            }
+            catch (ArgumentException)
+            {
+                // nepoznata firma
+            }
+            return @"\\192.168.150.110\Leget\";
         }
 
         // ------------------------------------------------------------------ lozinke

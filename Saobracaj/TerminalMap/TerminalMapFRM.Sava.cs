@@ -18,6 +18,20 @@ namespace Saobracaj.TerminalMap
             btnSaveRegions.Text = "Sačuvaj polja";
             btnResetViews.Text = "Vrati prikaz";
             ThemeHelper.Kartica(panel1);
+
+            // 3D mapa polja (Mapa3D/Mapa3DFRM.cs)
+            var mnu3D = new ToolStripMenuItem("3D prikaz") { ForeColor = SavaTheme.MenuText };
+            mnu3D.Click += (s, e) => Otvori3D();
+            menuStrip1.Items.Add(mnu3D);
+        }
+
+        private void Otvori3D()
+        {
+            var main = TopLevelControl as NewMain;
+            if (main != null)
+                main.OtvoriFormuBezPrava(() => new Mapa3D.Mapa3DFRM());
+            else
+                new Mapa3D.Mapa3DFRM().Show();
         }
     }
 }

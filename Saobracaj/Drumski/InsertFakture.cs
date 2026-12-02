@@ -97,9 +97,8 @@ namespace Saobracaj.Drumski
             }
             catch (SqlException ex)
             {
-                // throw new Exception("Neuspešan upis");
-                MessageBox.Show("Greška u SQL izvršavanju: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                tran.Rollback(); // Ne zaboravi i rollback
+                tran.Rollback();
+                throw new Exception("Neuspešna promena podataka: " + ex.Message, ex);
             }
             finally
             {
@@ -162,7 +161,7 @@ namespace Saobracaj.Drumski
             }
             catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
                 //MessageBox.Show("Greška u SQL izvršavanju: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 //tran.Rollback(); // Ne zaboravi i rollback
             }
@@ -271,9 +270,8 @@ namespace Saobracaj.Drumski
             }
             catch (SqlException ex)
             {
-                //throw new Exception("Neuspešan upis");
-                MessageBox.Show("Greška u SQL izvršavanju: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                tran.Rollback(); // Ne zaboravi i rollback
+                tran.Rollback();
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
             finally
             {
@@ -308,7 +306,6 @@ namespace Saobracaj.Drumski
             myConnection.Open();
             SqlTransaction myTransaction = myConnection.BeginTransaction();
             myCommand.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 myCommand.ExecuteNonQuery();
@@ -317,26 +314,15 @@ namespace Saobracaj.Drumski
                 myCommand.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešno brisanje podataka");
+                throw new Exception("Neuspešno brisanje podataka: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Neuspešno brisanje podataka", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 myConnection.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -371,7 +357,7 @@ namespace Saobracaj.Drumski
             }
             catch (SqlException ex)
             {
-                throw new Exception("Neuspešano kreiranje fakture");
+                throw new Exception("Neuspešano kreiranje fakture: " + ex.Message, ex);
                 //MessageBox.Show("Greška u SQL izvršavanju: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 //tran.Rollback(); // Ne zaboravi i rollback
             }
@@ -453,7 +439,6 @@ namespace Saobracaj.Drumski
             conn.Open();
             SqlTransaction tran = conn.BeginTransaction();
             cmd.Transaction = tran;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -463,22 +448,12 @@ namespace Saobracaj.Drumski
             }
             catch (SqlException ex)
             {
-                //throw new Exception("Neuspešan upis");
-                MessageBox.Show("Greška u SQL izvršavanju: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                tran.Rollback(); // Ne zaboravi i rollback
+                tran.Rollback();
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
             finally
             {
-                if (!error)
-                {
-                    tran.Commit();
-                    MessageBox.Show("Ažuriranje radnog naloga broja je uspešno završeno", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
                 conn.Close();
-            }
-            if (error)
-            {
             }
         }
 
@@ -531,7 +506,6 @@ namespace Saobracaj.Drumski
             conn.Open();
             SqlTransaction tran = conn.BeginTransaction();
             cmd.Transaction = tran;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -541,22 +515,12 @@ namespace Saobracaj.Drumski
             }
             catch (SqlException ex)
             {
-                //throw new Exception("Neuspešan upis");
-                MessageBox.Show("Greška u SQL izvršavanju: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                tran.Rollback(); // Ne zaboravi i rollback
+                tran.Rollback();
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
             finally
             {
-                if (!error)
-                {
-                    tran.Commit();
-                    MessageBox.Show("Ažuriranje radnog naloga broja je uspešno završeno", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
                 conn.Close();
-            }
-            if (error)
-            {
             }
         }
 
@@ -608,7 +572,6 @@ namespace Saobracaj.Drumski
             conn.Open();
             SqlTransaction tran = conn.BeginTransaction();
             cmd.Transaction = tran;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -618,22 +581,12 @@ namespace Saobracaj.Drumski
             }
             catch (SqlException ex)
             {
-                //throw new Exception("Neuspešan upis");
-                MessageBox.Show("Greška u SQL izvršavanju: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                tran.Rollback(); // Ne zaboravi i rollback
+                tran.Rollback();
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
             finally
             {
-                if (!error)
-                {
-                    tran.Commit();
-                    MessageBox.Show("Ažuriranje radnog naloga broja je uspešno završeno", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
                 conn.Close();
-            }
-            if (error)
-            {
             }
         }
 
@@ -713,9 +666,8 @@ namespace Saobracaj.Drumski
             }
             catch (SqlException ex)
             {
-                //throw new Exception("Neuspešan upis");
-                MessageBox.Show("Greška u SQL izvršavanju: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                tran.Rollback(); // Ne zaboravi i rollback
+                tran.Rollback();
+                throw new Exception("Neuspešna promena podataka: " + ex.Message, ex);
             }
             finally
             {
@@ -777,9 +729,8 @@ namespace Saobracaj.Drumski
             }
             catch (SqlException ex)
             {
-                //throw new Exception("Neuspešan upis");
-                MessageBox.Show("Greška u SQL izvršavanju: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                tran.Rollback(); // Ne zaboravi i rollback
+                tran.Rollback();
+                throw new Exception("Neuspešna promena podataka: " + ex.Message, ex);
             }
             finally
             {
@@ -814,7 +765,6 @@ namespace Saobracaj.Drumski
             myConnection.Open();
             SqlTransaction myTransaction = myConnection.BeginTransaction();
             myCommand.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 myCommand.ExecuteNonQuery();
@@ -823,26 +773,15 @@ namespace Saobracaj.Drumski
                 myCommand.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešna promena podataka");
+                throw new Exception("Neuspešna promena podataka: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Neuspešna promena podataka", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 myConnection.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -864,7 +803,6 @@ namespace Saobracaj.Drumski
             myConnection.Open();
             SqlTransaction myTransaction = myConnection.BeginTransaction();
             myCommand.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 myCommand.ExecuteNonQuery();
@@ -873,26 +811,15 @@ namespace Saobracaj.Drumski
                 myCommand.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešna promena podataka");
+                throw new Exception("Neuspešna promena podataka: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Neuspešna promena podataka", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 myConnection.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -922,7 +849,6 @@ namespace Saobracaj.Drumski
             myConnection.Open();
             SqlTransaction myTransaction = myConnection.BeginTransaction();
             myCommand.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 myCommand.ExecuteNonQuery();
@@ -933,27 +859,14 @@ namespace Saobracaj.Drumski
 
             catch (SqlException ex)
             {
-                //throw new Exception("Neuspešna promena podataka");
-                MessageBox.Show("Greška u SQL izvršavanju: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                myTransaction.Rollback(); // Ne zaboravi i rollback
+                myTransaction.Rollback();
+                throw new Exception("Brisanje neuspešno: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Neuspešna promena podataka", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-
-                }
                 myConnection.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
     }

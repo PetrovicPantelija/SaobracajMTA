@@ -2171,126 +2171,133 @@ namespace Saobracaj.Izvoz
 
         private void btnUsluge_Click(object sender, EventArgs e)
         {
-            ///Ovde se mora proveriti
-
-            // IZV-07: pre snimanja nema kontejnera, a upit „IN ()“ je padao
-            if (noviIDs == null || noviIDs.Count == 0)
+            try
             {
-                MessageBox.Show("Prvo sačuvajte kontejnere (Sačuvaj), pa dodajte usluge.");
-                return;
-            }
+                ///Ovde se mora proveriti
 
-            if (drumski == 1 || chkVaganje.Checked)
-            {
-                string idsZaUpit = string.Join(", ", noviIDs);
-
-                string query = $"SELECT * FROM IzvozVrstaManipulacije WHERE IDNadredjena IN ({idsZaUpit})";
-                SqlConnection conn = new SqlConnection(connection);
-                SqlDataAdapter da = new SqlDataAdapter(query, conn);
-                System.Data.DataTable dtManipulacije = new System.Data.DataTable();
-                da.Fill(dtManipulacije);
-
-                InsertIzvoz uvK = new InsertIzvoz();
-
-                string pomPokret = "/";
-                int pomStatusKontejnera = Convert.ToInt32(0);
-                string pomForma = "/";
-                double pomCena = 0;
-                double pomkolicina = 1;
-                int pomPlatilac = 0;
-                int pomOrgJed84 = 0;
-                int pomOrgJed102 = 0;
-
-                bool drumskiAktivan = (drumski == 1);
-
-                pomOrgJed84 = VratiOrgJed(84);
-                pomOrgJed102 = VratiOrgJed(102);
-
-                foreach (int trenutniID in noviIDs)
+                // IZV-07: pre snimanja nema kontejnera, a upit „IN ()“ je padao
+                if (noviIDs == null || noviIDs.Count == 0)
                 {
-                    // ---USLOV 1: PROVERA ZA DRUMSKI (84) ---
-                    if (drumski == 1)
+                    MessageBox.Show("Prvo sačuvajte kontejnere (Sačuvaj), pa dodajte usluge.");
+                    return;
+                }
+
+                if (drumski == 1 || chkVaganje.Checked)
+                {
+                    string idsZaUpit = string.Join(", ", noviIDs);
+
+                    string query = $"SELECT * FROM IzvozVrstaManipulacije WHERE IDNadredjena IN ({idsZaUpit})";
+                    SqlConnection conn = new SqlConnection(connection);
+                    SqlDataAdapter da = new SqlDataAdapter(query, conn);
+                    System.Data.DataTable dtManipulacije = new System.Data.DataTable();
+                    da.Fill(dtManipulacije);
+
+                    InsertIzvoz uvK = new InsertIzvoz();
+
+                    string pomPokret = "/";
+                    int pomStatusKontejnera = Convert.ToInt32(0);
+                    string pomForma = "/";
+                    double pomCena = 0;
+                    double pomkolicina = 1;
+                    int pomPlatilac = 0;
+                    int pomOrgJed84 = 0;
+                    int pomOrgJed102 = 0;
+
+                    bool drumskiAktivan = (drumski == 1);
+
+                    pomOrgJed84 = VratiOrgJed(84);
+                    pomOrgJed102 = VratiOrgJed(102);
+
+                    foreach (int trenutniID in noviIDs)
                     {
-                        // Proveravamo da li u izvučenim podacima postoji red sa ovim ID-jem i manipulacijom 84
-                        bool postoji84 = dtManipulacije.AsEnumerable().Any(r =>
-                            r.Field<int>("IDNadredjena") == trenutniID &&
-                            r.Field<int>("idVrstaManipulacije") == 84);
-
-                        if (!postoji84)
+                        // ---USLOV 1: PROVERA ZA DRUMSKI (84) ---
+                        if (drumski == 1)
                         {
+                            // Proveravamo da li u izvučenim podacima postoji red sa ovim ID-jem i manipulacijom 84
+                            bool postoji84 = dtManipulacije.AsEnumerable().Any(r =>
+                                r.Field<int>("IDNadredjena") == trenutniID &&
+                                r.Field<int>("idVrstaManipulacije") == 84);
 
-                            uvK.InsUbaciUslugu(trenutniID, 84, pomCena, pomkolicina, pomOrgJed84, pomPlatilac, 0, pomPokret, pomStatusKontejnera, pomForma);
-                        }
+                            if (!postoji84)
+                            {
+
+                                uvK.InsUbaciUslugu(trenutniID, 84, pomCena, pomkolicina, pomOrgJed84, pomPlatilac, 0, pomPokret, pomStatusKontejnera, pomForma);
+                            }
                       
-                        upisiLogKontejnera(trenutniID, true);
+                            upisiLogKontejnera(trenutniID, true);
                                            
-                    }
+                        }
 
-                    // // --- USLOV 2: Vaganje i manipulacija 102 ---
-                    if (chkVaganje.Checked)
-                    {
-                        // Proveravamo da li postoji red sa ovim ID-jem i manipulacijom 102
-                        bool postoji102 = dtManipulacije.AsEnumerable().Any(r =>
-                            r.Field<int>("IDNadredjena") == trenutniID &&
-                            r.Field<int>("idVrstaManipulacije") == 102);
-
-                        if (!postoji102)
+                        // // --- USLOV 2: Vaganje i manipulacija 102 ---
+                        if (chkVaganje.Checked)
                         {
+                            // Proveravamo da li postoji red sa ovim ID-jem i manipulacijom 102
+                            bool postoji102 = dtManipulacije.AsEnumerable().Any(r =>
+                                r.Field<int>("IDNadredjena") == trenutniID &&
+                                r.Field<int>("idVrstaManipulacije") == 102);
 
-                            uvK.InsUbaciUslugu(trenutniID, 102, pomCena, pomkolicina, pomOrgJed102, pomPlatilac, 0, pomPokret, pomStatusKontejnera, pomForma);
+                            if (!postoji102)
+                            {
+
+                                uvK.InsUbaciUslugu(trenutniID, 102, pomCena, pomkolicina, pomOrgJed102, pomPlatilac, 0, pomPokret, pomStatusKontejnera, pomForma);
+                            }
                         }
                     }
                 }
-            }
 
-            if (dataGridView1.SelectedRows.Count < 1)
-            {
-                MessageBox.Show("Morate izabrati / označiti red u gridu!", "Obaveštenje", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            DataGridViewRow selectedRow = dataGridView1.SelectedRows[0];
-            txtID.Text = selectedRow.Cells[0].Value?.ToString();
-            int Scenario = VratiScenarioSelektovanog(Convert.ToInt32(txtID.Text));
-
-            int terminal = 0;
-            if (txtID.Text == "")
-            { txtID.Text = "0"; }
-            //if (chkTerminal.Checked) { terminal = 1; }
-            //string pickUp = cboPPCNT.Text.ToString().TrimEnd();
-            //string pickUp2 = cboPPCNT2.Text.ToString().TrimEnd();
-            //string pickUp3 = cboPPCNT3.Text.ToString().TrimEnd();
-            VratiPikup(Convert.ToInt32(txtID.Text));
-
-            pp = ProveriPrazanPun();
-
-            if (cboVrstaKontejnera.Text.Length > 3)
-            {
-                if (pp == 0)
+                if (dataGridView1.SelectedRows.Count < 1)
                 {
-                    //PRAZAN
-                    VratiRepoziciju(pickupValue, pickupValue2, pickupValue3, cboVrstaKontejnera.Text.Substring(0, 3));
+                    MessageBox.Show("Morate izabrati / označiti red u gridu!", "Obaveštenje", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
                 }
-                else
+
+                DataGridViewRow selectedRow = dataGridView1.SelectedRows[0];
+                txtID.Text = selectedRow.Cells[0].Value?.ToString();
+                int Scenario = VratiScenarioSelektovanog(Convert.ToInt32(txtID.Text));
+
+                int terminal = 0;
+                if (txtID.Text == "")
+                { txtID.Text = "0"; }
+                //if (chkTerminal.Checked) { terminal = 1; }
+                //string pickUp = cboPPCNT.Text.ToString().TrimEnd();
+                //string pickUp2 = cboPPCNT2.Text.ToString().TrimEnd();
+                //string pickUp3 = cboPPCNT3.Text.ToString().TrimEnd();
+                VratiPikup(Convert.ToInt32(txtID.Text));
+
+                pp = ProveriPrazanPun();
+
+                if (cboVrstaKontejnera.Text.Length > 3)
                 {
-                    //PUN
-                    VratiZelezninu(pickupValue, pickupValue2, pickupValue3, cboVrstaKontejnera.Text.Substring(0, 3));
+                    if (pp == 0)
+                    {
+                        //PRAZAN
+                        VratiRepoziciju(pickupValue, pickupValue2, pickupValue3, cboVrstaKontejnera.Text.Substring(0, 3));
+                    }
+                    else
+                    {
+                        //PUN
+                        VratiZelezninu(pickupValue, pickupValue2, pickupValue3, cboVrstaKontejnera.Text.Substring(0, 3));
 
+                    }
                 }
+
+
+                int ADR = Convert.ToInt32(cboADR.SelectedValue);
+
+                MoguciScenario();
+
+                //
+
+                // Forma dobija sve kontejnere naloga: usluge se dodaju kontejnerima koje korisnik tamo označi
+                var um = new frmIzvozUslugeNaloga(Convert.ToInt32(txtID.Text), noviIDs, Convert.ToInt32(cboIzvoznik.SelectedValue),
+                    terminal, ScenarioGL, ADR, pp, Zeleznina, Repozicija, Scenario);
+                um.Show();
+
             }
-
-
-            int ADR = Convert.ToInt32(cboADR.SelectedValue);
-
-            MoguciScenario();
-
-            //
-
-            // Forma dobija sve kontejnere naloga: usluge se dodaju kontejnerima koje korisnik tamo označi
-            var um = new frmIzvozUslugeNaloga(Convert.ToInt32(txtID.Text), noviIDs, Convert.ToInt32(cboIzvoznik.SelectedValue),
-                terminal, ScenarioGL, ADR, pp, Zeleznina, Repozicija, Scenario);
-            um.Show();
-
+            catch (Exception ex)
+            {
+                MessageBox.Show("Dodavanje usluga nije završeno: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         int VratiScenarioSelektovanog(int Kont)
@@ -3063,171 +3070,184 @@ namespace Saobracaj.Izvoz
 
         private void button2_Click(object sender, EventArgs e)
         {
-            InsertIzvozKonacna ins = new InsertIzvozKonacna();
-
-            // IZV-05: zastavice se vraćaju na početku svakog klika (ranije je posle „No“ dugme prestajalo da radi),
-            // svi kontejneri se proveravaju PRE ijednog prenosa, a bez kontejnera nema ni radnih naloga
-            bescarinski = 0;
-            vratiNaDopunuPodataka = 0;
-            pitanBescarinski = false;
-            var kontejneri = new List<int>();
-            foreach (DataGridViewRow r in dataGridView1.Rows)
+            try
             {
-                int idK;
-                if (!r.IsNewRow && r.Cells[0].Value != null && int.TryParse(r.Cells[0].Value.ToString(), out idK))
-                    kontejneri.Add(idK);
-            }
-            if (kontejneri.Count == 0)
-            {
-                MessageBox.Show("Nema kontejnera. Prvo sačuvajte grupu (Sačuvaj).");
-                return;
-            }
+                InsertIzvozKonacna ins = new InsertIzvozKonacna();
 
-            foreach (int kontejnerZaProveru in kontejneri)
-            {
-                // if (row.Selected)
-                // {
-                relacijaPopunjena = 1;          // za scenarije bez provere relacije / broja kontejnera
-                brojKontejneraPopunjeno = 1;    // ne sme ostati vrednost prethodnog kontejnera
-                ProveriPodatkeDaLiSuPripreljeni(kontejnerZaProveru);
-
-                // koristimo samo ako je carinski postupak izabran kao / a korisnik se izjasnio da zeli ipak da popuni podatke
-                if (vratiNaDopunuPodataka == 1)
+                // IZV-05: zastavice se vraćaju na početku svakog klika (ranije je posle „No“ dugme prestajalo da radi),
+                // svi kontejneri se proveravaju PRE ijednog prenosa, a bez kontejnera nema ni radnih naloga
+                bescarinski = 0;
+                vratiNaDopunuPodataka = 0;
+                pitanBescarinski = false;
+                var kontejneri = new List<int>();
+                foreach (DataGridViewRow r in dataGridView1.Rows)
                 {
+                    int idK;
+                    if (!r.IsNewRow && r.Cells[0].Value != null && int.TryParse(r.Cells[0].Value.ToString(), out idK))
+                        kontejneri.Add(idK);
+                }
+                if (kontejneri.Count == 0)
+                {
+                    MessageBox.Show("Nema kontejnera. Prvo sačuvajte grupu (Sačuvaj).");
                     return;
                 }
-                //List<string> nedostaje = new List<string>();
 
-                //bool faliBrodar;
-
-                //if (brodarPopunjeno == 0)
-                //{
-                //    faliBrodar = true;  // Nije popunjeno
-                //}
-                //else
-                //{
-                //    faliBrodar = false; // Popunjeno je
-                //}
-                //bool faliKontejner;
-                //if (brojKontejneraPopunjeno == 0)
-                //{
-                //    faliKontejner = true;  // Nije popunjeno
-                //}
-                //else
-                //{
-                //    faliKontejner = false; // Popunjeno je
-                //}
-
-                //if (relacijaPopunjena == 0)
-                //    nedostaje.Add("relacijama");
-
-                //if (carinskoPopunjeno == 0)
-                //    nedostaje.Add("carinskom postupku");
-
-
-                ////if (nedostaje.Count > 0)
-                ////{
-                ////    // String.Join će spojiti elemente liste sa " i " samo ako ih ima više
-                ////    string detalji = string.Join(" i ", nedostaje);
-
-                ////    MessageBox.Show($"Nije moguće formirati komercijalni nalog, jer nisu popunjena obavezna polja u {detalji}!");
-                ////    return;
-                ////}
-                //if (faliBrodar || nedostaje.Count > 0)
-                //{
-                //    string poruka = "Nije moguće formirati komercijalni nalog, jer ";
-
-                //    // 1. Deo za grupe polja (relacije, carinsko)
-                //    if (nedostaje.Count > 0)
-                //    {
-                //        string spisakGrupa = string.Join(" i ", nedostaje);
-                //        poruka += $"nisu popunjena obavezna polja u {spisakGrupa}";
-                //    }
-
-                //    // 2. Veznik "i" ako fali i jedno i drugo
-                //    if (nedostaje.Count > 0 && faliBrodar)
-                //    {
-                //        poruka += " i ";
-                //    }
-
-                //    // 3. Deo za pojedinačno polje (Brodar)
-                //    if (faliBrodar)
-                //    {
-                //        poruka += "nije popunjeno polje Brodar";
-                //    }
-
-                //    poruka += "!";
-                //    MessageBox.Show(poruka);
-                //    return;
-                //}
-
-                List<string> nedostajeGrupe = new List<string>();
-                List<string> nedostajePolja = new List<string>();
-
-                // 1. Provera grupa (množina)
-                if (relacijaPopunjena == 0)
-                    nedostajeGrupe.Add("relacijama");
-
-                if (carinskoPopunjeno == 0)
-                    nedostajeGrupe.Add("carinskom postupku");
-
-                // 2. Provera pojedinačnih polja (jednina)
-                if (brodarPopunjeno == 0)
-                    nedostajePolja.Add("Brodar");
-
-                if (brojKontejneraPopunjeno == 0)
-                    nedostajePolja.Add("Broj kontejnera");
-
-                // 3. Formiranje poruke ako bilo šta fali
-                if (nedostajeGrupe.Count > 0 || nedostajePolja.Count > 0)
+                foreach (int kontejnerZaProveru in kontejneri)
                 {
-                    string poruka = "Nije moguće formirati komercijalni nalog, jer ";
+                    // if (row.Selected)
+                    // {
+                    relacijaPopunjena = 1;          // za scenarije bez provere relacije / broja kontejnera
+                    brojKontejneraPopunjeno = 1;    // ne sme ostati vrednost prethodnog kontejnera
+                    ProveriPodatkeDaLiSuPripreljeni(kontejnerZaProveru);
 
-                    // Deo za grupe (relacije, carinsko)
-                    if (nedostajeGrupe.Count > 0)
+                    // koristimo samo ako je carinski postupak izabran kao / a korisnik se izjasnio da zeli ipak da popuni podatke
+                    if (vratiNaDopunuPodataka == 1)
                     {
-                        string spisakGrupa = string.Join(" i ", nedostajeGrupe);
-                        poruka += $"nisu popunjena obavezna polja u {spisakGrupa}";
+                        return;
                     }
+                    //List<string> nedostaje = new List<string>();
 
-                    // Veznik "i" između grupa i pojedinačnih polja
-                    if (nedostajeGrupe.Count > 0 && nedostajePolja.Count > 0)
+                    //bool faliBrodar;
+
+                    //if (brodarPopunjeno == 0)
+                    //{
+                    //    faliBrodar = true;  // Nije popunjeno
+                    //}
+                    //else
+                    //{
+                    //    faliBrodar = false; // Popunjeno je
+                    //}
+                    //bool faliKontejner;
+                    //if (brojKontejneraPopunjeno == 0)
+                    //{
+                    //    faliKontejner = true;  // Nije popunjeno
+                    //}
+                    //else
+                    //{
+                    //    faliKontejner = false; // Popunjeno je
+                    //}
+
+                    //if (relacijaPopunjena == 0)
+                    //    nedostaje.Add("relacijama");
+
+                    //if (carinskoPopunjeno == 0)
+                    //    nedostaje.Add("carinskom postupku");
+
+
+                    ////if (nedostaje.Count > 0)
+                    ////{
+                    ////    // String.Join će spojiti elemente liste sa " i " samo ako ih ima više
+                    ////    string detalji = string.Join(" i ", nedostaje);
+
+                    ////    MessageBox.Show($"Nije moguće formirati komercijalni nalog, jer nisu popunjena obavezna polja u {detalji}!");
+                    ////    return;
+                    ////}
+                    //if (faliBrodar || nedostaje.Count > 0)
+                    //{
+                    //    string poruka = "Nije moguće formirati komercijalni nalog, jer ";
+
+                    //    // 1. Deo za grupe polja (relacije, carinsko)
+                    //    if (nedostaje.Count > 0)
+                    //    {
+                    //        string spisakGrupa = string.Join(" i ", nedostaje);
+                    //        poruka += $"nisu popunjena obavezna polja u {spisakGrupa}";
+                    //    }
+
+                    //    // 2. Veznik "i" ako fali i jedno i drugo
+                    //    if (nedostaje.Count > 0 && faliBrodar)
+                    //    {
+                    //        poruka += " i ";
+                    //    }
+
+                    //    // 3. Deo za pojedinačno polje (Brodar)
+                    //    if (faliBrodar)
+                    //    {
+                    //        poruka += "nije popunjeno polje Brodar";
+                    //    }
+
+                    //    poruka += "!";
+                    //    MessageBox.Show(poruka);
+                    //    return;
+                    //}
+
+                    List<string> nedostajeGrupe = new List<string>();
+                    List<string> nedostajePolja = new List<string>();
+
+                    // 1. Provera grupa (množina)
+                    if (relacijaPopunjena == 0)
+                        nedostajeGrupe.Add("relacijama");
+
+                    if (carinskoPopunjeno == 0)
+                        nedostajeGrupe.Add("carinskom postupku");
+
+                    // 2. Provera pojedinačnih polja (jednina)
+                    if (brodarPopunjeno == 0)
+                        nedostajePolja.Add("Brodar");
+
+                    if (brojKontejneraPopunjeno == 0)
+                        nedostajePolja.Add("Broj kontejnera");
+
+                    // 3. Formiranje poruke ako bilo šta fali
+                    if (nedostajeGrupe.Count > 0 || nedostajePolja.Count > 0)
                     {
-                        poruka += " i ";
-                    }
+                        string poruka = "Nije moguće formirati komercijalni nalog, jer ";
 
-                    // Deo za pojedinačna polja (Brodar, Broj kontejnera)
-                    if (nedostajePolja.Count > 0)
-                    {
-                        string spisakPolja = string.Join(" i ", nedostajePolja);
-                        string glagol = nedostajePolja.Count > 1 ? "nisu popunjena polja" : "nije popunjeno polje";
-                        poruka += $"{glagol} {spisakPolja}";
-                    }
+                        // Deo za grupe (relacije, carinsko)
+                        if (nedostajeGrupe.Count > 0)
+                        {
+                            string spisakGrupa = string.Join(" i ", nedostajeGrupe);
+                            poruka += $"nisu popunjena obavezna polja u {spisakGrupa}";
+                        }
 
-                    poruka += " (kontejner ID " + kontejnerZaProveru + "). Ništa nije preneto u plan.";
-                    MessageBox.Show(poruka);
-                    return;
+                        // Veznik "i" između grupa i pojedinačnih polja
+                        if (nedostajeGrupe.Count > 0 && nedostajePolja.Count > 0)
+                        {
+                            poruka += " i ";
+                        }
+
+                        // Deo za pojedinačna polja (Brodar, Broj kontejnera)
+                        if (nedostajePolja.Count > 0)
+                        {
+                            string spisakPolja = string.Join(" i ", nedostajePolja);
+                            string glagol = nedostajePolja.Count > 1 ? "nisu popunjena polja" : "nije popunjeno polje";
+                            poruka += $"{glagol} {spisakPolja}";
+                        }
+
+                        poruka += " (kontejner ID " + kontejnerZaProveru + "). Ništa nije preneto u plan.";
+                        MessageBox.Show(poruka);
+                        return;
+                    }
                 }
-            }
 
-            // svi kontejneri su ispravni: tek sada se prenose
-            foreach (int kontejnerID in kontejneri)
+                // svi kontejneri su ispravni: tek sada se prenose
+                // LI-02: prenos cele grupe i oba interna naloga su jedna transakcija; log se piše tek posle uspešnog upisa
+                string kor = Sifarnici.frmLogovanje.user;
+                Uvoz.InsertRadniNalogInterni rn = new Uvoz.InsertRadniNalogInterni();
+                using (SqlConnection conn = new SqlConnection(Sifarnici.frmLogovanje.connectionString))
+                {
+                    conn.Open();
+                    using (SqlTransaction tr = conn.BeginTransaction())
+                    {
+                        foreach (int kontejnerID in kontejneri)
+                            ins.PrenesiUPlanUtovaraIzvoz(tr, kontejnerID, Convert.ToInt32(40));
+                        rn.InsRadniNalogInterniIzvoz(tr, Convert.ToInt32(2), Convert.ToInt32(4), Convert.ToDateTime(DateTime.Now), new DateTime(1900, 1, 1), " ", Convert.ToInt32(0), "PlanUtovaraIZ", Convert.ToInt32(40), kor, " ");
+                        rn.InsRadniNalogInterniIzvozDodatne(tr, Convert.ToInt32(2), Convert.ToInt32(4), Convert.ToDateTime(DateTime.Now), new DateTime(1900, 1, 1), " ", Convert.ToInt32(0), "PlanUtovaraIZ", Convert.ToInt32(40), kor, " ");
+                        tr.Commit();
+                    }
+                }
+                foreach (int kontejnerID in kontejneri)
+                    upisiLogKontejnera(kontejnerID, false);
+
+                MessageBox.Show("Uspešno kreiran komercijalni nalog!");
+                button2.Enabled = false;
+                // Izvoz.frmFormiranjePlanaIzvoz fpi = new Izvoz.frmFormiranjePlanaIzvoz();
+                // fpi.Show();
+
+            }
+            catch (Exception ex)
             {
-                ins.PrenesiUPlanUtovaraIzvoz(kontejnerID, Convert.ToInt32(40));
-                upisiLogKontejnera(kontejnerID, false);
+                MessageBox.Show("Formiranje KN I faze nije završeno: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-            string kor = Sifarnici.frmLogovanje.user;
-
-            Uvoz.InsertRadniNalogInterni rn = new Uvoz.InsertRadniNalogInterni();
-            //ins.InsRadniNalogInterni(Convert.ToInt32(1), Convert.ToInt32(4), Convert.ToDateTime(DateTime.Now), Convert.ToDateTime("1.1.1900. 00:00:00"), "", Convert.ToInt32(0), "PlanUtovara", Convert.ToInt32(txtNadredjeni.Text), KorisnikTekuci, "");
-            rn.InsRadniNalogInterniIzvoz(Convert.ToInt32(2), Convert.ToInt32(4), Convert.ToDateTime(DateTime.Now), Convert.ToDateTime("1.1.1900. 00:00:00"), " ", Convert.ToInt32(0), "PlanUtovaraIZ", Convert.ToInt32(40), kor, " ");
-            rn.InsRadniNalogInterniIzvozDodatne(Convert.ToInt32(2), Convert.ToInt32(4), Convert.ToDateTime(DateTime.Now), Convert.ToDateTime("1.1.1900. 00:00:00"), " ", Convert.ToInt32(0), "PlanUtovaraIZ", Convert.ToInt32(40), kor, " ");
-
-            MessageBox.Show("Uspešno kreiran komercijalni nalog!");
-            button2.Enabled = false;
-            // Izvoz.frmFormiranjePlanaIzvoz fpi = new Izvoz.frmFormiranjePlanaIzvoz();
-            // fpi.Show();
-
         }
 
         private void upisiLogKontejnera(int ID, bool izvrsi) // izvrsi je rezervisana da ako je drumski u trenutku kreiranja uluga upise log, onda je true
@@ -3491,12 +3511,24 @@ namespace Saobracaj.Izvoz
 
         }
 
+        // LI-01: KN II faza traži potvrdu, javlja rezultat i ne može se ponoviti dok je forma otvorena
         private void button4_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Formirati komercijalni nalog II faze?", "KN II faza", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             string kor = Sifarnici.frmLogovanje.user;
             Uvoz.InsertRadniNalogInterni rn = new Uvoz.InsertRadniNalogInterni();
-            //ins.InsRadniNalogInterni(Convert.ToInt32(1), Convert.ToInt32(4), Convert.ToDateTime(DateTime.Now), Convert.ToDateTime("1.1.1900. 00:00:00"), "", Convert.ToInt32(0), "PlanUtovara", Convert.ToInt32(txtNadredjeni.Text), KorisnikTekuci, "");
-            rn.InsRadniNalogInterniIzvoz2(Convert.ToInt32(2), Convert.ToInt32(4), Convert.ToDateTime(DateTime.Now), Convert.ToDateTime("1.1.1900. 00:00:00"), " ", Convert.ToInt32(0), "PlanUtovaraIZ", Convert.ToInt32(40), kor, " ");
+            try
+            {
+                rn.InsRadniNalogInterniIzvoz2(Convert.ToInt32(2), Convert.ToInt32(4), Convert.ToDateTime(DateTime.Now), new DateTime(1900, 1, 1), " ", Convert.ToInt32(0), "PlanUtovaraIZ", Convert.ToInt32(40), kor, " ");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Komercijalni nalog II faze nije formiran: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            MessageBox.Show("Uspešno kreiran komercijalni nalog II faze!");
+            button4.Enabled = false;
         }
 
         private void button5_Click(object sender, EventArgs e)

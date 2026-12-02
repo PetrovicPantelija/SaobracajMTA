@@ -252,6 +252,8 @@ namespace Saobracaj.Dokumenta
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertKontrola del = new InsertKontrola();
             del.DeleteKontrola(Convert.ToInt32(txtSifra.Text));
             status = false;
@@ -311,6 +313,8 @@ namespace Saobracaj.Dokumenta
 
         private void sfButton1_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             Sifarnici.InsertKontrolneGreske ins = new Sifarnici.InsertKontrolneGreske();
             ins.DeleteKontrolaDokumentacijeGreske(Convert.ToInt32(txtSifraGreske.Text)); ;
             RefreshDataGridGreske();

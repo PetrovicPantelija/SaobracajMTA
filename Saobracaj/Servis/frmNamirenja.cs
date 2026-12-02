@@ -186,7 +186,7 @@ namespace Saobracaj.Servis
             {
                 MessageBox.Show("Nije uspela selekcija stavki");
             }
-            string path = Path.Combine(@"//192.168.129.7/TA/NamirenjaGorivomIUljem/", txtSifra.Text + "/");
+            string path = Path.Combine(Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaTA") + @"NamirenjaGorivomIUljem\", txtSifra.Text + "/");
             //txtPutanja.Text = "\\192.168.1.6\";
             DirectoryInfo dir_info = new DirectoryInfo(path);
             txtDirectory.Text = dir_info.FullName;
@@ -194,6 +194,8 @@ namespace Saobracaj.Servis
 
         private void metroButton2_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertNamirenja del = new InsertNamirenja();
             del.DeleteNamirenja(Convert.ToInt32(txtSifra.Text));
             txtSifra.Enabled = false;

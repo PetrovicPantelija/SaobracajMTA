@@ -176,6 +176,8 @@ namespace Saobracaj.Tehnologija
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertTehnologija del = new InsertTehnologija();
             del.DeleteTehnologija(Convert.ToInt32(txtSifra.Text));
         }
@@ -764,6 +766,8 @@ namespace Saobracaj.Tehnologija
 
         private void btnIzbaciTrasa_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertTehnologija del = new InsertTehnologija();
             del.DelTehnologijaTrase(Convert.ToInt32(txtIDTrase.Text));
             RefreshDataGridTehnologijaTrase();
@@ -814,6 +818,8 @@ namespace Saobracaj.Tehnologija
 
         private void sfButton4_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
 
             InsertTehnologija del = new InsertTehnologija();
             del.DelTehnologijaTraseLokomotiva(Convert.ToInt32(txtIDSerija.Text));
@@ -928,6 +934,8 @@ namespace Saobracaj.Tehnologija
 
         private void sfButton1_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             // txtAktivnostiID
             InsertTehnologija del = new InsertTehnologija();
             del.DelTehnologijaTraseAktivnosti(Convert.ToInt32(txtAktivnostiID.Text));

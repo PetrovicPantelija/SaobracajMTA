@@ -1117,6 +1117,8 @@ namespace Testiranje.Dokumeta
 
         private void button6_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertVoz ins = new InsertVoz();
             ins.DelSerijeKola(Convert.ToInt32(txtSifraSerijeKola.Text));
             RefreshDataGrid2();
@@ -1237,7 +1239,7 @@ namespace Testiranje.Dokumeta
             if (Postoji == 0)
             {
                     Saobracaj.Uvoz.InsertUvozKonacnaZaglavlje ins = new Saobracaj.Uvoz.InsertUvozKonacnaZaglavlje();
-                    ins.InsUvozKonacnaZaglavlje(Convert.ToInt32(txtSifra.Text), txtNapomena.Text, 1, "", Convert.ToDateTime("1.1.1900"), "", "", 0);
+                    ins.InsUvozKonacnaZaglavlje(Convert.ToInt32(txtSifra.Text), txtNapomena.Text, 1, "", new DateTime(1900, 1, 1), "", "", 0);
 
                     VratiZadnjiBrojPlanaUvoza();
                     MessageBox.Show("Uspesno ste formirirali novi Plan: " + BrojPlanaUvoza + " potrebno je da dodelite kontejnere planu, koristite opciju Popunjavanje Plana kontejnerima");
@@ -1277,7 +1279,7 @@ namespace Testiranje.Dokumeta
                 if (chkTerminal.Checked == true) { Terminal = 1; }
 
                 InsertIzvozKonacnaZaglavlje ins = new InsertIzvozKonacnaZaglavlje();
-                ins.InsIzvozKonacnaZaglavlje(Convert.ToInt32(txtSifra.Text), txtNapomena.Text, 1, "", Convert.ToDateTime("1.1.1900"), "", "", Terminal);
+                ins.InsIzvozKonacnaZaglavlje(Convert.ToInt32(txtSifra.Text), txtNapomena.Text, 1, "", new DateTime(1900, 1, 1), "", "", Terminal);
                 VratiZadnjiBrojPlanaIzvoza();
                 MessageBox.Show("Uspesno ste formirirali novi Plan: " + BrojPlanaIzvoza + " potrebno je da dodelite kontejnere planu, koristite opciju Popunjavanje Plana kontejnerima");
                 frmFormiranjePlanaIzvoz fpi = new frmFormiranjePlanaIzvoz(Convert.ToInt32(BrojPlanaIzvoza));

@@ -55,7 +55,6 @@ namespace Saobracaj.Dokumenta
             conn.Open();
             SqlTransaction tran = conn.BeginTransaction();
             cmd.Transaction = tran;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -63,22 +62,13 @@ namespace Saobracaj.Dokumenta
                 tran = conn.BeginTransaction();
                 cmd.Transaction = tran;
             }
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
             finally
             {
-                if (!error)
-                {
-                    tran.Commit();
-                    MessageBox.Show("Uspešno upisan zapis", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
                 conn.Close();
-                if (error)
-                {
-
-                }
             }
         }
         public void UpdateRegistracija(int ID, int IDAutomobila, DateTime DatumRegistracije, int Zaposleni, int Partner, string Napomena)
@@ -134,7 +124,6 @@ namespace Saobracaj.Dokumenta
             conn.Open();
             SqlTransaction tran = conn.BeginTransaction();
             cmd.Transaction = tran;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -142,15 +131,11 @@ namespace Saobracaj.Dokumenta
                 tran = conn.BeginTransaction();
                 cmd.Transaction = tran;
             }
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešna izmena");
+                throw new Exception("Neuspešna izmena: " + ex.Message, ex);
             }
             conn.Close();
-            if (error)
-            {
-
-            }
         }
         public void DeleteRegistracija(int ID)
         {
@@ -169,7 +154,6 @@ namespace Saobracaj.Dokumenta
             conn.Open();
             SqlTransaction tran = conn.BeginTransaction();
             cmd.Transaction = tran;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -177,22 +161,13 @@ namespace Saobracaj.Dokumenta
                 tran = conn.BeginTransaction();
                 cmd.Transaction = tran;
             }
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Brisanje neuspešno");
+                throw new Exception("Brisanje neuspešno: " + ex.Message, ex);
             }
             finally
             {
-                if (!error)
-                {
-                    tran.Commit();
-                    MessageBox.Show("Uspešno obrisano", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
                 conn.Close();
-                if (error)
-                {
-
-                }
             }
         }
     }

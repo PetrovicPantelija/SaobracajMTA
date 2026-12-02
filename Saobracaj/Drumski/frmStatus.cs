@@ -823,7 +823,7 @@ namespace Saobracaj.Drumski
                         string nazivFajla = string.Join("_", cleanName.Split(Path.GetInvalidFileNameChars())) + ekstenzija;
 
                         // Putanja na server
-                        string targetPath = $@"\\192.168.150.110\Leget\Drumski\Dokumenta\ID_{radniNalogDrumskiID}";
+                        string targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.Dokumenta") + $@"Drumski\Dokumenta\ID_{radniNalogDrumskiID}";
                         string destinacija = Path.Combine(targetPath, nazivFajla);
 
                         try
@@ -874,14 +874,22 @@ namespace Saobracaj.Drumski
                 {
                     if (aktivnaFormaPregleda == null || aktivnaFormaPregleda.IsDisposed)
                     {
-                        int radniNalogID = Convert.ToInt32(grid.Rows[e.RowIndex].Cells["ID"].Value);
-                        posaljiStatusKontejnera(radniNalogID);
-                        int.TryParse( grid.Rows[e.RowIndex].Cells["ID"].Value.ToString(), out int idRN );
+                        try
+                        {
+                            int radniNalogID = Convert.ToInt32(grid.Rows[e.RowIndex].Cells["ID"].Value);
+                            posaljiStatusKontejnera(radniNalogID);
+                            int.TryParse( grid.Rows[e.RowIndex].Cells["ID"].Value.ToString(), out int idRN );
 
-                         List<int> ids = new List<int> { idRN };
+                             List<int> ids = new List<int> { idRN };
 
-                        InsertRadniNalogDrumski ins = new InsertRadniNalogDrumski();
-                        ins.UpdateStatusPoslat(ids);
+                            InsertRadniNalogDrumski ins = new InsertRadniNalogDrumski();
+                            ins.UpdateStatusPoslat(ids);
+                        }
+                        catch (Exception ex)
+                        {
+                            MessageBox.Show(ex.Message, "Trenutni status", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                            return;
+                        }
                     }
                 }
                 
@@ -1535,86 +1543,88 @@ namespace Saobracaj.Drumski
 
         private void btnPosaljiStatuse_Click(object sender, EventArgs e)
         {
-            if (dataGridView3.Rows.Count == 0)
+            try
             {
-                MessageBox.Show("Nema podataka u gridu.", "Upozorenje",
-                    MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            List<int> idjeviZaNajavu = new List<int>();
-            int? nalogId = null;
-            string nalogodavac = null;
-
-            foreach (DataGridViewRow row in dataGridView3.Rows)
-            {
-                if (row.IsNewRow)
-                    continue;
-
-                // ID
-                if (!int.TryParse(row.Cells["ID"].Value?.ToString(), out int id))
+                if (dataGridView3.Rows.Count == 0)
                 {
-                    MessageBox.Show("Postoji red bez validnog ID-a.", "Greška",
-                        MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-                }
-
-                idjeviZaNajavu.Add(id);
-
-                // NalogID
-                if (!int.TryParse(row.Cells["NalogID"].Value?.ToString(), out int trenutniNalogId))
-                {
-                    MessageBox.Show("Postoji red bez validnog NalogID-a.", "Greška",
-                        MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
-                }
-
-                if (nalogId == null)
-                    nalogId = trenutniNalogId;
-                else if (nalogId != trenutniNalogId)
-                {
-                    MessageBox.Show("Svi redovi moraju imati isti nalog.", "Upozorenje",
+                    MessageBox.Show("Nema podataka u gridu.", "Upozorenje",
                         MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
 
-                // Nalogodavac (uzimamo iz prvog reda)
-                if (nalogodavac == null)
-                    nalogodavac = row.Cells["Nalogodavac"].Value?.ToString();
+                List<int> idjeviZaNajavu = new List<int>();
+                int? nalogId = null;
+                string nalogodavac = null;
 
-                // Nalogodavac
-                string trenutniNalogodavac = row.Cells["Nalogodavac"].Value?.ToString()?.Trim();
-
-                if (string.IsNullOrEmpty(trenutniNalogodavac))
+                foreach (DataGridViewRow row in dataGridView3.Rows)
                 {
-                    MessageBox.Show("Postoji red bez popunjenog nalogodavca.", "Greška",
+                    if (row.IsNewRow)
+                        continue;
+
+                    // ID
+                    if (!int.TryParse(row.Cells["ID"].Value?.ToString(), out int id))
+                    {
+                        MessageBox.Show("Postoji red bez validnog ID-a.", "Greška",
+                            MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return;
+                    }
+
+                    idjeviZaNajavu.Add(id);
+
+                    // NalogID
+                    if (!int.TryParse(row.Cells["NalogID"].Value?.ToString(), out int trenutniNalogId))
+                    {
+                        MessageBox.Show("Postoji red bez validnog NalogID-a.", "Greška",
+                            MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return;
+                    }
+
+                    if (nalogId == null)
+                        nalogId = trenutniNalogId;
+                    else if (nalogId != trenutniNalogId)
+                    {
+                        MessageBox.Show("Svi redovi moraju imati isti nalog.", "Upozorenje",
+                            MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+
+                    // Nalogodavac (uzimamo iz prvog reda)
+                    if (nalogodavac == null)
+                        nalogodavac = row.Cells["Nalogodavac"].Value?.ToString();
+
+                    // Nalogodavac
+                    string trenutniNalogodavac = row.Cells["Nalogodavac"].Value?.ToString()?.Trim();
+
+                    if (string.IsNullOrEmpty(trenutniNalogodavac))
+                    {
+                        MessageBox.Show("Postoji red bez popunjenog nalogodavca.", "Greška",
+                            MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return;
+                    }
+
+                    if (nalogodavac == null)
+                        nalogodavac = trenutniNalogodavac;
+                    else if (!string.Equals(nalogodavac, trenutniNalogodavac, StringComparison.OrdinalIgnoreCase))
+                    {
+                        MessageBox.Show("Svi redovi moraju imati istog nalogodavca.", "Upozorenje",
+                            MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+                }
+
+                if (idjeviZaNajavu.Count == 0)
+                {
+                    MessageBox.Show("Nema validnih redova za obradu.", "Greška",
                         MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
 
-                if (nalogodavac == null)
-                    nalogodavac = trenutniNalogodavac;
-                else if (!string.Equals(nalogodavac, trenutniNalogodavac, StringComparison.OrdinalIgnoreCase))
-                {
-                    MessageBox.Show("Svi redovi moraju imati istog nalogodavca.", "Upozorenje",
-                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-            }
+                DataTable detaljnaTabela = DobaviDetaljeZaStatuse(idjeviZaNajavu);
 
-            if (idjeviZaNajavu.Count == 0)
-            {
-                MessageBox.Show("Nema validnih redova za obradu.", "Greška",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
+                var sb = new StringBuilder();
 
-            DataTable detaljnaTabela = DobaviDetaljeZaStatuse(idjeviZaNajavu);
-
-            var sb = new StringBuilder();
-
-            // Zaglavlje
-            sb.AppendLine(@"
+                // Zaglavlje
+                sb.AppendLine(@"
             <div style='display:grid;grid-template-columns: 40px 140px 200px 1fr 1fr 1fr; grid-template-rows: auto auto; column-gap: 8px;row-gap: 4px; font-family: Arial; font-size: 14px;
                 margin-bottom: 12px;'>
 
@@ -1629,75 +1639,81 @@ namespace Saobracaj.Drumski
             </div>
             ");
 
-            // Tabela
-            //sb.AppendLine("<table border='1' cellpadding='4' cellspacing='0' style='border-collapse:collapse;'>");
-            //sb.AppendLine("<tr style='background-color:#f0f0f0;'>");
-            //sb.AppendLine("<th>RB</th>");
-            //sb.AppendLine("<th>KONTEJNER</th>");
-            //sb.AppendLine("<th>STATUS</th>");
-            //sb.AppendLine("<th>UPDATE</th>");
-            //sb.AppendLine("<th>REGISTARSKI BROJ</th>");
-            //sb.AppendLine("<th>VOZAČ</th>");
-            //sb.AppendLine("</tr>");
-            sb.AppendLine("<table cellpadding='4' cellspacing='0' style='border-collapse:collapse; border:1px solid #9fbbe7;'>");
+                // Tabela
+                //sb.AppendLine("<table border='1' cellpadding='4' cellspacing='0' style='border-collapse:collapse;'>");
+                //sb.AppendLine("<tr style='background-color:#f0f0f0;'>");
+                //sb.AppendLine("<th>RB</th>");
+                //sb.AppendLine("<th>KONTEJNER</th>");
+                //sb.AppendLine("<th>STATUS</th>");
+                //sb.AppendLine("<th>UPDATE</th>");
+                //sb.AppendLine("<th>REGISTARSKI BROJ</th>");
+                //sb.AppendLine("<th>VOZAČ</th>");
+                //sb.AppendLine("</tr>");
+                sb.AppendLine("<table cellpadding='4' cellspacing='0' style='border-collapse:collapse; border:1px solid #9fbbe7;'>");
 
-            sb.AppendLine("<tr style='background-color:#d9e8fb; color:#0b3c6d; font-weight:bold; text-align:center;'>");
-            sb.AppendLine("<th style='border:1px solid #9fbbe7;'>RB</th>");
-            if (_tipoviIn != null && _tipoviIn.Contains(1))
-                sb.AppendLine("<th style='border:1px solid #9fbbe7;'>KONTEJNER</th>");
-            sb.AppendLine("<th style='border:1px solid #9fbbe7;'>NOVI STATUS</th>");
-            sb.AppendLine("<th style='border:1px solid #9fbbe7;'>UPDATE</th>");
-            sb.AppendLine("<th style='border:1px solid #9fbbe7;'>REGISTARSKI BROJ</th>");
-            sb.AppendLine("<th style='border:1px solid #9fbbe7;'>VOZAČ</th>");
-            sb.AppendLine("</tr>");
-
-            int rb = 1;
-            foreach (DataRow row in detaljnaTabela.Rows)
-            {
-                
-                string kontejner1 = row["BrojKontejnera"]?.ToString()?.Trim();
-                string kontejner2 = row["BrojKontejnera2"]?.ToString()?.Trim();
-
-                string noviStatusTekst = row["Status"]?.ToString()?.Trim();
-
-                DateTime? datumPromene = null;
-                if (row["DatumPromeneStatusa"] != DBNull.Value && row["DatumPromeneStatusa"] != null)
-                {
-                    datumPromene = Convert.ToDateTime(row["DatumPromeneStatusa"]);
-                }
-
-                string datumZaPrikaz = datumPromene.HasValue
-                    ? datumPromene.Value.ToString("dd.MM.yyyy HH:mm")
-                    : string.Empty;
-
-                // Spajanje kontejnera ako postoje oba
-                string tekstKontejnera = kontejner1;
-                if (!string.IsNullOrWhiteSpace(kontejner2))
-                {
-                    tekstKontejnera = $"{kontejner1}, {kontejner2}";
-                }
-                sb.AppendLine("<tr>");
-                sb.AppendLine($"<td style='border:1px solid #9fbbe7;'>{rb++}</td>");
+                sb.AppendLine("<tr style='background-color:#d9e8fb; color:#0b3c6d; font-weight:bold; text-align:center;'>");
+                sb.AppendLine("<th style='border:1px solid #9fbbe7;'>RB</th>");
                 if (_tipoviIn != null && _tipoviIn.Contains(1))
-                    sb.AppendLine($"<td style='border:1px solid #9fbbe7;'>{tekstKontejnera} </td>");
-                sb.AppendLine($"<td style='border:1px solid #9fbbe7;'>{noviStatusTekst}</td>");
-                sb.AppendLine($"<td style='border:1px solid #9fbbe7;'>{datumZaPrikaz}</td>");
-                sb.AppendLine($"<td style='border:1px solid #9fbbe7;'>{row["Kamion"].ToString()}</td>");
-                sb.AppendLine($"<td style='border:1px solid #9fbbe7;'>{row["Vozac"].ToString()}</td>");
-                sb.AppendLine("<td style='display:none; width:0px; border:none;'></td>");
+                    sb.AppendLine("<th style='border:1px solid #9fbbe7;'>KONTEJNER</th>");
+                sb.AppendLine("<th style='border:1px solid #9fbbe7;'>NOVI STATUS</th>");
+                sb.AppendLine("<th style='border:1px solid #9fbbe7;'>UPDATE</th>");
+                sb.AppendLine("<th style='border:1px solid #9fbbe7;'>REGISTARSKI BROJ</th>");
+                sb.AppendLine("<th style='border:1px solid #9fbbe7;'>VOZAČ</th>");
                 sb.AppendLine("</tr>");
+
+                int rb = 1;
+                foreach (DataRow row in detaljnaTabela.Rows)
+                {
+                
+                    string kontejner1 = row["BrojKontejnera"]?.ToString()?.Trim();
+                    string kontejner2 = row["BrojKontejnera2"]?.ToString()?.Trim();
+
+                    string noviStatusTekst = row["Status"]?.ToString()?.Trim();
+
+                    DateTime? datumPromene = null;
+                    if (row["DatumPromeneStatusa"] != DBNull.Value && row["DatumPromeneStatusa"] != null)
+                    {
+                        datumPromene = Convert.ToDateTime(row["DatumPromeneStatusa"]);
+                    }
+
+                    string datumZaPrikaz = datumPromene.HasValue
+                        ? datumPromene.Value.ToString("dd.MM.yyyy HH:mm")
+                        : string.Empty;
+
+                    // Spajanje kontejnera ako postoje oba
+                    string tekstKontejnera = kontejner1;
+                    if (!string.IsNullOrWhiteSpace(kontejner2))
+                    {
+                        tekstKontejnera = $"{kontejner1}, {kontejner2}";
+                    }
+                    sb.AppendLine("<tr>");
+                    sb.AppendLine($"<td style='border:1px solid #9fbbe7;'>{rb++}</td>");
+                    if (_tipoviIn != null && _tipoviIn.Contains(1))
+                        sb.AppendLine($"<td style='border:1px solid #9fbbe7;'>{tekstKontejnera} </td>");
+                    sb.AppendLine($"<td style='border:1px solid #9fbbe7;'>{noviStatusTekst}</td>");
+                    sb.AppendLine($"<td style='border:1px solid #9fbbe7;'>{datumZaPrikaz}</td>");
+                    sb.AppendLine($"<td style='border:1px solid #9fbbe7;'>{row["Kamion"].ToString()}</td>");
+                    sb.AppendLine($"<td style='border:1px solid #9fbbe7;'>{row["Vozac"].ToString()}</td>");
+                    sb.AppendLine("<td style='display:none; width:0px; border:none;'></td>");
+                    sb.AppendLine("</tr>");
+                }
+                sb.AppendLine("</table>");
+                sb.AppendLine("</div>");
+
+                SetClipboardHtml(sb.ToString());
+                System.Threading.Thread.Sleep(100);
+                MessageBox.Show("Podaci su kopirani u clipboard.", "Info",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                InsertRadniNalogDrumski ins = new InsertRadniNalogDrumski();
+                ins.UpdateStatusPoslat(idjeviZaNajavu);
+
             }
-            sb.AppendLine("</table>");
-            sb.AppendLine("</div>");
-
-            SetClipboardHtml(sb.ToString());
-            System.Threading.Thread.Sleep(100);
-            MessageBox.Show("Podaci su kopirani u clipboard.", "Info",
-                MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-            InsertRadniNalogDrumski ins = new InsertRadniNalogDrumski();
-            ins.UpdateStatusPoslat(idjeviZaNajavu);
-
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Pošalji statuse", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
 

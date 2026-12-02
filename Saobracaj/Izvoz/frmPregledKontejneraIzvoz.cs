@@ -400,6 +400,8 @@ namespace Saobracaj.Izvoz
 
         private void button2_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrane stavke?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             if (this.gridGroupingControl1.Table.SelectedRecords.Count > 0)
             {
                 InsertIzvoz  iz = new InsertIzvoz();

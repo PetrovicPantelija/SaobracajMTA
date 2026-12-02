@@ -77,7 +77,7 @@
             // btnIntermodalni12
             // 
             this.btnIntermodalni12.AccessibleName = "Button";
-            this.btnIntermodalni12.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnIntermodalni12.BackColor = System.Drawing.Color.Orange;
             this.btnIntermodalni12.Font = new System.Drawing.Font("Segoe UI Semibold", 18F);
             this.btnIntermodalni12.ForeColor = System.Drawing.Color.White;
             this.btnIntermodalni12.ImageMargin = new System.Windows.Forms.Padding(20, 20, 20, 10);
@@ -85,7 +85,7 @@
             this.btnIntermodalni12.Location = new System.Drawing.Point(387, 117);
             this.btnIntermodalni12.Name = "btnIntermodalni12";
             this.btnIntermodalni12.Size = new System.Drawing.Size(288, 225);
-            this.btnIntermodalni12.Style.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnIntermodalni12.Style.BackColor = System.Drawing.Color.Orange;
             this.btnIntermodalni12.Style.DisabledBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
             this.btnIntermodalni12.Style.FocusedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
             this.btnIntermodalni12.Style.FocusedForeColor = System.Drawing.Color.White;
@@ -124,7 +124,7 @@
             // btnIntermodalni14
             // 
             this.btnIntermodalni14.AccessibleName = "Button";
-            this.btnIntermodalni14.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnIntermodalni14.BackColor = System.Drawing.Color.Orange;
             this.btnIntermodalni14.Font = new System.Drawing.Font("Segoe UI Semibold", 18F);
             this.btnIntermodalni14.ForeColor = System.Drawing.Color.White;
             this.btnIntermodalni14.ImageMargin = new System.Windows.Forms.Padding(20, 20, 20, 10);
@@ -132,7 +132,7 @@
             this.btnIntermodalni14.Location = new System.Drawing.Point(57, 368);
             this.btnIntermodalni14.Name = "btnIntermodalni14";
             this.btnIntermodalni14.Size = new System.Drawing.Size(288, 225);
-            this.btnIntermodalni14.Style.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnIntermodalni14.Style.BackColor = System.Drawing.Color.Orange;
             this.btnIntermodalni14.Style.DisabledBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
             this.btnIntermodalni14.Style.FocusedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
             this.btnIntermodalni14.Style.FocusedForeColor = System.Drawing.Color.White;

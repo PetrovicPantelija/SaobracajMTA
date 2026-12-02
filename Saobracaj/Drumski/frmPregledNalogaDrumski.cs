@@ -771,43 +771,51 @@ namespace Saobracaj.Drumski
 
         private void GridGroupingControl1_TableControlCurrentCellAcceptedChanges(object sender, GridTableControlCancelEventArgs e)
         {
-            var cc = e.TableControl.CurrentCell;
-            var style = e.TableControl.Model[cc.RowIndex, cc.ColIndex];
-            var identity = style.CellIdentity as GridTableCellStyleInfoIdentity;
-
-            if (identity?.DisplayElement is GridRecordRow recordRow)
+            try
             {
-                var record = recordRow.ParentRecord;
-                string kolona = identity.Column.MappingName;
+                var cc = e.TableControl.CurrentCell;
+                var style = e.TableControl.Model[cc.RowIndex, cc.ColIndex];
+                var identity = style.CellIdentity as GridTableCellStyleInfoIdentity;
 
-                if (kolona == "Status")
+                if (identity?.DisplayElement is GridRecordRow recordRow)
                 {
+                    var record = recordRow.ParentRecord;
+                    string kolona = identity.Column.MappingName;
+
+                    if (kolona == "Status")
+                    {
        
-                    var red = record.GetData() as DataRowView;
-                    if (red == null) return;
+                        var red = record.GetData() as DataRowView;
+                        if (red == null) return;
 
-                    if (red["ID"] == DBNull.Value || !int.TryParse(red["ID"].ToString(), out int id))
-                    {
-                        return; 
-                    }
+                        if (red["ID"] == DBNull.Value || !int.TryParse(red["ID"].ToString(), out int id))
+                        {
+                            return; 
+                        }
 
-                    int? noviStatusID = null;
+                        int? noviStatusID = null;
 
-                    if (red["Status"] != DBNull.Value &&
-                        int.TryParse(red["Status"].ToString(), out int parsedStatus))
-                    {
-                        noviStatusID = parsedStatus;
-                    }
+                        if (red["Status"] != DBNull.Value &&
+                            int.TryParse(red["Status"].ToString(), out int parsedStatus))
+                        {
+                            noviStatusID = parsedStatus;
+                        }
 
-                    InsertRadniNalogDrumski ins = new InsertRadniNalogDrumski();
-                    ins.UpdateStatusRadniNalogDrumski(id, noviStatusID,tKorisnik);
+                        InsertRadniNalogDrumski ins = new InsertRadniNalogDrumski();
+                        ins.UpdateStatusRadniNalogDrumski(id, noviStatusID,tKorisnik);
 
-                    if (noviStatusID.HasValue && _arhivskiStatusi.Contains(noviStatusID.Value))
-                    {
-                        InsertRadniNalogInterni updi = new InsertRadniNalogInterni();
-                        //updi.UpdRadniNalogInterniZavrsen(id, Saobracaj.Sifarnici.frmLogovanje.user.Trim());
+                        if (noviStatusID.HasValue && _arhivskiStatusi.Contains(noviStatusID.Value))
+                        {
+                            InsertRadniNalogInterni updi = new InsertRadniNalogInterni();
+                            //updi.UpdRadniNalogInterniZavrsen(id, Saobracaj.Sifarnici.frmLogovanje.user.Trim());
+                        }
                     }
                 }
+            }
+            catch (Exception ex)
+            {
+                System.Windows.Forms.MessageBox.Show(ex.Message, "Promena statusa", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
         }
 
@@ -842,133 +850,157 @@ namespace Saobracaj.Drumski
 
         private void btnSnimi_Click(object sender, EventArgs e)
         {
-            int noviStatusId;
-            if (cboStatus.SelectedValue != null && int.TryParse(cboStatus.SelectedValue.ToString(), out noviStatusId))
+            try
             {
-                // učitavanje statusa iz SistemskePostavke
-                var statusi = new List<int>();
-                var s_connection = Sifarnici.frmLogovanje.connectionString;
-                using (var connection = new SqlConnection(s_connection))
+                int noviStatusId;
+                if (cboStatus.SelectedValue != null && int.TryParse(cboStatus.SelectedValue.ToString(), out noviStatusId))
                 {
-                    connection.Open();
-                    var cmd1 = new SqlCommand("SELECT Vrednost FROM SistemskePostavke WHERE Naziv LIKE 'StatusKamiona%'", connection);
-
-                    using (var reader = cmd1.ExecuteReader())
+                    // učitavanje statusa iz SistemskePostavke
+                    var statusi = new List<int>();
+                    var s_connection = Sifarnici.frmLogovanje.connectionString;
+                    using (var connection = new SqlConnection(s_connection))
                     {
-                        while (reader.Read())
+                        connection.Open();
+                        var cmd1 = new SqlCommand("SELECT Vrednost FROM SistemskePostavke WHERE Naziv LIKE 'StatusKamiona%'", connection);
+
+                        using (var reader = cmd1.ExecuteReader())
                         {
-                            if (int.TryParse(reader.GetString(0).Trim(), out int parsed))
+                            while (reader.Read())
                             {
-                                statusi.Add(parsed);
+                                if (int.TryParse(reader.GetString(0).Trim(), out int parsed))
+                                {
+                                    statusi.Add(parsed);
+                                }
                             }
                         }
                     }
-                }
 
-                // sada se zna da li noviStatusId spada u tu listu
-                bool trebaOkidatiInterni = statusi.Contains(noviStatusId);
-                InsertRadniNalogDrumski upd = new InsertRadniNalogDrumski();
-                InsertRadniNalogInterni updi = new InsertRadniNalogInterni();
-                foreach (SelectedRecord record in gridGroupingControl1.Table.SelectedRecords)
-                {
-                    Record rec = record.Record;
-
-                    var id = rec.GetValue("ID");
-
-                    int? radniNalogInterniID = null;
-                    var interniVal = rec.GetValue("RadniNalogInterniID");
-                    if (interniVal != null && interniVal != DBNull.Value)
+                    // sada se zna da li noviStatusId spada u tu listu
+                    bool trebaOkidatiInterni = statusi.Contains(noviStatusId);
+                    InsertRadniNalogDrumski upd = new InsertRadniNalogDrumski();
+                    InsertRadniNalogInterni updi = new InsertRadniNalogInterni();
+                    foreach (SelectedRecord record in gridGroupingControl1.Table.SelectedRecords)
                     {
-                        if (int.TryParse(interniVal.ToString(), out int parsedInterni))
+                        Record rec = record.Record;
+
+                        var id = rec.GetValue("ID");
+
+                        int? radniNalogInterniID = null;
+                        var interniVal = rec.GetValue("RadniNalogInterniID");
+                        if (interniVal != null && interniVal != DBNull.Value)
                         {
-                            radniNalogInterniID = parsedInterni;
+                            if (int.TryParse(interniVal.ToString(), out int parsedInterni))
+                            {
+                                radniNalogInterniID = parsedInterni;
+                            }
+                        }
+                   
+                        upd.UpdateStatusRadniNalogDrumski(Convert.ToInt32(id), noviStatusId,tKorisnik);
+
+                        if (trebaOkidatiInterni && radniNalogInterniID.HasValue)
+                        {
+                              updi.UpdRadniNalogInterniZavrsen(Convert.ToInt32(radniNalogInterniID.Value), Saobracaj.Sifarnici.frmLogovanje.user.Trim());
                         }
                     }
-                   
-                    upd.UpdateStatusRadniNalogDrumski(Convert.ToInt32(id), noviStatusId,tKorisnik);
-
-                    if (trebaOkidatiInterni && radniNalogInterniID.HasValue)
-                    {
-                          updi.UpdRadniNalogInterniZavrsen(Convert.ToInt32(radniNalogInterniID.Value), Saobracaj.Sifarnici.frmLogovanje.user.Trim());
-                    }
                 }
+                panelStatus.Visible = false;
+                RefreshGrid();
             }
-            panelStatus.Visible = false;
-            RefreshGrid();
+            catch (Exception ex)
+            {
+                System.Windows.Forms.MessageBox.Show(ex.Message, "Save", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void btnFormiranjeNaloga_Click(object sender, EventArgs e)
         {
-            InsertRadniNalogDrumski isu = new InsertRadniNalogDrumski();
-
-            List<int> stavke = new List<int>();
-
-            foreach (SelectedRecord selectedRecord in this.gridGroupingControl1.Table.SelectedRecords)
+            try
             {
-                object nalogIdValue = selectedRecord.Record.GetValue("NalogID");
-                if (nalogIdValue != null && int.TryParse(nalogIdValue.ToString(), out int nalogId) && nalogId != 0)
+                InsertRadniNalogDrumski isu = new InsertRadniNalogDrumski();
+
+                List<int> stavke = new List<int>();
+
+                foreach (SelectedRecord selectedRecord in this.gridGroupingControl1.Table.SelectedRecords)
                 {
-                    System.Windows.Forms.MessageBox.Show("Radni nalog se može kreirati samo za stavke koje još nisu dodeljene nalogu.",
-                                    "Greška", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
+                    object nalogIdValue = selectedRecord.Record.GetValue("NalogID");
+                    if (nalogIdValue != null && int.TryParse(nalogIdValue.ToString(), out int nalogId) && nalogId != 0)
+                    {
+                        System.Windows.Forms.MessageBox.Show("Radni nalog se može kreirati samo za stavke koje još nisu dodeljene nalogu.",
+                                        "Greška", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+                    int ID = Convert.ToInt32(selectedRecord.Record.GetValue("ID"));
+                    stavke.Add((ID));
                 }
-                int ID = Convert.ToInt32(selectedRecord.Record.GetValue("ID"));
-                stavke.Add((ID));
-            }
 
-            if (stavke.Count > 0)
+                if (stavke.Count > 0)
+                {
+                    isu.PostaviNalogIDNaRedove(stavke);
+                    RefreshGrid();
+                }
+            }
+            catch (Exception ex)
             {
-                isu.PostaviNalogIDNaRedove(stavke);
-                RefreshGrid();
+                System.Windows.Forms.MessageBox.Show(ex.Message, "Formiranje naloga", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
         }
 
 
         private void btnDopunaNaloga_Click_1(object sender, EventArgs e)
         {
-            InsertRadniNalogDrumski isu = new InsertRadniNalogDrumski();
-            List<int> stavkeBezNaloga = new List<int>();
-            HashSet<int> nalogIds = new HashSet<int>();
-
-            foreach (SelectedRecord selectedRecord in this.gridGroupingControl1.Table.SelectedRecords)
+            try
             {
-                object nalogIdValue = selectedRecord.Record.GetValue("NalogID");
-                int nalogId = 0;
-                if (nalogIdValue != null && int.TryParse(nalogIdValue.ToString(), out int parsedId))
+                InsertRadniNalogDrumski isu = new InsertRadniNalogDrumski();
+                List<int> stavkeBezNaloga = new List<int>();
+                HashSet<int> nalogIds = new HashSet<int>();
+
+                foreach (SelectedRecord selectedRecord in this.gridGroupingControl1.Table.SelectedRecords)
                 {
-                    nalogId = parsedId;
+                    object nalogIdValue = selectedRecord.Record.GetValue("NalogID");
+                    int nalogId = 0;
+                    if (nalogIdValue != null && int.TryParse(nalogIdValue.ToString(), out int parsedId))
+                    {
+                        nalogId = parsedId;
+                    }
+
+                    if (nalogId != 0)
+                    {
+                        nalogIds.Add(nalogId);
+                    }
+                    else
+                    {
+                        int ID = Convert.ToInt32(selectedRecord.Record.GetValue("ID"));
+                        stavkeBezNaloga.Add( ID);
+                    }
                 }
 
-                if (nalogId != 0)
+                if (nalogIds.Count > 1)
                 {
-                    nalogIds.Add(nalogId);
+                    System.Windows.Forms.MessageBox.Show("Stavke se mogu dodati samo u jedan nalog. Selektovano je više različitih naloga.",
+                                    "Greška", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
                 }
-                else
+
+                if (nalogIds.Count == 1 && stavkeBezNaloga.Count > 0)
                 {
-                    int ID = Convert.ToInt32(selectedRecord.Record.GetValue("ID"));
-                    stavkeBezNaloga.Add( ID);
+                    int nalogId = nalogIds.First();
+
+                    DialogResult result = System.Windows.Forms.MessageBox.Show($"Da li želite da dodate stavke u postojeći nalog ID: {nalogId}?",
+                                                          "Potvrda", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+                    if (result == DialogResult.Yes)
+                    {
+                        isu.UpdateNalogIDRadniNalogDrumski(stavkeBezNaloga, nalogId);
+                        RefreshGrid();
+                    }
                 }
             }
-
-            if (nalogIds.Count > 1)
+            catch (Exception ex)
             {
-                System.Windows.Forms.MessageBox.Show("Stavke se mogu dodati samo u jedan nalog. Selektovano je više različitih naloga.",
-                                "Greška", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                System.Windows.Forms.MessageBox.Show(ex.Message, "Dopuna naloga", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
-            }
-
-            if (nalogIds.Count == 1 && stavkeBezNaloga.Count > 0)
-            {
-                int nalogId = nalogIds.First();
-
-                DialogResult result = System.Windows.Forms.MessageBox.Show($"Da li želite da dodate stavke u postojeći nalog ID: {nalogId}?",
-                                                      "Potvrda", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
-
-                if (result == DialogResult.Yes)
-                {
-                    isu.UpdateNalogIDRadniNalogDrumski(stavkeBezNaloga, nalogId);
-                    RefreshGrid();
-                }
             }
         }
 
@@ -1397,54 +1429,70 @@ namespace Saobracaj.Drumski
 
         private void gridGroupingControl1_TableControlCellClick(object sender, GridTableControlCellClickEventArgs e)
         {
-            int id = 0;
-            if (forma == "Otkazi")
+            try
             {
-
-                if (gridGroupingControl1.Table.CurrentRecord != null)
+                int id = 0;
+                if (forma == "Otkazi")
                 {
-                    id = Convert.ToInt32(gridGroupingControl1.Table.CurrentRecord.GetValue("ID"));
 
-                    InsertProdajniNalogIzvoz ipnk = new InsertProdajniNalogIzvoz();
-
-                    DialogResult result = System.Windows.Forms.MessageBox.Show(
-                    "Da li ste sigurni da želite da otkažete stavku?", // Message text
-                    "Potvrdite", // Title
-                    MessageBoxButtons.YesNoCancel, // Buttons
-                    MessageBoxIcon.Question // Icon
-                    );
-
-                    // Handle the result based on user selection
-                    if (result == DialogResult.Yes)
+                    if (gridGroupingControl1.Table.CurrentRecord != null)
                     {
-                        InsertRadniNalogDrumski ins = new InsertRadniNalogDrumski();
-                        ins.DelRadniNalogDrumski(id);
+                        id = Convert.ToInt32(gridGroupingControl1.Table.CurrentRecord.GetValue("ID"));
+
+                        InsertProdajniNalogIzvoz ipnk = new InsertProdajniNalogIzvoz();
+
+                        DialogResult result = System.Windows.Forms.MessageBox.Show(
+                        "Da li ste sigurni da želite da otkažete stavku?", // Message text
+                        "Potvrdite", // Title
+                        MessageBoxButtons.YesNoCancel, // Buttons
+                        MessageBoxIcon.Question // Icon
+                        );
+
+                        // Handle the result based on user selection
+                        if (result == DialogResult.Yes)
+                        {
+                            InsertRadniNalogDrumski ins = new InsertRadniNalogDrumski();
+                            ins.DelRadniNalogDrumski(id);
+                        }
+
+
+                        RefreshGrid();
                     }
-
-
-                    RefreshGrid();
                 }
+            }
+            catch (Exception ex)
+            {
+                System.Windows.Forms.MessageBox.Show(ex.Message, "Otkaži stavku", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
         }
 
         private void btnOdobrioLO_Click(object sender, EventArgs e)
         {
-            InsertRadniNalogDrumski ins = new InsertRadniNalogDrumski();
-            List<int> listaIdjeva = new List<int>();
-            if (gridGroupingControl1.Table.SelectedRecords.Count < 0)
-                return;
-            
-            foreach (SelectedRecord selRecord in gridGroupingControl1.Table.SelectedRecords)
+            try
             {
-               
-                int id = Convert.ToInt32(selRecord.Record.GetValue("ID"));
-                listaIdjeva.Add(id);
-            }
+                InsertRadniNalogDrumski ins = new InsertRadniNalogDrumski();
+                List<int> listaIdjeva = new List<int>();
+                if (gridGroupingControl1.Table.SelectedRecords.Count < 0)
+                    return;
             
-            int temp = PostaviVrednostZaposleni();
-            int? NajavuPoslaoKorisnik = temp == 0 ? (int?)null : temp;
-            ins.UpdateOdobrioLO(listaIdjeva, NajavuPoslaoKorisnik);
-            RefreshGrid();
+                foreach (SelectedRecord selRecord in gridGroupingControl1.Table.SelectedRecords)
+                {
+               
+                    int id = Convert.ToInt32(selRecord.Record.GetValue("ID"));
+                    listaIdjeva.Add(id);
+                }
+            
+                int temp = PostaviVrednostZaposleni();
+                int? NajavuPoslaoKorisnik = temp == 0 ? (int?)null : temp;
+                ins.UpdateOdobrioLO(listaIdjeva, NajavuPoslaoKorisnik);
+                RefreshGrid();
+            }
+            catch (Exception ex)
+            {
+                System.Windows.Forms.MessageBox.Show(ex.Message, "Potvrdi LO nalog za Transport", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void button2_Click_1(object sender, EventArgs e)

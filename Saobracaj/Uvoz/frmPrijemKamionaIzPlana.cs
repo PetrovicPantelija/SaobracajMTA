@@ -39,22 +39,38 @@ namespace Saobracaj.Uvoz
 
         private void tsSave_Click(object sender, EventArgs e)
         {
-            if (status == true)
+            try
             {
-                /// ,  string RegBrKamiona,   string ImeVozaca,   int Vozom
-                Dokumeta.InsertPrijemKontejneraVoz ins = new Dokumeta.InsertPrijemKontejneraVoz();
-                ins.InsertPrijemKontVoz(Convert.ToDateTime(dtpDatumPrijema.Text), Convert.ToInt32(cboStatusPrijema.SelectedIndex), Convert.ToInt32(cboBukingPrijema.SelectedValue), Convert.ToDateTime(dtpVremeDolaska.Value), Convert.ToDateTime(DateTime.Now), KorisnikCene, "", "", 1, txtNapomena.Text, Convert.ToInt32(cboPredefinisanePoruke.SelectedValue), Convert.ToInt32(cboOperater.SelectedValue), 0, 0, 0, 0);
-                status = false;
-                VratiPodatkeMax();
+                if (status == true)
+                {
+                    /// ,  string RegBrKamiona,   string ImeVozaca,   int Vozom
+                    Dokumeta.InsertPrijemKontejneraVoz ins = new Dokumeta.InsertPrijemKontejneraVoz();
+                    ins.InsertPrijemKontVoz(Convert.ToDateTime(dtpDatumPrijema.Text), Convert.ToInt32(cboStatusPrijema.SelectedIndex), Convert.ToInt32(cboBukingPrijema.SelectedValue), Convert.ToDateTime(dtpVremeDolaska.Value), Convert.ToDateTime(DateTime.Now), KorisnikCene, "", "", 1, txtNapomena.Text, Convert.ToInt32(cboPredefinisanePoruke.SelectedValue), Convert.ToInt32(cboOperater.SelectedValue), 0, 0, 0, 0);
+                    status = false;
+                    VratiPodatkeMax();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
-            //Ovaj prenos je koriscen iz SC2 ovde ne znam svrhu verovatno ce doci drugim scenarijom
-            InsertUvozKonacna ins = new InsertUvozKonacna();
-            ins.PrenesiKontejnerIzPlanaNaPrijemnicu(Convert.ToInt32(txtKontejnerID.Text), Convert.ToInt32(txtNalogID.Text));
-            RefreshDataGrid();
+            try
+            {
+                //Ovaj prenos je koriscen iz SC2 ovde ne znam svrhu verovatno ce doci drugim scenarijom
+                InsertUvozKonacna ins = new InsertUvozKonacna();
+                ins.PrenesiKontejnerIzPlanaNaPrijemnicu(Convert.ToInt32(txtKontejnerID.Text), Convert.ToInt32(txtNalogID.Text));
+                RefreshDataGrid();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Prenesi kontejenr", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void RefreshDataGrid()

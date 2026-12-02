@@ -119,27 +119,27 @@ namespace Saobracaj.Dokumenta
 
             if (Tip == 1)
             {
-                targetPath = @"\\192.168.129.7\TA\Saobracaj\" + FolderDestinacije + @"\TovarniList";
+                targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaTA") + @"Saobracaj\" + FolderDestinacije + @"\TovarniList";
             }
             else if (Tip == 2)
             {
-                targetPath = @"\\192.168.129.7\TA\Saobracaj\" + FolderDestinacije + @"\CIM";
+                targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaTA") + @"Saobracaj\" + FolderDestinacije + @"\CIM";
             }
             else if (Tip == 3)
             {
-                targetPath = @"\\192.168.129.7\TA\Saobracaj\" + FolderDestinacije + @"\CIT23";
+                targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaTA") + @"Saobracaj\" + FolderDestinacije + @"\CIT23";
             }
             else if (Tip == 4)
             {
-                targetPath = @"\\192.168.129.7\TA\Saobracaj\" + FolderDestinacije + @"\Racuni";
+                targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaTA") + @"Saobracaj\" + FolderDestinacije + @"\Racuni";
             }
             else if (Tip == 5)
             {
-                targetPath = @"\\192.168.129.7\TA\Saobracaj\" + FolderDestinacije + @"\PrijemnaTeretnica";
+                targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaTA") + @"Saobracaj\" + FolderDestinacije + @"\PrijemnaTeretnica";
             }
             else
             {
-                targetPath = @"\\192.168.129.7\TA\Saobracaj\" + FolderDestinacije;
+                targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaTA") + @"Saobracaj\" + FolderDestinacije;
             }
 
             string sourceFile = putanja;
@@ -374,6 +374,8 @@ namespace Saobracaj.Dokumenta
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             foreach (DataGridViewRow row in dataGridView1.Rows)
             {
                 InsertNajavaDokumenta ins = new InsertNajavaDokumenta();
@@ -589,7 +591,7 @@ namespace Saobracaj.Dokumenta
         {
             //CreateMergedPDF(@"\\192.168.1.6\Saobracaj\" + txtSifraNajave.Text + @"\\Objedinjen.pdf", @"\\192.168.1.6\Saobracaj\" + txtSifraNajave.Text);
 
-            var files = Directory.GetFiles(@"\\192.168.129.7\TA\Saobracaj\" + txtSifraNajave.Text, "*.*", SearchOption.AllDirectories);
+            var files = Directory.GetFiles(Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaTA") + @"Saobracaj\" + txtSifraNajave.Text, "*.*", SearchOption.AllDirectories);
 
             List<string> imageFiles = new List<string>();
             foreach (string filename in files)
@@ -598,10 +600,10 @@ namespace Saobracaj.Dokumenta
                     imageFiles.Add(filename);
             }
             string[] array = imageFiles.ToArray();
-            ImagesToPdf(array, @"\\192.168.129.7\TA\Saobracaj\" + txtSifraNajave.Text + @"\\IzSlika");
+            ImagesToPdf(array, Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaTA") + @"Saobracaj\" + txtSifraNajave.Text + @"\\IzSlika");
 
-            CreateMergedPDF(@"\\192.168.129.7\TA\Saobracaj\" + txtSifraNajave.Text + @"\Izlaz\Objedinjen.pdf", @"\\192.168.129.7\TA\Saobracaj\" + txtSifraNajave.Text);
-            txtObjedinjen.Text = @"\\192.168.129.7\TA\Saobracaj\" + txtSifraNajave.Text + @"\Izlaz\Objedinjen.pdf";
+            CreateMergedPDF(Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaTA") + @"Saobracaj\" + txtSifraNajave.Text + @"\Izlaz\Objedinjen.pdf", Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaTA") + @"Saobracaj\" + txtSifraNajave.Text);
+            txtObjedinjen.Text = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaTA") + @"Saobracaj\" + txtSifraNajave.Text + @"\Izlaz\Objedinjen.pdf";
         }
 
         private void button5_Click_1(object sender, EventArgs e)

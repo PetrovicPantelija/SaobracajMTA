@@ -265,7 +265,7 @@ namespace Saobracaj.Drumski
             {
                 int zaposleniID = PostaviVrednostZaposleni();
                 int brojSnimljenihFajlova = 0;
-                string destinacijaFolder = $@"\\192.168.150.110\Leget\Drumski\Dokumenta\Faktura\ID_{radniNalogID}";
+                string destinacijaFolder = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.Dokumenta") + $@"Drumski\Dokumenta\Faktura\ID_{radniNalogID}";
 
                 if (!Directory.Exists(destinacijaFolder))
                     Directory.CreateDirectory(destinacijaFolder);

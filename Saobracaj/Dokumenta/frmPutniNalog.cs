@@ -128,22 +128,30 @@ namespace Saobracaj.Dokumenta
 
 
 
-            if (status == true)
+            try
             {
-                Saobracaj.Dokumenta.InsertPutniNalog ins = new InsertPutniNalog();
-                ins.InsPutniNalog(Convert.ToInt32(txtNalogZaPrevozID.Text), txtMestoIzdavanja.Text, Convert.ToDateTime(dtpDatumPrevoza.Value), txtIstovarnoMesto.Text, txtUtovarnoMesto.Text, Convert.ToInt32(cboVozilo.SelectedValue), txtPrikljucnaVozila.Text, txtNapomena.Text, Convert.ToInt32(cboTransportniDispičer.SelectedValue), Convert.ToInt32(cboVozac.SelectedValue), Convert.ToInt32(cboTehnickaIspravnost.SelectedValue), DateTime.Now, KorisnikCene, Convert.ToInt32(cboPrikljucnoVozilo.SelectedValue), txtMarka1.Text, txtTip1.Text, Convert.ToDouble(txtTezina1.Text), txtMarka2.Text, txtTip2.Text, Convert.ToDouble(txtTezina2.Text), txtRelacija1.Text, txtRelacija2.Text);
-                status = false;
-                VratiPodatkeMax();
+                if (status == true)
+                {
+                    Saobracaj.Dokumenta.InsertPutniNalog ins = new InsertPutniNalog();
+                    ins.InsPutniNalog(Convert.ToInt32(txtNalogZaPrevozID.Text), txtMestoIzdavanja.Text, Convert.ToDateTime(dtpDatumPrevoza.Value), txtIstovarnoMesto.Text, txtUtovarnoMesto.Text, Convert.ToInt32(cboVozilo.SelectedValue), txtPrikljucnaVozila.Text, txtNapomena.Text, Convert.ToInt32(cboTransportniDispičer.SelectedValue), Convert.ToInt32(cboVozac.SelectedValue), Convert.ToInt32(cboTehnickaIspravnost.SelectedValue), DateTime.Now, KorisnikCene, Convert.ToInt32(cboPrikljucnoVozilo.SelectedValue), txtMarka1.Text, txtTip1.Text, Convert.ToDouble(txtTezina1.Text), txtMarka2.Text, txtTip2.Text, Convert.ToDouble(txtTezina2.Text), txtRelacija1.Text, txtRelacija2.Text);
+                    status = false;
+                    VratiPodatkeMax();
+                }
+                else
+                {
+
+
+                    Saobracaj.Dokumenta.InsertPutniNalog upd = new InsertPutniNalog();
+                    upd.UpdPutniNalog(Convert.ToInt32(txtSifra.Text), Convert.ToInt32(txtNalogZaPrevozID.Text), txtMestoIzdavanja.Text, Convert.ToDateTime(dtpDatumPrevoza.Value), txtIstovarnoMesto.Text, txtUtovarnoMesto.Text, Convert.ToInt32(cboVozilo.SelectedValue), txtPrikljucnaVozila.Text, txtNapomena.Text, Convert.ToInt32(cboTransportniDispičer.SelectedValue), Convert.ToInt32(cboVozac.SelectedValue), Convert.ToInt32(cboTehnickaIspravnost.SelectedValue), DateTime.Now, KorisnikCene, Convert.ToInt32(cboPrikljucnoVozilo.SelectedValue), txtMarka1.Text, txtTip1.Text, Convert.ToDouble(txtTezina1.Text), txtMarka2.Text, txtTip2.Text, Convert.ToDouble(txtTezina2.Text), txtRelacija1.Text, txtRelacija2.Text);
+                    status = false;
+
+
+                }
             }
-            else
+            catch (Exception ex)
             {
-
-
-                Saobracaj.Dokumenta.InsertPutniNalog upd = new InsertPutniNalog();
-                upd.UpdPutniNalog(Convert.ToInt32(txtSifra.Text), Convert.ToInt32(txtNalogZaPrevozID.Text), txtMestoIzdavanja.Text, Convert.ToDateTime(dtpDatumPrevoza.Value), txtIstovarnoMesto.Text, txtUtovarnoMesto.Text, Convert.ToInt32(cboVozilo.SelectedValue), txtPrikljucnaVozila.Text, txtNapomena.Text, Convert.ToInt32(cboTransportniDispičer.SelectedValue), Convert.ToInt32(cboVozac.SelectedValue), Convert.ToInt32(cboTehnickaIspravnost.SelectedValue), DateTime.Now, KorisnikCene, Convert.ToInt32(cboPrikljucnoVozilo.SelectedValue), txtMarka1.Text, txtTip1.Text, Convert.ToDouble(txtTezina1.Text), txtMarka2.Text, txtTip2.Text, Convert.ToDouble(txtTezina2.Text), txtRelacija1.Text, txtRelacija2.Text);
-                status = false;
-
-
+                MessageBox.Show(ex.Message, "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
         }
 
@@ -259,19 +267,27 @@ namespace Saobracaj.Dokumenta
 
         private void button17_Click(object sender, EventArgs e)
         {
-            int pomVozac = 0;
-            if (chk1.Checked == true)
+            try
             {
-                pomVozac = 1;
-            }
-            else
-            {
-                pomVozac = 0;
-            }
+                int pomVozac = 0;
+                if (chk1.Checked == true)
+                {
+                    pomVozac = 1;
+                }
+                else
+                {
+                    pomVozac = 0;
+                }
 
-            Saobracaj.Dokumenta.InsertPutniNalogZaposleni ins = new InsertPutniNalogZaposleni();
-            ins.InsPutniNalogZaposleni(Convert.ToInt32(txtSifra.Text), Convert.ToInt32(CboZaposleni.SelectedValue), pomVozac);
-            RefreshDataGridOsoblje();
+                Saobracaj.Dokumenta.InsertPutniNalogZaposleni ins = new InsertPutniNalogZaposleni();
+                ins.InsPutniNalogZaposleni(Convert.ToInt32(txtSifra.Text), Convert.ToInt32(CboZaposleni.SelectedValue), pomVozac);
+                RefreshDataGridOsoblje();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Unesi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
         }
 
@@ -346,39 +362,16 @@ namespace Saobracaj.Dokumenta
 
         private void button16_Click(object sender, EventArgs e)
         {
-            int pomVozac = 0;
-            if (chk1.Checked == true)
+            try
             {
-                pomVozac = 1;
-            }
-            else
-            {
-                pomVozac = 0;
-            }
-
-            Saobracaj.Dokumenta.InsertPutniNalogZaposleni upd = new InsertPutniNalogZaposleni();
-
-            foreach (DataGridViewRow row in dataGridView3.Rows)
-            {
-                if (row.Selected == true)
-                {
-                    upd.UpdPutniNalogZaposleni(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(txtSifra.Text), Convert.ToInt32(CboZaposleni.SelectedValue), pomVozac);
-                }
-            }
-            RefreshDataGridOsoblje();
-        }
-
-        private void button15_Click(object sender, EventArgs e)
-        {
-            DialogResult dialogResult = MessageBox.Show("Da li ste sigurni da želite da brišete?", "Izbor", MessageBoxButtons.YesNo);
-
-            if (dialogResult == DialogResult.Yes)
-            {
+                int pomVozac = 0;
                 if (chk1.Checked == true)
                 {
+                    pomVozac = 1;
                 }
                 else
                 {
+                    pomVozac = 0;
                 }
 
                 Saobracaj.Dokumenta.InsertPutniNalogZaposleni upd = new InsertPutniNalogZaposleni();
@@ -387,14 +380,53 @@ namespace Saobracaj.Dokumenta
                 {
                     if (row.Selected == true)
                     {
-                        upd.DeletePutniNalogZaposleni(Convert.ToInt32(row.Cells[0].Value.ToString()));
+                        upd.UpdPutniNalogZaposleni(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(txtSifra.Text), Convert.ToInt32(CboZaposleni.SelectedValue), pomVozac);
                     }
                 }
                 RefreshDataGridOsoblje();
             }
-            else if (dialogResult == DialogResult.No)
+            catch (Exception ex)
             {
-                //do something else
+                MessageBox.Show(ex.Message, "Promeni", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+        }
+
+        private void button15_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                DialogResult dialogResult = MessageBox.Show("Da li ste sigurni da želite da brišete?", "Izbor", MessageBoxButtons.YesNo);
+
+                if (dialogResult == DialogResult.Yes)
+                {
+                    if (chk1.Checked == true)
+                    {
+                    }
+                    else
+                    {
+                    }
+
+                    Saobracaj.Dokumenta.InsertPutniNalogZaposleni upd = new InsertPutniNalogZaposleni();
+
+                    foreach (DataGridViewRow row in dataGridView3.Rows)
+                    {
+                        if (row.Selected == true)
+                        {
+                            upd.DeletePutniNalogZaposleni(Convert.ToInt32(row.Cells[0].Value.ToString()));
+                        }
+                    }
+                    RefreshDataGridOsoblje();
+                }
+                else if (dialogResult == DialogResult.No)
+                {
+                    //do something else
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Izbriši", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
 
 
@@ -402,9 +434,17 @@ namespace Saobracaj.Dokumenta
         //Servis
         private void btnPretrazi_Click(object sender, EventArgs e)
         {
-            Saobracaj.Dokumenta.InsertPutniNalogServis ins = new InsertPutniNalogServis();
-            ins.InsPutniNalogServis(Convert.ToInt32(txtSifra.Text), txtServis.Text, Convert.ToDouble(txtStanjeGorivaUlaz.Value), Convert.ToDouble(txtStanjeGorivaIzlaz.Value));
-            RefreshDataGridServis();
+            try
+            {
+                Saobracaj.Dokumenta.InsertPutniNalogServis ins = new InsertPutniNalogServis();
+                ins.InsPutniNalogServis(Convert.ToInt32(txtSifra.Text), txtServis.Text, Convert.ToDouble(txtStanjeGorivaUlaz.Value), Convert.ToDouble(txtStanjeGorivaIzlaz.Value));
+                RefreshDataGridServis();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Unesi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void RefreshDataGridServis()
@@ -447,23 +487,7 @@ namespace Saobracaj.Dokumenta
         {
 
 
-            Saobracaj.Dokumenta.InsertPutniNalogServis upd = new InsertPutniNalogServis();
-
-            foreach (DataGridViewRow row in dataGridView1.Rows)
-            {
-                if (row.Selected == true)
-                {
-                    upd.UpdPutniNalogServis(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(txtSifra.Text), txtServis.Text, Convert.ToDouble(txtStanjeGorivaUlaz.Value), Convert.ToDouble(txtStanjeGorivaIzlaz));
-                }
-            }
-            RefreshDataGridServis();
-        }
-
-        private void button2_Click(object sender, EventArgs e)
-        {
-            DialogResult dialogResult = MessageBox.Show("Da li ste sigurni da želite da brišete?", "Izbor", MessageBoxButtons.YesNo);
-
-            if (dialogResult == DialogResult.Yes)
+            try
             {
                 Saobracaj.Dokumenta.InsertPutniNalogServis upd = new InsertPutniNalogServis();
 
@@ -471,14 +495,46 @@ namespace Saobracaj.Dokumenta
                 {
                     if (row.Selected == true)
                     {
-                        upd.DeletePutniNalogServis(Convert.ToInt32(row.Cells[0].Value.ToString()));
+                        upd.UpdPutniNalogServis(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(txtSifra.Text), txtServis.Text, Convert.ToDouble(txtStanjeGorivaUlaz.Value), Convert.ToDouble(txtStanjeGorivaIzlaz));
                     }
                 }
                 RefreshDataGridServis();
             }
-            else if (dialogResult == DialogResult.No)
+            catch (Exception ex)
             {
-                //do something else
+                MessageBox.Show(ex.Message, "Promeni", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                DialogResult dialogResult = MessageBox.Show("Da li ste sigurni da želite da brišete?", "Izbor", MessageBoxButtons.YesNo);
+
+                if (dialogResult == DialogResult.Yes)
+                {
+                    Saobracaj.Dokumenta.InsertPutniNalogServis upd = new InsertPutniNalogServis();
+
+                    foreach (DataGridViewRow row in dataGridView1.Rows)
+                    {
+                        if (row.Selected == true)
+                        {
+                            upd.DeletePutniNalogServis(Convert.ToInt32(row.Cells[0].Value.ToString()));
+                        }
+                    }
+                    RefreshDataGridServis();
+                }
+                else if (dialogResult == DialogResult.No)
+                {
+                    //do something else
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Izbriši", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
 
 
@@ -486,21 +542,29 @@ namespace Saobracaj.Dokumenta
 
         private void button5_Click(object sender, EventArgs e)
         {
-            int Polazak = 0;
-
-            if (chkPolazak.Checked == true)
+            try
             {
-                Polazak = 1;
+                int Polazak = 0;
+
+                if (chkPolazak.Checked == true)
+                {
+                    Polazak = 1;
+                }
+                else
+                {
+                    Polazak = 2;
+                }
+
+                Saobracaj.Dokumenta.InsertPutniNalogRuta ins = new InsertPutniNalogRuta();
+                ins.InsPutniNalogRuta(Convert.ToInt32(txtSifra.Text), Polazak, Convert.ToDateTime(dtpDatumRuta.Value), Convert.ToDouble(StanjeBrojilaRuta.Value), txtServiserRuta.Text, Convert.ToInt32(cboVozacRute.SelectedValue), txtRelacijaRute.Text, txtBrojTure.Text, Convert.ToDouble(txtTezinaTure.Value));
+
+                RefreshDataGridRuta();
             }
-            else
+            catch (Exception ex)
             {
-                Polazak = 2;
+                MessageBox.Show(ex.Message, "Unesi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
-
-            Saobracaj.Dokumenta.InsertPutniNalogRuta ins = new InsertPutniNalogRuta();
-            ins.InsPutniNalogRuta(Convert.ToInt32(txtSifra.Text), Polazak, Convert.ToDateTime(dtpDatumRuta.Value), Convert.ToDouble(StanjeBrojilaRuta.Value), txtServiserRuta.Text, Convert.ToInt32(cboVozacRute.SelectedValue), txtRelacijaRute.Text, txtBrojTure.Text, Convert.ToDouble(txtTezinaTure.Value));
-
-            RefreshDataGridRuta();
         }
         //Rutatxt
         private void RefreshDataGridRuta()
@@ -546,49 +610,75 @@ namespace Saobracaj.Dokumenta
         private void button4_Click(object sender, EventArgs e)
         {
 
-            int Polazak = 0;
-
-            if (chkPolazak.Checked == true)
+            try
             {
-                Polazak = 1;
-            }
-            else
-            {
-                Polazak = 2;
-            }
+                int Polazak = 0;
 
-            Saobracaj.Dokumenta.InsertPutniNalogRuta upd = new InsertPutniNalogRuta();
-
-            foreach (DataGridViewRow row in dataGridView2.Rows)
-            {
-                if (row.Selected == true)
+                if (chkPolazak.Checked == true)
                 {
-                    upd.UpdPutniNalogRuta(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(txtSifra.Text), Polazak, Convert.ToDateTime(dtpDatumRuta.Value), Convert.ToDouble(StanjeBrojilaRuta.Value), txtServiserRuta.Text);
+                    Polazak = 1;
                 }
+                else
+                {
+                    Polazak = 2;
+                }
+
+                Saobracaj.Dokumenta.InsertPutniNalogRuta upd = new InsertPutniNalogRuta();
+
+                foreach (DataGridViewRow row in dataGridView2.Rows)
+                {
+                    if (row.Selected == true)
+                    {
+                        upd.UpdPutniNalogRuta(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(txtSifra.Text), Polazak, Convert.ToDateTime(dtpDatumRuta.Value), Convert.ToDouble(StanjeBrojilaRuta.Value), txtServiserRuta.Text);
+                    }
+                }
+                RefreshDataGridRuta();
             }
-            RefreshDataGridRuta();
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Promeni", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void button3_Click(object sender, EventArgs e)
         {
-            Saobracaj.Dokumenta.InsertPutniNalogRuta upd = new InsertPutniNalogRuta();
-
-            foreach (DataGridViewRow row in dataGridView2.Rows)
+            try
             {
-                if (row.Selected == true)
+                if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                    return;
+                Saobracaj.Dokumenta.InsertPutniNalogRuta upd = new InsertPutniNalogRuta();
+
+                foreach (DataGridViewRow row in dataGridView2.Rows)
                 {
-                    upd.DeletePutniNalogRuta(Convert.ToInt32(row.Cells[0].Value.ToString()));
+                    if (row.Selected == true)
+                    {
+                        upd.DeletePutniNalogRuta(Convert.ToInt32(row.Cells[0].Value.ToString()));
+                    }
                 }
+                RefreshDataGridRuta();
             }
-            RefreshDataGridRuta();
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Izbriši", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void button8_Click(object sender, EventArgs e)
         {
-            Saobracaj.Dokumenta.InsertPutniNalogGume ins = new InsertPutniNalogGume();
-            ins.InsPutniNalogGume(Convert.ToInt32(txtSifra.Text), txtBrojGume.Text, Convert.ToDateTime(dtpDatumGume.Value), Convert.ToDouble(txtStanjeBrojilaGume.Value), txtNapomenaGume.Text);
+            try
+            {
+                Saobracaj.Dokumenta.InsertPutniNalogGume ins = new InsertPutniNalogGume();
+                ins.InsPutniNalogGume(Convert.ToInt32(txtSifra.Text), txtBrojGume.Text, Convert.ToDateTime(dtpDatumGume.Value), Convert.ToDouble(txtStanjeBrojilaGume.Value), txtNapomenaGume.Text);
 
-            RefreshDataGridGume();
+                RefreshDataGridGume();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Unesi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void RefreshDataGridGume()
@@ -636,38 +726,64 @@ namespace Saobracaj.Dokumenta
         {
 
 
-            Saobracaj.Dokumenta.InsertPutniNalogGume upd = new InsertPutniNalogGume();
-
-            foreach (DataGridViewRow row in dataGridView4.Rows)
+            try
             {
-                if (row.Selected == true)
+                Saobracaj.Dokumenta.InsertPutniNalogGume upd = new InsertPutniNalogGume();
+
+                foreach (DataGridViewRow row in dataGridView4.Rows)
                 {
-                    upd.UpdPutniNalogGume(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(txtSifra.Text), txtBrojGume.Text, Convert.ToDateTime(dtpDatumGume.Value), Convert.ToDouble(txtStanjeBrojilaGume.Value), txtNapomenaGume.Text);
+                    if (row.Selected == true)
+                    {
+                        upd.UpdPutniNalogGume(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(txtSifra.Text), txtBrojGume.Text, Convert.ToDateTime(dtpDatumGume.Value), Convert.ToDouble(txtStanjeBrojilaGume.Value), txtNapomenaGume.Text);
+                    }
                 }
+                RefreshDataGridGume();
             }
-            RefreshDataGridGume();
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Promeni", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void button6_Click(object sender, EventArgs e)
         {
-            Saobracaj.Dokumenta.InsertPutniNalogGume upd = new InsertPutniNalogGume();
-
-            foreach (DataGridViewRow row in dataGridView4.Rows)
+            try
             {
-                if (row.Selected == true)
+                if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                    return;
+                Saobracaj.Dokumenta.InsertPutniNalogGume upd = new InsertPutniNalogGume();
+
+                foreach (DataGridViewRow row in dataGridView4.Rows)
                 {
-                    upd.DeletePutniNalogGume(Convert.ToInt32(row.Cells[0].Value.ToString()));
+                    if (row.Selected == true)
+                    {
+                        upd.DeletePutniNalogGume(Convert.ToInt32(row.Cells[0].Value.ToString()));
+                    }
                 }
+                RefreshDataGridGume();
             }
-            RefreshDataGridGume();
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Izbriši", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void button11_Click(object sender, EventArgs e)
         {
-            Saobracaj.Dokumenta.InsertPutniNalogGorivo ins = new InsertPutniNalogGorivo();
-            ins.InsPutniNalogGorivo(Convert.ToInt32(txtSifra.Text), Convert.ToDouble(txtStanjeBrojilaGorivo.Value), Convert.ToDouble(txtGorivo.Value), txtMesto.Text, txtMestoPotpis.Text);
+            try
+            {
+                Saobracaj.Dokumenta.InsertPutniNalogGorivo ins = new InsertPutniNalogGorivo();
+                ins.InsPutniNalogGorivo(Convert.ToInt32(txtSifra.Text), Convert.ToDouble(txtStanjeBrojilaGorivo.Value), Convert.ToDouble(txtGorivo.Value), txtMesto.Text, txtMestoPotpis.Text);
 
-            RefreshDataGridGorivo();
+                RefreshDataGridGorivo();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Unesi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void RefreshDataGridGorivo()
@@ -713,39 +829,65 @@ namespace Saobracaj.Dokumenta
 
         private void button10_Click(object sender, EventArgs e)
         {
-            Saobracaj.Dokumenta.InsertPutniNalogGorivo upd = new InsertPutniNalogGorivo();
-
-            foreach (DataGridViewRow row in dataGridView5.Rows)
+            try
             {
-                if (row.Selected == true)
+                Saobracaj.Dokumenta.InsertPutniNalogGorivo upd = new InsertPutniNalogGorivo();
+
+                foreach (DataGridViewRow row in dataGridView5.Rows)
                 {
-                    upd.UpdPutniNalogGorivo(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(txtSifra.Text), Convert.ToDouble(txtStanjeBrojilaGorivo.Value), Convert.ToDouble(txtGorivo.Value), txtMesto.Text, txtMestoPotpis.Text);
+                    if (row.Selected == true)
+                    {
+                        upd.UpdPutniNalogGorivo(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(txtSifra.Text), Convert.ToDouble(txtStanjeBrojilaGorivo.Value), Convert.ToDouble(txtGorivo.Value), txtMesto.Text, txtMestoPotpis.Text);
+                    }
                 }
+                RefreshDataGridGorivo();
             }
-            RefreshDataGridGorivo();
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Promeni", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
         }
 
         private void button9_Click(object sender, EventArgs e)
         {
-            Saobracaj.Dokumenta.InsertPutniNalogGorivo upd = new InsertPutniNalogGorivo();
-
-            foreach (DataGridViewRow row in dataGridView5.Rows)
+            try
             {
-                if (row.Selected == true)
+                if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                    return;
+                Saobracaj.Dokumenta.InsertPutniNalogGorivo upd = new InsertPutniNalogGorivo();
+
+                foreach (DataGridViewRow row in dataGridView5.Rows)
                 {
-                    upd.DeletePutniNalogGorivo(Convert.ToInt32(row.Cells[0].Value.ToString()));
+                    if (row.Selected == true)
+                    {
+                        upd.DeletePutniNalogGorivo(Convert.ToInt32(row.Cells[0].Value.ToString()));
+                    }
                 }
+                RefreshDataGridGume();
             }
-            RefreshDataGridGume();
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Izbriši", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void button14_Click(object sender, EventArgs e)
         {
-            Saobracaj.Dokumenta.InsertPutniNalogTroskovi ins = new InsertPutniNalogTroskovi();
-            ins.InsPutniNalogTroskovi(Convert.ToInt32(txtSifra.Text), Convert.ToDateTime(dtpDatumTroskovi.Value), txtSvrha.Text, Convert.ToDouble(txtKolicina.Value), Convert.ToDateTime(dtpDatumPotpisTroskovi.Value), txtPotpisaoTroskovi.Text);
+            try
+            {
+                Saobracaj.Dokumenta.InsertPutniNalogTroskovi ins = new InsertPutniNalogTroskovi();
+                ins.InsPutniNalogTroskovi(Convert.ToInt32(txtSifra.Text), Convert.ToDateTime(dtpDatumTroskovi.Value), txtSvrha.Text, Convert.ToDouble(txtKolicina.Value), Convert.ToDateTime(dtpDatumPotpisTroskovi.Value), txtPotpisaoTroskovi.Text);
 
-            RefreshDataGridTroskovi();
+                RefreshDataGridTroskovi();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Unesi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void RefreshDataGridTroskovi()
@@ -841,33 +983,59 @@ namespace Saobracaj.Dokumenta
 
         private void button21_Click(object sender, EventArgs e)
         {
-            int pom = 0;
-            if (chkMail.Checked == true)
+            try
             {
-                pom = 1;
+                int pom = 0;
+                if (chkMail.Checked == true)
+                {
+                    pom = 1;
 
+                }
+                Saobracaj.Dokumenta.InsertPutniNalogKvarovi ins = new InsertPutniNalogKvarovi();
+                ins.InsPutniNalogKvarovi(Convert.ToInt32(txtSifra.Text), txtKvar.Text, pom);
+                RefreshDataGridKvarovi();
             }
-            Saobracaj.Dokumenta.InsertPutniNalogKvarovi ins = new InsertPutniNalogKvarovi();
-            ins.InsPutniNalogKvarovi(Convert.ToInt32(txtSifra.Text), txtKvar.Text, pom);
-            RefreshDataGridKvarovi();
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Unesi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void button20_Click(object sender, EventArgs e)
         {
-            int pom = 0;
-            if (chkMail.Checked == true)
+            try
             {
-                pom = 1;
+                int pom = 0;
+                if (chkMail.Checked == true)
+                {
+                    pom = 1;
 
+                }
+                Saobracaj.Dokumenta.InsertPutniNalogKvarovi ins = new InsertPutniNalogKvarovi();
+                ins.UpdPutniNalogKvarovi(Convert.ToInt32(txtSifra.Text), Convert.ToInt32(txtNalogZaPrevozID.Text), txtKvar.Text, pom);
             }
-            Saobracaj.Dokumenta.InsertPutniNalogKvarovi ins = new InsertPutniNalogKvarovi();
-            ins.UpdPutniNalogKvarovi(Convert.ToInt32(txtSifra.Text), Convert.ToInt32(txtNalogZaPrevozID.Text), txtKvar.Text, pom);
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Promeni", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void button19_Click(object sender, EventArgs e)
         {
-            Saobracaj.Dokumenta.InsertPutniNalogKvarovi ins = new InsertPutniNalogKvarovi();
-            ins.DeletePutniNalogKvarovi(Convert.ToInt32(txtSifra.Text));
+            try
+            {
+                if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                    return;
+                Saobracaj.Dokumenta.InsertPutniNalogKvarovi ins = new InsertPutniNalogKvarovi();
+                ins.DeletePutniNalogKvarovi(Convert.ToInt32(txtSifra.Text));
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Izbriši", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
         }
 
@@ -946,14 +1114,22 @@ namespace Saobracaj.Dokumenta
 
         private void button18_Click(object sender, EventArgs e)
         {
-            // PosaljiMailRadionica("zoran.milosevic@zitbgd.rs");
-            PosaljiMailRadionica("panta0307@yahoo.com");
+            try
+            {
+                // PosaljiMailRadionica("zoran.milosevic@zitbgd.rs");
+                PosaljiMailRadionica("panta0307@yahoo.com");
 
-            int pom = 1;
+                int pom = 1;
 
-            Saobracaj.Dokumenta.InsertPutniNalogKvarovi ins = new InsertPutniNalogKvarovi();
-            ins.UpdPutniNalogKvarovi(Convert.ToInt32(txtSifra.Text), Convert.ToInt32(txtNalogZaPrevozID.Text), txtKvar.Text, pom);
-            RefreshDataGridKvarovi();
+                Saobracaj.Dokumenta.InsertPutniNalogKvarovi ins = new InsertPutniNalogKvarovi();
+                ins.UpdPutniNalogKvarovi(Convert.ToInt32(txtSifra.Text), Convert.ToInt32(txtNalogZaPrevozID.Text), txtKvar.Text, pom);
+                RefreshDataGridKvarovi();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Pošalji mail", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
 
         }

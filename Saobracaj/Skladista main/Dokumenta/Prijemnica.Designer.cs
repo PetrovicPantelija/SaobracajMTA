@@ -1643,6 +1643,7 @@
             // button4
             // 
             this.button4.AutoSize = true;
+            this.button4.BackColor = System.Drawing.Color.Orange;
             this.button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.button4.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(248)))));
             this.button4.FlatAppearance.BorderSize = 0;
@@ -1657,12 +1658,13 @@
             this.button4.TabIndex = 37;
             this.button4.Text = "Štampaj";
             this.button4.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
-            this.button4.UseVisualStyleBackColor = true;
+            this.button4.UseVisualStyleBackColor = false;
             // 
             // button3
             // 
             this.button3.Anchor = System.Windows.Forms.AnchorStyles.Left;
             this.button3.AutoSize = true;
+            this.button3.BackColor = System.Drawing.Color.Orange;
             this.button3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.button3.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(248)))));
             this.button3.FlatAppearance.BorderSize = 0;
@@ -1677,7 +1679,7 @@
             this.button3.TabIndex = 31;
             this.button3.Text = "Zapisnik";
             this.button3.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
-            this.button3.UseVisualStyleBackColor = true;
+            this.button3.UseVisualStyleBackColor = false;
             // 
             // button2
             // 
@@ -1735,6 +1737,7 @@
             // button25
             // 
             this.button25.AutoSize = true;
+            this.button25.BackColor = System.Drawing.Color.Orange;
             this.button25.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.button25.Dock = System.Windows.Forms.DockStyle.Left;
             this.button25.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(248)))));
@@ -1750,7 +1753,7 @@
             this.button25.TabIndex = 18;
             this.button25.Text = "Uvoz dokumenata";
             this.button25.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
-            this.button25.UseVisualStyleBackColor = true;
+            this.button25.UseVisualStyleBackColor = false;
             // 
             // button24
             // 
