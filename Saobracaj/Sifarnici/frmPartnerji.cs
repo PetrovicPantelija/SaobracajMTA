@@ -373,6 +373,7 @@ namespace Saobracaj.Sifarnici
                         txtOblast.Text = row.Cells[4].Value.ToString().Trim();
                         txtPosta.Text = row.Cells[5].Value.ToString().Trim();
                         txtDrzava.Text = row.Cells[6].Value.ToString().Trim();
+                        drzavaIzabrana = false;
                         txtTelefon.Text = row.Cells[7].Value.ToString().Trim();
                         txtTR.Text = row.Cells[8].Value.ToString().Trim();
                         txtNapomena.Text = row.Cells[9].Value.ToString().Trim();
@@ -832,6 +833,7 @@ namespace Saobracaj.Sifarnici
             txtOblast.Text = "";
             txtPosta.Text = "";
             txtDrzava.Text = "";
+            drzavaIzabrana = false;
             txtTelefon.Text = "";
             txtTR.Text = "";
             txtNapomena.Text = "";
@@ -880,7 +882,9 @@ namespace Saobracaj.Sifarnici
                 switch (firma)
                 {
                     case "TA":
-                        txtDrzava.Text = SifDrzave.ToString();
+                        // Šifra države samo ako je država izabrana u panelu; inače ostaje učitana
+                        if (drzavaIzabrana)
+                            txtDrzava.Text = SifDrzave.ToString();
                         break;
                 }
 
@@ -1110,6 +1114,7 @@ namespace Saobracaj.Sifarnici
         }
 
         int SifDrzave;
+        bool drzavaIzabrana = false;
         string Drzava = "";
         private void FillDrzavePoste()
         {
@@ -1180,6 +1185,7 @@ namespace Saobracaj.Sifarnici
                 {
                     SifDrzave = Convert.ToInt32(row.Cells[0].Value.ToString());
                     Drzava = row.Cells[1].Value.ToString();
+                    drzavaIzabrana = true;
                 }
             }
             foreach (DataGridViewRow row in dataGridView4.Rows)
@@ -1367,6 +1373,7 @@ namespace Saobracaj.Sifarnici
                 txtOblast.Text = dr["PaDelDrzave"].ToString();
                 txtPosta.Text = dr["PaPostnaSt"].ToString();
                 txtDrzava.Text = dr["PaSifDrzave"].ToString();
+                drzavaIzabrana = false;
                 txtTelefon.Text = dr["PaTelefon1"].ToString();
                 txtTR.Text = dr["PaZiroRac"].ToString();
                 txtNapomena.Text = dr["PaOpomba"].ToString();
