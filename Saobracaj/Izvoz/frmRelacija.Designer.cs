@@ -876,8 +876,8 @@
             this.cboMestoUtovaraKontejnera3.Name = "cboMestoUtovaraKontejnera3";
             this.cboMestoUtovaraKontejnera3.Size = new System.Drawing.Size(308, 24);
             this.cboMestoUtovaraKontejnera3.TabIndex = 220;
-            this.cboMestoUtovaraKontejnera3.Leave += new System.EventHandler(this.cboMestoUtovaraKontejnera3_Leave);
             this.cboMestoUtovaraKontejnera3.TextUpdate += new System.EventHandler(this.cbo_TextUpdate);
+            this.cboMestoUtovaraKontejnera3.Leave += new System.EventHandler(this.cboMestoUtovaraKontejnera3_Leave);
             // 
             // label23
             // 

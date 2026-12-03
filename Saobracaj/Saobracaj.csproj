@@ -3118,6 +3118,7 @@
     </Compile>
     <Compile Include="RNI\frmTerminalPrivremeni.Prilozi.cs">
       <DependentUpon>frmTerminalPrivremeni.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="RNI\frmTerminalPrivremeniExcel.cs">
       <SubType>Form</SubType>
@@ -3667,6 +3668,7 @@
     </Compile>
     <Compile Include="Skladista main\frmNalogPrijem.MagacinskiPredmet.cs">
       <DependentUpon>frmNalogPrijem.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\Dokumenta\VanredniPoslovi.cs">
       <SubType>Form</SubType>

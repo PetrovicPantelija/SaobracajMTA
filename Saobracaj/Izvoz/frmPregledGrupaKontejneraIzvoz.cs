@@ -1,5 +1,6 @@
 ﻿using Saobracaj.Drumski;
 using Saobracaj.MainLeget.LegNew;
+using Saobracaj.Skladista_main;
 using Saobracaj.Uvoz;
 using Syncfusion.GridHelperClasses;
 using Syncfusion.Grouping;
@@ -22,6 +23,7 @@ namespace Saobracaj.Izvoz
         private GridDynamicFilter dynamicFilter;
         private GridExcelFilter gridExcelFilter;
         private bool filteriInicijalizovani = false; // Zastavica
+        private const string KljucGrid = "PregledGrupaKontejneraIzvoz";
 
 
         public frmPregledGrupaKontejneraIzvoz(int st)
@@ -197,6 +199,7 @@ namespace Saobracaj.Izvoz
             // dataGridView1.ReadOnly = true;
             gridGroupingControl1.DataSource = ds.Tables[0];
 
+            KoloneGrida.Primeni(gridGroupingControl1, KljucGrid);
             gridGroupingControl1.ShowGroupDropArea = true;
             this.gridGroupingControl1.TopLevelGroupOptions.ShowFilterBar = true;
             this.gridGroupingControl1.TableOptions.ListBoxSelectionMode = SelectionMode.One;
@@ -238,6 +241,7 @@ namespace Saobracaj.Izvoz
             {
                 gridGroupingControl1.ContextMenuStrip = contextMenuStrip1; 
             }
+            var meni = KoloneGrida.Ukljuci(gridGroupingControl1, KljucGrid);
 
         }
 

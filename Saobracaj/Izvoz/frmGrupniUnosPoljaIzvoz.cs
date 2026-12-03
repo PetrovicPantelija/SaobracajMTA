@@ -1,7 +1,6 @@
 ﻿using Bunifu.UI.WinForms.Helpers.Transitions;
 using Microsoft.Ajax.Utilities;
 using Microsoft.IdentityModel.Tokens;
-using Microsoft.Office.Interop.Excel;
 using Saobracaj.MainLeget.LegNew;
 using Syncfusion.Grouping;
 using Syncfusion.Windows.Forms;
@@ -12,6 +11,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Data.Entity.Core.Common.CommandTrees.ExpressionBuilder;
 using System.Data.SqlClient;
+using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.Linq;
@@ -20,6 +20,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Testiranje.Sifarnici;
+using System.Diagnostics;
 
 namespace Saobracaj.Izvoz
 {
@@ -42,6 +43,9 @@ namespace Saobracaj.Izvoz
         int vrstaKamiona = 0;
         int bescarinski = 0;
         int vratiNaDopunuPodataka = 0;
+        int potrebnaValidacijaPriSnimanju = 0; // samo ako smo pokusali da prebacimo nalog u fazu I i nalog nije popunjen potrebnim podacima
+                                               //nakon snimanja treba pokrenuti opet validaciju kako bi uklonili crvene opomene ya uspesno popunjena polja
+
         public frmGrupniUnosPoljaIzvoz(int BrojStavkePorudzbenice, int scenario, int _drumski, int VrstaKamiona)
         {
             InitializeComponent();
@@ -185,122 +189,246 @@ namespace Saobracaj.Izvoz
             }
         }
 
-
         private void FillCombo()
         {
-            SqlConnection conn = new SqlConnection(connection);
             this.SuspendLayout();
-            // 1. UČITAJ SVE PARTNERE SAMO JEDNOM
-            var sqlPartneri = "Select PaSifra, PaNaziv, Brodar, Spediter From Partnerji order by PaNaziv";
-            SqlDataAdapter daPart = new SqlDataAdapter(sqlPartneri, conn);
-            System.Data.DataTable dtSviPartneri = new System.Data.DataTable();
-            daPart.Fill(dtSviPartneri);
+            try
+            {
+                using (var conn = new SqlConnection(connection))
+                {
+                    conn.Open();
 
-            // --- POPUNJAVANJE IZ MEMORIJE ---
+                    // 1. Svi partneri - jedno učitavanje
+                    var dtSviPartneri = new DataTable();
+                    using (var daPart = new SqlDataAdapter(
+                        "SELECT PaSifra, PaNaziv, Brodar, Spediter FROM Partnerji ORDER BY PaNaziv", conn))
+                    {
+                        daPart.Fill(dtSviPartneri);
+                    }
 
-            // Partneri (Svi)
-            cboIzvoznik.DataSource = dtSviPartneri.Copy();
-            cboIzvoznik.DisplayMember = "PaNaziv";
-            cboIzvoznik.ValueMember = "PaSifra";
-            cboIzvoznik.SelectedIndex = -1;
+                    cboIzvoznik.DataSource = dtSviPartneri.Copy();
+                    cboIzvoznik.DisplayMember = "PaNaziv";
+                    cboIzvoznik.ValueMember = "PaSifra";
+                    cboIzvoznik.SelectedIndex = -1;
 
-            cboNalogodavacZaUsluge.DataSource = dtSviPartneri.Copy();
-            cboNalogodavacZaUsluge.DisplayMember = "PaNaziv";
-            cboNalogodavacZaUsluge.ValueMember = "PaSifra";
+                    cboNalogodavacZaUsluge.DataSource = dtSviPartneri.Copy();
+                    cboNalogodavacZaUsluge.DisplayMember = "PaNaziv";
+                    cboNalogodavacZaUsluge.ValueMember = "PaSifra";
 
-            cboNalogodavac.DataSource = dtSviPartneri.Copy();
-            cboNalogodavac.DisplayMember = "PaNaziv";
-            cboNalogodavac.ValueMember = "PaSifra";
+                    cboNalogodavac.DataSource = dtSviPartneri.Copy();
+                    cboNalogodavac.DisplayMember = "PaNaziv";
+                    cboNalogodavac.ValueMember = "PaSifra";
 
-            // Nalogodavac za drumski
-            cboNalogodavacZaDrumski.DataSource = dtSviPartneri.Copy();
-            cboNalogodavacZaDrumski.DisplayMember = "PaNaziv";
-            cboNalogodavacZaDrumski.ValueMember = "PaSifra";
+                    cboNalogodavacZaDrumski.DataSource = dtSviPartneri.Copy();
+                    cboNalogodavacZaDrumski.DisplayMember = "PaNaziv";
+                    cboNalogodavacZaDrumski.ValueMember = "PaSifra";
 
-            // --- FILTRIRANJE U MEMORIJI (Bez odlaska na bazu) ---
+                    // Filtriranje u memoriji za brodare
+                    var dvBrodari = new DataView(dtSviPartneri) { RowFilter = "Brodar = 1" };
+                    var dtBrodari = dvBrodari.ToTable();
 
-            // Brodar (Filtriramo već učitane partnere gde je Brodar = 1)
-            DataView dvBrodari = new DataView(dtSviPartneri);
-            dvBrodari.RowFilter = "Brodar = 1";
+                    cboBrodar.DataSource = dtBrodari.Copy();
+                    cboBrodar.DisplayMember = "PaNaziv";
+                    cboBrodar.ValueMember = "PaSifra";
 
-            cboBrodar.DataSource = dvBrodari.ToTable(); // Kreira novu tabelu samo sa brodarima
-            cboBrodar.DisplayMember = "PaNaziv";
-            cboBrodar.ValueMember = "PaSifra";
+                    cboVrstaPlombe.DataSource = dtBrodari.Copy();
+                    cboVrstaPlombe.DisplayMember = "PaNaziv";
+                    cboVrstaPlombe.ValueMember = "PaSifra";
 
-            cboVrstaPlombe.DataSource = dvBrodari.ToTable();
-            cboVrstaPlombe.DisplayMember = "PaNaziv";
-            cboVrstaPlombe.ValueMember = "PaSifra";
+                    // 2. Ostali šifarnici preko iste konekcije
+                    var dtTretman = new DataTable();
+                    using (var da = new SqlDataAdapter("SELECT ID, Naziv FROM InspekciskiTretman ORDER BY Naziv", conn))
+                    {
+                        da.Fill(dtTretman);
+                    }
+                    cboInspekciskiTretman.DataSource = dtTretman;
+                    cboInspekciskiTretman.DisplayMember = "Naziv";
+                    cboInspekciskiTretman.ValueMember = "ID";
+                    cboInspekciskiTretman.SelectedIndex = -1;
 
+                    var dtAdr = new DataTable();
+                    using (var da = new SqlDataAdapter(
+                        "SELECT ID, (UNKod + ' - ' + Klasa + ' - ' + Naziv) AS Naziv FROM VrstaRobeADR ORDER BY UNKod", conn))
+                    {
+                        da.Fill(dtAdr);
+                    }
+                    cboADR.DataSource = dtAdr;
+                    cboADR.DisplayMember = "Naziv";
+                    cboADR.ValueMember = "ID";
+                    cboADR.SelectedIndex = -1;
 
-            //Novi sifarnik Inpekciski tretman
-            var dir4 = "Select ID,Naziv from InspekciskiTretman order by Naziv";
-            var dirAD4 = new SqlDataAdapter(dir4, conn);
-            var dirDS4 = new DataSet();
-            dirAD4.Fill(dirDS4);
-            cboInspekciskiTretman.DataSource = dirDS4.Tables[0];
-            cboInspekciskiTretman.DisplayMember = "Naziv";
-            cboInspekciskiTretman.ValueMember = "ID";
-            cboInspekciskiTretman.SelectedIndex = -1;
+                    var dtKvalitet = new DataTable();
+                    using (var da = new SqlDataAdapter(
+                        "SELECT ID, LTRIM(RTRIM(Naziv)) AS Naziv FROM uvKvalitetKontejnera ORDER BY ID", conn))
+                    {
+                        da.Fill(dtKvalitet);
+                    }
+                    cboKvalitetKontejnera.DataSource = dtKvalitet;
+                    cboKvalitetKontejnera.DisplayMember = "Naziv";
+                    cboKvalitetKontejnera.ValueMember = "ID";
+                    cboKvalitetKontejnera.Width = 150;
+                    cboKvalitetKontejnera.SelectedIndex = -1;
 
-            var adr = "Select ID, (  UNKod +' - '+ Klasa + ' - ' + Naziv  ) as Naziv From VrstaRobeADR order by UNKod";
-            var adrSAD = new SqlDataAdapter(adr, conn);
-            var adrSDS = new DataSet();
-            adrSAD.Fill(adrSDS);
-            cboADR.DataSource = adrSDS.Tables[0];
-            cboADR.DisplayMember = "Naziv";
-            cboADR.ValueMember = "ID";
-            cboADR.SelectedIndex = -1;
-            ;
+                    var dtTip = new DataTable();
+                    using (var da = new SqlDataAdapter("SELECT ID, SkNaziv FROM TipKontenjera ORDER BY SkNaziv", conn))
+                    {
+                        da.Fill(dtTip);
+                    }
+                    cboVrstaKontejnera.DataSource = dtTip;
+                    cboVrstaKontejnera.DisplayMember = "SkNaziv";
+                    cboVrstaKontejnera.ValueMember = "ID";
 
-            var kvalitetKontejnera = "select ID, LTRIM(LTRIM(Naziv)) AS Naziv from uvKvalitetKontejnera order by ID";
-            var kkAD = new SqlDataAdapter(kvalitetKontejnera, conn);
-            var kkDS = new DataSet();
-            kkAD.Fill(kkDS);
+                    var dtNhm = new DataTable();
+                    using (var da = new SqlDataAdapter(
+                        "SELECT TOP 100 ID, (RTRIM(Naziv) + '-' + RTRIM(Broj)) AS Naziv FROM NHM ORDER BY Naziv", conn))
+                    {
+                        da.Fill(dtNhm);
+                    }
+                    cboVrstaRobe.DataSource = dtNhm;
+                    cboVrstaRobe.DisplayMember = "Naziv";
+                    cboVrstaRobe.ValueMember = "ID";
 
-            cboKvalitetKontejnera.DataSource = kkDS.Tables[0];
-            cboKvalitetKontejnera.DisplayMember = "Naziv";
-            cboKvalitetKontejnera.ValueMember = "ID";
-            cboKvalitetKontejnera.Width = 150;
-            cboKvalitetKontejnera.SelectedIndex = -1;
+                    var dtPakovanje = new DataTable();
+                    using (var da = new SqlDataAdapter(
+                        "SELECT ID, (Oznaka + ' ' + Naziv) AS Naziv FROM uvNacinPakovanja ORDER BY Naziv", conn))
+                    {
+                        da.Fill(dtPakovanje);
+                    }
+                    cboNacinPakovanja.DataSource = dtPakovanje;
+                    cboNacinPakovanja.DisplayMember = "Naziv";
+                    cboNacinPakovanja.ValueMember = "ID";
 
-            var tipkontejnera = "Select ID, SkNaziv From TipKontenjera order by SkNaziv";
-            var tkAD = new SqlDataAdapter(tipkontejnera, conn);
-            var tkDS = new DataSet();
-            tkAD.Fill(tkDS);
-            cboVrstaKontejnera.DataSource = tkDS.Tables[0];
-            cboVrstaKontejnera.DisplayMember = "SkNaziv";
-            cboVrstaKontejnera.ValueMember = "ID";
-
-
-            var nhm = "Select top 100 ID,(RTRIM(Naziv) + '-' + Rtrim(Broj)) as Naziv from NHM order by Naziv";
-
-            var nhmSAD = new SqlDataAdapter(nhm, conn);
-            var nhmSDS = new DataSet();
-            nhmSAD.Fill(nhmSDS);
-            cboVrstaRobe.DataSource = nhmSDS.Tables[0];
-            cboVrstaRobe.DisplayMember = "Naziv";
-            cboVrstaRobe.ValueMember = "ID";
-
-            var np4 = "Select ID,(Oznaka + ' ' + Naziv) as Naziv from uvNacinPakovanja order by Naziv";
-            var npAD4 = new SqlDataAdapter(np4, conn);
-            var npDS4 = new DataSet();
-            npAD4.Fill(npDS4);
-            cboNacinPakovanja.DataSource = npDS4.Tables[0];
-            cboNacinPakovanja.DisplayMember = "Naziv";
-            cboNacinPakovanja.ValueMember = "ID";
-
-            var npoz4 = "Select CAST(ISNULL(ID,0) AS INT) AS ID,Naziv from NapomenaZaPozicioniranje order by Naziv";
-            var npozAD4 = new SqlDataAdapter(npoz4, conn);
-            var npozDS4 = new DataSet();
-            npozAD4.Fill(npozDS4);
-            cbNapomenaPoz.DataSource = npozDS4.Tables[0];
-            cbNapomenaPoz.DisplayMember = "Naziv";
-            cbNapomenaPoz.ValueMember = "ID";
-
-
-
-            this.ResumeLayout();
+                    var dtPoz = new DataTable();
+                    using (var da = new SqlDataAdapter(
+                        "SELECT CAST(ISNULL(ID, 0) AS INT) AS ID, Naziv FROM NapomenaZaPozicioniranje ORDER BY Naziv", conn))
+                    {
+                        da.Fill(dtPoz);
+                    }
+                    cbNapomenaPoz.DataSource = dtPoz;
+                    cbNapomenaPoz.DisplayMember = "Naziv";
+                    cbNapomenaPoz.ValueMember = "ID";
+                }
+            }
+            finally
+            {
+                this.ResumeLayout();
+            }
         }
+        //private void FillCombo()
+        //{
+        //    SqlConnection conn = new SqlConnection(connection);
+        //    this.SuspendLayout();
+        //    // 1. UČITAJ SVE PARTNERE SAMO JEDNOM
+        //    var sqlPartneri = "Select PaSifra, PaNaziv, Brodar, Spediter From Partnerji order by PaNaziv";
+        //    SqlDataAdapter daPart = new SqlDataAdapter(sqlPartneri, conn);
+        //    System.Data.DataTable dtSviPartneri = new System.Data.DataTable();
+        //    daPart.Fill(dtSviPartneri);
+
+        //    // --- POPUNJAVANJE IZ MEMORIJE ---
+
+        //    // Partneri (Svi)
+        //    cboIzvoznik.DataSource = dtSviPartneri.Copy();
+        //    cboIzvoznik.DisplayMember = "PaNaziv";
+        //    cboIzvoznik.ValueMember = "PaSifra";
+        //    cboIzvoznik.SelectedIndex = -1;
+
+        //    cboNalogodavacZaUsluge.DataSource = dtSviPartneri.Copy();
+        //    cboNalogodavacZaUsluge.DisplayMember = "PaNaziv";
+        //    cboNalogodavacZaUsluge.ValueMember = "PaSifra";
+
+        //    cboNalogodavac.DataSource = dtSviPartneri.Copy();
+        //    cboNalogodavac.DisplayMember = "PaNaziv";
+        //    cboNalogodavac.ValueMember = "PaSifra";
+
+        //    // Nalogodavac za drumski
+        //    cboNalogodavacZaDrumski.DataSource = dtSviPartneri.Copy();
+        //    cboNalogodavacZaDrumski.DisplayMember = "PaNaziv";
+        //    cboNalogodavacZaDrumski.ValueMember = "PaSifra";
+
+        //    // --- FILTRIRANJE U MEMORIJI (Bez odlaska na bazu) ---
+
+        //    // Brodar (Filtriramo već učitane partnere gde je Brodar = 1)
+        //    DataView dvBrodari = new DataView(dtSviPartneri);
+        //    dvBrodari.RowFilter = "Brodar = 1";
+
+        //    cboBrodar.DataSource = dvBrodari.ToTable(); // Kreira novu tabelu samo sa brodarima
+        //    cboBrodar.DisplayMember = "PaNaziv";
+        //    cboBrodar.ValueMember = "PaSifra";
+
+        //    cboVrstaPlombe.DataSource = dvBrodari.ToTable();
+        //    cboVrstaPlombe.DisplayMember = "PaNaziv";
+        //    cboVrstaPlombe.ValueMember = "PaSifra";
+
+
+        //    //Novi sifarnik Inpekciski tretman
+        //    var dir4 = "Select ID,Naziv from InspekciskiTretman order by Naziv";
+        //    var dirAD4 = new SqlDataAdapter(dir4, conn);
+        //    var dirDS4 = new DataSet();
+        //    dirAD4.Fill(dirDS4);
+        //    cboInspekciskiTretman.DataSource = dirDS4.Tables[0];
+        //    cboInspekciskiTretman.DisplayMember = "Naziv";
+        //    cboInspekciskiTretman.ValueMember = "ID";
+        //    cboInspekciskiTretman.SelectedIndex = -1;
+
+        //    var adr = "Select ID, (  UNKod +' - '+ Klasa + ' - ' + Naziv  ) as Naziv From VrstaRobeADR order by UNKod";
+        //    var adrSAD = new SqlDataAdapter(adr, conn);
+        //    var adrSDS = new DataSet();
+        //    adrSAD.Fill(adrSDS);
+        //    cboADR.DataSource = adrSDS.Tables[0];
+        //    cboADR.DisplayMember = "Naziv";
+        //    cboADR.ValueMember = "ID";
+        //    cboADR.SelectedIndex = -1;
+        //    ;
+
+        //    var kvalitetKontejnera = "select ID, LTRIM(LTRIM(Naziv)) AS Naziv from uvKvalitetKontejnera order by ID";
+        //    var kkAD = new SqlDataAdapter(kvalitetKontejnera, conn);
+        //    var kkDS = new DataSet();
+        //    kkAD.Fill(kkDS);
+
+        //    cboKvalitetKontejnera.DataSource = kkDS.Tables[0];
+        //    cboKvalitetKontejnera.DisplayMember = "Naziv";
+        //    cboKvalitetKontejnera.ValueMember = "ID";
+        //    cboKvalitetKontejnera.Width = 150;
+        //    cboKvalitetKontejnera.SelectedIndex = -1;
+
+        //    var tipkontejnera = "Select ID, SkNaziv From TipKontenjera order by SkNaziv";
+        //    var tkAD = new SqlDataAdapter(tipkontejnera, conn);
+        //    var tkDS = new DataSet();
+        //    tkAD.Fill(tkDS);
+        //    cboVrstaKontejnera.DataSource = tkDS.Tables[0];
+        //    cboVrstaKontejnera.DisplayMember = "SkNaziv";
+        //    cboVrstaKontejnera.ValueMember = "ID";
+
+
+        //    var nhm = "Select top 100 ID,(RTRIM(Naziv) + '-' + Rtrim(Broj)) as Naziv from NHM order by Naziv";
+
+        //    var nhmSAD = new SqlDataAdapter(nhm, conn);
+        //    var nhmSDS = new DataSet();
+        //    nhmSAD.Fill(nhmSDS);
+        //    cboVrstaRobe.DataSource = nhmSDS.Tables[0];
+        //    cboVrstaRobe.DisplayMember = "Naziv";
+        //    cboVrstaRobe.ValueMember = "ID";
+
+        //    var np4 = "Select ID,(Oznaka + ' ' + Naziv) as Naziv from uvNacinPakovanja order by Naziv";
+        //    var npAD4 = new SqlDataAdapter(np4, conn);
+        //    var npDS4 = new DataSet();
+        //    npAD4.Fill(npDS4);
+        //    cboNacinPakovanja.DataSource = npDS4.Tables[0];
+        //    cboNacinPakovanja.DisplayMember = "Naziv";
+        //    cboNacinPakovanja.ValueMember = "ID";
+
+        //    var npoz4 = "Select CAST(ISNULL(ID,0) AS INT) AS ID,Naziv from NapomenaZaPozicioniranje order by Naziv";
+        //    var npozAD4 = new SqlDataAdapter(npoz4, conn);
+        //    var npozDS4 = new DataSet();
+        //    npozAD4.Fill(npozDS4);
+        //    cbNapomenaPoz.DataSource = npozDS4.Tables[0];
+        //    cbNapomenaPoz.DisplayMember = "Naziv";
+        //    cbNapomenaPoz.ValueMember = "ID";
+
+
+
+        //    this.ResumeLayout();
+        //}
 
 
         private void OsveziGridNHM(System.Data.DataTable dt)
@@ -367,40 +495,146 @@ namespace Saobracaj.Izvoz
 
         }
 
+        //private void frmGrupniUnosPoljaIzvoz_Load(object sender, EventArgs e)
+        //{
+        //    FillCombo();
+        //    PostaviVidljivostPoljaADR();
+        //    PostaviVidljivostGrupa4Specificna();
+        //    PostaviVidljivostFakturisabnjeDrumski();
+        //    PostaviVidljivostNapomenePoz();
+        //    PostaviVidljivostNacinPakovanja();
+        //   // PostaviVidljivostBrodskaPlomba();
+        //    dtpCutOffPort.Value = DateTime.Now;
+        //    if (grupID == 0)
+        //        VratiPodatkeSelect();
+        //    else
+        //    {
+        //        VratiPodatkeGrupeSelect();
+
+        //        VratiListuKontejnera(brojStavkePorudzbenice, grupID);
+        //        System.Data.DataTable dtIzBaze = VratiPodatkeIzBazeNHM();
+        //        System.Data.DataTable dtIzBazeN = VratiPodatkeIzBazeNapomene();
+        //        OsveziGridNHM(dtIzBaze);
+        //        OsveziGridNapomena(dtIzBazeN);
+        //        OsveziGridZaEditovanje();
+        //    }
+        //    //InitializeDataGrid();
+        //    //DGVCombo();
+        //    PodesiDatagridView(dataGridView1);
+
+        //    errorProvider1.BlinkStyle = ErrorBlinkStyle.NeverBlink;
+
+        //    // 1. Automatsko određivanje visine prema sadržaju
+        //    dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+
+
+        //}
+
+        private bool _isLoaded = false;
+
         private void frmGrupniUnosPoljaIzvoz_Load(object sender, EventArgs e)
         {
-            FillCombo();
+            dtpCutOffPort.Value = DateTime.Now;
+            errorProvider1.BlinkStyle = ErrorBlinkStyle.NeverBlink;
+            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+
             PostaviVidljivostPoljaADR();
             PostaviVidljivostGrupa4Specificna();
             PostaviVidljivostFakturisabnjeDrumski();
             PostaviVidljivostNapomenePoz();
             PostaviVidljivostNacinPakovanja();
-           // PostaviVidljivostBrodskaPlomba();
-            dtpCutOffPort.Value = DateTime.Now;
-            if (grupID == 0)
-                VratiPodatkeSelect();
-            else
-            {
-                VratiPodatkeGrupeSelect();
-                
-                VratiListuKontejnera(brojStavkePorudzbenice, grupID);
-                System.Data.DataTable dtIzBaze = VratiPodatkeIzBazeNHM();
-                System.Data.DataTable dtIzBazeN = VratiPodatkeIzBazeNapomene();
-                OsveziGridNHM(dtIzBaze);
-                OsveziGridNapomena(dtIzBazeN);
-                OsveziGridZaEditovanje();
-            }
-            //InitializeDataGrid();
-            //DGVCombo();
+
             PodesiDatagridView(dataGridView1);
-          
-            errorProvider1.BlinkStyle = ErrorBlinkStyle.NeverBlink;
-
-            // 1. Automatsko određivanje visine prema sadržaju
-            dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-
-
         }
+
+        private bool _isShownHandled = false;
+
+        private async void frmGrupniUnosPoljaIzvoz_Shown(object sender, EventArgs e)
+        {
+            if (_isShownHandled) return;
+            _isShownHandled = true;
+
+            this.UseWaitCursor = true;
+            try
+            {
+                if (grupID == 0)
+                {
+                    await Task.Run(() =>
+                    {
+                        // Ovde samo čitanje iz baze za novi unos ako treba
+                    });
+                    FillCombo();
+                    VratiPodatkeSelect();
+                }
+                else
+                {
+                    // Prvo učitaj šifarnike pa podatke za grupu
+                    FillCombo();
+                    VratiPodatkeGrupeSelect();
+                    VratiListuKontejnera(brojStavkePorudzbenice, grupID);
+
+                    var dtIzBaze = await Task.Run(() => VratiPodatkeIzBazeNHM());
+                    var dtIzBazeN = await Task.Run(() => VratiPodatkeIzBazeNapomene());
+
+                    OsveziGridNHM(dtIzBaze);
+                    OsveziGridNapomena(dtIzBazeN);
+                    OsveziGridZaEditovanje();
+                }
+            }
+            finally
+            {
+                this.UseWaitCursor = false;
+            }
+        }
+
+        //private async void frmGrupniUnosPoljaIzvoz_Shown(object sender, EventArgs e)
+        //{
+        //    if (_isShownHandled) return;
+        //    _isShownHandled = true;
+
+        //    this.UseWaitCursor = true;
+        //    try
+        //    {
+        //        if (grupID == 0)
+        //        {
+        //            FillCombo();
+        //            VratiPodatkeSelect();
+        //        }
+        //        else
+        //        {
+        //            var swTotal = System.Diagnostics.Stopwatch.StartNew();
+        //            var sw = System.Diagnostics.Stopwatch.StartNew();
+
+        //            FillCombo();
+        //            long tCombo = sw.ElapsedMilliseconds;
+
+        //            sw.Restart();
+        //            VratiPodatkeGrupeSelect();
+        //            long tGrupa = sw.ElapsedMilliseconds;
+
+        //            sw.Restart();
+        //            VratiListuKontejnera(brojStavkePorudzbenice, grupID);
+        //            long tKont = sw.ElapsedMilliseconds;
+
+        //            sw.Restart();
+        //            var dtIzBaze = await Task.Run(() => VratiPodatkeIzBazeNHM());
+        //            var dtIzBazeN = await Task.Run(() => VratiPodatkeIzBazeNapomene());
+        //            long tUpiti = sw.ElapsedMilliseconds;
+
+        //            sw.Restart();
+        //            OsveziGridNHM(dtIzBaze);
+        //            OsveziGridNapomena(dtIzBazeN);
+        //            OsveziGridZaEditovanje();
+        //            long tGrid = sw.ElapsedMilliseconds;
+
+        //            this.Text = $"Combo:{tCombo}ms | Grupa:{tGrupa}ms | Kont:{tKont}ms | Upiti:{tUpiti}ms | Grid:{tGrid}ms | Uk:{swTotal.ElapsedMilliseconds}ms";
+        //        }
+        //    }
+        //    finally
+        //    {
+        //        this.UseWaitCursor = false;
+        //    }
+        //}
 
 
         private void VratiPodatkeSelect()
@@ -1082,7 +1316,7 @@ namespace Saobracaj.Izvoz
             string idsZaUpit = string.Join(",", noviIDs);
 
             string query = $@"SELECT ID FROM Izvoz 
-                     WHERE ID IN ({idsZaUpit})";
+                     WHERE ID IN ({idsZaUpit}) ";
 
             SqlConnection conn = new SqlConnection(connection);
             SqlDataAdapter da = new SqlDataAdapter(query, conn);
@@ -1294,12 +1528,33 @@ namespace Saobracaj.Izvoz
             return uspesno;
         }
 
-        private bool ValidacijaGrida(DataGridViewRow row)
+
+        private bool ValidacijaKolicinaKontejnera()
+        {
+            bool uspesno = true;
+            errorProvider1.Clear(); //  prvo očistimo stare greške
+
+          
+            if (string.IsNullOrWhiteSpace(txtBrojKontejnera.Text) || !int.TryParse(txtBrojKontejnera.Text, out _))
+            {
+                errorProvider1.SetError(txtBrojKontejnera, "Polje je obavezno i očekuje broj!");
+                uspesno = false;
+            }
+              
+
+            return uspesno;
+        }
+
+
+        private bool ValidacijaGrida(DataGridViewRow row, bool uTokuSnimanjaReda = false)
         {
             bool uspesno = true;
 
-            dataGridView1.EndEdit(); // OBAVEZNO da commit-uje izmene
-            dataGridView1.ClearSelection();
+            if (!uTokuSnimanjaReda)
+            {
+                dataGridView1.EndEdit();
+                dataGridView1.ClearSelection();
+            }
 
             row.ErrorText = ""; // očisti stare greške
             foreach (DataGridViewCell cell in row.Cells)
@@ -1465,6 +1720,7 @@ namespace Saobracaj.Izvoz
             decimal? koleta = null;
             decimal? cbm = null;
             decimal? vrednostRobe = null;
+            int novi = 0;
 
 
             decimal taraKontejnera = Convert.ToDecimal(txtTaraKontejnera.Value);
@@ -1581,7 +1837,7 @@ namespace Saobracaj.Izvoz
                 }
                 else
                 {
-                    MessageBox.Show("Niste uneli broj koliko kontejnera želite da napravite ");
+                    ValidacijaKolicinaKontejnera();
                     return;
                 }
             }
@@ -1629,6 +1885,7 @@ namespace Saobracaj.Izvoz
 
             if (noviIDs != null && noviIDs.Count > 0)
             {
+                
                 ins.UpdateIzvozPorudzbenica(noviIDs,
                                             safePorucilac,
                                             safeBrodar,
@@ -1671,6 +1928,8 @@ namespace Saobracaj.Izvoz
                         uvK.InsIzvozNHM(kontejnerID, stavka.IDNHM);
                     }
                 }
+                if (potrebnaValidacijaPriSnimanju == 1)
+                    ValidacijaSaIkonama();
 
                 /*  foreach (int kontejnerID in noviIDs)
                   {
@@ -1682,6 +1941,8 @@ namespace Saobracaj.Izvoz
             {
                 try
                 {
+                    
+
                     noviIDs = ins.InsIzvozPorudzbenica(brojStavkePorudzbenice,
                                                        scenarioID,
                                                        tKorisnik,
@@ -1709,6 +1970,7 @@ namespace Saobracaj.Izvoz
                                                        safeVrstaRobe,
                                                        drumski,
                                                        vrstaKamiona);
+                    novi = 1; // fleg za prikazivanje/ neprikazivanje poruke;
 
                     InsertIzvoz uvK = new InsertIzvoz();
 
@@ -1742,12 +2004,17 @@ namespace Saobracaj.Izvoz
                     MessageBox.Show("Uspešno formirano!");
                     InitializeDataGrid(noviIDs);
                     DGVCombo();
+
+                    ValidacijaKolicinaKontejnera();
+
                 }
                 catch (Exception ex)
                 {
                     MessageBox.Show(ex.Message, "Pažnja", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
             }
+            if (novi == 0)
+                MessageBox.Show("Podaci su uspešno sačuvani.");
 
         }
 
@@ -1942,19 +2209,60 @@ namespace Saobracaj.Izvoz
                 MessageBox.Show("Morate prvo snimiti grupne podatke za kontejnere!");
                 return;
             }
-            frmCarinskiPostupak cpo = new frmCarinskiPostupak(noviIDs, drumski, scenarioID);
-            cpo.Show();
+
+            var postojeciPostupak = Application.OpenForms.OfType<frmCarinskiPostupak>().FirstOrDefault();
+            if (postojeciPostupak != null)
+            {
+                if (postojeciPostupak.WindowState == FormWindowState.Minimized)
+                {
+                    postojeciPostupak.WindowState = FormWindowState.Normal;
+                }
+
+                postojeciPostupak.BringToFront();
+                postojeciPostupak.Activate();
+                postojeciPostupak.Focus();
+                return;
+            }
+
+            frmCarinskiPostupak cpo = new frmCarinskiPostupak(noviIDs, drumski, scenarioID, potrebnaValidacijaPriSnimanju);
+            cpo.Show(this);
+            cpo.BringToFront();
+            cpo.Activate();
         }
 
         private void button27_Click(object sender, EventArgs e)
         {
+            //if (noviIDs.Count == 0)
+            //{
+            //    MessageBox.Show("Morate prvo snimiti grupne podatke za kontejnere!");
+            //    return;
+            //}
+            //frmRelacija cpo = new frmRelacija(noviIDs, drumski, scenarioID, potrebnaValidacijaPriSnimanju);
+            //cpo.Show();
             if (noviIDs.Count == 0)
             {
                 MessageBox.Show("Morate prvo snimiti grupne podatke za kontejnere!");
                 return;
             }
-            frmRelacija cpo = new frmRelacija(noviIDs, drumski, scenarioID);
-            cpo.Show();
+
+            var postojecaForma = Application.OpenForms.OfType<frmRelacija>().FirstOrDefault();
+            if (postojecaForma != null)
+            {
+                if (postojecaForma.WindowState == FormWindowState.Minimized)
+                {
+                    postojecaForma.WindowState = FormWindowState.Normal;
+                }
+
+                postojecaForma.BringToFront();
+                postojecaForma.Activate();
+                postojecaForma.Focus();
+                return;
+            }
+
+            frmRelacija cpo = new frmRelacija(noviIDs, drumski, scenarioID, potrebnaValidacijaPriSnimanju);
+            cpo.Show(this);
+            cpo.BringToFront();
+            cpo.Activate();
         }
 
         private void dataGridView1_RowValidated(object sender, DataGridViewCellEventArgs e)
@@ -2110,6 +2418,9 @@ namespace Saobracaj.Izvoz
                 if (napomenaPozicioniranje > -1)
                     uvK.InsIzvozNapomenePozicioniranja(id, napomenaPozicioniranje, napomeneZaPozTekst);
 
+                if (potrebnaValidacijaPriSnimanju == 1)
+                    ValidacijaGrida(row, true);
+
             }
             catch (Exception ex)
             {
@@ -2139,6 +2450,7 @@ namespace Saobracaj.Izvoz
         private void dataGridView1_CellValueChanged(object sender, DataGridViewCellEventArgs e)
         {
             redJePromijenjen = true;
+           
         }
 
         private void dataGridView1_CurrentCellDirtyStateChanged(object sender, EventArgs e)
@@ -2340,7 +2652,7 @@ namespace Saobracaj.Izvoz
 
             con.Open();
 
-            SqlCommand cmd = new SqlCommand("select ID from Izvoz  where BrojStavkePorudzbenice= " + BrojStavkePorudzbenice + " AND GrupID = " + GrupID, con);
+            SqlCommand cmd = new SqlCommand("select ID from Izvoz  where ISNULL(Status,'')<> 'STORNIRAN' AND  BrojStavkePorudzbenice= " + BrojStavkePorudzbenice + " AND GrupID = " + GrupID, con);
             SqlDataReader dr = cmd.ExecuteReader();
 
             while (dr.Read())
@@ -2923,13 +3235,17 @@ namespace Saobracaj.Izvoz
         private int ProveriCarinsko( PodaciIzvoza p)
         {
             int uspesno = 1;
-            if (p.CarinskiPostupakUnutrasnji == null )
-            {   
-                uspesno = 0;
-            }
-            if (p.CarinskiPostupakUnutrasnji == 0)
+            //if (p.CarinskiPostupakUnutrasnji == null )
+            //{   
+            //    uspesno = 0;
+            //}
+            if (p.CarinskiPostupakUnutrasnji == 0 || p.CarinskiPostupakUnutrasnji == null)
             {
                 bescarinski = 1;
+            }
+            else
+            {
+                bescarinski = 0;
             }
 
             if ((p.MestoCarinjenja == null || p.MestoCarinjenja < 1) && p.CarinskiPostupakUnutrasnji > 0)
@@ -3048,29 +3364,30 @@ namespace Saobracaj.Izvoz
         private void button2_Click(object sender, EventArgs e)
         {
             InsertIzvozKonacna ins = new InsertIzvozKonacna();
+
+            potrebnaValidacijaPriSnimanju = 1;
             if (!ValidacijaSaIkonama())
             {
                 MessageBox.Show("Molimo popunite označena polja.", "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return; // Prekida se izvršavanje ako nije validno
             }
+            dataGridView1.EndEdit();
             foreach (DataGridViewRow row in dataGridView1.Rows)
             {
                 // if (row.Selected)
                 // {
 
-                if (!ValidacijaGrida(row))
+                if (!ValidacijaGrida(row,false))
                     return;
             }
+            
 
             foreach (DataGridViewRow row in dataGridView1.Rows)
             {
              
 
                 // koristimo samo ako je carinski postupak izabran kao / a korisnik se izjasnio da zeli ipak da popuni podatke
-                if (vratiNaDopunuPodataka == 1)
-                {
-                    return;
-                }
+                
                 //List<string> nedostaje = new List<string>();
 
                 //bool faliBrodar;
@@ -3139,6 +3456,11 @@ namespace Saobracaj.Izvoz
                 List<string> nedostajeGrupe = new List<string>();
                 List<string> nedostajePolja = new List<string>();
 
+                ProveriPodatkeDaLiSuPripreljeni(Convert.ToInt32(row.Cells[0].Value.ToString()));
+                if (vratiNaDopunuPodataka == 1)
+                {
+                    return;
+                }
                 // 1. Provera grupa (množina)
                 if (relacijaPopunjena == 0)
                     nedostajeGrupe.Add("relacijama");

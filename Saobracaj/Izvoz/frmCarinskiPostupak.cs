@@ -23,14 +23,16 @@ namespace Saobracaj.Izvoz
         int drumski = 0;
         int scenario = 0;
         List<int> noviIDs;
+        int prikaziValidaciju = 0;
 
-        public frmCarinskiPostupak(List<int> ids, int _drumski, int _scenarioID)
+        public frmCarinskiPostupak(List<int> ids, int _drumski, int _scenarioID, int validacija)
         {
             InitializeComponent();
             ChangeTextBox();
             drumski = _drumski;
             scenario = _scenarioID;
             noviIDs = ids;
+            prikaziValidaciju = validacija;
             FillCombo();
         }
 
@@ -138,9 +140,14 @@ namespace Saobracaj.Izvoz
         {
             SqlConnection conn = new SqlConnection(connection);
 
-          
 
-            var carp = "Select ID, Naziv From Carinarnice order by Naziv";
+
+            //var carp = "Select ID, Naziv From Carinarnice order by Naziv";
+            
+
+            var carp = @" SELECT ID, Naziv   
+                          FROM Carinarnice 
+                          ORDER BY CASE WHEN PrioritetPrikaza IS NULL THEN 999999 ELSE PrioritetPrikaza END ASC, Naziv ASC";
             var carpAD = new SqlDataAdapter(carp, conn);
             var carpDS = new DataSet();
             carpAD.Fill(carpDS);
@@ -178,10 +185,10 @@ namespace Saobracaj.Izvoz
             cboSpediterOdredisna.ValueMember = "PaSifra";
             cboSpediterOdredisna.SelectedIndex = -1;
 
-         
 
-            //carinski postupak
-            var dir2 = "Select ID, (Oznaka + ' ' + Naziv) as Naziv from VrstaCarinskogPostupka order by Naziv";
+
+            //carinski postupak    var dir2 = "Select ID, (Oznaka + ' ' + Naziv) as Naziv from VrstaCarinskogPostupka order by Naziv";
+            var dir2 = "Select ID,  Naziv from VrstaCarinskogPostupka order by Naziv";
             var dirAD2 = new SqlDataAdapter(dir2, conn);
             var dirDS2 = new DataSet();
             dirAD2.Fill(dirDS2);
@@ -197,11 +204,13 @@ namespace Saobracaj.Izvoz
         {
             InsertIzvoz ins = new InsertIzvoz();
 
-            if (!ValidacijaSaIkonama())
-            {
-                MessageBox.Show("Molimo popunite označena polja.", "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return; // Prekida se izvršavanje ako nije validno
-            }
+            //if (!ValidacijaSaIkonama())
+            //{
+            //    MessageBox.Show("Molimo popunite označena polja.", "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            //    return; // Prekida se izvršavanje ako nije validno
+            //}
+            if (prikaziValidaciju == 1)
+                ValidacijaSaIkonama();
 
             int? carinskiPostupakUUnutrasnjemTranzitu = null;
             int? polaznaCarinarnica = null;
@@ -217,7 +226,7 @@ namespace Saobracaj.Izvoz
                 carinskiPostupakUUnutrasnjemTranzitu = cpostupak;
             }
 
-            if (int.TryParse(cboPolaznaCarinarnica.SelectedValue.ToString(), out int polazna))
+            if (cboPolaznaCarinarnica.SelectedValue != null &&  int.TryParse(cboPolaznaCarinarnica.SelectedValue.ToString(), out int polazna))
             {
                 polaznaCarinarnica = polazna;
             }
@@ -341,7 +350,12 @@ namespace Saobracaj.Izvoz
                     cboSpediterOdredisna.SelectedValue = Convert.ToInt32(dr["SpediterOdredisna"].ToString());
 
                 txtKontaktSpediteraOdredisna.Text = dr["KontaktSpediteraOdredisna"].ToString().Trim();
-                txtKontaktSpeditera.Text = dr["KontaktSpeditera"].ToString().Trim(); ; 
+                txtKontaktSpeditera.Text = dr["KontaktSpeditera"].ToString().Trim();
+
+                if (prikaziValidaciju == 1)
+                {
+                    ValidacijaSaIkonama();
+                }
 
             }
         }

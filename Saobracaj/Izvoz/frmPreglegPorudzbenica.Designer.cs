@@ -128,6 +128,7 @@
             this.btnOtvori.Text = "Otvori";
             this.btnOtvori.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
             this.btnOtvori.UseVisualStyleBackColor = true;
+            this.btnOtvori.Click += new System.EventHandler(this.btnOtvori_Click_1);
             // 
             // commandBarController1
             // 

@@ -211,13 +211,22 @@ namespace Saobracaj.Izvoz
 
 
 
-            var partner = "Select PaSifra,PaNaziv From Partnerji order by PaNaziv";
+            //var partner = "Select PaSifra,PaNaziv From Partnerji order by PaNaziv";
+            //var partAD = new SqlDataAdapter(partner, conn);
+            //var partDS = new DataSet();
+            //partAD.Fill(partDS);
+            //cboIzvoznik.DataSource = partDS.Tables[0];
+            //cboIzvoznik.DisplayMember = "PaNaziv";
+            //cboIzvoznik.ValueMember = "PaSifra";
+
+            var partner = "Select ID,Naziv From Izvoznik order by Naziv";
             var partAD = new SqlDataAdapter(partner, conn);
             var partDS = new DataSet();
             partAD.Fill(partDS);
             cboIzvoznik.DataSource = partDS.Tables[0];
-            cboIzvoznik.DisplayMember = "PaNaziv";
-            cboIzvoznik.ValueMember = "PaSifra";
+            cboIzvoznik.DisplayMember = "ID";
+            cboIzvoznik.ValueMember = "Naziv";
+
 
             var nalogodavac1 = "Select PaSifra,PaNaziv From Partnerji order by PaNaziv";
             var nal1AD = new SqlDataAdapter(nalogodavac1, conn);

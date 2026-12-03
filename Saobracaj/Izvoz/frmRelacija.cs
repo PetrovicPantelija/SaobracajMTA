@@ -23,13 +23,16 @@ namespace Saobracaj.Izvoz
         int vrstaKamiona = 0;
         List<int> noviIDs;
         int panelVisible = 1;
-        public frmRelacija(List<int> ids, int _drumski, int _scenarioID)
+        int prikaziValidaciju = 0;
+
+        public frmRelacija(List<int> ids, int _drumski, int _scenarioID, int validacija)
         {
             InitializeComponent();
             ChangeTextBox();
             drumski = _drumski;
             scenario = _scenarioID;
             noviIDs = ids;
+            prikaziValidaciju = validacija;
             FillCombo();
             postaviComboSelect();
         }
@@ -190,7 +193,7 @@ namespace Saobracaj.Izvoz
             cboOdlaznaMorskaLuka1.ValueMember = "ID";
             cboOdlaznaMorskaLuka1.SelectedIndex = -1;
 
-            cboMestoSpustanjaPunogKontejnera.DataSource = dtMesta.Copy();
+            cboMestoSpustanjaPunogKontejnera.DataSource = dtTerminali.Copy();
             cboMestoSpustanjaPunogKontejnera.DisplayMember = "Naziv";
             cboMestoSpustanjaPunogKontejnera.ValueMember = "ID";
             cboMestoSpustanjaPunogKontejnera.SelectedIndex = -1;
@@ -214,7 +217,7 @@ namespace Saobracaj.Izvoz
             cboMestoUtovaraKontejnera2.ValueMember = "ID";
 
             //isto kao cboMestoSpustanjaPunogKontejnera
-            cboMestoSpustanjaPunogKontejnera2.DataSource = dtMesta.Copy();
+            cboMestoSpustanjaPunogKontejnera2.DataSource = dtTerminali.Copy();
             cboMestoSpustanjaPunogKontejnera2.DisplayMember = "Naziv";
             cboMestoSpustanjaPunogKontejnera2.ValueMember = "ID";
 
@@ -238,7 +241,7 @@ namespace Saobracaj.Izvoz
             cboMestoUtovaraKontejnera3.DisplayMember = "Naziv";
             cboMestoUtovaraKontejnera3.ValueMember = "ID";
 
-            cboMestoSpustanjaPunogKontejnera3.DataSource = dtMesta.Copy();
+            cboMestoSpustanjaPunogKontejnera3.DataSource = dtTerminali.Copy();
             cboMestoSpustanjaPunogKontejnera3.DisplayMember = "Naziv";
             cboMestoSpustanjaPunogKontejnera3.ValueMember = "ID";
             cboMestoSpustanjaPunogKontejnera3.SelectedIndex = -1;
@@ -535,6 +538,9 @@ namespace Saobracaj.Izvoz
             dptPlaniranDatumSpustanja3.Value = DateTime.Now;
             PodesiPoljaPoScenariju(scenario);
             VratiPodatkeSelect();
+            if (prikaziValidaciju == 1)
+                ValidacijaSaIkonama();
+
             errorProvider1.BlinkStyle = ErrorBlinkStyle.NeverBlink;
         }
 
@@ -686,11 +692,11 @@ namespace Saobracaj.Izvoz
 
         private void button21_Click(object sender, EventArgs e)
         {
-            if (!ValidacijaSaIkonama())
-            {
-                MessageBox.Show("Molimo popunite označena polja.", "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return; // Prekida se izvršavanje ako nije validno
-            }
+            //if (!ValidacijaSaIkonama())
+            //{
+            //    MessageBox.Show("Molimo popunite označena polja.", "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            //    return; // Prekida se izvršavanje ako nije validno
+            //}
             InsertIzvoz ins = new InsertIzvoz();
             int? odlaznaMorskaLuka = null;
             int? mestoSpustanjaPunogKontejnera = null;
@@ -820,6 +826,9 @@ namespace Saobracaj.Izvoz
             adresaUtovaraKontejnera, kontaktOUtovaraKontejnera, planiranDatSpustanjaKontejnera, planiranDatPreuzimanjaKontejnera, planiranDatUtovaraKontejnera,
             realizacijaDatUtovaraKontejnera, mestoIstovaraCerade, kontaktOIstovaraCerade, planiraniDatumIstovaraCerade, mestoUtovaraCerade, kontaktOUtovaraCerade, planiraniDatumUtovaraCerade, dodatnaNapomenaDrumski, vrstaKamiona);
             MessageBox.Show("Uspešno snimljeno!");
+
+            if (prikaziValidaciju == 1)
+                ValidacijaSaIkonama();
 
         }
 
@@ -1017,6 +1026,9 @@ namespace Saobracaj.Izvoz
 
                     PostaviTag(dr["PlaniraniDatumUtovaraCerade"], dptDatumUtovaraCerade4);
                     PostaviTag(dr["PlaniraniDatumIstovaraCerade"], dptDatumIstovaraCerade4);
+
+                    if (prikaziValidaciju == 1)
+                        ValidacijaSaIkonama();
 
                 }
             }

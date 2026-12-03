@@ -3,6 +3,7 @@ using Saobracaj.Dokumenta;
 using Saobracaj.Dokumeta;
 using Saobracaj.Izvoz;
 using Saobracaj.RadniNalozi;
+using Saobracaj.Skladista_main;
 using Syncfusion.GridHelperClasses;
 using Syncfusion.Grouping;
 using Syncfusion.Windows.Forms;
@@ -22,6 +23,8 @@ namespace Saobracaj.Uvoz
     public partial class frmRadniNalogInterniPregled : Form
     {
         string Korisnik = "";
+        private const string KljucGridKontejner = "RadniNalogInterniPregledKontejner";
+        private const string KljucGridUsluge = "RadniNalogInterniPregledUsluge";
 
         private void ChangeTextBox()
         {
@@ -554,6 +557,7 @@ namespace Saobracaj.Uvoz
             gridGroupingControl1.TableDescriptor.FrozenColumn = "ID";
             gridGroupingControl1.TableDescriptor.FrozenColumn = "BrojKontejnera";
             gridGroupingControl1.TableDescriptor.FrozenColumn = "Naziv";
+            KoloneGrida.Primeni(gridGroupingControl1, KljucGridUsluge);
             this.gridGroupingControl1.TopLevelGroupOptions.ShowFilterBar = true;
 
             GridConditionalFormatDescriptor gcfd3 = new GridConditionalFormatDescriptor();
@@ -740,7 +744,7 @@ namespace Saobracaj.Uvoz
       " , IzvozKonacnaVrstaManipulacije.IDVrstaManipulacije, [Osnov], PlanID as PlanUtovara " +
       " ,[BrojOsnov] as BrojOsnov ,  VezniNalogID ,[KorisnikIzdao]      ,[KorisnikZavrsio]       , uv.PaNaziv as Platilac " +
       " , rn.Pokret,  rn.TipDokPrevoza, rn.BrojDokPrevoza," +
-      " rn.TipRN, rn.BrojRN ,IzvozKonacna.Scenario, rn.IDManipulacijaJed  FROM RadniNalogInterni rn " +
+      " rn.TipRN, rn.BrojRN ,IzvozKonacna.Scenario, rn.IDManipulacijaJed, ISNull(RadniNalogInterniPotvrdjen, 0) AS  RadniNalogInterniPotvrdjen FROM RadniNalogInterni rn " +
 
       " inner join OrganizacioneJedinice as o1 on OjIzdavanja = O1.ID " +
       " inner join OrganizacioneJedinice as o2 on OjRealizacije = O2.ID " +
@@ -756,9 +760,6 @@ namespace Saobracaj.Uvoz
             }
 
           
-
-
-
             var s_connection = Sifarnici.frmLogovanje.connectionString;
             SqlConnection myConnection = new SqlConnection(s_connection);
             var c = new SqlConnection(s_connection);
@@ -790,7 +791,11 @@ namespace Saobracaj.Uvoz
             this.gridGroupingControl1.TableDescriptor.ConditionalFormats.Add(gcfd31);
 
 
-
+            GridConditionalFormatDescriptor gcfdPotvrdjen = new GridConditionalFormatDescriptor();
+            gcfdPotvrdjen.Appearance.AnyRecordFieldCell.BackColor = Color.LightGray;
+            gcfdPotvrdjen.Appearance.AnyRecordFieldCell.TextColor = Color.Black;
+            gcfdPotvrdjen.Expression = "[RadniNalogInterniPotvrdjen] = 1";
+            this.gridGroupingControl1.TableDescriptor.ConditionalFormats.Add(gcfdPotvrdjen);
 
             GridConditionalFormatDescriptor gcfd = new GridConditionalFormatDescriptor();
             gcfd.Appearance.AnyRecordFieldCell.BackColor = Color.Orange;
@@ -818,7 +823,8 @@ namespace Saobracaj.Uvoz
             this.gridGroupingControl1.TableDescriptor.VisibleColumns.Remove("OJIzdavanja");
             this.gridGroupingControl1.TableDescriptor.VisibleColumns.Remove("OJRealizacije");
             this.gridGroupingControl1.TableDescriptor.VisibleColumns.Remove("IDVrstaManipulacije");
-            this.gridGroupingControl1.TableDescriptor.VisibleColumns.Remove("IDManipulacijaJed"); 
+            this.gridGroupingControl1.TableDescriptor.VisibleColumns.Remove("IDManipulacijaJed");
+            this.gridGroupingControl1.TableDescriptor.VisibleColumns.Remove("RadniNalogInterniPotvrdjen");
 
             /*
             this.gridGroupingControl1.TableDescriptor.Columns["Uradjen"].Appearance.AnyRecordFieldCell.CellType = "CheckBox";
@@ -949,9 +955,12 @@ namespace Saobracaj.Uvoz
             {
                 select = "     SELECT IzvozKonacna.ID, ProdajniNalogIzvozStavke.IDNAdredjenog as Porudzbina, t1.KorisnikIzdao as KorisnikIzdao, IzvozKonacna.OpisPosla, p1.PaNaziv as Izvoznik, (select Top 1 Naziv from Scenario inner join IzvozKonacna uv on uv.Scenario = Scenario.ID  where IzvozKonacna.ID = uv.ID) as ScenarioNaziv,  [BrojKontejnera],TipKontenjera.SkNaziv as Vrsta_Kontejnera,  b.PaNaziv as Brodar,Voz.NAzivVoza as Voz ,  " +
  "    n1.PaNaziv as Nalogodavac1, " +
-"	 NetoRobe, BrutoRobe, IzvozKonacna.BrojKoleta, n2.PaNaziv as Nalogodavac2, n3.PaNaziv as Nalogodavac3   FROM IzvozKonacna  inner join IzvozKonacnaZaglavlje on IzvozKonacnaZaglavlje.ID = IzvozKonacna.IDNadredjena " +
+"	 NetoRobe, BrutoRobe, IzvozKonacna.BrojKoleta, n2.PaNaziv as Nalogodavac2, n3.PaNaziv as Nalogodavac3 , ISNull(rni.RadniNalogInterniPotvrdjen, 0) AS  RadniNalogInterniPotvrdjen, ISNULL(usluge.SveUslugeUradjene, 0) AS SveUslugeUradjene " +
+"  FROM IzvozKonacna  inner join IzvozKonacnaZaglavlje on IzvozKonacnaZaglavlje.ID = IzvozKonacna.IDNadredjena " +
  "    inner join Partnerji p1 on p1.PaSifra = Izvoznik "+
-  "   inner join TipKontenjera on TipKontenjera.ID = IzvozKonacna.VrstaKontejnera "+
+     "  OUTER APPLY ( SELECT TOP 1  rni.brojosnov, rni.radninaloginternipotvrdjen FROM radninaloginterni rni  WHERE ISNULL(rni.radninaloginternipotvrdjen, 0) = 1  AND rni.brojosnov = izvozkonacna.id  ORDER BY rni.ID DESC ) rni " +
+       "OUTER APPLY ( SELECT CASE WHEN COUNT(*) > 0 AND SUM(CASE WHEN ISNULL(rn.uradjen, 0) = 0 THEN 1 ELSE 0 END) = 0 THEN 1 ELSE 0 END AS SveUslugeUradjene FROM radninaloginterni rn  INNER JOIN IzvozKonacnaVrstaManipulacije ikvm ON ikvm.ID = rn.KonkretaIDUsluge INNER JOIN VrstaManipulacije vm ON vm.ID = ikvm.IDVrstaManipulacije WHERE rn.BrojOsnov = izvozkonacna.id AND ikvm.IDNAdredjena = izvozkonacna.id) usluge" +
+ "    inner join TipKontenjera on TipKontenjera.ID = IzvozKonacna.VrstaKontejnera " +
  "    inner join Partnerji n1 on n1.PaSifra = Klijent1  inner join Partnerji n2 on n2.PaSifra = Klijent2 "+
  "    inner join Partnerji n3 on n3.PaSifra = Klijent3  inner join Partnerji b on b.PaSifra = IzvozKonacna.Brodar "+
  "    inner join VrstaRobeADR on VrstaRobeADR.ID = ADR "+
@@ -970,12 +979,42 @@ namespace Saobracaj.Uvoz
             dataAdapter.Fill(ds);
             gridGroupingControl2.DataSource = ds.Tables[0];
             gridGroupingControl2.ShowGroupDropArea = true;
+            KoloneGrida.Primeni(gridGroupingControl2, KljucGridKontejner);
             this.gridGroupingControl2.TopLevelGroupOptions.ShowFilterBar = true;
+
+            //GridConditionalFormatDescriptor gcfdPotvrdjen = new GridConditionalFormatDescriptor();
+            //gcfdPotvrdjen.Appearance.AnyRecordFieldCell.BackColor = Color.Yellow;
+            //gcfdPotvrdjen.Appearance.AnyRecordFieldCell.TextColor = Color.Black;
+            //gcfdPotvrdjen.Expression = "[RadniNalogInterniPotvrdjen] = 1";
+            //this.gridGroupingControl2.TableDescriptor.ConditionalFormats.Add(gcfdPotvrdjen);
+
+
+            //GridConditionalFormatDescriptor gcfd4 = new GridConditionalFormatDescriptor();
+            //gcfd4.Appearance.AnyRecordFieldCell.BackColor = Color.Green;
+            //gcfd4.Appearance.AnyRecordFieldCell.TextColor = Color.Yellow;
+
+            //gcfd4.Expression = "[SveUslugeUradjene] =  '1'";
+            //this.gridGroupingControl2.TableDescriptor.ConditionalFormats.Add(gcfd4);
+
+            GridConditionalFormatDescriptor gcfdPotvrdjen = new GridConditionalFormatDescriptor();
+            gcfdPotvrdjen.Appearance.AnyRecordFieldCell.BackColor = Color.Yellow;
+            gcfdPotvrdjen.Appearance.AnyRecordFieldCell.TextColor = Color.Black;
+            gcfdPotvrdjen.Expression = "[RadniNalogInterniPotvrdjen] = 1 AND [SveUslugeUradjene] <> 1";
+            this.gridGroupingControl2.TableDescriptor.ConditionalFormats.Add(gcfdPotvrdjen);
+
+            GridConditionalFormatDescriptor gcfd4 = new GridConditionalFormatDescriptor();
+            gcfd4.Appearance.AnyRecordFieldCell.BackColor = Color.Green;
+            gcfd4.Appearance.AnyRecordFieldCell.TextColor = Color.Yellow;
+            gcfd4.Expression = "[SveUslugeUradjene] = 1";
+            this.gridGroupingControl2.TableDescriptor.ConditionalFormats.Add(gcfd4);
 
             foreach (GridColumnDescriptor column in this.gridGroupingControl2.TableDescriptor.Columns)
             {
                 column.AllowFilter = true;
             }
+            this.gridGroupingControl2.TableDescriptor.VisibleColumns.Remove("RadniNalogInterniPotvrdjen");
+             this.gridGroupingControl2.TableDescriptor.VisibleColumns.Remove("RadniNalogInterniPotvrdjen");
+
 
             GridDynamicFilter dynamicFilter = new GridDynamicFilter();
             dynamicFilter.WireGrid(this.gridGroupingControl2);
@@ -1064,6 +1103,9 @@ namespace Saobracaj.Uvoz
             cboIzdatZa.DataSource = ds9.Tables[0];
             cboIzdatZa.DisplayMember = "Naziv";
             cboIzdatZa.ValueMember = "ID";
+
+            var meniKontejner = KoloneGrida.Ukljuci(gridGroupingControl2, KljucGridKontejner);
+            var meniUsluge = KoloneGrida.Ukljuci(gridGroupingControl1, KljucGridUsluge);
         }
 
         private void gridGroupingControl1_TableControlCellClick(object sender, GridTableControlCellClickEventArgs e)
@@ -1799,7 +1841,12 @@ namespace Saobracaj.Uvoz
                 okk.Show();
                 */
             }
-            
+            if (cboIzdatOd.Text == "Izvoz")
+            { 
+                RefreshSAmoUslugeKontejera();
+                RefreshDataGrid2PoScenariju();
+            }
+
         }
 
         public int VratiMaxOtpremaKontejneraID()

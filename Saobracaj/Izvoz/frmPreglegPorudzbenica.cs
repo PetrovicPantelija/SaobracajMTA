@@ -307,5 +307,25 @@ namespace Saobracaj.Izvoz
                 gridGroupingControl1.ContextMenuStrip = contextMenuStrip1;
             }
         }
+
+        private void btnOtvori_Click_1(object sender, EventArgs e)
+        {
+            if (gridGroupingControl1.Table.SelectedRecords.Count > 0)
+            {
+                // Uzimamo prvi selektovani red
+                Record rec = gridGroupingControl1.Table.SelectedRecords[0].Record;
+
+                if (rec != null)
+                {
+                    int id = Convert.ToInt32(rec.GetValue("ID"));
+                    string editabilno = (gridGroupingControl1.Table.CurrentRecord.GetValue("DozvoljeneIzmene")).ToString();
+
+                    frmProdajniNalogIzvoz pnd = new frmProdajniNalogIzvoz(id, editabilno);
+                    pnd.Show();
+
+
+                }
+            }
+        }
     }
 }

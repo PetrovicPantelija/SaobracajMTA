@@ -258,7 +258,7 @@
             this.chkVaganje.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.chkVaganje.Name = "chkVaganje";
             this.chkVaganje.Size = new System.Drawing.Size(80, 20);
-            this.chkVaganje.TabIndex = 200;
+            this.chkVaganje.TabIndex = 150;
             this.chkVaganje.Text = "Vaganje";
             this.chkVaganje.UseVisualStyleBackColor = true;
             // 
@@ -269,7 +269,7 @@
             this.txtNapomena.Multiline = true;
             this.txtNapomena.Name = "txtNapomena";
             this.txtNapomena.Size = new System.Drawing.Size(303, 25);
-            this.txtNapomena.TabIndex = 160;
+            this.txtNapomena.TabIndex = 170;
             // 
             // label37
             // 
@@ -299,7 +299,7 @@
             this.cboADR.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.cboADR.Name = "cboADR";
             this.cboADR.Size = new System.Drawing.Size(304, 24);
-            this.cboADR.TabIndex = 170;
+            this.cboADR.TabIndex = 149;
             this.cboADR.TextUpdate += new System.EventHandler(this.cbo_TextUpdate);
             // 
             // lblVrstaRobe
@@ -604,7 +604,7 @@
             0});
             this.txtTaraKontejnera.Name = "txtTaraKontejnera";
             this.txtTaraKontejnera.Size = new System.Drawing.Size(177, 22);
-            this.txtTaraKontejnera.TabIndex = 130;
+            this.txtTaraKontejnera.TabIndex = 145;
             this.txtTaraKontejnera.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // errorProvider1
@@ -663,7 +663,7 @@
             this.cboVrstaRobe.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.cboVrstaRobe.Name = "cboVrstaRobe";
             this.cboVrstaRobe.Size = new System.Drawing.Size(308, 24);
-            this.cboVrstaRobe.TabIndex = 180;
+            this.cboVrstaRobe.TabIndex = 190;
             // 
             // lblVrstaPlombe
             // 
@@ -812,7 +812,7 @@
             this.cboNacinPakovanja.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.cboNacinPakovanja.Name = "cboNacinPakovanja";
             this.cboNacinPakovanja.Size = new System.Drawing.Size(308, 24);
-            this.cboNacinPakovanja.TabIndex = 190;
+            this.cboNacinPakovanja.TabIndex = 160;
             this.cboNacinPakovanja.TextUpdate += new System.EventHandler(this.cbo_TextUpdate);
             // 
             // lblNacinPakovanja
@@ -835,7 +835,7 @@
             this.dataGridView1.RowHeadersWidth = 51;
             this.dataGridView1.RowTemplate.Height = 24;
             this.dataGridView1.Size = new System.Drawing.Size(1824, 219);
-            this.dataGridView1.TabIndex = 674;
+            this.dataGridView1.TabIndex = 250;
             this.dataGridView1.CellValidating += new System.Windows.Forms.DataGridViewCellValidatingEventHandler(this.dataGridView1_CellValidating);
             this.dataGridView1.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellValueChanged);
             this.dataGridView1.CurrentCellDirtyStateChanged += new System.EventHandler(this.dataGridView1_CurrentCellDirtyStateChanged);
@@ -886,7 +886,7 @@
             this.dataGridView2.RowHeadersWidth = 11;
             this.dataGridView2.RowTemplate.Height = 24;
             this.dataGridView2.Size = new System.Drawing.Size(731, 156);
-            this.dataGridView2.TabIndex = 678;
+            this.dataGridView2.TabIndex = 196;
             // 
             // btnUnesiNHM
             // 
@@ -896,7 +896,7 @@
             this.btnUnesiNHM.Margin = new System.Windows.Forms.Padding(4);
             this.btnUnesiNHM.Name = "btnUnesiNHM";
             this.btnUnesiNHM.Size = new System.Drawing.Size(149, 28);
-            this.btnUnesiNHM.TabIndex = 679;
+            this.btnUnesiNHM.TabIndex = 195;
             this.btnUnesiNHM.Text = "Unesi";
             this.btnUnesiNHM.UseVisualStyleBackColor = false;
             this.btnUnesiNHM.Click += new System.EventHandler(this.btnUnesiNHM_Click);
@@ -920,7 +920,7 @@
             this.cbNapomenaPoz.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
             this.cbNapomenaPoz.Name = "cbNapomenaPoz";
             this.cbNapomenaPoz.Size = new System.Drawing.Size(303, 24);
-            this.cbNapomenaPoz.TabIndex = 680;
+            this.cbNapomenaPoz.TabIndex = 180;
             // 
             // dataGridView4
             // 
@@ -956,7 +956,7 @@
             this.dataGridView4.RowHeadersWidth = 11;
             this.dataGridView4.RowTemplate.Height = 24;
             this.dataGridView4.Size = new System.Drawing.Size(507, 128);
-            this.dataGridView4.TabIndex = 682;
+            this.dataGridView4.TabIndex = 186;
             // 
             // button3
             // 
@@ -966,7 +966,7 @@
             this.button3.Margin = new System.Windows.Forms.Padding(4);
             this.button3.Name = "button3";
             this.button3.Size = new System.Drawing.Size(149, 28);
-            this.button3.TabIndex = 683;
+            this.button3.TabIndex = 185;
             this.button3.Text = "Unesi";
             this.button3.UseVisualStyleBackColor = false;
             this.button3.Click += new System.EventHandler(this.button3_Click);
@@ -1037,6 +1037,7 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Nalog za otpremu";
             this.Load += new System.EventHandler(this.frmGrupniUnosPoljaIzvoz_Load);
+            this.Shown += new System.EventHandler(this.frmGrupniUnosPoljaIzvoz_Shown);
             this.panelHeader.ResumeLayout(false);
             this.panel5.ResumeLayout(false);
             this.panel5.PerformLayout();
