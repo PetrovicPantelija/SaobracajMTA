@@ -450,6 +450,7 @@ namespace Saobracaj.RadniNalozi
                 if (row.Selected == true)
                 {
                     txtID.Text = row.Cells[0].Value.ToString();
+                    status = false; // ITR-09: izabran postojeci RN, Sacuvaj ga menja
                     VratiPodatkeStavka();
                 }
                  
@@ -531,18 +532,16 @@ namespace Saobracaj.RadniNalozi
                 {
                     chkVizuelni.Checked = false;
                 }
+                // ITR-01: oba stikla, inace posle naloga iz uvoza ostaje Uvoz
                 if (dr["IzUvoza"].ToString() == "1")
-                { chkUvoz.Checked = true; }
-                else
                 {
+                    chkUvoz.Checked = true;
                     chkIzvoz.Checked = false;
                 }
-
-                if (dr["IzUvoza"].ToString() == "1")
-                { chkUvoz.Checked = true; }
                 else
                 {
-                    chkIzvoz.Checked = false;
+                    chkUvoz.Checked = false;
+                    chkIzvoz.Checked = true;
                 }
 
                 if (dr["PotrebanCIR"].ToString() == "1")
@@ -577,6 +576,8 @@ namespace Saobracaj.RadniNalozi
 
         private void toolStripButton1_Click(object sender, EventArgs e)
         {
+            if (!FormirajProvera.ImaID(txtPrijemID, "ID prijema", "prijem") || !FormirajProvera.ImaID(txtNalogID, "ID naloga", "nalog"))
+                return;
             try
             {
                 int potrebanvizuelni = 0;
@@ -597,14 +598,14 @@ namespace Saobracaj.RadniNalozi
                 {
                     //
                     RadniNalozi.InsertRN ir = new InsertRN();
-                    ir.InsRNPrijemPlatformeKamUvoz(Convert.ToDateTime(txtDatumRasporeda.Value), txtNalogIzdao.Text, Convert.ToDateTime(txtDatumRealizacije.Text), Convert.ToInt32(0), Convert.ToInt32(cboNaSklad.SelectedValue), Convert.ToInt32(cboNaPoz.SelectedValue), Convert.ToInt32(cboUsluga.SelectedValue), "", txtNapomena.Text, Convert.ToInt32(txtPrijemID.Text), txtKamion.Text, Convert.ToInt32(txtNalogID.Text), potrebanvizuelni,pomIzUvoza );
+                    ir.InsRNPrijemPlatformeKamUvoz(Convert.ToDateTime(txtDatumRasporeda.Value), txtNalogIzdao.Text, txtDatumRealizacije.Value, Convert.ToInt32(0), Convert.ToInt32(cboNaSklad.SelectedValue), Convert.ToInt32(cboNaPoz.SelectedValue), Convert.ToInt32(cboUsluga.SelectedValue), "", txtNapomena.Text, Convert.ToInt32(txtPrijemID.Text), txtKamion.Text, Convert.ToInt32(txtNalogID.Text), potrebanvizuelni,pomIzUvoza );
                     FillGV();
 
                 }
                 else
                 {
                     RadniNalozi.InsertRN ir = new InsertRN();
-                    ir.InsRNPrijemPlatformeKamIzvoz(Convert.ToDateTime(txtDatumRasporeda.Value), txtNalogIzdao.Text, Convert.ToDateTime(txtDatumRealizacije.Text), Convert.ToInt32(0), Convert.ToInt32(cboNaSklad.SelectedValue), Convert.ToInt32(cboNaPoz.SelectedValue), Convert.ToInt32(cboUsluga.SelectedValue), "", txtNapomena.Text, Convert.ToInt32(txtPrijemID.Text), txtKamion.Text, Convert.ToInt32(txtNalogID.Text), potrebanvizuelni, pomIzUvoza);
+                    ir.InsRNPrijemPlatformeKamIzvoz(Convert.ToDateTime(txtDatumRasporeda.Value), txtNalogIzdao.Text, txtDatumRealizacije.Value, Convert.ToInt32(0), Convert.ToInt32(cboNaSklad.SelectedValue), Convert.ToInt32(cboNaPoz.SelectedValue), Convert.ToInt32(cboUsluga.SelectedValue), "", txtNapomena.Text, Convert.ToInt32(txtPrijemID.Text), txtKamion.Text, Convert.ToInt32(txtNalogID.Text), potrebanvizuelni, pomIzUvoza);
                     FillGV();
                 }
             }

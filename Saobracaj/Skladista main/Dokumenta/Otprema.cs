@@ -42,7 +42,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
             panel2.Visible = false;
             if (Vrsta == "Carinsko")
             {
-                textBox1.Text = "1008";
+                textBox1.Text = Saobracaj.Administracija.Podesavanja.CarinskoSkladiste(); // OSK-34: Leget 1008
             }
 
             btnMagacinskiBroj.Enabled = false;
@@ -67,7 +67,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
             panel2.Visible = false;
             if (Vrsta == "Carinsko")
             {
-                textBox1.Text = "1008";
+                textBox1.Text = Saobracaj.Administracija.Podesavanja.CarinskoSkladiste(); // OSK-34: Leget 1008
             }
 
             btnMagacinskiBroj.Enabled = false;
@@ -88,7 +88,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
             panel2.Visible = false;
             if (Vrsta == "Carinsko")
             {
-                textBox1.Text = "1008";
+                textBox1.Text = Saobracaj.Administracija.Podesavanja.CarinskoSkladiste(); // OSK-34: Leget 1008
             }
 
             btnMagacinskiBroj.Enabled = false;
@@ -748,8 +748,7 @@ Where MagacinskiBroj=" + MagacinskiBroj, conn))
                         PrijemRN = CeoBroj(dr["RN"]);
                         textBox2.Text = PrijemnicaID.ToString();
 
-                        int dodatneUslugeID = CeoBroj(dr["DodatneUslugeID"]);
-                        FillDodatneUsluge(dodatneUslugeID.ToString());
+                        FillDodatneUsluge(PrijemRN.ToString());   // OSK-04: usluge naloga za prijem (d.RN), ne ID grupe usluga
                     }
                 }
             }
@@ -885,13 +884,22 @@ Where MagacinskiBroj=" + MagacinskiBroj, conn))
 
         // OS-03: dodatne usluge naloga se brišu i ponovo upisuju u jednoj transakciji (iste procedure kao
         // InsertSkladista.DeleteDodatneUsluge i InsertDodatneUsluge); greška u sredini vraća usluge kakve su bile pre snimanja.
-        private void SnimiDodatneUslugeTransakcijom(int idUsluge, int rn)
+        // OSK-31: vraća ID grupe usluga. Nalog koji do sada nije imao usluge (ID 0) dobija nov ID iz baze,
+        // da se usluge ne upisuju sa ID = 0 kao kod svih takvih naloga.
+        private int SnimiDodatneUslugeTransakcijom(int idUsluge, int rn)
         {
             using (SqlConnection conn = new SqlConnection(connection))
             {
                 conn.Open();
                 using (SqlTransaction tran = conn.BeginTransaction())
                 {
+                    if (idUsluge == 0 && dtUsluge.Rows.Count > 0)
+                    {
+                        using (SqlCommand cmd = new SqlCommand("SELECT ISNULL(MAX(ID),0)+1 FROM RNCarinskoSkladisteDodatneUsluge WITH (UPDLOCK, HOLDLOCK)", conn, tran))
+                        {
+                            idUsluge = Convert.ToInt32(cmd.ExecuteScalar());
+                        }
+                    }
                     using (SqlCommand cmd = new SqlCommand("DeleteRnCarinskoSkladisteDodatneUsluge", conn, tran))
                     {
                         cmd.CommandType = CommandType.StoredProcedure;
@@ -910,6 +918,35 @@ Where MagacinskiBroj=" + MagacinskiBroj, conn))
                         }
                     }
                     tran.Commit();
+                }
+            }
+            return idUsluge;
+        }
+
+        // OSK-31: status, datum i korisnik koje nalog ima u bazi (pri kreiranju); ako ih nema, kao pri kreiranju
+        private void ProcitajZaglavljeNaloga(int rn, out string status, out DateTime datum, out string korisnik)
+        {
+            status = "Kreiran";
+            datum = DateTime.Now;
+            korisnik = Korisnik;
+            using (SqlConnection conn = new SqlConnection(connection))
+            {
+                conn.Open();
+                using (SqlCommand cmd = new SqlCommand("SELECT Status, Datum, Korisnik FROM RadniNalogSkladista WHERE ID = @ID", conn))
+                {
+                    cmd.Parameters.Add("@ID", SqlDbType.Int).Value = rn;
+                    using (SqlDataReader dr = cmd.ExecuteReader())
+                    {
+                        if (dr.Read())
+                        {
+                            if (dr["Status"] != DBNull.Value && dr["Status"].ToString().Trim() != "")
+                                status = dr["Status"].ToString().TrimEnd();
+                            if (dr["Datum"] != DBNull.Value)
+                                datum = Convert.ToDateTime(dr["Datum"]);
+                            if (dr["Korisnik"] != DBNull.Value && dr["Korisnik"].ToString().Trim() != "")
+                                korisnik = dr["Korisnik"].ToString().TrimEnd();
+                        }
+                    }
                 }
             }
         }
@@ -938,9 +975,15 @@ Where MagacinskiBroj=" + MagacinskiBroj, conn))
                         }
                     }
                     // OS-03: brisanje i ponovni upis dodatnih usluga u jednoj transakciji
-                    SnimiDodatneUslugeTransakcijom(idUsluge, Convert.ToInt32(txtID.Text));
+                    idUsluge = SnimiDodatneUslugeTransakcijom(idUsluge, Convert.ToInt32(txtID.Text));
 
-                    ins.UpdateRadniNalog(Convert.ToInt32(txtID.Text), "Kreiran", DateTime.Now, Korisnik, Vrsta, Tip, textBox1.Text.ToString().TrimEnd(), MagacinskiBroj, Convert.ToInt32(cboNalogodavac.SelectedValue),
+                    // OSK-31: izmena ne menja status, datum i autora naloga
+                    string stariStatus;
+                    DateTime stariDatum;
+                    string stariKorisnik;
+                    ProcitajZaglavljeNaloga(Convert.ToInt32(txtID.Text), out stariStatus, out stariDatum, out stariKorisnik);
+
+                    ins.UpdateRadniNalog(Convert.ToInt32(txtID.Text), stariStatus, stariDatum, stariKorisnik, Vrsta, Tip, textBox1.Text.ToString().TrimEnd(), MagacinskiBroj, Convert.ToInt32(cboNalogodavac.SelectedValue),
                         Convert.ToInt32(cboCarinskiPostupak.SelectedValue), txtOpisPosla.Text.ToString().TrimEnd(), Convert.ToInt32(cboVlasnikRobe.SelectedValue), txtVrstaRobe.Text.ToString().TrimEnd(),
                         txtNacinPakovanja.Text.ToString().TrimEnd(), Convert.ToInt32(cboADR.SelectedValue), CeoBroj(txtPIB.Text), Convert.ToInt32(cboTipTransportaOtprema.SelectedValue),
                         Convert.ToInt32(cboVrstaKamionaOtprema.SelectedValue), txtVoziloOtprema.Text.ToString().TrimEnd(), txtVozacOtprema.Text.ToString().TrimEnd(), txtLKOtprema.Text.ToString().TrimEnd(),
@@ -962,8 +1005,6 @@ Where MagacinskiBroj=" + MagacinskiBroj, conn))
                         ins.UpdateRNInterni(IDInterni, Convert.ToInt32(txtID.Text));
                     }
                     */
-
-                    MessageBox.Show("RADNI NALOG SAČUVAN");
                 }
                 catch (Exception ex)
                 {
@@ -1027,8 +1068,6 @@ Where MagacinskiBroj=" + MagacinskiBroj, conn))
                          ins.UpdateRNInterni(IDInterni, Convert.ToInt32(txtID.Text));
                      }*/
 
-                    MessageBox.Show("RADNI NALOG KREIRAN");
-
                     using (SqlConnection conn = new SqlConnection(connection))
                     {
                         conn.Open();
@@ -1051,26 +1090,15 @@ Where MagacinskiBroj=" + MagacinskiBroj, conn))
 
 
             }
-            try
+            // OSK-01: poruka o uspehu tek kad su i stavke upisane (Otprema.Stavke.cs)
+            string greskaStavke;
+            if (SnimiStavkeOtpreme(Convert.ToInt32(txtID.Text), out greskaStavke))
             {
-                using (SqlConnection conn = new SqlConnection(connection))
-                {
-                    conn.Open();
-                    using (SqlCommand cmd = new SqlCommand("Delete From RNCarinskoSkladisteOtpremaStavkePom Where IDNadredjena=" + Convert.ToInt32(txtID.Text), conn))
-                    {
-                        cmd.ExecuteNonQuery();
-                    }
-                }
-                foreach (var i in list)
-                {
-                    ins.InsertOtpremaStavke(i.RB, i.NHM, i.Naziv, i.Naimenovanje, i.JM, i.Koleta, i.Bruto, i.Vrednost, i.Valuta, i.Pozicija, i.Paleta, i.VrstaPalete, i.PDV, i.Carina, i.Neto,
-                        "", Korisnik, i.Prijemnica > 0 ? i.Prijemnica : PrijemnicaID);
-                }
-                MessageBox.Show("Sačuvane stavke otpreme!");
+                MessageBox.Show("Radni nalog i stavke otpreme su sačuvani.");
             }
-            catch (Exception ex)
+            else
             {
-                MessageBox.Show("ERROR Insert otprema stavke:" + ex.ToString());
+                MessageBox.Show("Radni nalog je sačuvan, ali stavke otpreme nisu. Stavke su ostale kakve su bile pre snimanja.\n\n" + greskaStavke);
             }
         }
 
@@ -1103,9 +1131,15 @@ Where MagacinskiBroj=" + MagacinskiBroj, conn))
                         }
                     }
                     // OS-03: brisanje i ponovni upis dodatnih usluga u jednoj transakciji
-                    SnimiDodatneUslugeTransakcijom(idUsluge, Convert.ToInt32(txtID.Text));
+                    idUsluge = SnimiDodatneUslugeTransakcijom(idUsluge, Convert.ToInt32(txtID.Text));
 
-                    ins.UpdateRadniNalog(Convert.ToInt32(txtID.Text), "Kreiran", DateTime.Now, Korisnik, Vrsta, Tip, textBox1.Text.ToString().TrimEnd(), MagacinskiBroj, Convert.ToInt32(cboNalogodavac.SelectedValue),
+                    // OSK-31: izmena ne menja status, datum i autora naloga
+                    string stariStatus;
+                    DateTime stariDatum;
+                    string stariKorisnik;
+                    ProcitajZaglavljeNaloga(Convert.ToInt32(txtID.Text), out stariStatus, out stariDatum, out stariKorisnik);
+
+                    ins.UpdateRadniNalog(Convert.ToInt32(txtID.Text), stariStatus, stariDatum, stariKorisnik, Vrsta, Tip, textBox1.Text.ToString().TrimEnd(), MagacinskiBroj, Convert.ToInt32(cboNalogodavac.SelectedValue),
                         Convert.ToInt32(cboCarinskiPostupak.SelectedValue), txtOpisPosla.Text.ToString().TrimEnd(), Convert.ToInt32(cboVlasnikRobe.SelectedValue), txtVrstaRobe.Text.ToString().TrimEnd(),
                         txtNacinPakovanja.Text.ToString().TrimEnd(), Convert.ToInt32(cboADR.SelectedValue), CeoBroj(txtPIB.Text), Convert.ToInt32(cboTipTransportaOtprema.SelectedValue),
                         Convert.ToInt32(cboVrstaKamionaOtprema.SelectedValue), txtVoziloOtprema.Text.ToString().TrimEnd(), txtVozacOtprema.Text.ToString().TrimEnd(), txtLKOtprema.Text.ToString().TrimEnd(),
@@ -1116,35 +1150,23 @@ Where MagacinskiBroj=" + MagacinskiBroj, conn))
                         null, null, null, null, null,
                         null, null, null, txtPosebniUslovi.Text.ToString().TrimEnd(), idUsluge,
                         txtNapomena.Text.ToString().TrimEnd(), Aktivan, Formiran);
-
-                    MessageBox.Show("RADNI NALOG SAČUVAN");
                 }
                 catch (Exception ex)
                 {
+                    Formiran = 0;   // OSK-12: nalog nije formiran dok snimanje ne uspe
                     MessageBox.Show("ERROR Update \n:" + ex.ToString());
                     return;
                 }
             }
-            try
+            // OSK-01: poruka o uspehu tek kad su i stavke upisane (Otprema.Stavke.cs)
+            string greskaStavke;
+            if (SnimiStavkeOtpreme(Convert.ToInt32(txtID.Text), out greskaStavke))
             {
-                using (SqlConnection conn = new SqlConnection(connection))
-                {
-                    conn.Open();
-                    using (SqlCommand cmd = new SqlCommand("Delete From RNCarinskoSkladisteOtpremaStavkePom Where IDNadredjena=" + Convert.ToInt32(txtID.Text), conn))
-                    {
-                        cmd.ExecuteNonQuery();
-                    }
-                }
-                foreach (var i in list)
-                {
-                    ins.InsertOtpremaStavke(i.RB, i.NHM, i.Naziv, i.Naimenovanje, i.JM, i.Koleta, i.Bruto, i.Vrednost, i.Valuta, i.Pozicija, i.Paleta, i.VrstaPalete, i.PDV, i.Carina, i.Neto,
-                        "", Korisnik, i.Prijemnica > 0 ? i.Prijemnica : PrijemnicaID);
-                }
-                MessageBox.Show("Sačuvane stavke otpreme!");
+                MessageBox.Show("Radni nalog i stavke otpreme su sačuvani.");
             }
-            catch (Exception ex)
+            else
             {
-                MessageBox.Show("ERROR Insert otprema stavke:" + ex.ToString());
+                MessageBox.Show("Radni nalog je sačuvan, ali stavke otpreme nisu. Stavke su ostale kakve su bile pre snimanja.\n\n" + greskaStavke);
             }
         }
 
@@ -1219,8 +1241,7 @@ Where ID=" + PrijemRN, conn))
                         txtPIB.Text = dr["PIB"].ToString();
                         txtPosebniUslovi.Text = dr["PosebniUslovi"].ToString();
                         txtNapomena.Text = dr["Napomena"].ToString();
-                        int dodatneUslugeID = CeoBroj(dr["DodatneUslugeID"]);
-                        FillDodatneUsluge(dodatneUslugeID.ToString());
+                        FillDodatneUsluge(PrijemRN.ToString());   // OSK-04: usluge naloga za prijem (d.RN), ne ID grupe usluga
                     }
                 }
             }

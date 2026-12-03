@@ -327,11 +327,10 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
         private void VratiPodatkeGrupeSelect()
         {
             var s_connection = Saobracaj.Sifarnici.frmLogovanje.connectionString;
-            SqlConnection con = new SqlConnection(s_connection);
-
+            // using: konekcija i reader se zatvaraju i kad čitanje pukne
+            using (SqlConnection con = new SqlConnection(s_connection))
+            {
             con.Open();
-                                  
-         
 
             SqlCommand cmd = new SqlCommand(
                                 " SELECT ik.ID AS BrojDokumenta,ik.Scenario,ik.Korisnik AS NalogKreiraoKorisnik, Klijent1, ik.OpisPosla,  KvalitetKontejnera,ik.Brodar, BookingBrodara, CutOffPort," +
@@ -356,11 +355,14 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
             // Tek sada kreirate komandu koristeći izabrani string
 
 
-            SqlDataReader dr = cmd.ExecuteReader();
-
+            using (SqlDataReader dr = cmd.ExecuteReader())
+            {
             while (dr.Read())
             {
-                ScenarioID = Convert.ToInt32(dr["Scenario"].ToString());
+                // NULL u Scenario ne obara otvaranje: ostaje 0
+                int scenarioProcitan;
+                int.TryParse(dr["Scenario"].ToString(), out scenarioProcitan);
+                ScenarioID = scenarioProcitan;
 
                 PodesiPoljaPoScenariju(ScenarioID);
 
@@ -598,7 +600,9 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
                     }
                 }
 
-              
+
+            }
+            }
             }
         }
 

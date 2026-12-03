@@ -1249,7 +1249,8 @@ namespace Saobracaj.Skladista_main
 
         }
         public void InsertPrijemnicaCarinskaStavke(int IDNadredjena, int RB, string NHM,int IDArtikla, string Naziv, string Naimenovanje, string JM, decimal Koleta, decimal Bruto, decimal Vrednost,
-            string Valuta, string Pozicija, int Paleta, int VrstaPaleta, int PDV, int Carina, decimal Neto, string Napomena)
+            string Valuta, string Pozicija, int Paleta, int VrstaPaleta, int PDV, int Carina, decimal Neto, string Napomena,
+            SqlConnection spoljnaKonekcija = null, SqlTransaction spoljnaTransakcija = null)
         {
             SqlConnection conn = new SqlConnection(connection);
             SqlCommand cmd = conn.CreateCommand();
@@ -1382,6 +1383,15 @@ namespace Saobracaj.Skladista_main
             idNadredjena.Direction = ParameterDirection.Input;
             idNadredjena.Value = IDNadredjena;
             cmd.Parameters.Add(idNadredjena);
+
+            // OSK-05: upis u transakciji pozivaoca (brisanje i upis svih stavki zajedno)
+            if (spoljnaKonekcija != null)
+            {
+                cmd.Connection = spoljnaKonekcija;
+                cmd.Transaction = spoljnaTransakcija;
+                cmd.ExecuteNonQuery();
+                return;
+            }
 
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
@@ -1569,7 +1579,8 @@ namespace Saobracaj.Skladista_main
         }
 
         public void InsertOtpremaStavke(int RB, string NHM, string Naziv, string Naimenovanje, string JM, decimal Koleta, decimal Bruto, decimal Vrednost,
-            string Valuta, string Pozicija, int Paleta, int VrstaPaleta, decimal PDV, decimal Carina, decimal Neto, string Napomena,string Kreirao,int Prijemnica)
+            string Valuta, string Pozicija, int Paleta, int VrstaPaleta, decimal PDV, decimal Carina, decimal Neto, string Napomena,string Kreirao,int Prijemnica,
+            SqlConnection spoljnaKonekcija = null, SqlTransaction spoljnaTransakcija = null)
         {
             SqlConnection conn = new SqlConnection(connection);
             SqlCommand cmd = conn.CreateCommand();
@@ -1702,6 +1713,15 @@ namespace Saobracaj.Skladista_main
             rb.Direction = ParameterDirection.Input;
             rb.Value = RB;
             cmd.Parameters.Add(rb);
+
+            // OSK-01: upis u transakciji pozivaoca (brisanje i upis svih stavki zajedno)
+            if (spoljnaKonekcija != null)
+            {
+                cmd.Connection = spoljnaKonekcija;
+                cmd.Transaction = spoljnaTransakcija;
+                cmd.ExecuteNonQuery();
+                return;
+            }
 
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();

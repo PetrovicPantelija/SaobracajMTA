@@ -30,6 +30,7 @@ namespace Saobracaj.RNI
             PovezOznakuFokusa();
             PovezIkonePriloga();
             tabSplitterPage2.Leave += tabSplitterPage2_Leave;
+            FormClosing += frmTerminalPrivremeni_FormClosing;
 
             cboIzvestaji.Items.AddRange(new object[] { "Izveštaji", "Izveštaj Maersk", "Izveštaj MSC", "Izveštaj CMA", "Izveštaj OOCL EDI", "Izveštaj OOCL MAIL", "Izveštaj HMM", "Izveštaj HAPAG", "Izveštaj FLEXBOX", "Izveštaj COSCO" });
             cboIzvestaji.SelectedIndex = 0;
@@ -1075,6 +1076,36 @@ namespace Saobracaj.RNI
         // ---------------------------------------------------------------------------------
         // Sacuvaj izmene
         // ---------------------------------------------------------------------------------
+
+        // Izmene u tabeli (i posle Grupne promene) čekaju 'Sačuvaj izmene'; zatvaranje forme ih ne odbacuje bez pitanja
+        private void frmTerminalPrivremeni_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            if (dt == null)
+                return;
+
+            foreach (DataRow red in dt.Rows)
+            {
+                if (red.RowState != DataRowState.Deleted && red.HasVersion(DataRowVersion.Proposed))
+                    red.EndEdit();
+            }
+            if (dt.GetChanges() == null)
+                return;
+
+            DialogResult odgovor = MessageBox.Show("U tabeli postoje nesačuvane izmene. Da li želite da ih sačuvate pre zatvaranja?",
+                "Terminal privremeni", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
+            if (odgovor == DialogResult.Cancel)
+            {
+                e.Cancel = true;
+            }
+            else if (odgovor == DialogResult.Yes)
+            {
+                btnSacuvajIzmene_Click(this, EventArgs.Empty);
+                // čuvanje nije uspelo ili nije završeno (poruka je već prikazana): forma ostaje otvorena
+                if (dt.GetChanges() != null)
+                    e.Cancel = true;
+            }
+        }
+
         private void btnSacuvajIzmene_Click(object sender, EventArgs e)
         {
             if (dt == null)

@@ -937,6 +937,11 @@ Where RadniNalogSkladista.ID=" + id, conn);
         }
         private void btnNalog_Click(object sender, EventArgs e)
         {
+            if (txtPrijemnica.Text.Trim() == "")   // OSK-17
+            {
+                MessageBox.Show("Prvo snimite prijemnicu, pa izdajte nalog rukovaocima.");
+                return;
+            }
             panel7.Visible = true;
             NalogZaViljuskaristu();
         }
@@ -955,9 +960,18 @@ Where RadniNalogSkladista.ID=" + id, conn);
             }
         }
 
+        // OSK-35: magacinski broj pripada nalogu (RadniNalogSkladista) i prijemnica ga ne snima
+        // (Insert/UpdatePrijemnicaCarinska nemaju taj parametar). Lista je samo za čitanje (Enabled = false u dizajneru);
+        // ako se ipak promeni, vraća se broj sa naloga, da izmena ne bi tiho nestala pri snimanju.
+        // Isti događaj je vezan i za cboCarinskiPostupak, pa se tada ništa ne menja.
         private void cboMagacinskiBroj_SelectionChangeCommitted(object sender, EventArgs e)
         {
-            MagacinskiBroj = Convert.ToInt32(cboMagacinskiBroj.SelectedValue);
+            if (sender != cboMagacinskiBroj)
+                return;
+            if (MagacinskiBroj != 0)
+                cboMagacinskiBroj.SelectedValue = MagacinskiBroj;
+            else
+                cboMagacinskiBroj.SelectedIndex = -1;
         }
 
         private void btnPaleta_Click(object sender, EventArgs e)
@@ -1379,6 +1393,7 @@ Where RadniNalogSkladista.ID=" + id, conn);
                 if (ImaPLKolone && !ProveriStavkePreSnimanja())
                     return;
 
+                bool novaPrijemnica = txtPrijemnica.Text == "";   // OSK-05
                 if (txtPrijemnica.Text == "")
                 {
                     ins.InsertPrijemnicaCarinska(Korisnik, Convert.ToInt32(txtID.Text), Convert.ToInt32(cboCarinskiPostupak.SelectedValue), txtSmestajniDokument.Text.ToString().TrimEnd(),
@@ -1413,19 +1428,31 @@ Where RadniNalogSkladista.ID=" + id, conn);
                 }
                 else
                 {
+                    // OSK-05: brisanje i upis stavki u jednoj transakciji; greška u sredini vraća stavke kakve su bile
                     using (SqlConnection conn = new SqlConnection(connection))
                     {
                         conn.Open();
-                        using (SqlCommand cmd = new SqlCommand("DELETE FROM RNCarinskoPrijemnicaStavke Where IDNadredjena=" + Convert.ToInt32(txtPrijemnica.Text), conn))
+                        SqlTransaction tran = conn.BeginTransaction();
+                        try
                         {
-                            cmd.ExecuteNonQuery();
-                        }
-                    }
+                            using (SqlCommand cmd = new SqlCommand("DELETE FROM RNCarinskoPrijemnicaStavke Where IDNadredjena=" + Convert.ToInt32(txtPrijemnica.Text), conn, tran))
+                            {
+                                cmd.ExecuteNonQuery();
+                            }
 
-                    foreach (var i in list)
-                    {
-                        ins.InsertPrijemnicaCarinskaStavke(Convert.ToInt32(txtPrijemnica.Text), i.RB, i.NHM, i.IDArtikla, i.Naziv, i.Naimenovanje, i.JM, i.Koleta, i.Bruto, i.Vrednost, i.Valuta,
-                            i.Pozicija, i.Paleta, i.VrstaPaleta, Convert.ToInt32(i.PDV), Convert.ToInt32(i.Carina), Convert.ToDecimal(i.Neto), i.Napomena);
+                            foreach (var i in list)
+                            {
+                                ins.InsertPrijemnicaCarinskaStavke(Convert.ToInt32(txtPrijemnica.Text), i.RB, i.NHM, i.IDArtikla, i.Naziv, i.Naimenovanje, i.JM, i.Koleta, i.Bruto, i.Vrednost, i.Valuta,
+                                    i.Pozicija, i.Paleta, i.VrstaPaleta, Convert.ToInt32(i.PDV), Convert.ToInt32(i.Carina), Convert.ToDecimal(i.Neto), i.Napomena, conn, tran);
+                            }
+                            tran.Commit();
+                        }
+                        catch (Exception exStavke)
+                        {
+                            try { tran.Rollback(); } catch { }
+                            MessageBox.Show("Prijemnica je snimljena, ali stavke nisu. Stavke su ostale kakve su bile pre snimanja.\n\n" + exStavke.Message);
+                            return;
+                        }
                     }
                 }
                 if (ImaPLKolone)
@@ -1435,12 +1462,21 @@ Where RadniNalogSkladista.ID=" + id, conn);
                     return;
                 }
 
-                int VratiNalogID = VratiNalogIDF();
-                Saobracaj.Uvoz.InsertRadniNalogInterni ins1 = new Saobracaj.Uvoz.InsertRadniNalogInterni();
-                ins1.UpdRadniNalogInterniIzvozPrijemnicaPotvrdjen(Convert.ToInt32(VratiNalogID));
-
-                MessageBox.Show("Prijemnica potvrdjena");
-                MessageBox.Show("Sačuvane stavke prijemnice");
+                // OSK-05: interni nalog se potvrđuje samo pri prvom snimanju prijemnice, ne pri svakom Snimi
+                if (novaPrijemnica)
+                {
+                    int VratiNalogID = VratiNalogIDF();
+                    if (VratiNalogID > 0)
+                    {
+                        Saobracaj.Uvoz.InsertRadniNalogInterni ins1 = new Saobracaj.Uvoz.InsertRadniNalogInterni();
+                        ins1.UpdRadniNalogInterniIzvozPrijemnicaPotvrdjen(Convert.ToInt32(VratiNalogID));
+                    }
+                    MessageBox.Show("Prijemnica i stavke su sačuvane, prijemnica je potvrđena.");
+                }
+                else
+                {
+                    MessageBox.Show("Sačuvane stavke prijemnice.");
+                }
             }
             catch (Exception ex)
             {
@@ -1458,6 +1494,11 @@ Where RadniNalogSkladista.ID=" + id, conn);
 
         private void button2_Click(object sender, EventArgs e)
         {
+            if (txtPrijemnica.Text.Trim() == "")   // OSK-17
+            {
+                MessageBox.Show("Prvo snimite prijemnicu, pa izdajte nalog rukovaocima.");
+                return;
+            }
             panel7.Visible = true;
             NalogZaViljuskaristu();
         }

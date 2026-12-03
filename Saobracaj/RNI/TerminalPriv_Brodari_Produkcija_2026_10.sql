@@ -1355,6 +1355,13 @@ BEGIN
         [Prevoznik] = @PREVOZNIK,
         [BELEŠKA] = @BELESKA
     WHERE ID = @ID;
+    -- ITR-19: zapis je u međuvremenu arhiviran ili obrisan (drugi korisnik); bez ove provere izmena prolazi bez greške,
+    -- a pokreti brodaru se upisuju sa praznim starim datumima
+    IF @@ROWCOUNT = 0
+    BEGIN
+        RAISERROR(N'Zapis %d više ne postoji u Terminal privremeni (arhiviran ili obrisan u međuvremenu). Osvežite podatke.', 16, 1, @ID);
+        RETURN;
+    END
 
     IF @ZapisiMaersk = 1
         EXEC dbo.insTerminalPrivMaerskPokreti

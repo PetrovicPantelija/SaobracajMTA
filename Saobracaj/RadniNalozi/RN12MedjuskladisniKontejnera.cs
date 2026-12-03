@@ -275,7 +275,7 @@ namespace Saobracaj.RadniNalozi
             var dsPoz = new DataSet();
             daPoz.Fill(dsPoz);
             cboNaPoz.DataSource = dsPoz.Tables[0];
-            cboNaPoz.DisplayMember = "Oznaka";
+            cboNaPoz.DisplayMember = "Opis"; // OPR-25: upit vraca Id i Opis, "Oznaka" je prikazivala System.Data.DataRowView
             cboNaPoz.ValueMember = "ID";
 
             var sklad2 = "select ID,naziv from Skladista";
@@ -437,6 +437,7 @@ namespace Saobracaj.RadniNalozi
                     if (row.Selected)
                     {
                         txtID.Text = row.Cells[0].Value.ToString();
+                        status = false; // ITR-09: izabran postojeci RN, Sacuvaj ga menja
                         VratiPodatke(txtID.Text);
                     }
                 }
@@ -481,7 +482,8 @@ namespace Saobracaj.RadniNalozi
                // txtID.Text = dr["ID"].ToString();
                 cboVrstaKontejnera.SelectedValue = Convert.ToInt32(dr["TipKontejnera"].ToString());
                 cboSaSklad.SelectedValue = Convert.ToInt32(dr["Skladiste"].ToString());
-                cboSaPoz.SelectedValue = Convert.ToInt32(dr["Skladiste"].ToString());
+                if (dr["Pozicija"] != DBNull.Value)
+                    cboSaPoz.SelectedValue = Convert.ToInt32(dr["Pozicija"].ToString());
             }
             con.Close();
 
@@ -526,6 +528,25 @@ namespace Saobracaj.RadniNalozi
 
         private void toolStripButton4_Click(object sender, EventArgs e)
         {
+            if (!FormirajProvera.ImaID(txtNalogID, "ID naloga", "nalog"))
+                return;
+            // OPR-21: drugi klik na Formiraj pravio je jos jedan RN12 za isti nalog
+            int postojeciRN12;
+            try
+            {
+                postojeciRN12 = PostojeciRN12ZaNalog(Convert.ToInt32(txtNalogID.Text.Trim()));
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "FORMIRAJ RADNE NALOGE", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            if (postojeciRN12 > 0)
+            {
+                MessageBox.Show("Za nalog " + txtNalogID.Text.Trim() + " već postoji radni nalog RN12 (ID " + postojeciRN12 + ").",
+                    "Formiraj", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
             try
             {
                 int PotrebanCIR = 0;
@@ -533,13 +554,27 @@ namespace Saobracaj.RadniNalozi
                 if (chkPotrebanCIR.Checked == true ) {
                     PotrebanCIR = 1;
                 }
-                ir.InsRN12Medjuskladisni(Convert.ToDateTime(txtDatumRasporeda.Value), txtNalogIzdao.Text, Convert.ToDateTime(txtDatumRealizacije.Text), Convert.ToInt32(cboSaSklad.SelectedValue), Convert.ToInt32(cboSaPoz.SelectedValue), Convert.ToInt32(cboNaSklad.SelectedValue), Convert.ToInt32(cboNaPoz.SelectedValue), Convert.ToInt32(cboUsluga.SelectedValue), "", txtNapomena.Text, txtBrojKontejnera.Text, Convert.ToInt32(cboVrstaKontejnera.SelectedValue), Convert.ToInt32(cboBrodar.SelectedValue), Convert.ToInt32(txtNalogID.Text), PotrebanCIR);
+                ir.InsRN12Medjuskladisni(Convert.ToDateTime(txtDatumRasporeda.Value), txtNalogIzdao.Text, txtDatumRealizacije.Value, Convert.ToInt32(cboSaSklad.SelectedValue), Convert.ToInt32(cboSaPoz.SelectedValue), Convert.ToInt32(cboNaSklad.SelectedValue), Convert.ToInt32(cboNaPoz.SelectedValue), Convert.ToInt32(cboUsluga.SelectedValue), "", txtNapomena.Text, txtBrojKontejnera.Text, Convert.ToInt32(cboVrstaKontejnera.SelectedValue), Convert.ToInt32(cboBrodar.SelectedValue), Convert.ToInt32(txtNalogID.Text), PotrebanCIR);
                 FillGV();
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message, "FORMIRAJ RADNE NALOGE", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
+            }
+        }
+
+        // OPR-21: ID postojeceg RN12 za nalog (RadniNalogInterni.ID), 0 ako ga nema
+        private int PostojeciRN12ZaNalog(int nalogID)
+        {
+            const string upit = "SELECT TOP 1 ID FROM RNMedjuskladisni WHERE NalogID = @NalogID ORDER BY ID DESC";
+            using (SqlConnection con = new SqlConnection(connect))
+            using (SqlCommand cmd = new SqlCommand(upit, con))
+            {
+                cmd.Parameters.Add("@NalogID", SqlDbType.Int).Value = nalogID;
+                con.Open();
+                object rez = cmd.ExecuteScalar();
+                return (rez == null || rez == DBNull.Value) ? 0 : Convert.ToInt32(rez);
             }
         }
 

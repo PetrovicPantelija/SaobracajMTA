@@ -551,16 +551,23 @@ namespace Saobracaj.Skladista_main
 
                 string opisPosla = string.IsNullOrWhiteSpace(txtOpisPosla.Text) ? null : txtOpisPosla.Text.Trim();
 
+                // OSK-09: obrisan tekst ili naziv kog nema u listi daje SelectedValue = null
+                if (cboNalogodavac.SelectedValue == null && cboNalogodavac.Text.Trim() != "")
+                {
+                    MessageBox.Show("Nalogodavac „" + cboNalogodavac.Text.Trim() + "“ nije u listi. Izaberite nalogodavca iz liste.");
+                    return;
+                }
+
                 // Pokušaj konverzije u int
-                if (int.TryParse(cboNalogodavac.SelectedValue.ToString(), out int nalogodavacInt))
+                if (int.TryParse(Convert.ToString(cboNalogodavac.SelectedValue), out int nalogodavacInt))
                 {
                     nalogodavac = nalogodavacInt;
                 }
-                if (int.TryParse(cboCarinskiPostupak.SelectedValue.ToString(), out int carinskiPostupakInt))
+                if (int.TryParse(Convert.ToString(cboCarinskiPostupak.SelectedValue), out int carinskiPostupakInt))
                 {
                     carinskiPostupak = carinskiPostupakInt;
                 }
-                if (int.TryParse(cboNacinPakovanja.SelectedValue.ToString(), out int nacinPakovanjaInt))
+                if (int.TryParse(Convert.ToString(cboNacinPakovanja.SelectedValue), out int nacinPakovanjaInt))
                 {
 
                     nacinPakovanja = nacinPakovanjaInt;
@@ -639,7 +646,7 @@ namespace Saobracaj.Skladista_main
                 }
                 string carinskoSkladiste = null;
                 if (Vrsta.ToUpper() == "CARINSKO")
-                    carinskoSkladiste = "1008";
+                    carinskoSkladiste = string.IsNullOrEmpty(Saobracaj.Administracija.Podesavanja.CarinskoSkladiste()) ? null : Saobracaj.Administracija.Podesavanja.CarinskoSkladiste(); // OSK-34: šifra iz podešavanja (Leget 1008)
 
                 string smestajniDokument = string.IsNullOrWhiteSpace(txtSmestajniDokument.Text) ? null : txtSmestajniDokument.Text.Trim();
                 int upisPodatakaUMP = 0;
@@ -697,19 +704,14 @@ namespace Saobracaj.Skladista_main
                         // Prolazak kroz redove grida (prilagodite naziv vašeg grida, npr. gridGroupingControl1)
                         foreach (DataRow row in dtUsluge.Rows) // ili preko SelectedRecords / Grid stavki zavisno šta koristite
                         {
+                            if (row.RowState == DataRowState.Deleted)   // izbačena usluga (Izbaci)
+                                continue;
                             int uslugaID = Convert.ToInt32(row["UslugaID"]);
                             listaUsluga.Add(uslugaID);
                         }
 
-                        // Ako imamo stavki, pozivamo klasu koja šalje SVE ODJEDNOM u bazu
-                        if (listaUsluga.Count > 0)
-                        {
-
-                            insc.KreirajDodatneUslugeSkladista(nalogID, listaUsluga, Korisnik);
-
-                            //MessageBox.Show("Usluge uspešno sačuvane!", "Obaveštenje", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                            //  RefreshGrid();
-                        }
+                        // OSK-10: šalje se cela lista, i prazna, da procedura vidi i izbačene usluge
+                        insc.KreirajDodatneUslugeSkladista(nalogID, listaUsluga, Korisnik);
 
                      //   proveriDaLiJePopunjenMP();
                     
@@ -940,7 +942,7 @@ namespace Saobracaj.Skladista_main
                                   ,rns.Nalogodavac
                                   ,rns.CarinskiPostupak
                                   ,rns.OpisPosla
-                                  ,mp.VlasnikRobe
+                                  ,ISNULL(mp.VlasnikRobe, (SELECT v.id FROM VlasniciRobe v WHERE v.id = rns.VlasnikRobe)) AS VlasnikRobe   -- OSK-07: bez MP vlasnik sa naloga
                                   ,rns.VrstaRobe
                                   ,mp.OpisRobe
                                   ,rns.NacinPakovanjaInt
@@ -992,7 +994,7 @@ namespace Saobracaj.Skladista_main
                                        LEFT JOIN RadniNalogInterni rni on rns.ID = rni.BrojRN AND rni.IDManipulacijaJED = 74
                                        LEFT JOIN RadniNalogInterniPotvrda rnp ON  rnp.IDNaloga = rni.ID
                                        LEFT JOIN MagacinskiPredmet mp on rns.ID = mp.RN 
-                                       LEFT JOIN VlasniciRobe vlr ON  vlr.id = mp.VlasnikRobe
+                                       LEFT JOIN VlasniciRobe vlr ON  vlr.id = ISNULL(mp.VlasnikRobe, rns.VlasnikRobe)
                                 Where rns.ID=" + id, conn);
             SqlDataReader dr = cmd.ExecuteReader();
             while (dr.Read())
@@ -1013,10 +1015,15 @@ namespace Saobracaj.Skladista_main
                 }
 
                 txtOpisRobe.Text = dr["OpisRobe"].ToString();
-                cboCarinskiPostupak.SelectedValue = Convert.ToInt32(dr["CarinskiPostupak"].ToString());
+                if (dr["CarinskiPostupak"] != DBNull.Value)   // OSK-08: NULL ne obara učitavanje
+                    cboCarinskiPostupak.SelectedValue = Convert.ToInt32(dr["CarinskiPostupak"].ToString());
+                else
+                    cboCarinskiPostupak.SelectedIndex = -1;
                 txtOpisPosla.Text = dr["OpisPosla"].ToString();
                 if (cboVlasnikRobe != null && dr["VlasnikRobe"] != DBNull.Value)
                     cboVlasnikRobe.SelectedValue = Convert.ToInt32(dr["VlasnikRobe"].ToString());
+                else if (cboVlasnikRobe != null)
+                    cboVlasnikRobe.SelectedIndex = -1;   // OSK-07: bez vlasnika prazno polje (Snimi šalje NULL), ne vrednost koju lista sama izabere
                 if (cboOstalaSkladista != null && dr["OstalaSkladista"] != DBNull.Value)
                     cboOstalaSkladista.SelectedValue = Convert.ToInt32(dr["OstalaSkladista"].ToString());
                 if (cboNacinPakovanja != null && dr["NacinPakovanjaInt"] != DBNull.Value)
@@ -1027,7 +1034,10 @@ namespace Saobracaj.Skladista_main
                     cboInspekciskiTretman.SelectedValue = Convert.ToInt32(dr["InspekcijskiTretman"].ToString());
                 txtPIB.Text = dr["PIB"].ToString();
 
-                cboCarinarnicaPrijem.SelectedValue = Convert.ToInt32(dr["OdredisnaCarinarnicaPrijem"].ToString());
+                if (dr["OdredisnaCarinarnicaPrijem"] != DBNull.Value)   // OSK-08
+                    cboCarinarnicaPrijem.SelectedValue = Convert.ToInt32(dr["OdredisnaCarinarnicaPrijem"].ToString());
+                else
+                    cboCarinarnicaPrijem.SelectedIndex = -1;
                 if (cboSpediterPrijem != null && dr["SpediterPrijem"] != DBNull.Value)
                 {
                     cboSpediterPrijem.SelectedValue = Convert.ToInt32(dr["SpediterPrijem"].ToString());
@@ -1042,8 +1052,11 @@ namespace Saobracaj.Skladista_main
                     cboTipTransportaPrijem.SelectedValue = Convert.ToInt32(dr["VrstaPrevoznogSredstvaPrijem"].ToString());
 
 
-                planiranoVremePrijem.Value = Convert.ToDateTime(dr["PlaniraniDatumPrijem"].ToString());
-                novoVremePrijem.Value = Convert.ToDateTime(dr["PlaniraniDatum2Prijem"].ToString());
+                // OSK-08: NULL datum ostavlja vrednost koju picker već ima
+                if (dr["PlaniraniDatumPrijem"] != DBNull.Value)
+                    planiranoVremePrijem.Value = Convert.ToDateTime(dr["PlaniraniDatumPrijem"].ToString());
+                if (dr["PlaniraniDatum2Prijem"] != DBNull.Value)
+                    novoVremePrijem.Value = Convert.ToDateTime(dr["PlaniraniDatum2Prijem"].ToString());
 
                 if (cboPosebniUslovi != null && dr["PosebniUslovi"] != DBNull.Value)
                     cboPosebniUslovi.SelectedValue = Convert.ToInt32(dr["PosebniUslovi"].ToString());

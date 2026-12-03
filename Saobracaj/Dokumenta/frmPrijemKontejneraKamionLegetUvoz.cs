@@ -997,7 +997,10 @@ namespace Saobracaj.Dokumenta
             {
                 brojStavki = PrebrojZapise("SELECT COUNT(*) FROM PrijemKontejneraVozStavke WHERE IdNadredjenog = @ID", id);
                 brojRN = PrebrojZapise("SELECT COUNT(*) FROM RNPrijemVoza WHERE PrijemID = @ID", id)
-                       + PrebrojZapise("SELECT COUNT(*) FROM RNPrijemPlatforme WHERE PrijemID = @ID", id);
+                       + PrebrojZapise("SELECT COUNT(*) FROM RNPrijemPlatforme WHERE PrijemID = @ID", id)
+                       + PrebrojZapise("IF OBJECT_ID('RNPrijemVoza2') IS NULL SELECT 0 ELSE SELECT COUNT(*) FROM RNPrijemVoza2 WHERE PrijemID = @ID", id)
+                       + PrebrojZapise("IF OBJECT_ID('RNPrijemPlatforme2') IS NULL SELECT 0 ELSE SELECT COUNT(*) FROM RNPrijemPlatforme2 WHERE PrijemID = @ID", id)
+                       + PrebrojZapise("IF OBJECT_ID('RNPrijemCirade') IS NULL SELECT 0 ELSE SELECT COUNT(*) FROM RNPrijemCirade WHERE PrijemID = @ID", id);
             }
             catch (Exception ex)
             {
@@ -1007,7 +1010,7 @@ namespace Saobracaj.Dokumenta
 
             if (brojRN > 0)
             {
-                MessageBox.Show("Prijem " + id + " ima radne naloge prijema (RN1/RN4): " + brojRN + ". Prvo obrišite radne naloge, pa prijem.", "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Prijem " + id + " ima radne naloge prijema (RN1, RN3, RN4, RN5, RN9): " + brojRN + ". Prvo obrišite radne naloge, pa prijem.", "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 

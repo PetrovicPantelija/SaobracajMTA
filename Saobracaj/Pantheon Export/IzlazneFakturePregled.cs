@@ -143,7 +143,7 @@ namespace Saobracaj.Pantheon_Export
 
         private void btnGetUplate_Click(object sender, EventArgs e)
         {
-            var httpWebRequest = (HttpWebRequest)WebRequest.Create("http://192.168.129.2:3333/api/UplateKupaca/GetUplateKupaca");
+            var httpWebRequest = (HttpWebRequest)WebRequest.Create(Saobracaj.Administracija.Podesavanja.PantheonApi("api/UplateKupaca/GetUplateKupaca"));
             httpWebRequest.ContentType = "application/json";
             httpWebRequest.Method = "GET";
             var httpResponse = (HttpWebResponse)httpWebRequest.GetResponse();
@@ -343,7 +343,7 @@ namespace Saobracaj.Pantheon_Export
                 foreach (var item in combinedData)
                 {
                     string jsonOutput = JsonConvert.SerializeObject(item, Formatting.Indented);
-                    var httpWebRequest = (HttpWebRequest)WebRequest.Create("http://192.168.129.2:3333/api/Faktura/FakturaPost");
+                    var httpWebRequest = (HttpWebRequest)WebRequest.Create(Saobracaj.Administracija.Podesavanja.PantheonApi("api/Faktura/FakturaPost"));
                     httpWebRequest.ContentType = "application/json";
                     httpWebRequest.Method = "POST";
                     httpWebRequest.Timeout = 120000;

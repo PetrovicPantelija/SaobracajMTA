@@ -366,22 +366,25 @@ namespace Saobracaj.Izvoz
                 uspesno = false;
             }
 
-            if (cboPolaznaCarinarnica.SelectedIndex < 1 && cboCarinskiPUnutrasniTransport.SelectedIndex != 0)
+            // Bescarinski postupak je ID 0 (kao u ProveriCarinsko u Grupnom unosu), ne prvi red po abecedi
+            bool bescarinski = int.TryParse(Convert.ToString(cboCarinskiPUnutrasniTransport.SelectedValue), out int postupakID) && postupakID == 0;
+
+            if (cboPolaznaCarinarnica.SelectedIndex < 0 && !bescarinski)
             {
                 errorProvider1.SetError(cboPolaznaCarinarnica, "Morate izabrati neku vrednost!");
                 uspesno = false;
             }
-            if (cboSpediterPolazna.SelectedIndex < 1 && cboCarinskiPUnutrasniTransport.SelectedIndex != 0)
+            if (cboSpediterPolazna.SelectedIndex < 0 && !bescarinski)
             {
                 errorProvider1.SetError(cboSpediterPolazna, "Morate izabrati neku vrednost!");
                 uspesno = false;
             }
-            if (cboOdredisnaCarinarnica.SelectedIndex < 1 && cboCarinskiPUnutrasniTransport.SelectedIndex != 0)
+            if (cboOdredisnaCarinarnica.SelectedIndex < 0 && !bescarinski)
             {
                 errorProvider1.SetError(cboOdredisnaCarinarnica, "Morate izabrati neku vrednost!");
                 uspesno = false;
             }
-            if (cboSpediterOdredisna.SelectedIndex < 1 && cboCarinskiPUnutrasniTransport.SelectedIndex != 0)
+            if (cboSpediterOdredisna.SelectedIndex < 0 && !bescarinski)
             {
                 errorProvider1.SetError(cboSpediterOdredisna, "Morate izabrati neku vrednost!");
                 uspesno = false;

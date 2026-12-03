@@ -307,6 +307,11 @@ namespace Saobracaj.Kapija
             {
                 datumPromeneStatusa = DateTime.Now;
             }
+            else if (iD > 0)
+            {
+                // KPJ-12: status nije promenjen - šalje se postojeći datum iz baze, da UpdateKapija ne upiše NULL
+                datumPromeneStatusa = VratiDatumPromeneStatusa(iD);
+            }
             if (dtpDatum.Checked)
             {
                 datumDolaska = dtpDatum.Value;
@@ -343,6 +348,29 @@ namespace Saobracaj.Kapija
                 ins.UpdeteKapija(iD,datumDolaska, status1, vozac, registarskiBroj, kontakt, razlogDolaska, datumZakazanogDolaska, kontaktUnutarFirme, datumOdlaska, datumPromeneStatusa);
                 oldStatusID = status1; // postavi na novi status
                 status = false;
+            }
+        }
+
+        // Postojeći DatumPromeneStatusa za zapis u Kapiji (null ako ga nema)
+        private DateTime? VratiDatumPromeneStatusa(int kapijaID)
+        {
+            using (SqlConnection con = new SqlConnection(connection))
+            using (SqlCommand cmd = new SqlCommand("SELECT DatumPromeneStatusa FROM Kapija WHERE ID = @ID", con))
+            {
+                cmd.Parameters.AddWithValue("@ID", kapijaID);
+                try
+                {
+                    con.Open();
+                    object rez = cmd.ExecuteScalar();
+                    if (rez == null || rez == DBNull.Value)
+                        return null;
+                    return Convert.ToDateTime(rez);
+                }
+                catch (SqlException ex)
+                {
+                    MessageBox.Show("Nije pročitan datum promene statusa: " + ex.Message);
+                    return null;
+                }
             }
         }
 

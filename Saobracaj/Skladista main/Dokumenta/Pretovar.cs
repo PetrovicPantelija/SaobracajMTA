@@ -25,7 +25,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
             panel5.Visible = false;
             if (Vrsta == "Carinsko")
             {
-                textBox1.Text = "1008";
+                textBox1.Text = Saobracaj.Administracija.Podesavanja.CarinskoSkladiste(); // OSK-34: Leget 1008
             }
             PrimeniSava();   // redizajn Sava (Pretovar.Sava.cs)
         }

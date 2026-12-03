@@ -749,7 +749,7 @@ namespace Saobracaj.Sifarnici
 
         private void RefreshDataGrid1(string SifraPartnera)
         {
-            var select = " SELECT [PartnerID],[SifraApp],[Firma]   FROM [TESTIRANJE].[dbo].[PartnerjiFirma] WHERE PartnerID = "  + SifraPartnera;
+            var select = " SELECT [PartnerID],[SifraApp],[Firma]   FROM [PartnerjiFirma] WHERE PartnerID = "  + SifraPartnera;
             SqlConnection myConnection = new SqlConnection(connect);
             var c = new SqlConnection(connect);
             var dataAdapter = new SqlDataAdapter(select, c);
@@ -1239,7 +1239,7 @@ namespace Saobracaj.Sifarnici
                 foreach (var item in combinedData)
                 {
                     string jsonOutput = JsonConvert.SerializeObject(item, Formatting.Indented);
-                    var httpWebRequest = (HttpWebRequest)WebRequest.Create("http://192.168.129.2:3333/api/Subjekt/SubjektPost");
+                    var httpWebRequest = (HttpWebRequest)WebRequest.Create(Saobracaj.Administracija.Podesavanja.PantheonApi("api/Subjekt/SubjektPost"));
                     httpWebRequest.ContentType = "application/json";
                     httpWebRequest.Method = "POST";
                     using (var streamWriter = new StreamWriter(httpWebRequest.GetRequestStream()))

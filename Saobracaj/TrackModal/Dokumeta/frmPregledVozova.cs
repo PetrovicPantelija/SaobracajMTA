@@ -33,6 +33,7 @@ namespace Testiranje.Dokumeta
         string niz = "";
         string KorisnikCene = Saobracaj.Sifarnici.frmLogovanje.user.ToString();
         int ModulPoziva = 0;
+        int poslednjiPregled = 0; // 1 - Dolazeci, 2 - Odlazeci (za osvezavanje posle kopiranja)
         private void ChangeTextBox()
         {
             this.BackColor = Color.White;
@@ -289,6 +290,7 @@ namespace Testiranje.Dokumeta
 
         private void toolStripButton2_Click_1(object sender, EventArgs e)
         {
+            poslednjiPregled = 1;
             var select = "";
             string Company = Saobracaj.Sifarnici.frmLogovanje.Firma;
             switch (Company)
@@ -307,8 +309,8 @@ namespace Testiranje.Dokumeta
                         " ,Voz.[Datum] ,[Korisnik],[Dolazeci] " +
                         "  FROM [dbo].[Voz] " +
                          " Left join UvozKonacnaZaglavlje On Voz.ID = UvozKonacnaZaglavlje.IDVoza " +
-                         " inner join Partnerji p1 on p1.PaSifra = OperaterSrbija " +
-                          " inner join Partnerji p2 on p2.PaSifra = OperaterHR " +
+                         " left join Partnerji p1 on p1.PaSifra = OperaterSrbija " + // left: voz bez operatera se i dalje vidi
+                          " left join Partnerji p2 on p2.PaSifra = OperaterHR " +
                          " where Dolazeci = 1 Order by [Voz].[ID] desc";
                         break;
 
@@ -365,6 +367,7 @@ namespace Testiranje.Dokumeta
 
         private void toolStripButton4_Click(object sender, EventArgs e)
         {
+            poslednjiPregled = 2;
             var select = "SELECT [ID] , NazivVoza,[BrVoza],[Relacija] ,  " +
              " CONVERT(varchar,VremePolaskaO,104)      + ' '      + SUBSTRING(CONVERT(varchar,VremePolaskaO,108),1,5) as VremePolaska, " +
               " CONVERT(varchar,[VremeDolaskaO],104)      + ' '      + SUBSTRING(CONVERT(varchar,[VremeDolaskaO],108),1,5)  as VremeDolaska, " +
@@ -405,8 +408,27 @@ namespace Testiranje.Dokumeta
 
         private void toolStripButton5_Click(object sender, EventArgs e)
         {
-            InsertVoz ins = new InsertVoz();
-            ins.PrekopirajVoz(Convert.ToInt32(txtSifra.Text));
+            int idVoza;
+            if (!int.TryParse(txtSifra.Text.Trim(), out idVoza))
+            {
+                MessageBox.Show("Izaberite voz koji kopirate.");
+                return;
+            }
+            try
+            {
+                InsertVoz ins = new InsertVoz();
+                ins.PrekopirajVoz(idVoza);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Kopiranje voza nije uspelo: " + ex.Message);
+                return;
+            }
+            // osvezi pregled koji je bio prikazan pre kopiranja
+            if (poslednjiPregled == 1)
+                toolStripButton2_Click_1(sender, e);
+            else if (poslednjiPregled == 2)
+                toolStripButton4_Click(sender, e);
         }
 
         private void gridGroupingControl1_TableControlCellClick(object sender, GridTableControlCellClickEventArgs e)

@@ -929,8 +929,10 @@ namespace Saobracaj.Izvoz
                         PopuniKontaktOsobu(cboMestoUtovaraKontejnera2, cboKontaktUtovaraKontejnera2);
                     });
                     SetVisibleComboValue(panel2, cboKontaktUtovaraKontejnera2, dr["KontaktOUtovaraKontejnera"]);
+                    // Adresa je PaKOOpomba istog zapisa partnerjiKontOsebaMU kao kontakt
+                    SetVisibleComboValue(panel2, cboAdresaUtovaraKontejnera2, dr["KontaktOUtovaraKontejnera"]);
                     SetVisibleDateValue(panel2, dptPlaniraniDatumUtovaraKontejnera2, dr["PlaniranDatUtovaraKontejnera"]);
-                    SetVisibleDateValue(panel2, dtpDatumRealizacijeUtovaraKontejnera2, dr["MestoIstovaraCerade"]);
+                    SetVisibleDateValue(panel2, dtpDatumRealizacijeUtovaraKontejnera2, dr["RealizacijaDatUtovaraKontejnera"]);
                     txtDodatneNapomeneDrumski2.Text = dr["DodatnaNapomenaDrumski"].ToString();
 
                     if (vrstaKamiona == 2)
@@ -941,7 +943,7 @@ namespace Saobracaj.Izvoz
                     PostaviTag(dr["PlaniranDatSpustanjaKontejnera"], dptPlaniranDatumSpustanja2);
                     PostaviTag(dr["PlaniraniDtPreuzimanja"], dtpPlaniraniDatumVremePreuzimanja2);
                     PostaviTag(dr["PlaniranDatUtovaraKontejnera"], dptPlaniraniDatumUtovaraKontejnera2);
-                    PostaviTag(dr["MestoIstovaraCerade"], dtpDatumRealizacijeUtovaraKontejnera2);
+                    PostaviTag(dr["RealizacijaDatUtovaraKontejnera"], dtpDatumRealizacijeUtovaraKontejnera2);
                     //dptPlaniranDatumSpustanja2.Tag = null;
                     //dtpPlaniraniDatumVremePreuzimanja2.Tag = null;
                     //dptPlaniraniDatumUtovaraKontejnera2.Tag = null;
@@ -957,20 +959,23 @@ namespace Saobracaj.Izvoz
                         PopuniAdresu(cboMestoIstovaraCerada3, cboAdresaIstovaraCerade3);
                         PopuniKontaktOsobu(cboMestoIstovaraCerada3, cboKontaktOIstovarCerade3);
                     });
-                    SetVisibleComboValue(panel3, cboKontaktUtovaraCerade3, dr["KontaktOUtovaraCerade"]);
+                    SetVisibleComboValue(panel3, cboKontaktOIstovarCerade3, dr["KontaktOIstovaraCerade"]);
+                    SetVisibleComboValue(panel3, cboAdresaIstovaraCerade3, dr["KontaktOIstovaraCerade"]);
                     SetVisibleDateValue(panel3, dptDatumUtovaraCerade3, dr["PlaniraniDatumUtovaraCerade"]);
-                    SetVisibleComboValue(panel3, cboMestoUtovaraCerade3, dr["KontaktOUtovaraCerade"]);
+                    // Prvo mesto (puni adresu i kontakt), pa tek onda kontakt iz baze
                     SetVisibleComboValue(panel3, cboMestoUtovaraCerade3, dr["MestoUtovaraCerade"], () => {
                         PopuniAdresu(cboMestoUtovaraCerade3, cboAdresaUtovaraCerade3);
                         PopuniKontaktOsobu(cboMestoUtovaraCerade3, cboKontaktUtovaraCerade3);
                     });
-                    SetVisibleComboValue(panel3, cboKontaktOIstovarCerade3, dr["KontaktOIstovaraCerade"]);
+                    SetVisibleComboValue(panel3, cboKontaktUtovaraCerade3, dr["KontaktOUtovaraCerade"]);
+                    SetVisibleComboValue(panel3, cboAdresaUtovaraCerade3, dr["KontaktOUtovaraCerade"]);
                     SetVisibleDateValue(panel3, dptDatumIstovaraCerade3, dr["PlaniraniDatumIstovaraCerade"]); 
                     SetVisibleComboValue(panel3, cboMestoUtovaraKontejnera3, dr["MestoUtovaraKontejnera"],() => {
                         PopuniAdresu(cboMestoUtovaraKontejnera3, cboAdresaUtovaraKontejnera3);
                         PopuniKontaktOsobu(cboMestoUtovaraKontejnera3, cboKontaktUtovaraKontejnera3);
                     });
                     SetVisibleComboValue(panel3, cboKontaktUtovaraKontejnera3, dr["KontaktOUtovaraKontejnera"]);
+                    SetVisibleComboValue(panel3, cboAdresaUtovaraKontejnera3, dr["KontaktOUtovaraKontejnera"]);
                     SetVisibleDateValue(panel3, dptPlaniraniDatumUtovaraKontejnera3, dr["PlaniranDatUtovaraKontejnera"]);
                     SetVisibleComboValue(panel3, cboMestoSpustanjaPunogKontejnera3, dr["MestoSpustanjaPunogKontejnera"]);
                     SetVisibleDateValue(panel3, dptPlaniranDatumSpustanja3, dr["PlaniranDatSpustanjaKontejnera"]);
@@ -1003,14 +1008,16 @@ namespace Saobracaj.Izvoz
                         PopuniAdresu(cboMestoIstovaraCerada4, cboAdresaIstovaraCerade4);
                         PopuniKontaktOsobu(cboMestoIstovaraCerada4, cboKontaktOIstovarCerade4);
                     });
-                    SetVisibleComboValue(panel6, cboKontaktUtovaraCerade4, dr["KontaktOUtovaraCerade"]);
+                    SetVisibleComboValue(panel6, cboKontaktOIstovarCerade4, dr["KontaktOIstovaraCerade"]);
+                    SetVisibleComboValue(panel6, cboAdresaIstovaraCerade4, dr["KontaktOIstovaraCerade"]);
                     SetVisibleDateValue(panel6, dptDatumUtovaraCerade4, dr["PlaniraniDatumUtovaraCerade"]);
-                    SetVisibleComboValue(panel6, cboMestoUtovaraCerade4, dr["KontaktOUtovaraCerade"]);
+                    // Prvo mesto (puni adresu i kontakt), pa tek onda kontakt iz baze
                     SetVisibleComboValue(panel6, cboMestoUtovaraCerade4, dr["MestoUtovaraCerade"], () => {
                         PopuniAdresu(cboMestoUtovaraCerade4, cboAdresaUtovaraCerade4);
                         PopuniKontaktOsobu(cboMestoUtovaraCerade4, cboKontaktUtovaraCerade4);
                     });
-                    SetVisibleComboValue(panel6, cboKontaktOIstovarCerade4, dr["KontaktOIstovaraCerade"]);
+                    SetVisibleComboValue(panel6, cboKontaktUtovaraCerade4, dr["KontaktOUtovaraCerade"]);
+                    SetVisibleComboValue(panel6, cboAdresaUtovaraCerade4, dr["KontaktOUtovaraCerade"]);
                     SetVisibleDateValue(panel6, dptDatumIstovaraCerade4, dr["PlaniraniDatumIstovaraCerade"]);
 
                     txtDodatneNapomeneDrumski4.Text = dr["DodatnaNapomenaDrumski"].ToString();

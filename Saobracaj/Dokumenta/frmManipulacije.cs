@@ -876,11 +876,11 @@ namespace Saobracaj.Dokumenta
                         {
                             if (chkVoz.Checked == true && row2.Selected == true)
                             {
-                                ins.InsertNarManipulacije(Convert.ToInt32(cboPrijemVozom.SelectedValue), 0, row.Cells[0].Value.ToString(), Convert.ToInt32(row2.Cells[0].Value.ToString()), 0, Convert.ToDateTime(dtpVremeOd.Text), Convert.ToDateTime(dtpVremeDo.Text), Convert.ToDateTime(DateTime.Now), KorisnikCene, Convert.ToInt32(txtSifra.Text), Convert.ToInt32(cboPlatilac.SelectedValue), IzPrijema, Direktna, PunPrazan, Convert.ToInt32(cboSkladiste.SelectedValue), Convert.ToInt32(cboPozicija.SelectedValue));
+                                ins.InsertNarManipulacije(Convert.ToInt32(cboPrijemVozom.SelectedValue), 0, row.Cells[0].Value.ToString(), Convert.ToInt32(row2.Cells[0].Value.ToString()), 0, dtpVremeOd.Value, dtpVremeDo.Value, Convert.ToDateTime(DateTime.Now), KorisnikCene, Convert.ToInt32(txtSifra.Text), Convert.ToInt32(cboPlatilac.SelectedValue), IzPrijema, Direktna, PunPrazan, Convert.ToInt32(cboSkladiste.SelectedValue), Convert.ToInt32(cboPozicija.SelectedValue));
                             }
                             else if (chkVoz.Checked == false && row2.Selected == true)
                             {
-                                ins.InsertNarManipulacije(0, Convert.ToInt32(cboPrijemKamionom.SelectedValue), row.Cells[0].Value.ToString(), Convert.ToInt32(row2.Cells[0].Value.ToString()), 0, Convert.ToDateTime(dtpVremeOd.Text), Convert.ToDateTime(dtpVremeDo.Text), Convert.ToDateTime(DateTime.Now), KorisnikCene, Convert.ToInt32(txtSifra.Text), Convert.ToInt32(cboPlatilac.SelectedValue), IzPrijema, Direktna, PunPrazan, Convert.ToInt32(cboSkladiste.SelectedValue), Convert.ToInt32(cboPozicija.SelectedValue));
+                                ins.InsertNarManipulacije(0, Convert.ToInt32(cboPrijemKamionom.SelectedValue), row.Cells[0].Value.ToString(), Convert.ToInt32(row2.Cells[0].Value.ToString()), 0, dtpVremeOd.Value, dtpVremeDo.Value, Convert.ToDateTime(DateTime.Now), KorisnikCene, Convert.ToInt32(txtSifra.Text), Convert.ToInt32(cboPlatilac.SelectedValue), IzPrijema, Direktna, PunPrazan, Convert.ToInt32(cboSkladiste.SelectedValue), Convert.ToInt32(cboPozicija.SelectedValue));
                             }
                         }
 

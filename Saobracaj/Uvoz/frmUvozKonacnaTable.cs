@@ -882,11 +882,11 @@ Koleta
             switch (cboPolje.Text)
             {
                 case "ETA broda Luka":
-                    updatestring = " Update uvozkonacna set ETABroda = " + Convert.ToDateTime(dtpOpsti.Value) + " where ID =" + IdZaPromenu;
+                    updatestring = " Update uvozkonacna set ETABroda = '" + dtpOpsti.Value.ToString("yyyy-MM-ddTHH:mm:ss") + "' where ID =" + IdZaPromenu;
                     break;
 
                 // case "Datum Dobijen nalog brodara":
-                //    updatestring = " Update uvoz set ETABroda = " + Convert.ToDateTime(dtpOpsti.Value) + " where ID =" + IdZaPromenu;
+                //    updatestring = " Update uvoz set ETABroda = '" + dtpOpsti.Value.ToString("yyyy-MM-ddTHH:mm:ss") + "' where ID =" + IdZaPromenu;
                 //   break;
 
                 case "Dobijen nal voz":
@@ -898,7 +898,7 @@ Koleta
                     break;
 
                 case "Datum Dobijen nal voz":
-                    updatestring = " Update uvozkonacna set DatumNalogodavac1 = " + Convert.ToDateTime(dtpOpsti.Value) + " where ID =" + IdZaPromenu;
+                    updatestring = " Update uvozkonacna set DatumNalogodavac1 = '" + dtpOpsti.Value.ToString("yyyy-MM-ddTHH:mm:ss") + "' where ID =" + IdZaPromenu;
                     break;
 
                 case "Dobijen nal usluge":
@@ -910,7 +910,7 @@ Koleta
                     break;
 
                 case "Datum Dobijen nal usluge":
-                    updatestring = " Update uvoz set DatumNalogodavac2 = " + Convert.ToDateTime(dtpOpsti.Value) + " where ID =" + IdZaPromenu;
+                    updatestring = " Update uvoz set DatumNalogodavac2 = '" + dtpOpsti.Value.ToString("yyyy-MM-ddTHH:mm:ss") + "' where ID =" + IdZaPromenu;
                     break;
 
                 case "Dobijen nal drumski":
@@ -922,7 +922,7 @@ Koleta
                     break;
 
                 case "Datum Dobijen nal drumski":
-                    updatestring = " Update uvozkonacna set DatumNalogodavac2 = " + Convert.ToDateTime(dtpOpsti.Value) + " where ID =" + IdZaPromenu;
+                    updatestring = " Update uvozkonacna set DatumNalogodavac2 = '" + dtpOpsti.Value.ToString("yyyy-MM-ddTHH:mm:ss") + "' where ID =" + IdZaPromenu;
                     break;
 
                 case "Dobijen nalog brodara":
@@ -968,7 +968,7 @@ Koleta
 
 
                 case "ATA broda Luka":
-                    updatestring = " Update uvozkonacna set AtaBroda = " + Convert.ToDateTime(dtpOpsti.Value) + " where ID =" + IdZaPromenu;
+                    updatestring = " Update uvozkonacna set AtaBroda = '" + dtpOpsti.Value.ToString("yyyy-MM-ddTHH:mm:ss") + "' where ID =" + IdZaPromenu;
                     break;
 
 
@@ -986,7 +986,7 @@ Koleta
 
 
                 case "Datum BZ":
-                    updatestring = " Update uvozkonacna set obijeBZ = " + Convert.ToDateTime(dtpOpsti.Text) + " where ID =" + IdZaPromenu;
+                    updatestring = " Update uvozkonacna set obijeBZ = '" + dtpOpsti.Value.ToString("yyyy-MM-ddTHH:mm:ss") + "' where ID =" + IdZaPromenu;
                     break;
 
 

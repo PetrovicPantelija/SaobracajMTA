@@ -293,13 +293,19 @@ namespace Saobracaj.Drumski
         {
             try
             {
+                // DRT-31: bez linka za firmu se token i „poslate instrukcije“ ne upisuju
+                if (Saobracaj.Administracija.Podesavanja.VozaciLink("") == null)
+                {
+                    MessageBox.Show("Link za vozače nije podešen za ovu firmu (Administracija > Podešavanja, Integracije.VozaciLink).", "Link za vozača", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
                 InsertRadniNalogDrumski ins = new InsertRadniNalogDrumski();
                 string token = ins.SnimiToken(radniNalogDrumskiID);
                 int temp = PostaviVrednostZaposleni();
                 int? NajavuPoslaoKorisnik = temp == 0 ? (int?)null : temp;
                 ins.PoslateInstrukcije(radniNalogDrumskiID, NajavuPoslaoKorisnik);
 
-                linkLabel1.Text = $"http://legetvozaci.hibint.rs/upload/{token}";
+                linkLabel1.Text = Saobracaj.Administracija.Podesavanja.VozaciLink(token);
                 linkLabel1.Visible = true;
 
             }
@@ -311,27 +317,29 @@ namespace Saobracaj.Drumski
         }
         private int PostaviVrednostZaposleni()
         {
-
             var s_connection = Saobracaj.Sifarnici.frmLogovanje.connectionString;
-            SqlConnection con = new SqlConnection(s_connection);
             int ulogovaniZaposleniID = 0;
 
-            con.Open();
-
-            SqlCommand cmd = new SqlCommand(" Select  k.DeSifra as ID, (RTrim(DeIme) + ' ' + Rtrim(DePriimek)) as Zaposleni " +
-                                            " FROM Korisnici k " +
-                                            " INNER JOIN Delavci d ON k.DeSifra = d.DeSifra " +
-                                            " where Trim(Korisnik) like '" + Saobracaj.Sifarnici.frmLogovanje.user.Trim() + "'", con);
-
-            SqlDataReader dr = cmd.ExecuteReader();
-
-            while (dr.Read())
+            // Korisnik ide kao parametar (apostrof u imenu ne obara upit); konekcija i reader se zatvaraju
+            using (SqlConnection con = new SqlConnection(s_connection))
+            using (SqlCommand cmd = new SqlCommand("Select  k.DeSifra as ID, (RTrim(DeIme) + ' ' + Rtrim(DePriimek)) as Zaposleni " +
+                                                   " FROM Korisnici k " +
+                                                   " INNER JOIN Delavci d ON k.DeSifra = d.DeSifra " +
+                                                   " where Trim(Korisnik) = @Korisnik", con))
             {
-                if (dr["ID"] != DBNull.Value)
-                    ulogovaniZaposleniID = Convert.ToInt32(dr["ID"].ToString());
+                cmd.Parameters.AddWithValue("@Korisnik", (Saobracaj.Sifarnici.frmLogovanje.user ?? "").Trim());
+                con.Open();
+
+                using (SqlDataReader dr = cmd.ExecuteReader())
+                {
+                    while (dr.Read())
+                    {
+                        if (dr["ID"] != DBNull.Value)
+                            ulogovaniZaposleniID = Convert.ToInt32(dr["ID"].ToString());
+                    }
+                }
             }
             return ulogovaniZaposleniID;
-
         }
     }
 }

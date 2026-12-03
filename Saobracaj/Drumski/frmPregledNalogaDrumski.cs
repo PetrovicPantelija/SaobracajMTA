@@ -615,7 +615,7 @@ namespace Saobracaj.Drumski
                 if (rec != null)
                 {
                     int ID = Convert.ToInt32(rec.GetValue("ID"));
-                    int scenario = Convert.ToInt32(rec.GetValue("Scenario"));
+                    int.TryParse(Convert.ToString(rec.GetValue("Scenario")), out int scenario); // NULL scenario -> 0 (otvara frmDrumski)
                     int uvoz = Convert.ToInt32(rec.GetValue("Uvoz"));
                     int adr = 0;
                     int tipNaloga = 0; // Pretpostavljam da je 0 podrazumevano grupa scenarija 1,2,3,4
@@ -664,7 +664,9 @@ namespace Saobracaj.Drumski
                             break;
 
                     }
-                    if (drumskiNew == true)
+                    // frmDrumski1 ima panele samo za izvoz / 3PI sa tipom naloga 1-4; ostalo (Uvoz 1/2, nepoznat scenario) otvara frmDrumski
+                    bool imaPanel = (uvoz == 0 || uvoz == 3) && tipNaloga >= 1 && tipNaloga <= 4;
+                    if (drumskiNew == true && imaPanel)
                     {
                         frmDrumski1 pnd = new frmDrumski1(_tipoviIn, _tipoviNotIn, "", ID,adr, uvoz, tipNaloga, carinskiPostupak);
                         pnd.FormClosed += pnd_FormClosed;
@@ -825,27 +827,29 @@ namespace Saobracaj.Drumski
         }
         private int PostaviVrednostZaposleni()
         {
-
             var s_connection = Saobracaj.Sifarnici.frmLogovanje.connectionString;
-            SqlConnection con = new SqlConnection(s_connection);
             int ulogovaniZaposleniID = 0;
 
-            con.Open();
-
-            SqlCommand cmd = new SqlCommand("Select  k.DeSifra as ID, (RTrim(DeIme) + ' ' + Rtrim(DePriimek)) as Zaposleni " +
-                                            " FROM Korisnici k " +
-                                            "INNER JOIN Delavci d ON k.DeSifra = d.DeSifra " +
-                                            "where Trim(Korisnik) like '" + Saobracaj.Sifarnici.frmLogovanje.user.Trim() + "'", con);
-
-            SqlDataReader dr = cmd.ExecuteReader();
-
-            while (dr.Read())
+            // Korisnik ide kao parametar (apostrof u imenu ne obara upit); konekcija i reader se zatvaraju
+            using (SqlConnection con = new SqlConnection(s_connection))
+            using (SqlCommand cmd = new SqlCommand("Select  k.DeSifra as ID, (RTrim(DeIme) + ' ' + Rtrim(DePriimek)) as Zaposleni " +
+                                                   " FROM Korisnici k " +
+                                                   " INNER JOIN Delavci d ON k.DeSifra = d.DeSifra " +
+                                                   " where Trim(Korisnik) = @Korisnik", con))
             {
-                if (dr["ID"] != DBNull.Value)
-                    ulogovaniZaposleniID = Convert.ToInt32(dr["ID"].ToString());
+                cmd.Parameters.AddWithValue("@Korisnik", (Saobracaj.Sifarnici.frmLogovanje.user ?? "").Trim());
+                con.Open();
+
+                using (SqlDataReader dr = cmd.ExecuteReader())
+                {
+                    while (dr.Read())
+                    {
+                        if (dr["ID"] != DBNull.Value)
+                            ulogovaniZaposleniID = Convert.ToInt32(dr["ID"].ToString());
+                    }
+                }
             }
             return ulogovaniZaposleniID;
-
         }
 
         private void btnSnimi_Click(object sender, EventArgs e)
@@ -1473,8 +1477,11 @@ namespace Saobracaj.Drumski
             {
                 InsertRadniNalogDrumski ins = new InsertRadniNalogDrumski();
                 List<int> listaIdjeva = new List<int>();
-                if (gridGroupingControl1.Table.SelectedRecords.Count < 0)
+                if (gridGroupingControl1.Table.SelectedRecords.Count == 0)
+                {
+                    System.Windows.Forms.MessageBox.Show("Izaberite bar jedan nalog.", "Potvrdi LO nalog za Transport", MessageBoxButtons.OK, MessageBoxIcon.Information);
                     return;
+                }
             
                 foreach (SelectedRecord selRecord in gridGroupingControl1.Table.SelectedRecords)
                 {

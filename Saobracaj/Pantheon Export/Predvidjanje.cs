@@ -455,7 +455,7 @@ namespace Saobracaj.Pantheon_Export
                             }
                             Iznos = row.Cells["IznosRSD"].Value.ToString();
 
-                            var httpWebRequest = (HttpWebRequest)WebRequest.Create("http://192.168.129.2:3333/api/Predvidjanje/PredvidjanjePost");
+                            var httpWebRequest = (HttpWebRequest)WebRequest.Create(Saobracaj.Administracija.Podesavanja.PantheonApi("api/Predvidjanje/PredvidjanjePost"));
                             httpWebRequest.ContentType = "application/json";
                             httpWebRequest.Method = "POST";
                             using (var streamWriter = new StreamWriter(httpWebRequest.GetRequestStream()))

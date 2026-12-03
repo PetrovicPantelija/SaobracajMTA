@@ -84,7 +84,7 @@ namespace Saobracaj.MainLeget.LegNew
             if (main == null) return;
 
             main.OtvoriFormuSaPravom(
-                sfButton3.Text,
+                sfButton1.Text,
                 () => new Saobracaj.Izvoz.frmProdajniNalogIzvozTabela(0)
             );
 
@@ -135,7 +135,7 @@ namespace Saobracaj.MainLeget.LegNew
             if (main == null) return;
 
             main.OtvoriFormuSaPravom(
-                sfButton3.Text,
+                sfButton6.Text,
                 () => new frmPregledGrupaKontejneraIzvoz(3)//za prikaz svih i Izvoz i IzvozKonacna
             );
         }

@@ -214,7 +214,7 @@ namespace Saobracaj.Dokumenta
         private void RefreshDataGrid()
         {
             var select = " SELECT [PaKOZapSt]      ,[PaKOSifra]      ,[PaKOIme]      ,[PaKOPriimek]      ,[PaKOOddelek]      ,[PaKOTel] " +
-     " ,[PaKOMail]      ,[PaKOOpomba]      ,[Operatika]  FROM [TESTIRANJE].[dbo].[partnerjiKontOseba]";
+     " ,[PaKOMail]      ,[PaKOOpomba]      ,[Operatika]  FROM [partnerjiKontOseba]";
 
             var s_connection = Saobracaj.Sifarnici.frmLogovanje.connectionString;
             SqlConnection myConnection = new SqlConnection(s_connection);
@@ -370,6 +370,7 @@ namespace Saobracaj.Dokumenta
 
                     Sifarnici.InsertKontaktOsobe ins = new Sifarnici.InsertKontaktOsobe();
                     ins.InsKontaktOsoba(Convert.ToInt32(txtPaKOSifra.SelectedValue), txtPaKOIme.Text, txtPaKOPriimek.Text, txtPaKOOddelek.Text, txtPaKOTel.Text, txtPaKOMail.Text, txtPaKOOpomba.Text, pomOperater, Convert.ToInt32(cboCarinarnica.SelectedValue));
+                    status = false;
                 }
                 else
                 {
@@ -475,6 +476,7 @@ namespace Saobracaj.Dokumenta
 
         private void dataGridView1_SelectionChanged(object sender, EventArgs e)
         {
+            status = false; // izbor reda vraća formu u režim izmene
             try
             {
                 foreach (DataGridViewRow row in dataGridView1.Rows)
@@ -491,7 +493,8 @@ namespace Saobracaj.Dokumenta
                         txtPaKOMail.Text = row.Cells[6].Value.ToString();
                         txtPaKOOpomba.Text = row.Cells[7].Value.ToString();
 
-                        if (row.Cells[7].Value.ToString() == "1")
+                        string pomOperatika = row.Cells["Operatika"].Value.ToString();
+                        if (pomOperatika == "1" || pomOperatika == "True")
                         { chkOperatika.Checked = true; }
                         else
                         {

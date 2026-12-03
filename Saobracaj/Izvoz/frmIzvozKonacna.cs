@@ -297,6 +297,8 @@ namespace Saobracaj.Izvoz
             SqlConnection conn = new SqlConnection(connection);
             var da = new SqlDataAdapter(select, conn);
             var ds = new DataSet();
+            // ITR-21: ID se puni iz izabranog reda; bez reda ostaje prazan (Izbriši ne sme da obriše stavku prethodnog kontejnera)
+            txtIDNHM.Text = "";
             da.Fill(ds);
             dataGridView2.ReadOnly = true;
             dataGridView2.DataSource = ds.Tables[0];
@@ -332,6 +334,7 @@ namespace Saobracaj.Izvoz
             SqlConnection conn = new SqlConnection(connection);
             var da = new SqlDataAdapter(select, conn);
             var ds = new DataSet();
+            txtVrstaRobeHS.Text = "";
             da.Fill(ds);
             dataGridView3.ReadOnly = true;
             dataGridView3.DataSource = ds.Tables[0];
@@ -1353,6 +1356,7 @@ namespace Saobracaj.Izvoz
         {
             try
             {
+                txtIDNHM.Text = "";
                 foreach (DataGridViewRow row in dataGridView2.Rows)
                 {
                     if (row.Selected)
@@ -1369,6 +1373,7 @@ namespace Saobracaj.Izvoz
         {
             try
             {
+                txtVrstaRobeHS.Text = "";
                 foreach (DataGridViewRow row in dataGridView3.Rows)
                 {
                     if (row.Selected)

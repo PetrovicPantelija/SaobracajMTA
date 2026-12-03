@@ -146,7 +146,7 @@ namespace Saobracaj.Pantheon_Export
 
         private void btnGetPlacanja_Click(object sender, EventArgs e)
         {
-            var httpWebRequest = (HttpWebRequest)WebRequest.Create("http://192.168.129.2:3333/api/PlacanjaDobavljacima/GetPlacanjaDobavljacima");
+            var httpWebRequest = (HttpWebRequest)WebRequest.Create(Saobracaj.Administracija.Podesavanja.PantheonApi("api/PlacanjaDobavljacima/GetPlacanjaDobavljacima"));
             httpWebRequest.ContentType = "application/json";
             httpWebRequest.Method = "GET";
             var httpResponse = (HttpWebResponse)httpWebRequest.GetResponse();
@@ -356,7 +356,7 @@ namespace Saobracaj.Pantheon_Export
                 {
                     string jsonOutput = JsonConvert.SerializeObject(item, Formatting.Indented);
 
-                    var httpWebRequest = (HttpWebRequest)WebRequest.Create("http://192.168.129.2:3333/api/RacunDobavljaca/RacunDobavljacaPost");
+                    var httpWebRequest = (HttpWebRequest)WebRequest.Create(Saobracaj.Administracija.Podesavanja.PantheonApi("api/RacunDobavljaca/RacunDobavljacaPost"));
                     httpWebRequest.ContentType = "application/json";
                     httpWebRequest.Method = "POST";
                     using (var streamWriter = new StreamWriter(httpWebRequest.GetRequestStream()))

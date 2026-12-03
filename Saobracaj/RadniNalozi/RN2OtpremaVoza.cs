@@ -456,14 +456,17 @@ namespace Saobracaj.RadniNalozi
         }
 
         private void toolStripButton1_Click(object sender, EventArgs e)
-        {  DialogResult dialogResult = MessageBox.Show("Formirace se RN za sve Interne Naloge po Vrsti usluge ", "Some Title", MessageBoxButtons.YesNo);
+        {
+            if (!FormirajProvera.ImaID(txtOtpremaID, "ID otpreme", "otpremu"))
+                return;
+            DialogResult dialogResult = MessageBox.Show("Formirace se RN za sve Interne Naloge po Vrsti usluge ", "Some Title", MessageBoxButtons.YesNo);
             if (dialogResult == DialogResult.Yes)
             {
             try
             {
             RadniNalozi.InsertRN ir = new InsertRN();
             //PANTA
-            ir.InsRNOtpremaVozaCeoVoz(Convert.ToDateTime(txtDatumRasporeda.Value), txtNalogIzdao.Text, Convert.ToDateTime(txtDatumRealizacije.Text), Convert.ToInt32(cboNaSredstvo.SelectedValue), Convert.ToInt32(cboSaSklad.SelectedValue), Convert.ToInt32(cboSaPoz.SelectedValue), Convert.ToInt32(cboUsluga.SelectedValue), "", txtNapomena.Text, Convert.ToInt32(txtOtpremaID.Text));
+            ir.InsRNOtpremaVozaCeoVoz(Convert.ToDateTime(txtDatumRasporeda.Value), txtNalogIzdao.Text, txtDatumRealizacije.Value, Convert.ToInt32(cboNaSredstvo.SelectedValue), Convert.ToInt32(cboSaSklad.SelectedValue), Convert.ToInt32(cboSaPoz.SelectedValue), Convert.ToInt32(cboUsluga.SelectedValue), "", txtNapomena.Text, Convert.ToInt32(txtOtpremaID.Text));
             FillGV();
             }
             catch (Exception ex)
@@ -552,6 +555,13 @@ namespace Saobracaj.RadniNalozi
                 txtUvozniID.Text = dr["UvozniID"].ToString();
                 //NIJE DOBR NULL   cboInspekcijski.SelectedValue = Convert.ToInt32(dr["InspekcijskiPregled"].ToString());
 
+                // ITR-03: voz, broj vagona i roba izabranog naloga (prazno u bazi = ništa izabrano)
+                if (dr["NaVoznoSredstvo"] == DBNull.Value) cboNaSredstvo.SelectedIndex = -1;
+                else cboNaSredstvo.SelectedValue = Convert.ToInt32(dr["NaVoznoSredstvo"]);
+                txtBrojVagona.Text = dr["BrojVagona"].ToString();
+                if (dr["VrstaRobe"] == DBNull.Value) cboRoba.SelectedIndex = -1;
+                else cboRoba.SelectedValue = Convert.ToInt32(dr["VrstaRobe"]);
+
                 if (dr["Zavrsen"].ToString() == "1")
                 { chkZavrsen.Checked = true; }
                 else
@@ -575,6 +585,7 @@ namespace Saobracaj.RadniNalozi
                 if (row.Selected == true)
                 {
                     txtID.Text = row.Cells[0].Value.ToString();
+                    status = false; // ITR-09: izabran postojeci RN, Sacuvaj ga menja
                     VratiPodatkeStavka();
                 }
 

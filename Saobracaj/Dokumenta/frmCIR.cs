@@ -181,19 +181,31 @@ namespace Saobracaj.Dokumenta
             txtRNTIP.Text = TIPRN;
             RNID.Text = RNIDu.ToString();
             txtNALOGID.Text = NalogID.ToString();
-            VratiPodatkePoPrijemuStavkeID(PrijemID);
+            // Za RN6 (otprema) Pregledač šalje ID stavke otpreme
+            VratiPodatkePoPrijemuStavkeID(PrijemID, TIPRN == "RN6");
+            // RN4 je prijem: Sačuvaj ide u UpdateCIRPrijem sa ID-jem stavke prijema, ostalo (RN6) u UpdateCIROtprema
+            chkPrijem.Checked = (TIPRN == "RN4");
+            chkincoming.Checked = !chkPrijem.Checked;
         }
 
-        private void VratiPodatkePoPrijemuStavkeID(int PrijemID)
+        private void VratiPodatkePoPrijemuStavkeID(int PrijemID, bool Otprema = false)
         {
             var s_connection = Saobracaj.Sifarnici.frmLogovanje.connectionString;
             SqlConnection con = new SqlConnection(s_connection);
 
             con.Open();
             string upit = "";
-          
+
+            if (Otprema)
+            {
+                upit = " Select BrojKontejnera, BrojVagona, Neto, Tara, TipKontejnera, BrojPlombe, BrojPlombe2 from OtpremaKontejneraVozStavke " +
+                    " where OtpremaKontejneraVozStavke.ID = " + PrijemID;
+            }
+            else
+            {
                 upit = " Select BrojKontejnera, BrojVagona, Neto, Tara, TipKontejnera, BrojPlombe, BrojPlombe2, PrijemKontejneraVoz.Vozom from PrijemKOntejneraVozStavke " +
 " inner Join PrijemKontejneraVoz on PrijemKontejneraVoz.ID = PrijemKOntejneraVozStavke.IdNadredjenog where PrijemKOntejneraVozStavke.ID = " + PrijemID;
+            }
 
 
 
@@ -204,11 +216,19 @@ namespace Saobracaj.Dokumenta
             {
                // txtSize.Value = Convert.ToInt32(dr["Size"].ToString());
                 // txtContainerresponsible.Text = dr["Containerresponsible"].ToString();
-                txtVagon.Text =  dr["BrojKontejnera"].ToString();
+                txtVagon.Text =  dr["BrojVagona"].ToString();
                 txtBrojKontejnera.Text = dr["BrojKontejnera"].ToString();
-                txtNeto.Value = Convert.ToDecimal(dr["Neto"].ToString());
-                txtTara.Value = Convert.ToDecimal(dr["Tara"].ToString());
-                cboTipKontejnera.SelectedValue = Convert.ToDecimal(dr["TipKontejnera"].ToString());
+                // NULL u Neto/Tara ne obara otvaranje: ostaje 0
+                decimal neto, tara;
+                decimal.TryParse(dr["Neto"].ToString(), out neto);
+                decimal.TryParse(dr["Tara"].ToString(), out tara);
+                txtNeto.Value = neto;
+                txtTara.Value = tara;
+                // Lista tipova se puni tek u Load, pa se tip pamti u tk; VratiPodatkeTipKontejnera ga postavlja posle punjenja
+                int tipKontejnera;
+                int.TryParse(dr["TipKontejnera"].ToString(), out tipKontejnera);
+                tk = tipKontejnera;
+                cboTipKontejnera.SelectedValue = tipKontejnera;
                 txtPlomba.Text = dr["BrojPlombe"].ToString();
                 txtPlomba2.Text = dr["BrojPlombe2"].ToString();
 

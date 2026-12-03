@@ -1477,7 +1477,7 @@ namespace Saobracaj.Uvoz
 
             con.Open();
 
-            SqlCommand cmd = new SqlCommand("select Max([ID]) as ID from PrijemKontejneraVoz", con);
+            SqlCommand cmd = new SqlCommand("select ISNULL(Max([ID]), 0) as ID from PrijemKontejneraVoz", con);
             SqlDataReader dr = cmd.ExecuteReader();
 
             while (dr.Read())
@@ -1604,10 +1604,9 @@ namespace Saobracaj.Uvoz
                         //Saobracaj.Izvoz.frmOtpremaKontejneraKamionomIzKontejnera okk = new Izvoz.frmOtpremaKontejneraKamionomIzKontejnera(textBox1.Text, txtNALOGID.Text, Korisnik, 0 ,OJ,  txtBrojKontejnera.Text);
                         //okk.Show();
 
-                        Dokumenta.InsertOtprema ins1 = new Dokumenta.InsertOtprema();
-                        ins1.InsertOtp(Convert.ToDateTime(DateTime.Now), Convert.ToInt32(0), Convert.ToInt32(null), "", "", Convert.ToDateTime(DateTime.Now), 0, Convert.ToDateTime(DateTime.Now), Korisnik, "", 0, 0, 0, 2);
-
-                        int txtSifraOtpreme = VratiMaxOtpremaKontejneraID();
+                        // ITR-08: ID otpreme sa iste konekcije, ne MAX(ID)
+                        DateTime sadaOtp = DateTime.Now;
+                        int txtSifraOtpreme = UpisiOtpremuVratiID(sadaOtp, 0, 0, "", "", sadaOtp, 0, sadaOtp, Korisnik, "", 0, 0, 0, 2);
                         InsertIzvozKonacna ins2 = new InsertIzvozKonacna();
                         //Prakticno napravi stavku
                         ins2.PrenesiKontejnerUOtpremuKamionomIzvoz(txtSifraOtpreme, Convert.ToInt32(textBox1.Text), Convert.ToInt32(txtNALOGID.Text));
@@ -1679,10 +1678,10 @@ namespace Saobracaj.Uvoz
                                         break;
                                 }
                                 //Scenario 13 
-                                Dokumeta.InsertPrijemKontejneraVoz insV = new Dokumeta.InsertPrijemKontejneraVoz();
-                                insV.InsertPrijemKontVoz(Convert.ToDateTime(DateTime.Now), Convert.ToInt32(1), Convert.ToInt32(0), Convert.ToDateTime(DateTime.Now), Convert.ToDateTime(DateTime.Now), Korisnik, "", "", 0, scenarioTekst, Convert.ToInt32(0), Convert.ToInt32(0), 0, 0, Convert.ToInt32(0), 2);
+                                // ITR-08: ID prijema sa iste konekcije, ne MAX(ID)
+                                DateTime sadaPr = DateTime.Now;
+                                int pr = UpisiPrijemVratiID(sadaPr, 1, 0, sadaPr, sadaPr, Korisnik, "", "", 0, scenarioTekst, 0, 0, 0, 0, 0, 2);
                                 InsertUvozKonacna insk = new InsertUvozKonacna();
-                                int pr = VratiPodatkeMaxPrijemnica();
                                 insk.PrenesiPlanUtovaraUPrijemVozIzvoz(Convert.ToInt32(pr), Convert.ToInt32(txtNALOGID.Text));
 
                                 RadniNalozi.InsertRN ir = new InsertRN();

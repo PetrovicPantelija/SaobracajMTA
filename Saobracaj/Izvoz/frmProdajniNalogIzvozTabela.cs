@@ -136,12 +136,8 @@ namespace Saobracaj.Izvoz
         }
         private void RefreshGridControl()
         {
-            var select = "";
-            string firma = Sifarnici.frmLogovanje.Firma;
-            switch (firma)
-            {
-                case "Leget":
-                    select = "select pnis.ID as ID, pnis.IDNAdredjenog as BrojDokumenta, ProdajniNalogIzvoz.Korisnik,  "+
+            // Isti upit za sve firme (ranije je za firme osim Legeta bio prazan i forma je padala)
+            var select = "select pnis.ID as ID, pnis.IDNAdredjenog as BrojDokumenta, ProdajniNalogIzvoz.Korisnik,  "+
 " Kolicina, JM,pnis.KolicinaFormirana AS VecFormirana, TipKontenjera.SkNaziv as TipKontejnera, PArtnerji.PANAziv as Nalogodavac  , p2.PaNaziv as Brodar, p3.PaNaziv as Izvoznik , OpisPosla, BukingNumber, " +
 " uvKvalitetKontejnera.Naziv as Kvalitet, ISNULL(Drumski,0) AS Drumski, "+
 " (select Top 1 Naziv from Scenario where pnis.Scenario = Scenario.ID) as ScenarioNaziv, pnis.Scenario " +
@@ -151,11 +147,6 @@ namespace Saobracaj.Izvoz
 " join PArtnerji p2 on p2.PaSifra = ProdajniNalogIzvoz.Brodar "+
 " inner join PArtnerji p3 on p3.PaSifra = ProdajniNalogIzvoz.Izvoznik "+
 " inner join uvKvalitetKontejnera on uvKvalitetKontejnera.ID = pnis.KvalitetKontejnera  where StatusStavke = 'Otvoren'   ";
-                    break;
-                default:
-                    select = "  ";
-                    break;
-            }
 
 
 
@@ -166,7 +157,15 @@ namespace Saobracaj.Izvoz
 
             var commandBuilder = new SqlCommandBuilder(dataAdapter);
             var ds = new DataSet();
-            dataAdapter.Fill(ds);
+            try
+            {
+                dataAdapter.Fill(ds);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Lista porudžbenica izvoza nije dostupna: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
             gridGroupingControl1.DataSource = ds.Tables[0];
             gridGroupingControl1.ShowGroupDropArea = true;
             this.gridGroupingControl1.TopLevelGroupOptions.ShowFilterBar = true;
@@ -246,6 +245,7 @@ namespace Saobracaj.Izvoz
                         if (result == DialogResult.Yes)
                         {
                             ipnk.UpdStornirajStavku(id);
+                            RefreshGridControl(); // stornirana stavka nestaje iz liste otvorenih
                             // Add logic to save changes here
                         }
 
@@ -562,8 +562,29 @@ namespace Saobracaj.Izvoz
                 {
                     if (gridGroupingControl1.Table.CurrentRecord != null)
                     {
+                        // Snima se samo izmena kolone Kolicina
+                        GridCurrentCell cc = e.TableControl.CurrentCell;
+                        GridTableCellStyleInfo stil = e.TableControl.GetTableViewStyleInfo(cc.RowIndex, cc.ColIndex);
+                        if (stil?.TableCellIdentity.Column == null || stil.TableCellIdentity.Column.Name != "Kolicina")
+                            return;
+
                         id = Convert.ToInt32(gridGroupingControl1.Table.CurrentRecord.GetValue("ID"));
-                        Kolicina = Convert.ToDouble(gridGroupingControl1.Table.CurrentRecord.GetValue("Kolicina"));
+                        object unetaVrednost = gridGroupingControl1.Table.CurrentRecord.GetValue("Kolicina");
+                        object vecFormiranaVrednost = gridGroupingControl1.Table.CurrentRecord.GetValue("VecFormirana");
+                        double vecFormirana = (vecFormiranaVrednost == null || vecFormiranaVrednost == DBNull.Value) ? 0 : Convert.ToDouble(vecFormiranaVrednost);
+
+                        if (unetaVrednost == null || unetaVrednost == DBNull.Value || !double.TryParse(unetaVrednost.ToString(), out Kolicina) || Kolicina <= 0)
+                        {
+                            MessageBox.Show("Količina mora biti broj veći od 0. Izmena nije sačuvana.", "Greška", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            BeginInvoke(new System.Action(RefreshGridControl));
+                            return;
+                        }
+                        if (Kolicina < vecFormirana)
+                        {
+                            MessageBox.Show("Količina ne može biti manja od već formirane (" + vecFormirana + "). Izmena nije sačuvana.", "Greška", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            BeginInvoke(new System.Action(RefreshGridControl));
+                            return;
+                        }
                         InsertProdajniNalogIzvoz ipnk = new InsertProdajniNalogIzvoz();
                         ipnk.UpdKolicinaStavke(id, Kolicina);
 

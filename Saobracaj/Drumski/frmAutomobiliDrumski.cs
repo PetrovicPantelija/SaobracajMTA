@@ -62,31 +62,33 @@ namespace Saobracaj.Dokumenta
         }
         private void PostaviVrednostZaposleni()
         {
-         
             var s_connection = Saobracaj.Sifarnici.frmLogovanje.connectionString;
-            SqlConnection con = new SqlConnection(s_connection);
 
-            con.Open();
-
-            SqlCommand cmd = new SqlCommand("Select  k.DeSifra as ID, (RTrim(DeIme) + ' ' + Rtrim(DePriimek)) as Zaposleni " +
-                                            " FROM Korisnici k " +
-                                            "INNER JOIN Delavci d ON k.DeSifra = d.DeSifra " +
-                                            "where Trim(Korisnik) like '" + Saobracaj.Sifarnici.frmLogovanje.user.Trim() + "'", con);
-
-            SqlDataReader dr = cmd.ExecuteReader();
-
-            while (dr.Read())
+            // Korisnik ide kao parametar (apostrof u imenu ne obara upit); konekcija i reader se zatvaraju
+            using (SqlConnection con = new SqlConnection(s_connection))
+            using (SqlCommand cmd = new SqlCommand("Select  k.DeSifra as ID, (RTrim(DeIme) + ' ' + Rtrim(DePriimek)) as Zaposleni " +
+                                                   " FROM Korisnici k " +
+                                                   " INNER JOIN Delavci d ON k.DeSifra = d.DeSifra " +
+                                                   " where Trim(Korisnik) = @Korisnik", con))
             {
-                if (dr["ID"] != DBNull.Value)
+                cmd.Parameters.AddWithValue("@Korisnik", (Saobracaj.Sifarnici.frmLogovanje.user ?? "").Trim());
+                con.Open();
+
+                using (SqlDataReader dr = cmd.ExecuteReader())
                 {
-                    txtZaposleniID.Text = dr["ID"].ToString().Trim();
-                }
-                if (dr["Zaposleni"] != DBNull.Value)
-                {
-                    txtZaposleni.Text = dr["Zaposleni"].ToString().Trim();
+                    while (dr.Read())
+                    {
+                        if (dr["ID"] != DBNull.Value)
+                        {
+                            txtZaposleniID.Text = dr["ID"].ToString().Trim();
+                        }
+                        if (dr["Zaposleni"] != DBNull.Value)
+                        {
+                            txtZaposleni.Text = dr["Zaposleni"].ToString().Trim();
+                        }
+                    }
                 }
             }
-            
         }
         private void ChangeTextBox()
         {

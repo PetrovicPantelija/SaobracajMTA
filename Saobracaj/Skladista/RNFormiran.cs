@@ -33,7 +33,7 @@ namespace Saobracaj.Skladista
             txtID.Text = ID.ToString();
             if (Vrsta == "Carinsko")
             {
-                textBox1.Text = "1008";
+                textBox1.Text = Saobracaj.Administracija.Podesavanja.CarinskoSkladiste(); // OSK-34: Leget 1008
             }
 
             FillCombo();

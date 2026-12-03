@@ -297,7 +297,9 @@ namespace Saobracaj.Dokumeta
             {
                 brojStavki = PrebrojZapise("SELECT COUNT(*) FROM OtpremaKontejneraVozStavke WHERE IdNadredjenog = @ID", id);
                 brojRN = PrebrojZapise("SELECT COUNT(*) FROM RNOtpremaVoza WHERE OtpremaID = @ID", id)
-                       + PrebrojZapise("SELECT COUNT(*) FROM RNOtpremaPlatforme WHERE OtpremaID = @ID", id);
+                       + PrebrojZapise("SELECT COUNT(*) FROM RNOtpremaPlatforme WHERE OtpremaID = @ID", id)
+                       + PrebrojZapise("IF OBJECT_ID('RNOtpremaPlatforme2') IS NULL SELECT 0 ELSE SELECT COUNT(*) FROM RNOtpremaPlatforme2 WHERE OtpremaID = @ID", id)
+                       + PrebrojZapise("IF OBJECT_ID('RNOtpremaCirade') IS NULL SELECT 0 ELSE SELECT COUNT(*) FROM RNOtpremaCirade WHERE OtpremaID = @ID", id);
             }
             catch (Exception ex)
             {
@@ -307,7 +309,7 @@ namespace Saobracaj.Dokumeta
 
             if (brojRN > 0)
             {
-                MessageBox.Show("Otprema " + id + " ima radne naloge otpreme (RN2/RN6): " + brojRN + ". Prvo obrišite radne naloge, pa otpremu.", "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Otprema " + id + " ima radne naloge otpreme (RN2, RN6, RN7, RN8): " + brojRN + ". Prvo obrišite radne naloge, pa otpremu.", "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 

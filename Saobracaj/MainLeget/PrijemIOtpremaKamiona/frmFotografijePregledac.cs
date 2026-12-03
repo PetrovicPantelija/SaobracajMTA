@@ -75,7 +75,8 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
 
         private void KopirajFajlPoTipu(string putanja, string FolderDestinacije, int Tip)
         {
-            string fileName = ofd1.FileName; //Ovde ce trebati promena
+            // Ime fajla iz putanje koja se kopira (ofd1.FileName je poslednji izabrani fajl, npr. plomba umesto tare)
+            string fileName = putanja;
             fileName = fileName.Replace(" ", "_");
             string sourcePath = fbd.SelectedPath.ToString();
             string result = Path.GetFileName(fileName);
@@ -104,7 +105,8 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
             }
 
             var remote = Path.Combine(targetPath, result);
-            File.Copy(sourceFile, remote);
+            // Isti fajl drugi put: prepisuje se umesto IOException
+            File.Copy(sourceFile, remote, true);
             if (Tip == 1)
             {
                 txtTara.Text = remote;
@@ -137,24 +139,25 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
 
         private void btnSacuvajTovarniList_Click(object sender, EventArgs e)
         {
-            if (status == true)
+            // Ranije je uslov bio status == true, a status se nigde ne postavlja, pa Sačuvaj nije radio ništa
+            if (txtTara.Text.Trim() == "" || !File.Exists(txtTara.Text))
+            {
+                MessageBox.Show("Izaberite fotografiju tare (Pronađi).");
+                return;
+            }
+
+            try
             {
                 InsertFotografijeDokumenta ins = new InsertFotografijeDokumenta();
                 KopirajFajlPoTipu(txtTara.Text, txtSifraNajave.Text, 1);
                 ins.InsFotDokumenta(Convert.ToInt32(txtSifraNajave.Text), txtTara.Text);
                 //  ins.UpdateNajavaCIM(Convert.ToInt32(txtSifraNajave.Text));
                 RefreshDataGrid();
-                status = true;
+                MessageBox.Show("Fotografija tare je sačuvana.");
             }
-            else
+            catch (Exception ex)
             {
-                /*
-                  InsertNajavaDokumenta ins = new InsertNajavaDokumenta();
-                  KopirajFajl(txtPutanja2.Text, txtSifraNajave.Text, true);
-                  ins.InsNajDokumenta(Convert.ToInt32(txtSifraNajave.Text), txtPutanja2.Text);
-                  RefreshDataGrid();
-                  status = false;
-                 */
+                MessageBox.Show("Fotografija nije sačuvana: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
         private void RefreshDataGrid()

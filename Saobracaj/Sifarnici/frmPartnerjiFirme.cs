@@ -168,6 +168,7 @@ namespace Saobracaj.Sifarnici
 
                 
                   int newId = ins.InsParnerjiFirme(Convert.ToInt32(txtPartnerID.SelectedValue), Convert.ToInt32(txtSifraApp.Text), txtFirma.Text);
+                  status = false;
                 }
                 else
                 {
@@ -223,7 +224,7 @@ namespace Saobracaj.Sifarnici
 
         private void RefreshDataGridPoPartneru()
         {
-            var select = " SELECT [ID],[PartnerID],[SifraApp],[Firma]   FROM [TESTIRANJE].[dbo].[PartnerjiFirma] WHERE PartnerID = " + pomPartner;
+            var select = " SELECT [ID],[PartnerID],[SifraApp],[Firma]   FROM [PartnerjiFirma] WHERE PartnerID = " + pomPartner;
 
             var s_connection = Saobracaj.Sifarnici.frmLogovanje.connectionString;
             SqlConnection myConnection = new SqlConnection(s_connection);
@@ -257,7 +258,7 @@ namespace Saobracaj.Sifarnici
         }
         private void RefreshDataGrid()
         {
-            var select = " SELECT [ID],[PartnerID],[SifraApp],[Firma]   FROM [TESTIRANJE].[dbo].[PartnerjiFirma]";
+            var select = " SELECT [ID],[PartnerID],[SifraApp],[Firma]   FROM [PartnerjiFirma]";
 
             var s_connection = Saobracaj.Sifarnici.frmLogovanje.connectionString;
             SqlConnection myConnection = new SqlConnection(s_connection);
@@ -319,6 +320,7 @@ namespace Saobracaj.Sifarnici
 
         private void dataGridView1_SelectionChanged(object sender, EventArgs e)
         {
+            status = false; // izbor reda vraća formu u režim izmene
             try
             {
                 foreach (DataGridViewRow row in dataGridView1.Rows)

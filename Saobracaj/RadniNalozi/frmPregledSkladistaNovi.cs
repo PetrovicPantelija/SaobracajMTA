@@ -75,9 +75,10 @@ namespace Saobracaj.RadniNalozi
                         kNaziv = row[0].ToString().TrimEnd().ToUpper();
                         if (dugme.Equals(kNaziv))
                         {
-                            var query2 = "SELECT ISNULL((SELECT STUFF((SELECT DISTINCT '\n' + CAST(Kontejner AS NVARCHAR(50)) FROM KontejnerTekuce WHERE KontejnerTekuce.Skladiste = Skladista.ID FOR XML PATH('')), 1, 1, '' ) AS Skupljen),'') AS Lokom FROM Skladista Where Skladista.Naziv='" + kNaziv + "'";
+                            var query2 = "SELECT ISNULL((SELECT STUFF((SELECT DISTINCT '\n' + CAST(Kontejner AS NVARCHAR(50)) FROM KontejnerTekuce WHERE KontejnerTekuce.Skladiste = Skladista.ID FOR XML PATH('')), 1, 1, '' ) AS Skupljen),'') AS Lokom FROM Skladista Where Skladista.Naziv=@Naziv";
                             conn.Open();
                             SqlCommand cmd2 = new SqlCommand(query2, conn);
+                            cmd2.Parameters.AddWithValue("@Naziv", kNaziv); // OPR-26: parametar umesto spajanja teksta
                             SqlDataReader dr2 = cmd2.ExecuteReader();
                             string skupljen = string.Empty;
                             while (dr2.Read())
@@ -85,8 +86,14 @@ namespace Saobracaj.RadniNalozi
                                 skupljen = dr2[0].ToString().Trim();
                             }
                             conn.Close();
-                            int numberOfLines = skupljen.Split('\n').Length;
-                            if (numberOfLines < 2)
+                            // OPR-24: prazno polje ima 0 kontejnera ("".Split daje 1), pa se proverava prvo
+                            int numberOfLines = string.IsNullOrEmpty(skupljen) ? 0 : skupljen.Split('\n').Length;
+                            if (numberOfLines == 0)
+                            {
+                                c.BackColor = Color.White;
+                                c.ForeColor = Color.DarkCyan;
+                            }
+                            else if (numberOfLines < 2)
                             {
                                 c.BackColor = Color.DodgerBlue;
                                 c.ForeColor = Color.White;
@@ -94,11 +101,6 @@ namespace Saobracaj.RadniNalozi
                             else if (numberOfLines >= 2 && numberOfLines < 4)
                             {
                                 c.BackColor = Color.Yellow;
-                            }
-                            else if (numberOfLines == 0)
-                            {
-                                c.BackColor = Color.White;
-                                c.ForeColor = Color.DarkCyan;
                             }
                             else
                             {
@@ -132,9 +134,10 @@ namespace Saobracaj.RadniNalozi
             if (btn != null)
             {
                 string btnNaziv = btn.Text;
-                var query = "SELECT ID,ISNUll(RTrim(Naziv)+'-'+RTrim(Kapacitet),0) as Skladiste, ISNULL((SELECT STUFF((SELECT DISTINCT '\n' + CAST(Kontejner AS NVARCHAR(50)) FROM KontejnerTekuce WHERE KontejnerTekuce.Skladiste = Skladista.ID FOR XML PATH('')), 1, 1, '' ) AS Skupljen),'') AS Lokom FROM Skladista WHERE Skladista.Naziv='" + btnNaziv.ToString().TrimEnd() + "'";
+                var query = "SELECT ID,ISNUll(RTrim(Naziv)+'-'+RTrim(Kapacitet),0) as Skladiste, ISNULL((SELECT STUFF((SELECT DISTINCT '\n' + CAST(Kontejner AS NVARCHAR(50)) FROM KontejnerTekuce WHERE KontejnerTekuce.Skladiste = Skladista.ID FOR XML PATH('')), 1, 1, '' ) AS Skupljen),'') AS Lokom FROM Skladista WHERE Skladista.Naziv=@Naziv";
                 using (SqlCommand cmd = new SqlCommand(query, conn))
                 {
+                    cmd.Parameters.AddWithValue("@Naziv", btnNaziv.TrimEnd()); // OPR-26: parametar umesto spajanja teksta
                     conn.Open();
                     SqlDataReader dr = cmd.ExecuteReader();
                     string skupljen = string.Empty;

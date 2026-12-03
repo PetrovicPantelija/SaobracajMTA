@@ -387,6 +387,7 @@ namespace Saobracaj.RadniNalozi
                     if (row.Selected)
                     {
                         txtID.Text = row.Cells[0].Value.ToString();
+                        status = false; // ITR-09: izabran postojeci RN, Sacuvaj ga menja
                         VratiPodatkeStavka();
                     }
                 }
@@ -413,6 +414,11 @@ namespace Saobracaj.RadniNalozi
             while (dr.Read())
             {
                 txtDatumRasporeda.Value = Convert.ToDateTime(dr["DatumRasporeda"].ToString());
+                // ITR-04: voz se učitava, inače Sačuvaj upiše voz izabran u combo-u
+                if (dr["SaVoznogSredstva"] == DBNull.Value)
+                    cboSaSredstva.SelectedIndex = -1;
+                else
+                    cboSaSredstva.SelectedValue = Convert.ToInt32(dr["SaVoznogSredstva"]);
                 txtbrojkontejnera.Text = dr["BrojKontejnera"].ToString();
                 cboVrstaKontejnera.SelectedValue = Convert.ToInt32(dr["VrstaKontejnera"].ToString());
                 cboUsluga.SelectedValue = Convert.ToInt32(dr["IdUsluge"].ToString());
@@ -462,10 +468,12 @@ namespace Saobracaj.RadniNalozi
 
         private void toolStripButton1_Click(object sender, EventArgs e)
         {
+            if (!FormirajProvera.ImaID(txtPrijemID, "ID prijema", "prijem") || !FormirajProvera.ImaID(txtNalogID, "ID naloga", "nalog"))
+                return;
             try
             {
                 RadniNalozi.InsertRN ir = new InsertRN();
-                ir.InsRN5PrijemPlatformeKam(Convert.ToDateTime(txtDatumRasporeda.Value), txtNalogIzdao.Text, Convert.ToDateTime(txtDatumRealizacije.Text), Convert.ToInt32(0), Convert.ToInt32(cboNaSklad.SelectedValue), Convert.ToInt32(cboNaPoz.SelectedValue), Convert.ToInt32(cboUsluga.SelectedValue), "", txtNapomena.Text, Convert.ToInt32(txtPrijemID.Text), txtKamion.Text, Convert.ToInt32(txtNalogID.Text));
+                ir.InsRN5PrijemPlatformeKam(Convert.ToDateTime(txtDatumRasporeda.Value), txtNalogIzdao.Text, txtDatumRealizacije.Value, Convert.ToInt32(0), Convert.ToInt32(cboNaSklad.SelectedValue), Convert.ToInt32(cboNaPoz.SelectedValue), Convert.ToInt32(cboUsluga.SelectedValue), "", txtNapomena.Text, Convert.ToInt32(txtPrijemID.Text), txtKamion.Text, Convert.ToInt32(txtNalogID.Text));
                 FillGV();
             }
             catch (Exception ex)

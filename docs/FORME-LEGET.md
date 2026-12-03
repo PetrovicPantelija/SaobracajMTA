@@ -144,7 +144,7 @@ Stablo pokazuje prvi put kojim se stiže do forme: ispod svake forme su forme ko
       - **Otprema** — `Skladista main/Dokumenta/Otprema.cs` — „Otvori“
         - **OtpremaLager** — `Skladista main/OtpremaLager.cs` — „IZABERI SA LAGERA“
         - **Otpremnica** — `Skladista main/Dokumenta/Otpremnica.cs` — „IDI NA OTPREMNICU“
-      - **Prijem** — `Skladista main/Dokumenta/Prijem.cs` — „Otvori“
+      - ~~**Prijem** — `Skladista main/Dokumenta/Prijem.cs` — „Otvori“~~ — **ne otvara se**: svi pozivi (`PregledKomercijalnihNaloga`, `CarinskoSkladistePregled`, `KomercijalnoSkladistePregled`, `RadniNaloziSkladista`) su zakomentarisani; analiza ih je pogrešno brojala (OSK-32). Prijem robe ide preko `frmNalogPrijem` i `Prijemnica`.
     - **TipSkladista** — `Skladista main/TipSkladista.cs` — „Kreiraj novi“
       - **RadniNaloziSkladista** — `Skladista main/RadniNaloziSkladista.cs` — „Carinsko skladište“
         - **InterniPoslovi** — `Skladista main/Dokumenta/InterniPoslovi.cs` — „Interni poslovi“
@@ -571,7 +571,7 @@ Stablo pokazuje prvi put kojim se stiže do forme: ispod svake forme su forme ko
 | Pretovar | `Skladista main/Dokumenta/Pretovar.cs` | Operacije skladišta |
 | PretovariMain | `MainLeget/Pretovari/PretovariMain.cs` | Operacije pretovari |
 | PretovariPrijem | `MainLeget/Pretovari/PretovariPrijem.cs` | Operacije pretovari |
-| Prijem | `Skladista main/Dokumenta/Prijem.cs` | Operacije skladišta |
+| Prijem | `Skladista main/Dokumenta/Prijem.cs` | ne otvara se (pozivi zakomentarisani, OSK-32) |
 | PrijemIOtpremaVozova1 | `MainLeget/Prijemiotpremavozova/PrijemIOtpremaVozova1.cs` | Prijem i otprema vozova |
 | Prijemnica | `Skladista main/Dokumenta/Prijemnica.cs` | Operacije skladišta |
 | Prijemnica | `RadniNalozi/Prijemnica.cs` | Operacije pretovari |

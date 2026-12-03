@@ -1067,7 +1067,7 @@ namespace Testiranje.Dokumeta
             if (txtSifra.Text == "")
             {
                 MessageBox.Show("Prvo oformite voz");
-            
+                return; // bez sacuvanog voza nema upisa serije
             }
             InsertVoz ins = new InsertVoz();
             ins.InsSerijeKola(Convert.ToInt32(txtSifra.Text), Convert.ToInt32(cboSerijaKola.SelectedValue),  Convert.ToInt32(nmBrojSerija.Value));

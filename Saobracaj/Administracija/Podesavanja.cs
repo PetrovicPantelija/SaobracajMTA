@@ -191,6 +191,13 @@ namespace Saobracaj.Administracija
             vrednosti["Putanje.Dokumenta"] = KorenFirme();
             foreach (var kv in PodrazumevanePutanje)
                 vrednosti[kv.Key] = kv.Value;
+            vrednosti["Integracije.PantheonApi"] = PodrazumevaniPantheonApi;
+            if (JeLeget())
+            {
+                // šifra carinskog skladišta i link za vozače važe samo za Leget; ostale firme ih unose same
+                vrednosti["Skladiste.CarinskoSkladiste"] = PodrazumevanoCarinskoSkladisteLeget;
+                vrednosti["Integracije.VozaciLink"] = PodrazumevaniVozaciLinkLeget;
+            }
 
             using (var con = new SqlConnection(Konekcija))
             {
@@ -209,6 +216,38 @@ namespace Saobracaj.Administracija
                     }
                 }
             }
+        }
+
+        // ------------------------------------------------------------------ firma i integracije
+        // Dok ključ nije unet (ili tabela ne postoji) važi dosadašnja vrednost iz koda, ali samo za Leget.
+        private const string PodrazumevanoCarinskoSkladisteLeget = "1008";
+        private const string PodrazumevaniVozaciLinkLeget = "http://legetvozaci.hibint.rs/upload/";
+        private const string PodrazumevaniPantheonApi = "http://192.168.129.2:3333";
+
+        private static bool JeLeget()
+        {
+            return string.Equals(Sifarnici.frmLogovanje.Firma, "Leget", StringComparison.OrdinalIgnoreCase);
+        }
+
+        // Šifra carinskog skladišta firme (Leget: 1008); prazno kad nije uneta
+        public static string CarinskoSkladiste()
+        {
+            return Get("Skladiste.CarinskoSkladiste", JeLeget() ? PodrazumevanoCarinskoSkladisteLeget : "");
+        }
+
+        // Link za upload vozača sa tokenom; null kad link za firmu nije unet
+        public static string VozaciLink(string token)
+        {
+            string osnova = Get("Integracije.VozaciLink", JeLeget() ? PodrazumevaniVozaciLinkLeget : null);
+            if (string.IsNullOrWhiteSpace(osnova))
+                return null;
+            return osnova.TrimEnd('/') + "/" + token;
+        }
+
+        // Puna adresa Pantheon API-ja, npr. PantheonApi("api/Subjekt/SubjektPost")
+        public static string PantheonApi(string putanja)
+        {
+            return Get("Integracije.PantheonApi", PodrazumevaniPantheonApi).TrimEnd('/') + "/" + putanja.TrimStart('/');
         }
 
         // Putanje Terminala privremenog se čitaju iz tabele

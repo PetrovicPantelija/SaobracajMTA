@@ -59,6 +59,38 @@ namespace Saobracaj.Uvoz
             }
         }
 
+        // OPR-23: da li za nalog vec postoji zapisnik
+        public bool PostojiZapisnikOOstecenju(int NalogID)
+        {
+            using (SqlConnection conn = new SqlConnection(connection))
+            using (SqlCommand cmd = new SqlCommand("select count(*) from ZapisnikOOStecenju where NalogID = @NalogID", conn))
+            {
+                cmd.Parameters.Add("@NalogID", SqlDbType.Int).Value = NalogID;
+                conn.Open();
+                return Convert.ToInt32(cmd.ExecuteScalar()) > 0;
+            }
+        }
+
+        // OPR-23: izmena napomene postojeceg zapisnika (nema procedure za izmenu, pa direktan upit)
+        public void UpdZapisnikOOstecenju(int NalogID, string Napomena)
+        {
+            using (SqlConnection conn = new SqlConnection(connection))
+            using (SqlCommand cmd = new SqlCommand("update ZapisnikOOStecenju set Napomena = @Napomena where NalogID = @NalogID", conn))
+            {
+                cmd.Parameters.Add("@NalogID", SqlDbType.Int).Value = NalogID;
+                cmd.Parameters.Add("@Napomena", SqlDbType.NVarChar, 500).Value = Napomena ?? "";
+                try
+                {
+                    conn.Open();
+                    cmd.ExecuteNonQuery();
+                }
+                catch (SqlException ex)
+                {
+                    throw new Exception("Neuspešna izmena: " + ex.Message, ex);
+                }
+            }
+        }
+
         public void DelZapisnikOOstecenju(int NalogID)
         {
             SqlConnection conn = new SqlConnection(connection);

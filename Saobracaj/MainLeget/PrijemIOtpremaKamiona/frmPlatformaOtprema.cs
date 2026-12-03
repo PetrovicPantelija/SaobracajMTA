@@ -178,34 +178,42 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
 
         private void button5_Click(object sender, EventArgs e)
         {
-            int PrijemID = VratiPrijemnicu(Convert.ToInt32(this.gridGroupingControl2.Table.SelectedRecords[0].Record.GetValue("KomNalID").ToString()));
-            Saobracaj.RadniNalozi.frmDodelaSkladista ds = new frmDodelaSkladista(PrijemID.ToString(), 2);
-            ds.Show();
-
-            foreach (SelectedRecord selectedRecord in this.gridGroupingControl2.Table.SelectedRecords)
+            if (this.gridGroupingControl2.Table.SelectedRecords.Count == 0)
             {
-                RadniNalozi.InsertRN ir = new InsertRN();
-                ir.UpdRNPrijemPlatformeKamPusti(Convert.ToInt32(selectedRecord.Record.GetValue("KomNalID").ToString()));
-                int uslugaID = Convert.ToInt32(selectedRecord.Record.GetValue("KomNalID").ToString());
-              //  UpisiLog(uslugaID, "KALMARISTA");
+                MessageBox.Show("Izaberite nalog u tabeli.");
+                return;
             }
+
+            int komNalID = Convert.ToInt32(this.gridGroupingControl2.Table.SelectedRecords[0].Record.GetValue("KomNalID").ToString());
+            int OtpremaID = VratiOtpremu(komNalID);
+            if (OtpremaID == 0)
+            {
+                MessageBox.Show("Za nalog " + komNalID + " nije pronađena otprema kamionom.");
+                return;
+            }
+
+            // Otprema platformom je RN6 (RNOtpremaPlatforme.OtpremaID = zaglavlje otpreme).
+            // Kalmar status na otpremi menja dugme Kalmar (PromeniStatusKalmar), ne RN4 metoda prijema.
+            Saobracaj.RadniNalozi.frmDodelaSkladista ds = new frmDodelaSkladista(OtpremaID.ToString(), 6);
+            ds.Show();
         }
 
-        int VratiPrijemnicu(int KomNalID)
+        int VratiOtpremu(int KomNalID)
         {
-            int PrijemID = 0;
+            int OtpremaID = 0;
             var s_connection = Sifarnici.frmLogovanje.connectionString;
-            SqlConnection myConnection = new SqlConnection(s_connection);
-            var c = new SqlConnection(s_connection);
-            var dataAdapter = new SqlDataAdapter("Select ID from OtpremaKontejneraVozStavke where NalogID=" + KomNalID, c);
-            var commandBuilder = new SqlCommandBuilder(dataAdapter);
-            var ds = new DataSet();
-            dataAdapter.Fill(ds);
-            if (ds.Tables[0].Rows.Count > 0)
+            using (SqlConnection con = new SqlConnection(s_connection))
+            using (SqlCommand cmd = new SqlCommand("Select top 1 IDNadredjenog from OtpremaKontejneraVozStavke where NalogID = @NalogID order by ID desc", con))
             {
-                PrijemID = Convert.ToInt32(ds.Tables[0].Rows[0][0].ToString());
+                cmd.Parameters.AddWithValue("@NalogID", KomNalID);
+                con.Open();
+                object o = cmd.ExecuteScalar();
+                if (o != null && o != DBNull.Value)
+                {
+                    OtpremaID = Convert.ToInt32(o);
+                }
             }
-            return PrijemID;
+            return OtpremaID;
         }
 
         private void button6_Click(object sender, EventArgs e)

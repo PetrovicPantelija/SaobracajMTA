@@ -534,6 +534,8 @@ namespace Saobracaj.RadniNalozi
 
         private void toolStripButton1_Click(object sender, EventArgs e)
         {
+            if (!FormirajProvera.ImaID(txtPrijemID, "ID prijema", "prijem"))
+                return;
             
             try
             {
@@ -541,7 +543,7 @@ namespace Saobracaj.RadniNalozi
                 if (dialogResult == DialogResult.Yes)
                 {
                     RadniNalozi.InsertRN ir = new InsertRN();
-                    ir.InsRNPPrijemVozaCeoVoz(Convert.ToDateTime(txtDatumRasporeda.Value), txtNalogIzdao.Text, Convert.ToDateTime(txtDatumRealizacije.Text), Convert.ToInt32(cboSaVoznog.SelectedValue), Convert.ToInt32(cboNaSkladiste.SelectedValue), Convert.ToInt32(cboNaPoziciju.SelectedValue), Convert.ToInt32(cboUsluge.SelectedValue), " ", txtNapomena.Text, Convert.ToInt32(txtPrijemID.Text), Convert.ToInt32(cboNaSkladistePregledac.SelectedValue), KorisnikTekuci);
+                    ir.InsRNPPrijemVozaCeoVoz(Convert.ToDateTime(txtDatumRasporeda.Value), txtNalogIzdao.Text, txtDatumRealizacije.Value, Convert.ToInt32(cboSaVoznog.SelectedValue), Convert.ToInt32(cboNaSkladiste.SelectedValue), Convert.ToInt32(cboNaPoziciju.SelectedValue), Convert.ToInt32(cboUsluge.SelectedValue), " ", txtNapomena.Text, Convert.ToInt32(txtPrijemID.Text), Convert.ToInt32(cboNaSkladistePregledac.SelectedValue), KorisnikTekuci);
                     FillGV();
                 }
                 else if (dialogResult == DialogResult.No)
@@ -552,7 +554,7 @@ namespace Saobracaj.RadniNalozi
 
 
                 // RadniNalozi.InsertRN ir = new InsertRN();
-                // ir.InsRNPPrijemVozaCeoVoz(Convert.ToDateTime(txtDatumRasporeda.Value), txtNalogIzdao.Text, Convert.ToDateTime(txtDatumRealizacije.Text), Convert.ToInt32(cboSaVoznog.SelectedValue), Convert.ToInt32(cboNaSkladiste.SelectedValue), Convert.ToInt32(cboNaPoziciju.SelectedValue), Convert.ToInt32(cboUsluge.SelectedValue), "", txtNapomena.Text, Convert.ToInt32(txtPrijemID.Text));
+                // ir.InsRNPPrijemVozaCeoVoz(Convert.ToDateTime(txtDatumRasporeda.Value), txtNalogIzdao.Text, txtDatumRealizacije.Value, Convert.ToInt32(cboSaVoznog.SelectedValue), Convert.ToInt32(cboNaSkladiste.SelectedValue), Convert.ToInt32(cboNaPoziciju.SelectedValue), Convert.ToInt32(cboUsluge.SelectedValue), "", txtNapomena.Text, Convert.ToInt32(txtPrijemID.Text));
                 // FillGV();
             }
             catch (Exception ex)
@@ -576,25 +578,40 @@ namespace Saobracaj.RadniNalozi
 
         private void dataGridView1_SelectionChanged_1(object sender, EventArgs e)
         {
-            foreach (DataGridViewRow row in dataGridView1.Rows)
+            try
             {
-                if (row.Selected == true)
+                foreach (DataGridViewRow row in dataGridView1.Rows)
                 {
-                    txtID.Text = row.Cells[0].Value.ToString();
-                    VratiPodatkeStavka();
-                    FillDG2();
+                    if (row.Selected == true && !row.IsNewRow)
+                    {
+                        txtID.Text = row.Cells[0].Value.ToString();
+                        status = false; // ITR-09: izabran postojeci RN, Sacuvaj ga menja
+                        VratiPodatkeStavka();
+                        FillDG2();
+                    }
+
                 }
-               
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Izbor radnog naloga", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         private void FillDG2()
         {
+            // ITR-10: ručno snimljen RN nema NalogID, pa nema ni NHM
+            int nalogID;
+            if (!int.TryParse(txtNalogID.Text.Trim(), out nalogID))
+            {
+                dataGridView3.DataSource = null;
+                return;
+            }
 
             var select = "  SELECT     UvozKonacnaNHM.ID, NHM.Broj, UvozKonacnaNHM.IDNHM, NHM.Naziv FROM NHM INNER JOIN " +
 " UvozKonacnaNHM ON NHM.ID = UvozKonacnaNHM.IDNHM " +
 " inner join RadniNalogInterni on UvozKonacnanhm.idnadredjena = RadniNalogInterni.BrojOsnov " +
-" where RadniNalogInterni.ID = " + Convert.ToInt32(txtNalogID.Text) + " order by UvozKonacnanhm.ID desc";
+" where RadniNalogInterni.ID = " + nalogID + " order by UvozKonacnanhm.ID desc";
 
 
             SqlConnection conn = new SqlConnection(connect);

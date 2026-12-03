@@ -228,12 +228,49 @@ namespace Saobracaj.Kapija
                     Record rec = record.Record;
 
                     var id = rec.GetValue("ID");
+                    int kapijaID = Convert.ToInt32(id);
+                    // KPJ-12: UpdateStatusKamionaKapija ne prima datum promene - upisuje se ovde, samo kad se status stvarno menja
+                    bool promenjen = StatusSePromenio(kapijaID, noviStatusId);
                     InsertKapija upd = new InsertKapija();
-                    upd.UpdateStatusKapija(Convert.ToInt32(id), noviStatusId);
+                    upd.UpdateStatusKapija(kapijaID, noviStatusId);
+                    if (promenjen)
+                        UpisiDatumPromeneStatusa(kapijaID);
                 }
             }
             panelStatus.Visible = false;
             RefreshGrid();
+        }
+
+        private bool StatusSePromenio(int kapijaID, int noviStatusId)
+        {
+            using (SqlConnection con = new SqlConnection(connection))
+            using (SqlCommand cmd = new SqlCommand("SELECT StatusID FROM Kapija WHERE ID = @ID", con))
+            {
+                cmd.Parameters.AddWithValue("@ID", kapijaID);
+                con.Open();
+                object rez = cmd.ExecuteScalar();
+                if (rez == null || rez == DBNull.Value)
+                    return true;
+                return Convert.ToInt32(rez) != noviStatusId;
+            }
+        }
+
+        private void UpisiDatumPromeneStatusa(int kapijaID)
+        {
+            using (SqlConnection con = new SqlConnection(connection))
+            using (SqlCommand cmd = new SqlCommand("UPDATE Kapija SET DatumPromeneStatusa = GETDATE() WHERE ID = @ID", con))
+            {
+                cmd.Parameters.AddWithValue("@ID", kapijaID);
+                try
+                {
+                    con.Open();
+                    cmd.ExecuteNonQuery();
+                }
+                catch (SqlException ex)
+                {
+                    MessageBox.Show("Status je promenjen, ali datum promene statusa nije upisan (zapis " + kapijaID + "): " + ex.Message);
+                }
+            }
         }
 
         private void button4_Click(object sender, EventArgs e)

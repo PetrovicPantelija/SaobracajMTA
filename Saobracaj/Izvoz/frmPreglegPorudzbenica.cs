@@ -224,6 +224,7 @@ namespace Saobracaj.Izvoz
                     string editabilno = (gridGroupingControl1.Table.CurrentRecord.GetValue("DozvoljeneIzmene")).ToString();
                   
                     frmProdajniNalogIzvoz pnd = new frmProdajniNalogIzvoz(id, editabilno);
+                    pnd.FormClosed += (s, ev) => RefreshGridControl(); // posle izmene porudžbenice lista se osvežava
                     pnd.Show();
                    
 

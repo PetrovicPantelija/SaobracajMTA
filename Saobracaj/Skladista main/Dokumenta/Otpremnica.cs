@@ -683,26 +683,10 @@ Where MagacinskiBroj=" + MagacinskiBroj, conn2))
 
         private void btnIzbaciStavku_Click(object sender, EventArgs e)
         {
-            OtpremnicaStavke stavka = VratiSelektovanuStavkuIzGrida();
-
-            if (stavka == null)
-            {
-                MessageBox.Show("Izaberite stavku koju želite da izbacite.");
-                return;
-            }
-
-            DialogResult odgovor = MessageBox.Show(
-                "Da li želite da izbacite selektovanu stavku iz liste?",
-                "Izbaci stavku",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
-
-            if (odgovor != DialogResult.Yes)
-                return;
-
-            list.Remove(stavka);
-            ReorderRB();
-            OsveziGrid();
+            // OSK-15: Snimi upisuje samo zaglavlje otpremnice; stavke dolaze sa naloga otpreme, pa izbacivanje
+            // samo iz liste na ekranu ne menja otpremnicu. Stavka se izbacuje na nalogu otpreme (forma Otprema).
+            MessageBox.Show("Stavka se izbacuje na nalogu otpreme (forma Otprema), pa se otpremnica ponovo pravi.\n"
+                + "Izbacivanje ovde bi promenilo samo prikaz, a stavka bi ostala na otpremnici.", "Izbaci stavku");
         }
 
         private void btnNalog_Click(object sender, EventArgs e)
@@ -721,10 +705,11 @@ Where MagacinskiBroj=" + MagacinskiBroj, conn2))
         private void NalogZaViljuskaristu()
         {
             SqlConnection conn = new SqlConnection(connection);
-            var query = @"   SELECT IDNadredjena as Prijemnica,Pozicija,VrstaPaleta,TipPalete.Naziv as Paleta,SUM(Koleta) AS Koleta,SUM(Paleta) AS Paleta,SUM(BRuto) as Bruto,Sum(Neto) as Neto 
-                FROM RNCarinskoSkladisteOtpremnicaStavke 
-                left join TipPalete on RNCarinskoSkladisteOtpremnicaStavke.VrstaPaleta=TipPalete.ID 
-                Where IDNadredjena=" + Convert.ToInt32(txtOtpremnica.Text) + " Group by IDNadredjena,Pozicija,VrstaPaleta,TipPalete.Naziv,Koleta,Paleta,Bruto,Neto";
+            // OSK-33: jedan red po poziciji i vrsti palete, sa zbirom količina (kao nalog u Prijemnici)
+            var query = @"   SELECT IDNadredjena as Prijemnica,Pozicija,VrstaPaleta,TipPalete.Naziv as Paleta,SUM(Koleta) AS Koleta,SUM(Paleta) AS Paleta,SUM(BRuto) as Bruto,Sum(Neto) as Neto
+                FROM RNCarinskoSkladisteOtpremnicaStavke
+                left join TipPalete on RNCarinskoSkladisteOtpremnicaStavke.VrstaPaleta=TipPalete.ID
+                Where IDNadredjena=" + Convert.ToInt32(txtOtpremnica.Text) + " GROUP BY IDNadredjena,Pozicija,VrstaPaleta,TipPalete.Naziv ORDER BY IDNadredjena,Pozicija,VrstaPaleta";
             var da = new SqlDataAdapter(query, conn);
             var ds = new System.Data.DataSet();
 

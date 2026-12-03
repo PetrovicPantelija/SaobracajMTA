@@ -413,11 +413,8 @@ namespace Saobracaj.RadniNalozi
 
             con.Open();
 
-            SqlCommand cmd = new SqlCommand(" SELECT       ID ,[DatumRasporeda]      ,[BrojKontejnera] " +
-    " ,[VrstaKontejnera]      ,[NalogIzdao]      ,[DatumRealizacije]     " +
-    "        ,[NazivBrodara]      ,[VrstaRobe] " +
-    "   ,[SaSkladista]      ,[SaPozicijeSklad]      ,[IdUsluge]      ,[NalogRealizovao] " +
-    "   ,[OtpremaID]      ,[Kamion]      ,[Zavrsen]      ,[NalogID]" +
+            // ITR-04: SELECT * (kao tabela na formi), da bi se učitao i voz (NaVoznoSredstvo)
+            SqlCommand cmd = new SqlCommand(" SELECT * " +
   "  FROM [dbo].[RNOtpremaPlatforme2] " +
              " where ID = " + txtID.Text, con);
 
@@ -425,7 +422,19 @@ namespace Saobracaj.RadniNalozi
 
             while (dr.Read())
             {
-               
+                // voz se učitava, inače Sačuvaj upiše voz izabran u combo-u
+                for (int i = 0; i < dr.FieldCount; i++)
+                {
+                    if (dr.GetName(i).IndexOf("Sredst", StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        if (dr.IsDBNull(i))
+                            cboNaSredstvo.SelectedIndex = -1;
+                        else
+                            cboNaSredstvo.SelectedValue = Convert.ToInt32(dr.GetValue(i));
+                        break;
+                    }
+                }
+
                 txtDatumRasporeda.Value = Convert.ToDateTime(dr["DatumRasporeda"].ToString());
                 txtBrojKontejnera.Text = dr["BrojKontejnera"].ToString();
                
@@ -436,7 +445,7 @@ namespace Saobracaj.RadniNalozi
                 cboBrodar.SelectedValue = Convert.ToInt32(dr["NazivBrodara"].ToString());
                 cboVrstaRobe.SelectedValue = Convert.ToInt32(dr["VrstaRobe"].ToString());
                 cboSaSklad.SelectedValue = Convert.ToInt32(dr["SaSkladista"].ToString());
-                cboSaPoz.SelectedValue = Convert.ToInt32(dr["SaSkladista"].ToString());
+                cboSaPoz.SelectedValue = Convert.ToInt32(dr["SaPozicijeSklad"].ToString());
                 cboUsluga.SelectedValue = Convert.ToInt32(dr["IdUsluge"].ToString());
                 txtNalogRealizovao.Text = dr["NalogRealizovao"].ToString();
 
@@ -464,6 +473,7 @@ namespace Saobracaj.RadniNalozi
                     if (row.Selected)
                     {
                         txtID.Text = row.Cells[0].Value.ToString();
+                        status = false; // ITR-09: izabran postojeci RN, Sacuvaj ga menja
                         VratiPodatkeStavke(txtID.Text);
                       //  FillDG2();
                         VratiSkladisteIzTekuceg(txtBrojKontejnera.Text);
@@ -475,12 +485,14 @@ namespace Saobracaj.RadniNalozi
 
         private void toolStripButton1_Click(object sender, EventArgs e)
         {
+            if (!FormirajProvera.ImaID(txtOtpremaID, "ID otpreme", "otpremu") || !FormirajProvera.ImaID(txtNalogID, "ID naloga", "nalog"))
+                return;
 
             try
             {
                 RadniNalozi.InsertRN ir = new InsertRN();
                 //PANTA
-                ir.InsRN7OtpremaPlatformeKam(Convert.ToDateTime(txtDatumRasporeda.Value), txtNalogIzdao.Text, Convert.ToDateTime(txtDatumRealizacije.Text), Convert.ToInt32(cboNaSredstvo.SelectedValue), Convert.ToInt32(cboSaSklad.SelectedValue), Convert.ToInt32(cboSaPoz.SelectedValue), Convert.ToInt32(cboUsluga.SelectedValue), "", txtNapomena.Text, Convert.ToInt32(txtOtpremaID.Text), txtKamion.Text, Convert.ToInt32(txtNalogID.Text));
+                ir.InsRN7OtpremaPlatformeKam(Convert.ToDateTime(txtDatumRasporeda.Value), txtNalogIzdao.Text, txtDatumRealizacije.Value, Convert.ToInt32(cboNaSredstvo.SelectedValue), Convert.ToInt32(cboSaSklad.SelectedValue), Convert.ToInt32(cboSaPoz.SelectedValue), Convert.ToInt32(cboUsluga.SelectedValue), "", txtNapomena.Text, Convert.ToInt32(txtOtpremaID.Text), txtKamion.Text, Convert.ToInt32(txtNalogID.Text));
                 FillGV();
             }
             catch (Exception ex)

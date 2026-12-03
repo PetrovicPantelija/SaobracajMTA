@@ -344,15 +344,15 @@ namespace Saobracaj.Drumski
                 if (noviNalogID == "NOVINALOG")
                 {
                     var cboTipNaloga = this.Controls.Find("cboTipNaloga" + sfx, true).FirstOrDefault() as ComboBox;
-                    cboTipNaloga.SelectedValue = 3;
-                    cboTipNaloga.Enabled = false;
+                    if (cboTipNaloga != null) cboTipNaloga.SelectedValue = 3;
+                    if (cboTipNaloga != null) cboTipNaloga.Enabled = false;
                     Uvoz = 3; //3PI
                 }
                 else
                 {
                     var cboTipNaloga = this.Controls.Find("cboTipNaloga" + sfx, true).FirstOrDefault() as ComboBox;
-                    cboTipNaloga.SelectedValue = 5;
-                    cboTipNaloga.Enabled = false;
+                    if (cboTipNaloga != null) cboTipNaloga.SelectedValue = 5;
+                    if (cboTipNaloga != null) cboTipNaloga.Enabled = false;
                 }
 
             }
@@ -822,7 +822,7 @@ namespace Saobracaj.Drumski
                 PopuniCheck("chkVaganje", sfx, dr["Vaganje"]);
 
                 Uvoz = Convert.ToInt32(dr["Uvoz"].ToString());
-                scenario = Convert.ToInt32(dr["Scenario"].ToString());
+                scenario = int.TryParse(dr["Scenario"].ToString(), out int scenarioIzBaze) ? scenarioIzBaze : (int?)null; // NULL scenario ne obara formu
 
                 string tipNaloga = Uvoz == 1 ? "Uvoz" : "Izvoz";
                 int TipNaloga = Convert.ToInt32(dr["Uvoz"].ToString());
@@ -1467,19 +1467,20 @@ namespace Saobracaj.Drumski
             prazanRed["Naziv"] = "";
             dt.Rows.InsertAt(prazanRed, 0);
 
-            cboStatusI1.DataSource = dt;
+            // Svaka lista dobija svoju kopiju tabele, da izbor u jednoj ne menja ostale
+            cboStatusI1.DataSource = dt.Copy();
             cboStatusI1.DisplayMember = "Naziv";
             cboStatusI1.ValueMember = "ID";
 
-            cboStatusI2.DataSource = dt;
+            cboStatusI2.DataSource = dt.Copy();
             cboStatusI2.DisplayMember = "Naziv";
             cboStatusI2.ValueMember = "ID";
 
-            cboStatusI3.DataSource = dt;
+            cboStatusI3.DataSource = dt.Copy();
             cboStatusI3.DisplayMember = "Naziv";
             cboStatusI3.ValueMember = "ID";
 
-            cboStatusI4.DataSource = dt;
+            cboStatusI4.DataSource = dt.Copy();
             cboStatusI4.DisplayMember = "Naziv";
             cboStatusI4.ValueMember = "ID";
 
@@ -1531,10 +1532,10 @@ namespace Saobracaj.Drumski
             dt1.Columns.Add("Naziv", typeof(string));
 
             // Prazan red (opciono)
-            DataRow prazan = dt.NewRow();
+            DataRow prazan = dt1.NewRow();
             prazan["ID"] = DBNull.Value;
             prazan["Naziv"] = "";
-            dt.Rows.Add(prazan);
+            dt1.Rows.Add(prazan);
 
             // Fiksne vrednosti
             dt1.Rows.Add(4, "Uvoz");
@@ -1542,19 +1543,19 @@ namespace Saobracaj.Drumski
             dt1.Rows.Add(2, "3PU");
             dt1.Rows.Add(3, "3PI");
 
-            cboTipNalogaI1.DataSource = dt1;
+            cboTipNalogaI1.DataSource = dt1.Copy();
             cboTipNalogaI1.DisplayMember = "Naziv";
             cboTipNalogaI1.ValueMember = "ID";
 
-            cboTipNalogaI2.DataSource = dt1;
+            cboTipNalogaI2.DataSource = dt1.Copy();
             cboTipNalogaI2.DisplayMember = "Naziv";
             cboTipNalogaI2.ValueMember = "ID";
 
-            cboTipNalogaI3.DataSource = dt1;
+            cboTipNalogaI3.DataSource = dt1.Copy();
             cboTipNalogaI3.DisplayMember = "Naziv";
             cboTipNalogaI3.ValueMember = "ID";
 
-            cboTipNalogaI4.DataSource = dt1;
+            cboTipNalogaI4.DataSource = dt1.Copy();
             cboTipNalogaI4.DisplayMember = "Naziv";
             cboTipNalogaI4.ValueMember = "ID";
 
@@ -2699,27 +2700,29 @@ namespace Saobracaj.Drumski
 
         private int PostaviVrednostZaposleni()
         {
-
             var s_connection = Saobracaj.Sifarnici.frmLogovanje.connectionString;
-            SqlConnection con = new SqlConnection(s_connection);
             int ulogovaniZaposleniID = 0;
 
-            con.Open();
-
-            SqlCommand cmd = new SqlCommand("Select  k.DeSifra as ID, (RTrim(DeIme) + ' ' + Rtrim(DePriimek)) as Zaposleni " +
-                                            " FROM Korisnici k " +
-                                            "INNER JOIN Delavci d ON k.DeSifra = d.DeSifra " +
-                                            "where Trim(Korisnik) like '" + Saobracaj.Sifarnici.frmLogovanje.user.Trim() + "'", con);
-
-            SqlDataReader dr = cmd.ExecuteReader();
-
-            while (dr.Read())
+            // Korisnik ide kao parametar (apostrof u imenu ne obara upit); konekcija i reader se zatvaraju
+            using (SqlConnection con = new SqlConnection(s_connection))
+            using (SqlCommand cmd = new SqlCommand("Select  k.DeSifra as ID, (RTrim(DeIme) + ' ' + Rtrim(DePriimek)) as Zaposleni " +
+                                                   " FROM Korisnici k " +
+                                                   " INNER JOIN Delavci d ON k.DeSifra = d.DeSifra " +
+                                                   " where Trim(Korisnik) = @Korisnik", con))
             {
-                if (dr["ID"] != DBNull.Value)
-                    ulogovaniZaposleniID = Convert.ToInt32(dr["ID"].ToString());
+                cmd.Parameters.AddWithValue("@Korisnik", (Saobracaj.Sifarnici.frmLogovanje.user ?? "").Trim());
+                con.Open();
+
+                using (SqlDataReader dr = cmd.ExecuteReader())
+                {
+                    while (dr.Read())
+                    {
+                        if (dr["ID"] != DBNull.Value)
+                            ulogovaniZaposleniID = Convert.ToInt32(dr["ID"].ToString());
+                    }
+                }
             }
             return ulogovaniZaposleniID;
-
         }
 
       
@@ -3031,6 +3034,7 @@ namespace Saobracaj.Drumski
         {
             
              var dataGridView2 = this.Controls.Find("dataGridVrstaRobe" + sfx, true).FirstOrDefault() as DataGridView;
+            if (dataGridView2 == null) return; // nalog bez panela (sfx prazan)
             dataGridView2.DataSource = dt;
 
             // Provera da li kolone postoje pre formatiranja (zbog sigurnosti)

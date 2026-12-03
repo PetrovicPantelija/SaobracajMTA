@@ -3067,6 +3067,7 @@
     <Compile Include="RadniNalozi\RN11PreglediPostavkaKontejnera.Designer.cs">
       <DependentUpon>RN11PreglediPostavkaKontejnera.cs</DependentUpon>
     </Compile>
+    <Compile Include="RadniNalozi\FormirajProvera.cs" />
     <Compile Include="RadniNalozi\RN12MedjuskladisniKontejnera.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -3652,6 +3653,10 @@
       <DependentUpon>Otprema.cs</DependentUpon>
     </Compile>
     <Compile Include="Skladista main\Dokumenta\Otprema.Palete.cs">
+      <DependentUpon>Otprema.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\Dokumenta\Otprema.Stavke.cs">
       <DependentUpon>Otprema.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
@@ -5152,6 +5157,10 @@
       <DependentUpon>frmPrijemVozaIzPlana.cs</DependentUpon>
     </Compile>
     <Compile Include="Uvoz\frmRadniNalogInterniPregled.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Uvoz\frmRadniNalogInterniPregled.NoviID.cs">
+      <DependentUpon>frmRadniNalogInterniPregled.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Uvoz\frmRadniNalogInterniPregled.Designer.cs">

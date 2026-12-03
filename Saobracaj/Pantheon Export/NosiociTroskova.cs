@@ -345,7 +345,7 @@ namespace Saobracaj.Pantheon_Export
                         Kupac = row.Cells[4].Value.ToString().TrimEnd();
                         Odeljenje = row.Cells[5].Value.ToString().TrimEnd();
 
-                        var httpWebRequest = (HttpWebRequest)WebRequest.Create("http://192.168.129.2:3333/api/Strn/StrnPost");
+                        var httpWebRequest = (HttpWebRequest)WebRequest.Create(Saobracaj.Administracija.Podesavanja.PantheonApi("api/Strn/StrnPost"));
                         httpWebRequest.ContentType = "application/json";
                         httpWebRequest.Method = "POST";
 

@@ -153,6 +153,42 @@ namespace Saobracaj.Izvoz
                 VratiBrojKontejneraIzIzvoza();
             }
             else { pomIzizvoza = 2; VratiBrojKontejneraIzIzvozaKonacna(); }
+            RefreshGridControl();
+        }
+
+        // Ciljni kontejneri: ista stavka porudžbenice i ista grupa, bez izvornog kontejnera
+        private void RefreshGridControl()
+        {
+            string tabela = pomIzizvoza == 1 ? "Izvoz" : "IzvozKonacna";
+            var select = "SELECT k.ID, k.BrojKontejnera AS [Broj kontejnera], TipKontenjera.Naziv AS [Vrsta kontejnera], " +
+                " k.BrojStavkePorudzbenice AS [Stavka porudžbenice], ISNULL(k.GrupID, 0) AS Grupa " +
+                " FROM " + tabela + " k " +
+                " INNER JOIN " + tabela + " izvor ON izvor.ID = @ID " +
+                "   AND k.BrojStavkePorudzbenice = izvor.BrojStavkePorudzbenice " +
+                "   AND ISNULL(k.GrupID, 0) = ISNULL(izvor.GrupID, 0) " +
+                " LEFT JOIN TipKontenjera ON TipKontenjera.ID = k.VrstaKontejnera " +
+                " WHERE k.ID <> @ID " +
+                // IzvozKonacna se u frmPregledGrupaKontejneraIzvoz ne filtrira po statusu, pa ni ovde
+                (pomIzizvoza == 1 ? " AND (k.Status <> 'STORNIRAN' OR k.Status IS NULL) " : "") +
+                " ORDER BY k.ID";
+
+            try
+            {
+                using (var con = new SqlConnection(Saobracaj.Sifarnici.frmLogovanje.connectionString))
+                using (var da = new SqlDataAdapter(select, con))
+                {
+                    da.SelectCommand.Parameters.AddWithValue("@ID", Convert.ToInt32(txtID.Text));
+                    var dt = new DataTable();
+                    da.Fill(dt);
+                    gridGroupingControl1.DataSource = dt;
+                }
+                gridGroupingControl1.ShowGroupDropArea = false;
+                gridGroupingControl1.TableDescriptor.VisibleColumns.Remove("ID");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Kontejneri grupe nisu učitani: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void VratiBrojKontejneraIzIzvoza()
@@ -213,6 +249,17 @@ namespace Saobracaj.Izvoz
                 if (chkAdministrativne.Checked == true) { Administrativne = 1; }
                 if (chkDodatne.Checked == true) { Dodatne = 1; }
 
+                if (Terminalske == 0 && Administrativne == 0 && Dodatne == 0)
+                {
+                    MessageBox.Show("Izaberite koje usluge se kopiraju (terminalske, administrativne ili dodatne).", "Kopiraj", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+                if (this.gridGroupingControl1.Table.SelectedRecords.Count == 0)
+                {
+                    MessageBox.Show("Izaberite bar jedan kontejner na koji se kopiraju usluge.", "Kopiraj", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+
                 if (this.gridGroupingControl1.Table.SelectedRecords.Count > 0)
                 {
                     InsertIzvoz uv = new InsertIzvoz();
@@ -254,6 +301,7 @@ namespace Saobracaj.Izvoz
 
 
                     }
+                    MessageBox.Show("Usluge su kopirane na " + this.gridGroupingControl1.Table.SelectedRecords.Count + " kontejnera.", "Kopiraj", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }
             catch (Exception ex)

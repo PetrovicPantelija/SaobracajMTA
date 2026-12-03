@@ -65,11 +65,13 @@ inner join TipKontenjera on TipKontenjera.ID = IzvozKonacna.VrstaKontejnera
 " from RadniNalogInterni " +
 " inner join RadniNalogInterniPotvrda on RadniNalogInterni.ID = RadniNalogInterniPotvrda.IDNaloga " +
 " inner join IzvozKonacna on IzvozKonacna.ID = RadniNalogInterni.BrojOsnov " +
-" inner join ProdajniNalogIzvozStavke on ProdajniNalogIzvozStavke.ID = IzvozKonacna.BrojStavkePorudzbenice " +
+            // LEFT JOIN: nalog bez porudžbenice, brodara ili vrste brodske plombe (npr. prazan kontejner, manipulacija 69) i dalje se vidi
+" left join ProdajniNalogIzvozStavke on ProdajniNalogIzvozStavke.ID = IzvozKonacna.BrojStavkePorudzbenice " +
 " inner join TipKontenjera on TipKontenjera.ID = IzvozKonacna.VrstaKontejnera " +
-" inner join Partnerji on PArtnerji.PaSifra = IzvozKonacna.Brodar " +
-" inner join Partnerji p1 on p1.PaSifra = IzvozKonacna.VrstaBrodskePlombe " +
-" left join Kapija on Kapija.NalogID = RadniNalogInterni.ID " +
+" left join Partnerji on PArtnerji.PaSifra = IzvozKonacna.Brodar " +
+" left join Partnerji p1 on p1.PaSifra = IzvozKonacna.VrstaBrodskePlombe " +
+            // Samo poslednji zapis na kapiji, da se red ne duplira kad nalog ima više ulaza
+" outer apply (select top 1 k.DatumDolaska from Kapija k where k.NalogID = RadniNalogInterni.ID order by k.ID desc) Kapija " +
             /*" where  (KapijaUlaz = 0 or KapijaUlaz = 1) and Pregledac = 0 "; */
             "WHERE RadniNalogInterniPotvrda.FazaUsluge = 1 " +
             " AND ( " +
@@ -215,31 +217,49 @@ inner join TipKontenjera on TipKontenjera.ID = IzvozKonacna.VrstaKontejnera
 
             InsertRN up = new InsertRN();
 
-            if (this.gridGroupingControl2.Table.SelectedRecords.Count > 0)
+            if (this.gridGroupingControl2.Table.SelectedRecords.Count == 0)
             {
-                foreach (SelectedRecord selectedRecord in this.gridGroupingControl2.Table.SelectedRecords)
-                {
-                    int scenario = Convert.ToInt32(selectedRecord.Record.GetValue("Scenario"));
-                    int fazaUsluge = Convert.ToInt32(selectedRecord.Record.GetValue("FazaUsluge"));
-                    int idManipulacija = Convert.ToInt32(selectedRecord.Record.GetValue("IDManipulacijaJed")); 
-
-                    //   up.UpdateRN4UradjeneVizuelni(BrojRN, Kor);
-                    if (scenario == 2 && fazaUsluge == 1 && idManipulacija == 69)
-                    {
-                        int BrojRN = VratiRN(Convert.ToInt32(selectedRecord.Record.GetValue("KomNalogID").ToString()), scenario, fazaUsluge, idManipulacija);
-                       up.UpdateRN6UradjeneVizuelni(BrojRN, Kor);
-                    }
-                    else
-                    {
-                        int BrojRN = VratiRN(Convert.ToInt32(selectedRecord.Record.GetValue("KomNalogID").ToString()), scenario, fazaUsluge, idManipulacija);
-                        up.UpdateRN4UradjeneVizuelni(BrojRN, Kor);
-                    }
-
-                }
+                MessageBox.Show("Izaberite nalog u tabeli.");
+                return;
             }
 
+            int potvrdjeno = 0;
+            string bezRN = "";
+            foreach (SelectedRecord selectedRecord in this.gridGroupingControl2.Table.SelectedRecords)
+            {
+                int scenario = Convert.ToInt32(selectedRecord.Record.GetValue("Scenario"));
+                int fazaUsluge = Convert.ToInt32(selectedRecord.Record.GetValue("FazaUsluge"));
+                int idManipulacija = Convert.ToInt32(selectedRecord.Record.GetValue("IDManipulacijaJed"));
+                string komNalogID = selectedRecord.Record.GetValue("KomNalogID").ToString();
 
-            MessageBox.Show("Uspešno potvrđen vizuelni pregled!");
+                int BrojRN = VratiRN(Convert.ToInt32(komNalogID), scenario, fazaUsluge, idManipulacija);
+                // Bez radnog naloga update ne menja ništa, pa se nalog prijavljuje umesto lažne potvrde
+                if (BrojRN == 0)
+                {
+                    bezRN += (bezRN == "" ? "" : ", ") + komNalogID;
+                    continue;
+                }
+
+                //   up.UpdateRN4UradjeneVizuelni(BrojRN, Kor);
+                if (scenario == 2 && fazaUsluge == 1 && idManipulacija == 69)
+                {
+                    up.UpdateRN6UradjeneVizuelni(BrojRN, Kor);
+                }
+                else
+                {
+                    up.UpdateRN4UradjeneVizuelni(BrojRN, Kor);
+                }
+                potvrdjeno++;
+            }
+
+            if (bezRN != "")
+            {
+                MessageBox.Show("Za nalog(e) " + bezRN + " ne postoji radni nalog prijema/otpreme platforme, pa vizuelni pregled nije potvrđen.");
+            }
+            if (potvrdjeno > 0)
+            {
+                MessageBox.Show("Uspešno potvrđen vizuelni pregled!");
+            }
             VratiPodatke();
 
 
@@ -343,14 +363,34 @@ inner join TipKontenjera on TipKontenjera.ID = IzvozKonacna.VrstaKontejnera
            
         }
 
+        // Osnov (IzvozKonacna.ID) jedinog izabranog naloga; 0 uz poruku ako nije izabran tačno jedan red
+        private int VratiIzabraniBrojOsnov()
+        {
+            int broj = this.gridGroupingControl2.Table.SelectedRecords.Count;
+            if (broj == 0)
+            {
+                MessageBox.Show("Izaberite nalog u tabeli.");
+                return 0;
+            }
+            if (broj > 1)
+            {
+                MessageBox.Show("Izaberite samo jedan nalog u tabeli.");
+                return 0;
+            }
+
+            int brojosnov = VratiBrojOsnov(Convert.ToInt32(this.gridGroupingControl2.Table.SelectedRecords[0].Record.GetValue("KomNalogID").ToString()));
+            if (brojosnov == 0)
+            {
+                MessageBox.Show("Za izabrani nalog nije pronađen kontejner.");
+            }
+            return brojosnov;
+        }
+
         private void button4_Click(object sender, EventArgs e)
         {
-            int brojosnov = 0;
-            foreach (SelectedRecord selectedRecord in this.gridGroupingControl2.Table.SelectedRecords)
-            {
-
-                brojosnov = VratiBrojOsnov(Convert.ToInt32(selectedRecord.Record.GetValue("KomNalogID").ToString()));
-            }
+            int brojosnov = VratiIzabraniBrojOsnov();
+            if (brojosnov == 0)
+                return;
              //= VratiBrojOsnov(Convert.ToInt32(this.gridGroupingControl2.Table.SelectedRecords[0].Record.GetValue("ID").ToString()));
             frmDodatneUsluge dd = new frmDodatneUsluge(brojosnov.ToString(),2);
             dd.Show();
@@ -363,12 +403,9 @@ inner join TipKontenjera on TipKontenjera.ID = IzvozKonacna.VrstaKontejnera
 
         private void button5_Click(object sender, EventArgs e)
         {
-            int brojosnov = 0;
-            foreach (SelectedRecord selectedRecord in this.gridGroupingControl2.Table.SelectedRecords)
-            {
-
-                brojosnov = VratiBrojOsnov(Convert.ToInt32(selectedRecord.Record.GetValue("KomNalogID").ToString()));
-            }
+            int brojosnov = VratiIzabraniBrojOsnov();
+            if (brojosnov == 0)
+                return;
             frmFotografijePregledac gp = new frmFotografijePregledac(brojosnov);
             gp.Show();
         }

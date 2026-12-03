@@ -277,7 +277,8 @@ namespace Saobracaj.Uvoz
             if (OJPF == 2)
             {
                 chkIzvoz.Checked = true;
-                select = " Select RadniNalogInterni.ID as ID,  " +
+                // BrojOsnov je potreban klikom na red (GetValue("BrojOsnov"))
+                select = " Select RadniNalogInterni.ID as ID, RadniNalogInterni.BrojOsnov, " +
      " RadniNalogInterni.IDManipulacijaJed, VrstaManipulacije.Naziv, Uradjen , RadniNalogInterni.KonkretaIDUsluge from RadniNalogInterni " +
      " inner join IzvozKonacna on IzvozKonacna.ID = RadniNalogInterni.BrojOsnov " +
      " inner join VrstaManipulacije on VrstaManipulacije.ID = RadniNalogInterni.IDManipulacijaJed " +
@@ -287,7 +288,7 @@ namespace Saobracaj.Uvoz
             else if (OJPF==1)
             {
                 chkUvoz.Checked = true;
-                select = " Select RadniNalogInterni.ID as ID, RadniNalogInterni.IDManipulacijaJed, VrstaManipulacije.Naziv,  RadniNalogInterni.KonkretaIDUsluge from RadniNalogInterni " +
+                select = " Select RadniNalogInterni.ID as ID, RadniNalogInterni.BrojOsnov, RadniNalogInterni.IDManipulacijaJed, VrstaManipulacije.Naziv, RadniNalogInterni.Uradjen, RadniNalogInterni.KonkretaIDUsluge from RadniNalogInterni " +
                    " inner join UvozKonacna on UvozKOnacna.ID = RadniNalogInterni.BrojOsnov " +
      "  inner join VrstaManipulacije on VrstaManipulacije.ID = RadniNalogInterni.IDManipulacijaJed " +
      "  where RadniNalogInterni.OJIzdavanja = 1 and VrstaManipulacije.Dodatna = 1 " +
@@ -364,6 +365,11 @@ namespace Saobracaj.Uvoz
                
 
                         string kor = Sifarnici.frmLogovanje.user;
+                    if (txtBrojOsnov.Text.Trim() == "")   // OSK-06
+                    {
+                        MessageBox.Show("Kontejner " + txtkontejner.Text + " nije pronađen u " + (chkUvozniPosao.Checked ? "uvozu" : "izvozu") + ". Usluga nije upisana.");
+                        return;
+                    }
                     if (chkUvozniPosao.Checked == true )
                     {
 
@@ -464,7 +470,9 @@ namespace Saobracaj.Uvoz
 
             con.Open();
 
-            SqlCommand cmd = new SqlCommand("SELECT top 1 ID from UvozKonacna where BrojKontejnera= '" + Kontejner + "' Order By ID Desc", con);
+            txtBrojOsnov.Text = "";   // OSK-06: bez reda za kontejner ne ostaje broj prethodnog kontejnera
+            SqlCommand cmd = new SqlCommand("SELECT top 1 ID from UvozKonacna where BrojKontejnera = @Kontejner Order By ID Desc", con);
+            cmd.Parameters.AddWithValue("@Kontejner", Kontejner);
             SqlDataReader dr = cmd.ExecuteReader();
 
             while (dr.Read())
@@ -483,7 +491,9 @@ namespace Saobracaj.Uvoz
 
             con.Open();
 
-            SqlCommand cmd = new SqlCommand("SELECT top 1 ID from IzvozKonacna where BrojKontejnera= '" + Kontejner + "' Order By ID Desc", con);
+            txtBrojOsnov.Text = "";   // OSK-06: bez reda za kontejner ne ostaje broj prethodnog kontejnera
+            SqlCommand cmd = new SqlCommand("SELECT top 1 ID from IzvozKonacna where BrojKontejnera = @Kontejner Order By ID Desc", con);
+            cmd.Parameters.AddWithValue("@Kontejner", Kontejner);
             SqlDataReader dr = cmd.ExecuteReader();
 
             while (dr.Read())
@@ -516,10 +526,13 @@ namespace Saobracaj.Uvoz
                     }
                     else
                     {
-                        txtBrojOsnov.Text = gridGroupingControl1.Table.CurrentRecord.GetValue("BrojOsnov").ToString();
-                        txtKonkretnaMan.Text = gridGroupingControl1.Table.CurrentRecord.GetValue("KonkretaIDUsluge").ToString();
-                        txtNalogID.Text = gridGroupingControl1.Table.CurrentRecord.GetValue("ID").ToString();
-                        cboUsluga.SelectedValue = Convert.ToInt32(gridGroupingControl1.Table.CurrentRecord.GetValue("IDManipulacijaJed").ToString());
+                        // Convert.ToString: NULL vrednost u redu ne obara klik
+                        txtBrojOsnov.Text = Convert.ToString(gridGroupingControl1.Table.CurrentRecord.GetValue("BrojOsnov"));
+                        txtKonkretnaMan.Text = Convert.ToString(gridGroupingControl1.Table.CurrentRecord.GetValue("KonkretaIDUsluge"));
+                        txtNalogID.Text = Convert.ToString(gridGroupingControl1.Table.CurrentRecord.GetValue("ID"));
+                        int idManipulacije;
+                        int.TryParse(Convert.ToString(gridGroupingControl1.Table.CurrentRecord.GetValue("IDManipulacijaJed")), out idManipulacije);
+                        cboUsluga.SelectedValue = idManipulacije;
                         VratiPodatkeZaUslugu(Convert.ToInt32(cboUsluga.SelectedValue));
                     }
                    

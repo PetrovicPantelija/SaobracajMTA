@@ -544,8 +544,8 @@ inner join TipKontenjera on TipKontenjera.ID = IzvozKonacna.VrstaKontejnera
                         SkladisteTip = "Carinsko";
                     }
 
-                    // Carinsko skladište ima šifru 1008; komercijalni nalog je nema (isto kao u frmNalogPrijem i InterniPoslovi)
-                    string sifraSkladista = SkladisteTip == "Carinsko" ? "1008" : "";
+                    // Šifra carinskog skladišta iz podešavanja (Leget 1008); komercijalni nalog je nema (isto kao u frmNalogPrijem i InterniPoslovi)
+                    string sifraSkladista = SkladisteTip == "Carinsko" ? Saobracaj.Administracija.Podesavanja.CarinskoSkladiste() : "";
 
                     //End of podesi vrednosti
                     // Formiram Radni nalog skladiste - LO NAlog
