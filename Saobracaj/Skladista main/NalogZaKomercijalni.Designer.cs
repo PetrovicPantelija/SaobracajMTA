@@ -118,7 +118,7 @@
             // 
             this.btnOtkazi.AccessibleName = "Button";
             this.btnOtkazi.AllowWrapText = true;
-            this.btnOtkazi.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnOtkazi.BackColor = System.Drawing.Color.Orange;
             this.btnOtkazi.Font = new System.Drawing.Font("Segoe UI Semibold", 18F);
             this.btnOtkazi.ForeColor = System.Drawing.Color.White;
             this.btnOtkazi.ImageMargin = new System.Windows.Forms.Padding(20, 20, 20, 10);
@@ -126,7 +126,7 @@
             this.btnOtkazi.Location = new System.Drawing.Point(713, 79);
             this.btnOtkazi.Name = "btnOtkazi";
             this.btnOtkazi.Size = new System.Drawing.Size(287, 225);
-            this.btnOtkazi.Style.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnOtkazi.Style.BackColor = System.Drawing.Color.Orange;
             this.btnOtkazi.Style.ForeColor = System.Drawing.Color.White;
             this.btnOtkazi.Style.Image = global::Saobracaj.Properties.Resources.CiradeOtkazi;
             this.btnOtkazi.TabIndex = 502;
@@ -138,7 +138,7 @@
             // 
             this.btnIzmeni.AccessibleName = "Button";
             this.btnIzmeni.AllowWrapText = true;
-            this.btnIzmeni.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnIzmeni.BackColor = System.Drawing.Color.Orange;
             this.btnIzmeni.Font = new System.Drawing.Font("Segoe UI Semibold", 18F);
             this.btnIzmeni.ForeColor = System.Drawing.Color.White;
             this.btnIzmeni.ImageMargin = new System.Windows.Forms.Padding(20, 20, 20, 10);
@@ -146,7 +146,7 @@
             this.btnIzmeni.Location = new System.Drawing.Point(359, 79);
             this.btnIzmeni.Name = "btnIzmeni";
             this.btnIzmeni.Size = new System.Drawing.Size(288, 225);
-            this.btnIzmeni.Style.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnIzmeni.Style.BackColor = System.Drawing.Color.Orange;
             this.btnIzmeni.Style.ForeColor = System.Drawing.Color.White;
             this.btnIzmeni.Style.Image = global::Saobracaj.Properties.Resources.CiradeIzmeni;
             this.btnIzmeni.TabIndex = 501;

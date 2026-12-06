@@ -35,7 +35,6 @@ namespace Saobracaj.Skladista_main
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -51,19 +50,8 @@ namespace Saobracaj.Skladista_main
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
         public void InsertDodatneUsluge(int ID, int RN, int Usluga)
@@ -98,7 +86,6 @@ namespace Saobracaj.Skladista_main
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -114,19 +101,8 @@ namespace Saobracaj.Skladista_main
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
         public void UpdateRNInterni(int IdInterni, int BrojRN)
@@ -153,7 +129,6 @@ namespace Saobracaj.Skladista_main
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -169,19 +144,8 @@ namespace Saobracaj.Skladista_main
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
 
         }
@@ -210,7 +174,6 @@ namespace Saobracaj.Skladista_main
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -226,19 +189,8 @@ namespace Saobracaj.Skladista_main
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
         private object DbInt(int? value)
@@ -520,6 +472,7 @@ namespace Saobracaj.Skladista_main
             cmd.Parameters.Add(new SqlParameter("@Formiran", SqlDbType.TinyInt) { Value = Formiran });
 
             conn.Open();
+            List<string> izostavljeni = UskladiSaProcedurom(cmd, conn);
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
             bool error = false;
@@ -546,10 +499,61 @@ namespace Saobracaj.Skladista_main
 
                 if (!error)
                 {
-                    MessageBox.Show("Izmena uspešno završena", "",
+                    MessageBox.Show("Izmena uspešno završena" + (izostavljeni.Count == 0 ? "" :
+                        "\n\nProcedura UpdateRadniNalogSkladista u ovoj bazi nema polja: " + string.Join(", ", izostavljeni) +
+                        ".\nTa polja nisu izmenjena."), "",
                         MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
             }
+        }
+
+        // Procedura u bazi može imati manje parametara nego što kod šalje: test baza je za UpdateRadniNalogSkladista
+        // javljala „has too many arguments specified“ (test 26.11.2026), pa nijedan nalog skladišta nije mogao da se izmeni.
+        // Šalju se samo parametri koje procedura ima (sys.parameters, čita se jednom po proceduri); vraća se spisak
+        // izostavljenih parametara koji su nosili vrednost. Ako spisak ne može da se pročita, šalje se sve, kao do sada.
+        // Koji parametri nedostaju pokazuje skripta Carina_Provera_UpdateRadniNalog_2026_11.sql.
+        static readonly Dictionary<string, HashSet<string>> parametriProcedura =
+            new Dictionary<string, HashSet<string>>(StringComparer.OrdinalIgnoreCase);
+
+        private static List<string> UskladiSaProcedurom(SqlCommand cmd, SqlConnection conn)
+        {
+            var izostavljeni = new List<string>();
+            HashSet<string> postoje;
+            lock (parametriProcedura)
+            {
+                if (!parametriProcedura.TryGetValue(cmd.CommandText, out postoje))
+                {
+                    postoje = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                    try
+                    {
+                        using (var c = new SqlCommand("SELECT name FROM sys.parameters WHERE object_id = OBJECT_ID(@Procedura)", conn))
+                        {
+                            c.Parameters.AddWithValue("@Procedura", "dbo." + cmd.CommandText);
+                            using (var r = c.ExecuteReader())
+                                while (r.Read())
+                                    postoje.Add(r.GetString(0));
+                        }
+                    }
+                    catch (SqlException)
+                    {
+                        postoje.Clear();
+                    }
+                    parametriProcedura[cmd.CommandText] = postoje;
+                }
+            }
+            if (postoje.Count == 0)
+                return izostavljeni;
+
+            for (int i = cmd.Parameters.Count - 1; i >= 0; i--)
+            {
+                var p = cmd.Parameters[i];
+                if (postoje.Contains(p.ParameterName))
+                    continue;
+                if (p.Value != null && p.Value != DBNull.Value)
+                    izostavljeni.Insert(0, p.ParameterName.TrimStart('@'));
+                cmd.Parameters.RemoveAt(i);
+            }
+            return izostavljeni;
         }
         public void UpdateMagacinskiBrojCarinski(int ID, string Naziv)
         {
@@ -575,7 +579,6 @@ namespace Saobracaj.Skladista_main
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -591,19 +594,8 @@ namespace Saobracaj.Skladista_main
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -632,7 +624,6 @@ namespace Saobracaj.Skladista_main
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -648,23 +639,12 @@ namespace Saobracaj.Skladista_main
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
-        public void UpdateCarinskoStavke( int ID,int? IDNadredjena, int? NHM, string Naimenovanje, int? RB, string JM, decimal? Kolicina, decimal? Koleta, decimal? Bruto, decimal? Neto,  int? Paleta, int? VrstaPaleta,
+        public void UpdateCarinskoStavke( int ID,int? IDNadredjena, string NHM, string Naimenovanje, int? RB, string JM, decimal? Kolicina, decimal? Koleta, decimal? Bruto, decimal? Neto,  int? Paleta, int? VrstaPaleta,
             decimal? Vrednost, string Valuta, decimal? PDV, decimal? Carina, string Napomena)
         {
             SqlConnection conn = new SqlConnection(connection);
@@ -686,11 +666,7 @@ namespace Saobracaj.Skladista_main
             idNadredjena.Value = IDNadredjena.HasValue  ? (object)IDNadredjena.Value : DBNull.Value;
             cmd.Parameters.Add(idNadredjena);
 
-            SqlParameter nhm = new SqlParameter();
-            nhm.ParameterName = "@NHM";
-            nhm.SqlDbType = SqlDbType.Int;
-            nhm.Direction = ParameterDirection.Input;
-            nhm.Value = NHM.HasValue ? (object)NHM.Value : DBNull.Value; 
+            SqlParameter nhm = TarifniBroj.Parametar("@NHM", TarifniBroj.Normalizuj(NHM), false);   // RAZ-02
             cmd.Parameters.Add(nhm);
 
             SqlParameter naimenovanje = new SqlParameter();
@@ -796,7 +772,6 @@ namespace Saobracaj.Skladista_main
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -812,19 +787,8 @@ namespace Saobracaj.Skladista_main
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -845,7 +809,6 @@ namespace Saobracaj.Skladista_main
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -861,23 +824,12 @@ namespace Saobracaj.Skladista_main
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
-        public void InsertCarinskoStavke( int? IDNadredjena, int? NHM, string Naimenovanje, int? RB, string JM, decimal? Kolicina, decimal? Koleta, decimal? Bruto, decimal? Neto, int? Paleta, int? VrstaPaleta,
+        public void InsertCarinskoStavke( int? IDNadredjena, string NHM, string Naimenovanje, int? RB, string JM, decimal? Kolicina, decimal? Koleta, decimal? Bruto, decimal? Neto, int? Paleta, int? VrstaPaleta,
            decimal? Vrednost, string Valuta, decimal? PDV, decimal? Carina,  string Napomena)
         {
             SqlConnection conn = new SqlConnection(connection);
@@ -893,11 +845,7 @@ namespace Saobracaj.Skladista_main
             idNadredjena.Value = IDNadredjena.HasValue ? (object)IDNadredjena.Value : DBNull.Value;
             cmd.Parameters.Add(idNadredjena);
 
-            SqlParameter nhm = new SqlParameter();
-            nhm.ParameterName = "@NHM";
-            nhm.SqlDbType = SqlDbType.Int;
-            nhm.Direction = ParameterDirection.Input;
-            nhm.Value = NHM.HasValue ? (object)NHM.Value : DBNull.Value;
+            SqlParameter nhm = TarifniBroj.Parametar("@NHM", TarifniBroj.Normalizuj(NHM), false);   // RAZ-02
             cmd.Parameters.Add(nhm);
 
             SqlParameter naimenovanje = new SqlParameter();
@@ -1004,7 +952,6 @@ namespace Saobracaj.Skladista_main
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1020,19 +967,8 @@ namespace Saobracaj.Skladista_main
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
         public void DeleteMagacinskiBrojCarinski(int ID)
@@ -1052,7 +988,6 @@ namespace Saobracaj.Skladista_main
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1068,19 +1003,8 @@ namespace Saobracaj.Skladista_main
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
         public void InsertPrijemnicaCarinska(string Kreirao, int RN, int? CarinskiPostupak, string SmestajniDokument, string Rok, int? Posiljalac, string Faktura, string CRM, string Status)
@@ -1155,7 +1079,6 @@ namespace Saobracaj.Skladista_main
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1171,19 +1094,8 @@ namespace Saobracaj.Skladista_main
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -1273,7 +1185,6 @@ namespace Saobracaj.Skladista_main
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1289,19 +1200,8 @@ namespace Saobracaj.Skladista_main
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
         public void InsertPrijemnicaPalete(int Kolicina,int Prijemnica)
@@ -1328,7 +1228,6 @@ namespace Saobracaj.Skladista_main
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1344,24 +1243,14 @@ namespace Saobracaj.Skladista_main
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
 
         }
-        public void InsertPrijemnicaCarinskaStavke(int IDNadredjena, int RB, int NHM,int IDArtikla, string Naziv, string Naimenovanje, string JM, decimal Koleta, decimal Bruto, decimal Vrednost,
-            string Valuta, string Pozicija, int Paleta, int VrstaPaleta, int PDV, int Carina, decimal Neto, string Napomena)
+        public void InsertPrijemnicaCarinskaStavke(int IDNadredjena, int RB, string NHM,int IDArtikla, string Naziv, string Naimenovanje, string JM, decimal Koleta, decimal Bruto, decimal Vrednost,
+            string Valuta, string Pozicija, int Paleta, int VrstaPaleta, int PDV, int Carina, decimal Neto, string Napomena,
+            SqlConnection spoljnaKonekcija = null, SqlTransaction spoljnaTransakcija = null)
         {
             SqlConnection conn = new SqlConnection(connection);
             SqlCommand cmd = conn.CreateCommand();
@@ -1478,11 +1367,7 @@ namespace Saobracaj.Skladista_main
             cmd.Parameters.Add(naziv);
 
 
-            SqlParameter nhm = new SqlParameter();
-            nhm.ParameterName = "@NHM";
-            nhm.SqlDbType = SqlDbType.Int;
-            nhm.Direction = ParameterDirection.Input;
-            nhm.Value = NHM;
+            SqlParameter nhm = TarifniBroj.Parametar("@NHM", TarifniBroj.Normalizuj(NHM), true);   // RAZ-02
             cmd.Parameters.Add(nhm);
 
             SqlParameter rb = new SqlParameter();
@@ -1499,10 +1384,18 @@ namespace Saobracaj.Skladista_main
             idNadredjena.Value = IDNadredjena;
             cmd.Parameters.Add(idNadredjena);
 
+            // OSK-05: upis u transakciji pozivaoca (brisanje i upis svih stavki zajedno)
+            if (spoljnaKonekcija != null)
+            {
+                cmd.Connection = spoljnaKonekcija;
+                cmd.Transaction = spoljnaTransakcija;
+                cmd.ExecuteNonQuery();
+                return;
+            }
+
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1518,19 +1411,8 @@ namespace Saobracaj.Skladista_main
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -1633,7 +1515,6 @@ namespace Saobracaj.Skladista_main
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1649,19 +1530,8 @@ namespace Saobracaj.Skladista_main
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
         public void RadniNalogStorniranInterni(int IDInterni, int RN)
@@ -1688,7 +1558,6 @@ namespace Saobracaj.Skladista_main
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1704,24 +1573,14 @@ namespace Saobracaj.Skladista_main
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
-        public void InsertOtpremaStavke(int RB, int NHM, string Naziv, string Naimenovanje, string JM, decimal Koleta, decimal Bruto, decimal Vrednost,
-            string Valuta, string Pozicija, int Paleta, int VrstaPaleta, decimal PDV, decimal Carina, decimal Neto, string Napomena,string Kreirao,int Prijemnica)
+        public void InsertOtpremaStavke(int RB, string NHM, string Naziv, string Naimenovanje, string JM, decimal Koleta, decimal Bruto, decimal Vrednost,
+            string Valuta, string Pozicija, int Paleta, int VrstaPaleta, decimal PDV, decimal Carina, decimal Neto, string Napomena,string Kreirao,int Prijemnica,
+            SqlConnection spoljnaKonekcija = null, SqlTransaction spoljnaTransakcija = null)
         {
             SqlConnection conn = new SqlConnection(connection);
             SqlCommand cmd = conn.CreateCommand();
@@ -1845,11 +1704,7 @@ namespace Saobracaj.Skladista_main
             cmd.Parameters.Add(naziv);
 
 
-            SqlParameter nhm = new SqlParameter();
-            nhm.ParameterName = "@NHM";
-            nhm.SqlDbType = SqlDbType.Int;
-            nhm.Direction = ParameterDirection.Input;
-            nhm.Value = NHM;
+            SqlParameter nhm = TarifniBroj.Parametar("@NHM", TarifniBroj.Normalizuj(NHM), true);   // RAZ-02
             cmd.Parameters.Add(nhm);
 
             SqlParameter rb = new SqlParameter();
@@ -1859,10 +1714,18 @@ namespace Saobracaj.Skladista_main
             rb.Value = RB;
             cmd.Parameters.Add(rb);
 
+            // OSK-01: upis u transakciji pozivaoca (brisanje i upis svih stavki zajedno)
+            if (spoljnaKonekcija != null)
+            {
+                cmd.Connection = spoljnaKonekcija;
+                cmd.Transaction = spoljnaTransakcija;
+                cmd.ExecuteNonQuery();
+                return;
+            }
+
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1878,19 +1741,8 @@ namespace Saobracaj.Skladista_main
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
         public void InsertCarinskaOtpremnica(string Kreirao,int RN,int CarinskiPostupak,string DokumentRazduzenja,DateTime DatumRazduzenja,
@@ -1962,7 +1814,6 @@ namespace Saobracaj.Skladista_main
             conn.Open(); 
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1978,19 +1829,8 @@ namespace Saobracaj.Skladista_main
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
         public void UpdateCarinskaOtpremnica(int ID,string Kreirao, int RN, int CarinskiPostupak, string DokumentRazduzenja, DateTime DatumRazduzenja,
@@ -2069,7 +1909,6 @@ namespace Saobracaj.Skladista_main
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -2085,19 +1924,8 @@ namespace Saobracaj.Skladista_main
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 

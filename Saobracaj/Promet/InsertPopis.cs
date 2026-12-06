@@ -53,7 +53,6 @@ namespace TrackModal.Promet
             myConnection.Open();
             SqlTransaction myTransaction = myConnection.BeginTransaction();
             myCommand.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 myCommand.ExecuteNonQuery();
@@ -62,26 +61,15 @@ namespace TrackModal.Promet
                 myCommand.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis ", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 myConnection.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
 
 
             }
@@ -147,7 +135,6 @@ namespace TrackModal.Promet
             myConnection.Open();
             SqlTransaction myTransaction = myConnection.BeginTransaction();
             myCommand.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 myCommand.ExecuteNonQuery();
@@ -156,26 +143,15 @@ namespace TrackModal.Promet
                 myCommand.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis ", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 myConnection.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
 
 
             }
@@ -209,7 +185,6 @@ namespace TrackModal.Promet
             myConnection.Open();
             SqlTransaction myTransaction = myConnection.BeginTransaction();
             myCommand.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 myCommand.ExecuteNonQuery();
@@ -218,26 +193,15 @@ namespace TrackModal.Promet
                 myCommand.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis ", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 myConnection.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
 
 
             }
@@ -276,7 +240,6 @@ namespace TrackModal.Promet
             myConnection.Open();
             SqlTransaction myTransaction = myConnection.BeginTransaction();
             myCommand.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 myCommand.ExecuteNonQuery();
@@ -285,26 +248,15 @@ namespace TrackModal.Promet
                 myCommand.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis ", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 myConnection.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
         public void InsStavkePopisaPoSkladistu(int IDNadredjenog, DateTime Datum, string Korisnik, int Skladiste)
@@ -349,7 +301,6 @@ namespace TrackModal.Promet
             myConnection.Open();
             SqlTransaction myTransaction = myConnection.BeginTransaction();
             myCommand.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 myCommand.ExecuteNonQuery();
@@ -358,26 +309,15 @@ namespace TrackModal.Promet
                 myCommand.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis ", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 myConnection.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
         public void InsStvarnoStanje(int ID,decimal StvarnoStanje)
@@ -406,7 +346,6 @@ namespace TrackModal.Promet
             myConnection.Open();
             SqlTransaction myTransaction = myConnection.BeginTransaction();
             myCommand.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 myCommand.ExecuteNonQuery();
@@ -422,19 +361,8 @@ namespace TrackModal.Promet
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis ", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 myConnection.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
 
 
             }
@@ -510,7 +438,6 @@ namespace TrackModal.Promet
             myConnection.Open();
             SqlTransaction myTransaction = myConnection.BeginTransaction();
             myCommand.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 myCommand.ExecuteNonQuery();
@@ -519,26 +446,15 @@ namespace TrackModal.Promet
                 myCommand.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis ", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 myConnection.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
 
 
             }
@@ -611,7 +527,6 @@ namespace TrackModal.Promet
             myConnection.Open();
             SqlTransaction myTransaction = myConnection.BeginTransaction();
             myCommand.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 myCommand.ExecuteNonQuery();
@@ -620,26 +535,15 @@ namespace TrackModal.Promet
                 myCommand.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis ", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 myConnection.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
 
 
             }
@@ -665,7 +569,6 @@ namespace TrackModal.Promet
             myConnection.Open();
             SqlTransaction myTransaction = myConnection.BeginTransaction();
             myCommand.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 myCommand.ExecuteNonQuery();
@@ -674,26 +577,15 @@ namespace TrackModal.Promet
                 myCommand.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis ", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 myConnection.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
 
 
             }
@@ -719,7 +611,6 @@ namespace TrackModal.Promet
             myConnection.Open();
             SqlTransaction myTransaction = myConnection.BeginTransaction();
             myCommand.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 myCommand.ExecuteNonQuery();
@@ -728,26 +619,15 @@ namespace TrackModal.Promet
                 myCommand.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis ", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 myConnection.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
 
 
             }
@@ -870,7 +750,6 @@ namespace TrackModal.Promet
             myConnection.Open();
             SqlTransaction myTransaction = myConnection.BeginTransaction();
             myCommand.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 myCommand.ExecuteNonQuery();
@@ -886,19 +765,8 @@ namespace TrackModal.Promet
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis ", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 myConnection.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
 
 
             }

@@ -92,6 +92,7 @@ namespace Saobracaj.Drumski
                 btnSaveTransport.Text = "Snimi";
                 btnSaveInvoice.Visible = false;
             }
+            PrimeniSava();   // redizajn Sava (frmSeniranjeDokumenata.Sava.cs)
         }
         private void ChangeTextBox()
         {
@@ -569,27 +570,29 @@ namespace Saobracaj.Drumski
 
         private int PostaviVrednostZaposleni()
         {
-
             var s_connection = Saobracaj.Sifarnici.frmLogovanje.connectionString;
-            SqlConnection con = new SqlConnection(s_connection);
             int ulogovaniZaposleniID = 0;
 
-            con.Open();
-
-            SqlCommand cmd = new SqlCommand("SELECT  k.DeSifra as ID, (RTrim(DeIme) + ' ' + Rtrim(DePriimek)) as Zaposleni " +
-                                            "FROM Korisnici k " +
-                                            "INNER JOIN Delavci d ON k.DeSifra = d.DeSifra " +
-                                            "WHERE Trim(Korisnik) like '" + Saobracaj.Sifarnici.frmLogovanje.user.Trim() + "'", con);
-
-            SqlDataReader dr = cmd.ExecuteReader();
-
-            while (dr.Read())
+            // Korisnik ide kao parametar (apostrof u imenu ne obara upit); konekcija i reader se zatvaraju
+            using (SqlConnection con = new SqlConnection(s_connection))
+            using (SqlCommand cmd = new SqlCommand("Select  k.DeSifra as ID, (RTrim(DeIme) + ' ' + Rtrim(DePriimek)) as Zaposleni " +
+                                                   " FROM Korisnici k " +
+                                                   " INNER JOIN Delavci d ON k.DeSifra = d.DeSifra " +
+                                                   " where Trim(Korisnik) = @Korisnik", con))
             {
-                if (dr["ID"] != DBNull.Value)
-                    ulogovaniZaposleniID = Convert.ToInt32(dr["ID"].ToString());
+                cmd.Parameters.AddWithValue("@Korisnik", (Saobracaj.Sifarnici.frmLogovanje.user ?? "").Trim());
+                con.Open();
+
+                using (SqlDataReader dr = cmd.ExecuteReader())
+                {
+                    while (dr.Read())
+                    {
+                        if (dr["ID"] != DBNull.Value)
+                            ulogovaniZaposleniID = Convert.ToInt32(dr["ID"].ToString());
+                    }
+                }
             }
             return ulogovaniZaposleniID;
-
         }
 
         private string GenerisiNazivFajlaZaKontejner()
@@ -677,7 +680,7 @@ namespace Saobracaj.Drumski
         private void SnimiSkeniranaPrevoznica()
         {
             string nazivFajla = GenerisiNazivFajlaZaKontejner();
-            string destinacijaFolder = $@"\\192.168.150.110\Leget\Drumski\Dokumenta\SkeniranaPrevoznica\ID_{radniNalogID}";
+            string destinacijaFolder = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.Dokumenta") + $@"Drumski\Dokumenta\SkeniranaPrevoznica\ID_{radniNalogID}";
 
 
             try
@@ -734,7 +737,7 @@ namespace Saobracaj.Drumski
         private void SnimiSkeniranDokumentSkladista()
         {
             string nazivFajla = GenerisiNazivFajlaZaKontejner();
-            string destinacijaFolder = $@"\\192.168.150.110\Leget\Skladiste\Dokumenta\SkeniranaDokumenta\ID_{radniNalogID}";
+            string destinacijaFolder = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.Dokumenta") + $@"Skladiste\Dokumenta\SkeniranaDokumenta\ID_{radniNalogID}";
 
 
             try
@@ -798,7 +801,7 @@ namespace Saobracaj.Drumski
 
             // 1. Generiši naziv fajla
             string nazivFajla = GenerisiNazivFajlaZaKontejner();
-            string destinacijaFolder = $@"\\192.168.150.110\Leget\Drumski\Dokumenta\SkeniranaFaktura\ID_{radniNalogID}";
+            string destinacijaFolder = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.Dokumenta") + $@"Drumski\Dokumenta\SkeniranaFaktura\ID_{radniNalogID}";
 
 
             try

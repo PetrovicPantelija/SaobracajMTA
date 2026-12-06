@@ -197,24 +197,27 @@ namespace Saobracaj.Drumski
 
         private int PostaviVrednostZaposleni()
         {
-
             var s_connection = Saobracaj.Sifarnici.frmLogovanje.connectionString;
-            SqlConnection con = new SqlConnection(s_connection);
             int ulogovaniZaposleniID = 0;
 
-            con.Open();
-
-            SqlCommand cmd = new SqlCommand("SELECT  k.DeSifra as ID, (RTrim(DeIme) + ' ' + Rtrim(DePriimek)) as Zaposleni " +
-                                            "FROM Korisnici k " +
-                                            "INNER JOIN Delavci d ON k.DeSifra = d.DeSifra " +
-                                            "WHERE Trim(Korisnik) like '" + Saobracaj.Sifarnici.frmLogovanje.user.Trim() + "'", con);
-
-            SqlDataReader dr = cmd.ExecuteReader();
-
-            while (dr.Read())
+            // Korisnik ide kao parametar (apostrof u imenu ne obara upit); konekcija i reader se zatvaraju
+            using (SqlConnection con = new SqlConnection(s_connection))
+            using (SqlCommand cmd = new SqlCommand("Select  k.DeSifra as ID, (RTrim(DeIme) + ' ' + Rtrim(DePriimek)) as Zaposleni " +
+                                                   " FROM Korisnici k " +
+                                                   " INNER JOIN Delavci d ON k.DeSifra = d.DeSifra " +
+                                                   " where Trim(Korisnik) = @Korisnik", con))
             {
-                if (dr["ID"] != DBNull.Value)
-                    ulogovaniZaposleniID = Convert.ToInt32(dr["ID"].ToString());
+                cmd.Parameters.AddWithValue("@Korisnik", (Saobracaj.Sifarnici.frmLogovanje.user ?? "").Trim());
+                con.Open();
+
+                using (SqlDataReader dr = cmd.ExecuteReader())
+                {
+                    while (dr.Read())
+                    {
+                        if (dr["ID"] != DBNull.Value)
+                            ulogovaniZaposleniID = Convert.ToInt32(dr["ID"].ToString());
+                    }
+                }
             }
             return ulogovaniZaposleniID;
         }
@@ -265,7 +268,7 @@ namespace Saobracaj.Drumski
             {
                 int zaposleniID = PostaviVrednostZaposleni();
                 int brojSnimljenihFajlova = 0;
-                string destinacijaFolder = $@"\\192.168.150.110\Leget\Drumski\Dokumenta\Faktura\ID_{radniNalogID}";
+                string destinacijaFolder = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.Dokumenta") + $@"Drumski\Dokumenta\Faktura\ID_{radniNalogID}";
 
                 if (!Directory.Exists(destinacijaFolder))
                     Directory.CreateDirectory(destinacijaFolder);

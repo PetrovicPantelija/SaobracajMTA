@@ -693,14 +693,14 @@ namespace Saobracaj.Izvoz
             {
 
                 case "Cut off port":
-                    updatestring = " Update Izvoz set CutOffPort = " + Convert.ToDateTime(dtpOpsti.Text) + " where ID =" + IdZaPromenu;
+                    updatestring = " Update Izvoz set CutOffPort = '" + dtpOpsti.Value.ToString("yyyy-MM-ddTHH:mm:ss") + "' where ID =" + IdZaPromenu;
                     break;
                 case "Planirani datum utovara":
-                    updatestring = " Update Izvoz set PlaniraniDatumUtovara = " + Convert.ToDateTime(dtpOpsti.Text) + " where ID =" + IdZaPromenu;
+                    updatestring = " Update Izvoz set PlaniraniDatumUtovara = '" + dtpOpsti.Value.ToString("yyyy-MM-ddTHH:mm:ss") + "' where ID =" + IdZaPromenu;
                     break;
 
                 case "ETA Leget":
-                    updatestring = " Update Izvoz set EtaLeget = " + Convert.ToDateTime(dtpOpsti.Text) + " where ID =" + IdZaPromenu;
+                    updatestring = " Update Izvoz set EtaLeget = '" + dtpOpsti.Value.ToString("yyyy-MM-ddTHH:mm:ss") + "' where ID =" + IdZaPromenu;
                     break;
                 case "Broj kontejnera":
                     updatestring = " Update Izvoz set BrojKontejnera = '" + txtOpsti.Text + "' where ID =" + IdZaPromenu;

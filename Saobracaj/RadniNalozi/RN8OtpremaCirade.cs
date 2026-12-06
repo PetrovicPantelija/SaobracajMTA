@@ -107,7 +107,6 @@ namespace Saobracaj.RadniNalozi
                 meniHeader.Visible = true;
                 panelHeader.Visible = false;
                 // this.FormBorderStyle = FormBorderStyle.FixedSingle;
-                ChangeTextBox();
                 //  this.BackColor = Color.White;
                 // toolStripHeader.Visible = true;
             }
@@ -335,6 +334,8 @@ namespace Saobracaj.RadniNalozi
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             if (txtID.Text != "")
             {
                 InsertRN rn = new InsertRN();
@@ -431,7 +432,7 @@ namespace Saobracaj.RadniNalozi
                 cboBrodar.SelectedValue = Convert.ToInt32(dr["NazivBrodara"].ToString());
                 cboVrstaRobe.SelectedValue = Convert.ToInt32(dr["VrstaRobe"].ToString());
                 cboSaSklad.SelectedValue = Convert.ToInt32(dr["SaSkladista"].ToString());
-                cboSaPoz.SelectedValue = Convert.ToInt32(dr["SaSkladista"].ToString());
+                cboSaPoz.SelectedValue = Convert.ToInt32(dr["SaPozicijeSklad"].ToString());
                 cboUsluga.SelectedValue = Convert.ToInt32(dr["IdUsluge"].ToString());
                 txtNalogRealizovao.Text = dr["NalogRealizovao"].ToString();
                 txtOtpremaID.Text = dr["OtpremaID"].ToString();
@@ -451,7 +452,7 @@ namespace Saobracaj.RadniNalozi
         {
             RadniNalozi.InsertRN ir = new InsertRN();
             //PANTA
-            ir.InsRN8OtpremaCiradeKam(Convert.ToDateTime(txtDatumRasporeda.Value), txtNalogIzdao.Text, Convert.ToDateTime(txtDatumRealizacije.Text), Convert.ToInt32(cboNaSredstvo.SelectedValue), Convert.ToInt32(cboSaSklad.SelectedValue), Convert.ToInt32(cboSaPoz.SelectedValue), Convert.ToInt32(cboUsluga.SelectedValue), "", txtNapomena.Text, Convert.ToInt32(txtOtpremaID.Text), txtKamion.Text, Convert.ToInt32(cboPostupak.SelectedValue), txtNalogID.Text);
+            ir.InsRN8OtpremaCiradeKam(Convert.ToDateTime(txtDatumRasporeda.Value), txtNalogIzdao.Text, txtDatumRealizacije.Value, Convert.ToInt32(cboNaSredstvo.SelectedValue), Convert.ToInt32(cboSaSklad.SelectedValue), Convert.ToInt32(cboSaPoz.SelectedValue), Convert.ToInt32(cboUsluga.SelectedValue), "", txtNapomena.Text, Convert.ToInt32(txtOtpremaID.Text), txtKamion.Text, Convert.ToInt32(cboPostupak.SelectedValue), txtNalogID.Text);
             FillGV();
         }
 

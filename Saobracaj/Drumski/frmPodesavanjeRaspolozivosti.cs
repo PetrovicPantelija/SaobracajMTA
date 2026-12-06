@@ -284,107 +284,131 @@ namespace Saobracaj.Drumski
 
         private void button2_Click(object sender, EventArgs e)
         {
-            InsertAutomobili ins = new InsertAutomobili();
-            List<int> selektovaniIdjevi = new List<int>();
-            foreach (DataGridViewRow row in dataGridView1.SelectedRows)
+            try
             {
-                if (row.Cells["ID"].Value != null)
+                InsertAutomobili ins = new InsertAutomobili();
+                List<int> selektovaniIdjevi = new List<int>();
+                foreach (DataGridViewRow row in dataGridView1.SelectedRows)
                 {
-                    int voziloId = Convert.ToInt32(row.Cells["ID"].Value);
-                    selektovaniIdjevi.Add(voziloId);
+                    if (row.Cells["ID"].Value != null)
+                    {
+                        int voziloId = Convert.ToInt32(row.Cells["ID"].Value);
+                        selektovaniIdjevi.Add(voziloId);
+                    }
                 }
-            }
 
-            if (selektovaniIdjevi.Count == 0)
-            {
-                MessageBox.Show("Nije izabrano nijedno vozilo.");
-                return;
-            }
+                if (selektovaniIdjevi.Count == 0)
+                {
+                    MessageBox.Show("Nije izabrano nijedno vozilo.");
+                    return;
+                }
 
-            string ids = string.Join(",", selektovaniIdjevi);
-            var parametri = selektovaniIdjevi.Select((id, i) => $"@id{i}").ToList();
-            string inClause = string.Join(",", parametri);
+                string ids = string.Join(",", selektovaniIdjevi);
+                var parametri = selektovaniIdjevi.Select((id, i) => $"@id{i}").ToList();
+                string inClause = string.Join(",", parametri);
 
-            string query = $@"
+                string query = $@"
                 SELECT VoziloID
                 FROM AutomobiliTehnickiProblem
                 WHERE CAST(Datum AS date) = CAST(GETDATE() AS date)
                 AND VoziloID IN ({inClause})
             ";
 
-            List<int> vecPostoje = new List<int>();
+                List<int> vecPostoje = new List<int>();
 
-            using (SqlConnection conn = new SqlConnection(connection))
-            {
-                conn.Open();
-                using (SqlCommand cmd = new SqlCommand(query, conn))
+                using (SqlConnection conn = new SqlConnection(connection))
                 {
-                    for (int i = 0; i < selektovaniIdjevi.Count; i++)
+                    conn.Open();
+                    using (SqlCommand cmd = new SqlCommand(query, conn))
                     {
-                        cmd.Parameters.AddWithValue($"@id{i}", selektovaniIdjevi[i]);
-                    }
-                    using (SqlDataReader reader = cmd.ExecuteReader())
-                    {
-                        while (reader.Read())
+                        for (int i = 0; i < selektovaniIdjevi.Count; i++)
                         {
-                            vecPostoje.Add(Convert.ToInt32(reader["VoziloID"]));
+                            cmd.Parameters.AddWithValue($"@id{i}", selektovaniIdjevi[i]);
+                        }
+                        using (SqlDataReader reader = cmd.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                vecPostoje.Add(Convert.ToInt32(reader["VoziloID"]));
+                            }
                         }
                     }
                 }
+
+                // 3. Nađi ID-jeve koji ne postoje u bazi
+                var noviIdjevi = selektovaniIdjevi.Except(vecPostoje).ToList();
+
+                if (noviIdjevi.Count == 0)
+                {
+                    MessageBox.Show("Svi izabrani zapisi su već nedostupni za današnji datum.");
+                    return;
+                }
+
+                if (MessageBox.Show("Da li ste sigurni da želite da označite izabrana vozila kao neraspoloživa za današnji datum?\nBroj vozila: " + noviIdjevi.Count + ".",
+                    "Označi kao neraspoložive", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+                    return;
+
+                // 4. Pozovi Insert za svaki novi zapis
+                foreach (int voziloId in noviIdjevi)
+                {
+                    ins.InsAutomobiliTehnickiProblem(voziloId);
+                }
+                if(noviIdjevi.Count > 1 )
+                    MessageBox.Show("Izabrana vozila su označena kao vozila sa tehničkim problemom.");
+                else
+                    MessageBox.Show("Izabrano vozilo je označena kao vozilo sa tehničkim problemom.");
+                RefreshDataGRid();
             }
-
-            // 3. Nađi ID-jeve koji ne postoje u bazi
-            var noviIdjevi = selektovaniIdjevi.Except(vecPostoje).ToList();
-
-            if (noviIdjevi.Count == 0)
+            catch (Exception ex)
             {
-                MessageBox.Show("Svi izabrani zapisi su već nedostupni za današnji datum.");
+                MessageBox.Show(ex.Message, "Označi kao neraspoložive", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-
-            // 4. Pozovi Insert za svaki novi zapis
-            foreach (int voziloId in noviIdjevi)
-            {
-                ins.InsAutomobiliTehnickiProblem(voziloId);
-            }
-            if(noviIdjevi.Count > 1 )
-                MessageBox.Show("Izabrana vozila su označena kao vozila sa tehničkim problemom.");
-            else
-                MessageBox.Show("Izabrano vozilo je označena kao vozilo sa tehničkim problemom.");
-            RefreshDataGRid();
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
-            InsertAutomobili ins = new InsertAutomobili();
-            List<int> selektovaniIdjevi = new List<int>();
-
-            foreach (DataGridViewRow row in dataGridView1.SelectedRows)
+            try
             {
-                if (row.Cells["ID"].Value != null)
+                InsertAutomobili ins = new InsertAutomobili();
+                List<int> selektovaniIdjevi = new List<int>();
+
+                foreach (DataGridViewRow row in dataGridView1.SelectedRows)
                 {
-                    int voziloId = Convert.ToInt32(row.Cells["ID"].Value);
-                    selektovaniIdjevi.Add(voziloId);
+                    if (row.Cells["ID"].Value != null)
+                    {
+                        int voziloId = Convert.ToInt32(row.Cells["ID"].Value);
+                        selektovaniIdjevi.Add(voziloId);
+                    }
                 }
-            }
 
-            if (selektovaniIdjevi.Count == 0)
+                if (selektovaniIdjevi.Count == 0)
+                {
+                    MessageBox.Show("Nije izabrano nijedno vozilo.");
+                    return;
+                }
+
+                if (MessageBox.Show("Da li ste sigurni da želite da vratite izabrana vozila u raspoloživa?\nBroj vozila: " + selektovaniIdjevi.Count + ".",
+                    "Vrati u raspoložive", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+                    return;
+
+                foreach (int voziloId in selektovaniIdjevi)
+                {
+                    ins.DelAutomobiliTehnickiProblem(voziloId);
+               
+                }
+                if (selektovaniIdjevi.Count > 1)
+                    MessageBox.Show("Izabrana vozila su označena kao raspoloživa.");
+                else
+                    MessageBox.Show("Izabrano vozilo je označena kao raspoloživo.");
+                RefreshDataGRid();
+
+            }
+            catch (Exception ex)
             {
-                MessageBox.Show("Nije izabrano nijedno vozilo.");
+                MessageBox.Show(ex.Message, "Vrati u raspoložive", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-
-            foreach (int voziloId in selektovaniIdjevi)
-            {
-                ins.DelAutomobiliTehnickiProblem(voziloId);
-               
-            }
-            if (selektovaniIdjevi.Count > 1)
-                MessageBox.Show("Izabrana vozila su označena kao raspoloživa.");
-            else
-                MessageBox.Show("Izabrano vozilo je označena kao raspoloživo.");
-            RefreshDataGRid();
-
         }
 
         private void btnFiltriraj_Click(object sender, EventArgs e)

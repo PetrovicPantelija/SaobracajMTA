@@ -620,6 +620,18 @@ namespace Saobracaj.Izvoz
                 return;
             }
 
+            // LI-09: usluga za koju je izdat drumski radni nalog se ne briše
+            DataTable saNalogom = Ucitaj(
+                "SELECT DISTINCT u.ID FROM IzvozVrstaManipulacije u " +
+                "JOIN RadniNalogDrumski r ON r.UKID = u.ID AND r.KontejnerID = u.IDNadredjena AND r.IDVrstaManipulacije = u.IDVrstaManipulacije " +
+                "WHERE u.ID IN (" + Lista(sve) + ")");
+            if (saNalogom.Rows.Count > 0)
+            {
+                MessageBox.Show("Za " + saNalogom.Rows.Count + " označenih usluga je izdat radni nalog i one se ne mogu obrisati. " +
+                    "Prvo obrišite radni nalog ili skinite oznaku sa tih usluga.", Naslov, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             var opis = new List<string>();
             if (terminalskeID.Count > 0)
                 opis.Add("terminalskih: " + terminalskeID.Count);
@@ -636,6 +648,7 @@ namespace Saobracaj.Izvoz
             {
                 foreach (int id in sve)
                     ins.DelIzvozUsluga(id);
+                MessageBox.Show("Obrisano usluga: " + sve.Count + ".", Naslov, MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {

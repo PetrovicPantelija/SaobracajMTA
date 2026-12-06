@@ -106,7 +106,6 @@ namespace Saobracaj.RadniNalozi
                 meniHeader.Visible = true;
                 panelHeader.Visible = false;
                 // this.FormBorderStyle = FormBorderStyle.FixedSingle;
-                ChangeTextBox();
                 //  this.BackColor = Color.White;
                 // toolStripHeader.Visible = true;
             }
@@ -347,41 +346,64 @@ namespace Saobracaj.RadniNalozi
 
         private void tsSave_Click(object sender, EventArgs e)
         {
-            if (txtID.Text == "")
+            try
             {
-                status = true;
+                if (txtID.Text == "")
+                {
+                    status = true;
+                }
+                InsertRN rn = new InsertRN();
+                if (status == true)
+                {
+                    rn.InsRNOtpremaPlatforme2(Convert.ToDateTime(txtDatumRasporeda.Value), txtBrojKontejnera.Text.ToString().TrimEnd(), Convert.ToInt32(cboVrstaKontejnera.SelectedValue),
+                        txtNalogIzdao.Text.ToString().TrimEnd(), Convert.ToDateTime(txtDatumRealizacije.Value), Convert.ToInt32(cboNaSredstvo.SelectedValue),
+                        Convert.ToInt32(cboBrodar.SelectedValue), Convert.ToInt32(cboVrstaRobe.SelectedValue), Convert.ToInt32(cboSaSklad.SelectedValue), Convert.ToInt32(cboSaPoz.SelectedValue),
+                        Convert.ToInt32(cboUsluga.SelectedValue), "", txtNapomena.Text.ToString().TrimEnd());
+                }
+                else
+                {
+                    rn.UpdRNOtpremaPlatforme2(Convert.ToInt32(txtID.Text), Convert.ToDateTime(txtDatumRasporeda.Value), txtBrojKontejnera.Text.ToString().TrimEnd(), Convert.ToInt32(cboVrstaKontejnera.SelectedValue),
+                        txtNalogIzdao.Text.ToString().TrimEnd(), Convert.ToDateTime(txtDatumRealizacije.Value), Convert.ToInt32(cboNaSredstvo.SelectedValue),
+                        Convert.ToInt32(cboBrodar.SelectedValue), Convert.ToInt32(cboVrstaRobe.SelectedValue), Convert.ToInt32(cboSaSklad.SelectedValue), Convert.ToInt32(cboSaPoz.SelectedValue),
+                        Convert.ToInt32(cboUsluga.SelectedValue), txtNalogRealizovao.Text.ToString().TrimEnd(), txtNapomena.Text.ToString().TrimEnd());
+                }
+                FillGV();
+                status = false;
             }
-            InsertRN rn = new InsertRN();
-            if (status == true)
+            catch (Exception ex)
             {
-                rn.InsRNOtpremaPlatforme2(Convert.ToDateTime(txtDatumRasporeda.Value), txtBrojKontejnera.Text.ToString().TrimEnd(), Convert.ToInt32(cboVrstaKontejnera.SelectedValue),
-                    txtNalogIzdao.Text.ToString().TrimEnd(), Convert.ToDateTime(txtDatumRealizacije.Value), Convert.ToInt32(cboNaSredstvo.SelectedValue),
-                    Convert.ToInt32(cboBrodar.SelectedValue), Convert.ToInt32(cboVrstaRobe.SelectedValue), Convert.ToInt32(cboSaSklad.SelectedValue), Convert.ToInt32(cboSaPoz.SelectedValue),
-                    Convert.ToInt32(cboUsluga.SelectedValue), "", txtNapomena.Text.ToString().TrimEnd());
+                MessageBox.Show(ex.Message, "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
-            else
-            {
-                rn.UpdRNOtpremaPlatforme2(Convert.ToInt32(txtID.Text), Convert.ToDateTime(txtDatumRasporeda.Value), txtBrojKontejnera.Text.ToString().TrimEnd(), Convert.ToInt32(cboVrstaKontejnera.SelectedValue),
-                    txtNalogIzdao.Text.ToString().TrimEnd(), Convert.ToDateTime(txtDatumRealizacije.Value), Convert.ToInt32(cboNaSredstvo.SelectedValue),
-                    Convert.ToInt32(cboBrodar.SelectedValue), Convert.ToInt32(cboVrstaRobe.SelectedValue), Convert.ToInt32(cboSaSklad.SelectedValue), Convert.ToInt32(cboSaPoz.SelectedValue),
-                    Convert.ToInt32(cboUsluga.SelectedValue), txtNalogRealizovao.Text.ToString().TrimEnd(), txtNapomena.Text.ToString().TrimEnd());
-            }
-            FillGV();
-            status = false;
         }
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (txtID.Text != "")
+            int id;
+            if (!int.TryParse(txtID.Text.Trim(), out id) || id <= 0)
+            {
+                MessageBox.Show("Izaberite radni nalog koji se briše.", "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            if (MessageBox.Show("Da li ste sigurni da želite da obrišete radni nalog RN7 (otprema platforme - brodar), ID " + id + "? Briše se 1 zapis.", "Obriši",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+                return;
+
+            try
             {
                 InsertRN rn = new InsertRN();
-                rn.DelRNOtpremaPlatforme2(Convert.ToInt32(txtID.Text.ToString().TrimEnd()));
+                rn.DelRNOtpremaPlatforme2(id);
+                txtID.Text = "";
                 FillGV();
             }
-            else
+            catch (Exception ex)
             {
-                MessageBox.Show("Izaberite broj zapisa");
+                MessageBox.Show(ex.Message, "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
+
+            MessageBox.Show("Radni nalog " + id + " je obrisan.", "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void VratiPodatkeStavke(string ID)
@@ -391,11 +413,8 @@ namespace Saobracaj.RadniNalozi
 
             con.Open();
 
-            SqlCommand cmd = new SqlCommand(" SELECT       ID ,[DatumRasporeda]      ,[BrojKontejnera] " +
-    " ,[VrstaKontejnera]      ,[NalogIzdao]      ,[DatumRealizacije]     " +
-    "        ,[NazivBrodara]      ,[VrstaRobe] " +
-    "   ,[SaSkladista]      ,[SaPozicijeSklad]      ,[IdUsluge]      ,[NalogRealizovao] " +
-    "   ,[OtpremaID]      ,[Kamion]      ,[Zavrsen]      ,[NalogID]" +
+            // ITR-04: SELECT * (kao tabela na formi), da bi se učitao i voz (NaVoznoSredstvo)
+            SqlCommand cmd = new SqlCommand(" SELECT * " +
   "  FROM [dbo].[RNOtpremaPlatforme2] " +
              " where ID = " + txtID.Text, con);
 
@@ -403,7 +422,19 @@ namespace Saobracaj.RadniNalozi
 
             while (dr.Read())
             {
-               
+                // voz se učitava, inače Sačuvaj upiše voz izabran u combo-u
+                for (int i = 0; i < dr.FieldCount; i++)
+                {
+                    if (dr.GetName(i).IndexOf("Sredst", StringComparison.OrdinalIgnoreCase) >= 0)
+                    {
+                        if (dr.IsDBNull(i))
+                            cboNaSredstvo.SelectedIndex = -1;
+                        else
+                            cboNaSredstvo.SelectedValue = Convert.ToInt32(dr.GetValue(i));
+                        break;
+                    }
+                }
+
                 txtDatumRasporeda.Value = Convert.ToDateTime(dr["DatumRasporeda"].ToString());
                 txtBrojKontejnera.Text = dr["BrojKontejnera"].ToString();
                
@@ -414,7 +445,7 @@ namespace Saobracaj.RadniNalozi
                 cboBrodar.SelectedValue = Convert.ToInt32(dr["NazivBrodara"].ToString());
                 cboVrstaRobe.SelectedValue = Convert.ToInt32(dr["VrstaRobe"].ToString());
                 cboSaSklad.SelectedValue = Convert.ToInt32(dr["SaSkladista"].ToString());
-                cboSaPoz.SelectedValue = Convert.ToInt32(dr["SaSkladista"].ToString());
+                cboSaPoz.SelectedValue = Convert.ToInt32(dr["SaPozicijeSklad"].ToString());
                 cboUsluga.SelectedValue = Convert.ToInt32(dr["IdUsluge"].ToString());
                 txtNalogRealizovao.Text = dr["NalogRealizovao"].ToString();
 
@@ -442,6 +473,7 @@ namespace Saobracaj.RadniNalozi
                     if (row.Selected)
                     {
                         txtID.Text = row.Cells[0].Value.ToString();
+                        status = false; // ITR-09: izabran postojeci RN, Sacuvaj ga menja
                         VratiPodatkeStavke(txtID.Text);
                       //  FillDG2();
                         VratiSkladisteIzTekuceg(txtBrojKontejnera.Text);
@@ -453,11 +485,21 @@ namespace Saobracaj.RadniNalozi
 
         private void toolStripButton1_Click(object sender, EventArgs e)
         {
+            if (!FormirajProvera.ImaID(txtOtpremaID, "ID otpreme", "otpremu") || !FormirajProvera.ImaID(txtNalogID, "ID naloga", "nalog"))
+                return;
 
-            RadniNalozi.InsertRN ir = new InsertRN();
-            //PANTA
-            ir.InsRN7OtpremaPlatformeKam(Convert.ToDateTime(txtDatumRasporeda.Value), txtNalogIzdao.Text, Convert.ToDateTime(txtDatumRealizacije.Text), Convert.ToInt32(cboNaSredstvo.SelectedValue), Convert.ToInt32(cboSaSklad.SelectedValue), Convert.ToInt32(cboSaPoz.SelectedValue), Convert.ToInt32(cboUsluga.SelectedValue), "", txtNapomena.Text, Convert.ToInt32(txtOtpremaID.Text), txtKamion.Text, Convert.ToInt32(txtNalogID.Text));
-            FillGV();
+            try
+            {
+                RadniNalozi.InsertRN ir = new InsertRN();
+                //PANTA
+                ir.InsRN7OtpremaPlatformeKam(Convert.ToDateTime(txtDatumRasporeda.Value), txtNalogIzdao.Text, txtDatumRealizacije.Value, Convert.ToInt32(cboNaSredstvo.SelectedValue), Convert.ToInt32(cboSaSklad.SelectedValue), Convert.ToInt32(cboSaPoz.SelectedValue), Convert.ToInt32(cboUsluga.SelectedValue), "", txtNapomena.Text, Convert.ToInt32(txtOtpremaID.Text), txtKamion.Text, Convert.ToInt32(txtNalogID.Text));
+                FillGV();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "FORMIRAJ RADNE NALOGE", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void txtKamion_TextChanged(object sender, EventArgs e)
@@ -482,27 +524,43 @@ namespace Saobracaj.RadniNalozi
 
         private void toolStripButton2_Click(object sender, EventArgs e)
         {
-            InsertRN up = new InsertRN();
-            foreach (DataGridViewRow row in dataGridView1.Rows)
+            try
             {
-                if (row.Selected == true)
+                InsertRN up = new InsertRN();
+                foreach (DataGridViewRow row in dataGridView1.Rows)
                 {
-                    up.PotvrdiUradjenRN7(Convert.ToInt32(row.Cells[0].Value.ToString()), KorisnikTekuci);
-                }
+                    if (row.Selected == true)
+                    {
+                        up.PotvrdiUradjenRN7(Convert.ToInt32(row.Cells[0].Value.ToString()), KorisnikTekuci);
+                    }
 
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "POTVRDI ZAVRŠEN", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
         }
 
         private void toolStripButton3_Click(object sender, EventArgs e)
         {
-            InsertRN up = new InsertRN();
-            foreach (DataGridViewRow row in dataGridView1.Rows)
+            try
             {
-                if (row.Selected == true)
+                InsertRN up = new InsertRN();
+                foreach (DataGridViewRow row in dataGridView1.Rows)
                 {
-                    up.ArhivirajKontejner(row.Cells[0].Value.ToString());
-                }
+                    if (row.Selected == true)
+                    {
+                        up.ArhivirajKontejner(row.Cells[0].Value.ToString());
+                    }
 
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "ARHIVIRAJ KONTEJNER", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
         }
     }

@@ -1802,7 +1802,7 @@ namespace Saobracaj.Dokumenta
             // 
             // button5
             // 
-            this.button5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(88)))), ((int)(((byte)(185)))), ((int)(((byte)(87)))));
+            this.button5.BackColor = System.Drawing.Color.Orange;
             this.button5.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.button5.Font = new System.Drawing.Font("Times New Roman", 8.25F);
             this.button5.ForeColor = System.Drawing.Color.White;
@@ -2186,6 +2186,7 @@ namespace Saobracaj.Dokumenta
             // button23
             // 
             this.button23.AutoSize = true;
+            this.button23.BackColor = System.Drawing.Color.Orange;
             this.button23.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.button23.Dock = System.Windows.Forms.DockStyle.Left;
             this.button23.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(248)))));
@@ -2201,7 +2202,7 @@ namespace Saobracaj.Dokumenta
             this.button23.TabIndex = 16;
             this.button23.Text = "Pošalji mail";
             this.button23.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
-            this.button23.UseVisualStyleBackColor = true;
+            this.button23.UseVisualStyleBackColor = false;
             // 
             // panel9
             // 

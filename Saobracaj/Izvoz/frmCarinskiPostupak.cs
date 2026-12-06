@@ -202,7 +202,9 @@ namespace Saobracaj.Izvoz
 
         private void button21_Click(object sender, EventArgs e)
         {
-            InsertIzvoz ins = new InsertIzvoz();
+            try
+            {
+                InsertIzvoz ins = new InsertIzvoz();
 
             //if (!ValidacijaSaIkonama())
             //{
@@ -212,58 +214,63 @@ namespace Saobracaj.Izvoz
             if (prikaziValidaciju == 1)
                 ValidacijaSaIkonama();
 
-            int? carinskiPostupakUUnutrasnjemTranzitu = null;
-            int? polaznaCarinarnica = null;
-            int? spediterPolazna = null;
-            string kontaktOsobaPolazna = null;
-            int? odredisnaCarinarnica = null;
-            int? spediterOdredisna = null;
-            string kontaktOsobaOdrdisna = null;
+                int? carinskiPostupakUUnutrasnjemTranzitu = null;
+                int? polaznaCarinarnica = null;
+                int? spediterPolazna = null;
+                string kontaktOsobaPolazna = null;
+                int? odredisnaCarinarnica = null;
+                int? spediterOdredisna = null;
+                string kontaktOsobaOdrdisna = null;
 
 
-            if (int.TryParse(cboCarinskiPUnutrasniTransport.SelectedValue.ToString(), out int cpostupak))
-            {
-                carinskiPostupakUUnutrasnjemTranzitu = cpostupak;
+                if (int.TryParse(Convert.ToString(cboCarinskiPUnutrasniTransport.SelectedValue), out int cpostupak))
+                {
+                    carinskiPostupakUUnutrasnjemTranzitu = cpostupak;
+                }
+
+                if (int.TryParse(Convert.ToString(cboPolaznaCarinarnica.SelectedValue), out int polazna))
+                {
+                    polaznaCarinarnica = polazna;
+                }
+
+                if (int.TryParse(Convert.ToString(cboSpediterPolazna.SelectedValue), out int polaznaS))
+                {
+                    spediterPolazna = polaznaS;
+                }
+
+
+
+                //if (int.TryParse(Convert.ToString(cboOdredisnaCarinarnica.SelectedValue), out int odredisna))
+                //{
+                //    odredisnaCarinarnica = odredisna;
+                //}
+                if (int.TryParse(Convert.ToString(cboOdredisnaCarinarnica.SelectedValue), out int odredisna))
+                {
+                    odredisnaCarinarnica = odredisna;
+                }
+
+                //if (int.TryParse(Convert.ToString(cboSpediterOdredisna.SelectedValue), out int odredisnaS))
+                //{
+                //    spediterOdredisna = odredisnaS;
+                //}
+                if (int.TryParse(Convert.ToString(cboSpediterOdredisna.SelectedValue), out int odredisnaS))
+                {
+                    spediterOdredisna = odredisnaS;
+                }
+                if (scenario != 25)
+                {
+                    kontaktOsobaPolazna = string.IsNullOrWhiteSpace(txtKontaktSpeditera.Text) ? null : txtKontaktSpeditera.Text.Trim();
+                    kontaktOsobaOdrdisna = string.IsNullOrWhiteSpace(txtKontaktSpediteraOdredisna.Text) ? null : txtKontaktSpediteraOdredisna.Text.Trim();
+                }
+
+
+                ins.UpdateIzvozPorudzbenicaCarina(noviIDs, carinskiPostupakUUnutrasnjemTranzitu, polaznaCarinarnica, spediterPolazna, kontaktOsobaPolazna, odredisnaCarinarnica, spediterOdredisna, kontaktOsobaOdrdisna);
+                MessageBox.Show("Uspešno snimljeno!");
             }
-
-            if (cboPolaznaCarinarnica.SelectedValue != null &&  int.TryParse(cboPolaznaCarinarnica.SelectedValue.ToString(), out int polazna))
+            catch (Exception ex)
             {
-                polaznaCarinarnica = polazna;
+                MessageBox.Show("Carinski postupak nije sačuvan: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-
-            if (int.TryParse(cboSpediterPolazna.SelectedValue.ToString(), out int polaznaS))
-            {
-                spediterPolazna = polaznaS;
-            }
-
-
-
-            //if (int.TryParse(cboOdredisnaCarinarnica.SelectedValue.ToString(), out int odredisna))
-            //{
-            //    odredisnaCarinarnica = odredisna;
-            //}
-            if (cboOdredisnaCarinarnica.SelectedValue != null)
-            {
-                odredisnaCarinarnica = (int)cboOdredisnaCarinarnica.SelectedValue;
-            }
-
-            //if (int.TryParse(cboSpediterOdredisna.SelectedValue.ToString(), out int odredisnaS))
-            //{
-            //    spediterOdredisna = odredisnaS;
-            //}
-            if (cboSpediterOdredisna.SelectedValue != null)
-            {
-                spediterOdredisna = (int)cboSpediterOdredisna.SelectedValue;
-            }
-            if (scenario != 25)
-            {
-                kontaktOsobaPolazna = string.IsNullOrWhiteSpace(txtKontaktSpeditera.Text) ? null : txtKontaktSpeditera.Text.Trim();
-                kontaktOsobaOdrdisna = string.IsNullOrWhiteSpace(txtKontaktSpediteraOdredisna.Text) ? null : txtKontaktSpediteraOdredisna.Text.Trim();
-            }
-
-
-            ins.UpdateIzvozPorudzbenicaCarina(noviIDs, carinskiPostupakUUnutrasnjemTranzitu, polaznaCarinarnica, spediterPolazna, kontaktOsobaPolazna, odredisnaCarinarnica, spediterOdredisna, kontaktOsobaOdrdisna);
-            MessageBox.Show("Uspešno snimljeno!");
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -373,22 +380,25 @@ namespace Saobracaj.Izvoz
                 uspesno = false;
             }
 
-            if (cboPolaznaCarinarnica.SelectedIndex < 1 && cboCarinskiPUnutrasniTransport.SelectedIndex != 0)
+            // Bescarinski postupak je ID 0 (kao u ProveriCarinsko u Grupnom unosu), ne prvi red po abecedi
+            bool bescarinski = int.TryParse(Convert.ToString(cboCarinskiPUnutrasniTransport.SelectedValue), out int postupakID) && postupakID == 0;
+
+            if (cboPolaznaCarinarnica.SelectedIndex < 0 && !bescarinski)
             {
                 errorProvider1.SetError(cboPolaznaCarinarnica, "Morate izabrati neku vrednost!");
                 uspesno = false;
             }
-            if (cboSpediterPolazna.SelectedIndex < 1 && cboCarinskiPUnutrasniTransport.SelectedIndex != 0)
+            if (cboSpediterPolazna.SelectedIndex < 0 && !bescarinski)
             {
                 errorProvider1.SetError(cboSpediterPolazna, "Morate izabrati neku vrednost!");
                 uspesno = false;
             }
-            if (cboOdredisnaCarinarnica.SelectedIndex < 1 && cboCarinskiPUnutrasniTransport.SelectedIndex != 0)
+            if (cboOdredisnaCarinarnica.SelectedIndex < 0 && !bescarinski)
             {
                 errorProvider1.SetError(cboOdredisnaCarinarnica, "Morate izabrati neku vrednost!");
                 uspesno = false;
             }
-            if (cboSpediterOdredisna.SelectedIndex < 1 && cboCarinskiPUnutrasniTransport.SelectedIndex != 0)
+            if (cboSpediterOdredisna.SelectedIndex < 0 && !bescarinski)
             {
                 errorProvider1.SetError(cboSpediterOdredisna, "Morate izabrati neku vrednost!");
                 uspesno = false;

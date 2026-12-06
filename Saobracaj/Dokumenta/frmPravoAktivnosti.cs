@@ -169,6 +169,8 @@ namespace Saobracaj.Dokumenta
 
         private void button1_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             foreach (DataGridViewRow row in dataGridView1.Rows)
             {
                 InsertPravoAktivnosti ins = new InsertPravoAktivnosti();

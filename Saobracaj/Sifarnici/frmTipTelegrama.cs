@@ -127,6 +127,8 @@ namespace Saobracaj.Sifarnici
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertTipTelegrama del = new InsertTipTelegrama();
             del.DeleteTipTelegrama(Convert.ToInt32(txtSifra.Text));
             status = false;

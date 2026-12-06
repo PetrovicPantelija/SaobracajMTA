@@ -183,6 +183,12 @@
       <HintPath>..\packages\Newtonsoft.Json.13.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
       <Private>True</Private>
     </Reference>
+    <Reference Include="Microsoft.Web.WebView2.Core, Version=1.0.4370.26, Culture=neutral, PublicKeyToken=2a8ab48044d2601e, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Web.WebView2.1.0.4370.26\lib\net462\Microsoft.Web.WebView2.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.WebView2.WinForms, Version=1.0.4370.26, Culture=neutral, PublicKeyToken=2a8ab48044d2601e, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Web.WebView2.1.0.4370.26\lib\net462\Microsoft.Web.WebView2.WinForms.dll</HintPath>
+    </Reference>
     <Reference Include="OpenPop">
       <HintPath>..\packages\OpenPop.NET.2.0.6.1120\lib\net40\OpenPop.dll</HintPath>
     </Reference>
@@ -643,6 +649,9 @@
     <Compile Include="Carinsko\InsertPrijemnicaCarinska.cs" />
     <Compile Include="Carinsko\InsertPrijemnicaCarinskaStavke.cs" />
     <Compile Include="Config.cs" />
+    <Compile Include="Dashboard\TerminalPrivDashboard.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="Dokumenta\DokumentaTerminal.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -1735,6 +1744,10 @@
     <Compile Include="Drumski\frmSeniranjeDokumenata.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Drumski\frmSeniranjeDokumenata.Sava.cs">
+      <DependentUpon>frmSeniranjeDokumenata.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Drumski\frmSeniranjeDokumenata.Designer.cs">
       <DependentUpon>frmSeniranjeDokumenata.cs</DependentUpon>
     </Compile>
@@ -1967,6 +1980,10 @@
       <DependentUpon>frmIzvoz.cs</DependentUpon>
     </Compile>
     <Compile Include="Izvoz\frmIzvozDokumenta.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Izvoz\frmIzvozDokumenta.Sava.cs">
+      <DependentUpon>frmIzvozDokumenta.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Izvoz\frmIzvozDokumenta.Designer.cs">
@@ -3050,6 +3067,7 @@
     <Compile Include="RadniNalozi\RN11PreglediPostavkaKontejnera.Designer.cs">
       <DependentUpon>RN11PreglediPostavkaKontejnera.cs</DependentUpon>
     </Compile>
+    <Compile Include="RadniNalozi\FormirajProvera.cs" />
     <Compile Include="RadniNalozi\RN12MedjuskladisniKontejnera.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -3105,6 +3123,10 @@
       <DependentUpon>PoLokomotivama.cs</DependentUpon>
     </Compile>
     <Compile Include="RNI\frmScenarioSCI.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RNI\frmScenarioSCI.Sava.cs">
+      <DependentUpon>frmScenarioSCI.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="RNI\frmScenarioSCI.Designer.cs">
@@ -3593,16 +3615,32 @@
     <Compile Include="Skladista main\CarinskoSkladistePregled.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Skladista main\CarinskoSkladistePregled.Sava.cs">
+      <DependentUpon>CarinskoSkladistePregled.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Skladista main\CarinskoSkladistePregled.Designer.cs">
       <DependentUpon>CarinskoSkladistePregled.cs</DependentUpon>
     </Compile>
+    <Compile Include="Skladista main\CarinskoSkladistePregled.Otprema.cs">
+      <DependentUpon>CarinskoSkladistePregled.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Skladista main\Dokumenta\InterniPoslovi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\Dokumenta\InterniPoslovi.Sava.cs">
+      <DependentUpon>InterniPoslovi.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\Dokumenta\InterniPoslovi.Designer.cs">
       <DependentUpon>InterniPoslovi.cs</DependentUpon>
     </Compile>
     <Compile Include="Skladista main\Dokumenta\InterniPrenos.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\Dokumenta\InterniPrenos.Sava.cs">
+      <DependentUpon>InterniPrenos.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\Dokumenta\InterniPrenos.Designer.cs">
@@ -3614,19 +3652,64 @@
     <Compile Include="Skladista main\Dokumenta\Otprema.Designer.cs">
       <DependentUpon>Otprema.cs</DependentUpon>
     </Compile>
+    <Compile Include="Skladista main\Dokumenta\Otprema.Palete.cs">
+      <DependentUpon>Otprema.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\Dokumenta\Otprema.Stavke.cs">
+      <DependentUpon>Otprema.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\Dokumenta\Prijemnica.IzNaloga.cs">
+      <DependentUpon>Prijemnica.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\BrojC7.cs" />
+    <Compile Include="Skladista main\MagacinskiBrojOznaka.cs" />
+    <Compile Include="Skladista main\Dokumenta\Otprema.Raspored.cs">
+      <DependentUpon>Otprema.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\Dokumenta\Otprema.Sava.cs">
+      <DependentUpon>Otprema.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\Dokumenta\Prijemnica.Sava.cs">
+      <DependentUpon>Prijemnica.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Skladista main\Dokumenta\Otpremnica.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\Dokumenta\Otpremnica.Sava.cs">
+      <DependentUpon>Otpremnica.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\Dokumenta\Otpremnica.Designer.cs">
       <DependentUpon>Otpremnica.cs</DependentUpon>
     </Compile>
+    <Compile Include="Skladista main\Dokumenta\Otpremnica.Izlaz.cs">
+      <DependentUpon>Otpremnica.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\Dokumenta\frmRazduzenje.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Skladista main\Dokumenta\PregledLagera.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\Dokumenta\PregledLagera.Sava.cs">
+      <DependentUpon>PregledLagera.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\Dokumenta\PregledLagera.Designer.cs">
       <DependentUpon>PregledLagera.cs</DependentUpon>
     </Compile>
     <Compile Include="Skladista main\Dokumenta\Pretovar.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\Dokumenta\Pretovar.Sava.cs">
+      <DependentUpon>Pretovar.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\Dokumenta\Pretovar.Designer.cs">
@@ -3661,7 +3744,12 @@
       <DependentUpon>Prijemnica.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Skladista main\Dokumenta\Prijemnica.Kontejneri.cs">
+      <DependentUpon>Prijemnica.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Skladista main\GrupeForme.cs" />
+    <Compile Include="Skladista main\TarifniBroj.cs" />
     <Compile Include="Skladista main\frmNalogPrijem.Ispravke.cs">
       <DependentUpon>frmNalogPrijem.cs</DependentUpon>
       <SubType>Form</SubType>
@@ -3670,13 +3758,36 @@
       <DependentUpon>frmNalogPrijem.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Skladista main\frmNalogPrijem.ZamenaTarife.cs">
+      <DependentUpon>frmNalogPrijem.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\frmNalogPrijem.VlasnikRobe.cs">
+      <DependentUpon>frmNalogPrijem.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\frmNalogPrijem.Sava.cs">
+      <DependentUpon>frmNalogPrijem.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\frmVlasnikRobeNovi.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Skladista main\Dokumenta\VanredniPoslovi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\Dokumenta\VanredniPoslovi.Sava.cs">
+      <DependentUpon>VanredniPoslovi.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\Dokumenta\VanredniPoslovi.Designer.cs">
       <DependentUpon>VanredniPoslovi.cs</DependentUpon>
     </Compile>
     <Compile Include="Skladista main\frmMestoIsporuke.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\frmMestoIsporuke.Sava.cs">
+      <DependentUpon>frmMestoIsporuke.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\frmMestoIsporuke.Designer.cs">
@@ -3691,11 +3802,23 @@
     <Compile Include="Skladista main\frmVozac.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Skladista main\frmVozac.Sava.cs">
+      <DependentUpon>frmVozac.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Skladista main\frmVozac.Designer.cs">
       <DependentUpon>frmVozac.cs</DependentUpon>
     </Compile>
     <Compile Include="Skladista main\InsertSkladista.cs" />
     <Compile Include="Skladista main\KomercijalnoSkladiste.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\KomercijalnoSkladiste.Sava.cs">
+      <DependentUpon>KomercijalnoSkladiste.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\KomercijalnoSkladiste.Mapa3D.cs">
+      <DependentUpon>KomercijalnoSkladiste.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\KomercijalnoSkladiste.Designer.cs">
@@ -3704,10 +3827,36 @@
     <Compile Include="Skladista main\CarinskoSkladiste.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Skladista main\CarinskoSkladiste.Sava.cs">
+      <DependentUpon>CarinskoSkladiste.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Skladista main\CarinskoSkladiste.Designer.cs">
       <DependentUpon>CarinskoSkladiste.cs</DependentUpon>
     </Compile>
+    <Compile Include="Skladista main\CarinskoSkladiste.Knjiga.cs">
+      <DependentUpon>CarinskoSkladiste.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\CarinskoSkladiste.Mapa3D.cs">
+      <DependentUpon>CarinskoSkladiste.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\frmCarinskaKnjiga.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\CarinskoSkladiste.NerazduzeniC7.cs">
+      <DependentUpon>CarinskoSkladiste.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\frmSkladistenjeC7.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Skladista main\KomercijalnoSkladistePregled.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\KomercijalnoSkladistePregled.Sava.cs">
+      <DependentUpon>KomercijalnoSkladistePregled.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\KomercijalnoSkladistePregled.Designer.cs">
@@ -3716,10 +3865,22 @@
     <Compile Include="Skladista main\MagacinskaKnjigaCarinska.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Skladista main\MagacinskaKnjigaCarinska.Sava.cs">
+      <DependentUpon>MagacinskaKnjigaCarinska.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\MagacinskaKnjigaCarinska.Kartica.cs">
+      <DependentUpon>MagacinskaKnjigaCarinska.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Skladista main\MagacinskaKnjigaCarinska.Designer.cs">
       <DependentUpon>MagacinskaKnjigaCarinska.cs</DependentUpon>
     </Compile>
     <Compile Include="Skladista main\NalogZaKomercijalni.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\NalogZaKomercijalni.Sava.cs">
+      <DependentUpon>NalogZaKomercijalni.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\NalogZaKomercijalni.Designer.cs">
@@ -3734,6 +3895,10 @@
     <Compile Include="Skladista main\OtpremaLager.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Skladista main\OtpremaLager.Sava.cs">
+      <DependentUpon>OtpremaLager.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Skladista main\OtpremaLager.Designer.cs">
       <DependentUpon>OtpremaLager.cs</DependentUpon>
     </Compile>
@@ -3746,10 +3911,18 @@
     <Compile Include="Skladista main\PregledKomercijalnihNaloga.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Skladista main\PregledKomercijalnihNaloga.Sava.cs">
+      <DependentUpon>PregledKomercijalnihNaloga.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Skladista main\PregledKomercijalnihNaloga.Designer.cs">
       <DependentUpon>PregledKomercijalnihNaloga.cs</DependentUpon>
     </Compile>
     <Compile Include="Skladista main\RadniNaloziSkladista.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\RadniNaloziSkladista.Sava.cs">
+      <DependentUpon>RadniNaloziSkladista.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\RadniNaloziSkladista.Designer.cs">
@@ -3758,16 +3931,28 @@
     <Compile Include="Skladista main\SkladistaMain.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Skladista main\SkladistaMain.Sava.cs">
+      <DependentUpon>SkladistaMain.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Skladista main\SkladistaMain.Designer.cs">
       <DependentUpon>SkladistaMain.cs</DependentUpon>
     </Compile>
     <Compile Include="Skladista main\TipSkladista.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Skladista main\TipSkladista.Sava.cs">
+      <DependentUpon>TipSkladista.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Skladista main\TipSkladista.Designer.cs">
       <DependentUpon>TipSkladista.cs</DependentUpon>
     </Compile>
     <Compile Include="Skladista main\ViljuskaristiPregled.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\ViljuskaristiPregled.Sava.cs">
+      <DependentUpon>ViljuskaristiPregled.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\ViljuskaristiPregled.Designer.cs">
@@ -3921,6 +4106,10 @@
     <Compile Include="Tehnologija\frmDefinisiPoziciju.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Tehnologija\frmDefinisiPoziciju.Sava.cs">
+      <DependentUpon>frmDefinisiPoziciju.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Tehnologija\frmDefinisiPoziciju.Designer.cs">
       <DependentUpon>frmDefinisiPoziciju.cs</DependentUpon>
     </Compile>
@@ -3948,7 +4137,26 @@
     <Compile Include="Tehnologija\InsertTehnologija.cs" />
     <Compile Include="Tehnologija\InsertTerminalOperacije.cs" />
     <Compile Include="Tehnologija\InsertTestoviPitanja.cs" />
+    <Compile Include="Mapa3D\Mapa3DDijalozi.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Mapa3D\Mapa3DFRM.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Mapa3D\Mapa3DFRM.Panel.cs">
+      <DependentUpon>Mapa3DFRM.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Mapa3D\Mapa3DPodaci.cs" />
+    <Compile Include="Mapa3D\Mapa3DUvoz.cs" />
+    <Compile Include="Mapa3D\Mapa3DDugme.cs" />
+    <Compile Include="Mapa3D\Mapa3DPoljeVeza.cs" />
+    <Compile Include="Mapa3D\SlikaTerminala.cs" />
     <Compile Include="TerminalMap\frmRN12InterniPrenos.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TerminalMap\frmRN12InterniPrenos.Sava.cs">
+      <DependentUpon>frmRN12InterniPrenos.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="TerminalMap\frmRN12InterniPrenos.Designer.cs">
@@ -3963,6 +4171,10 @@
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="TerminalMap\TerminalMapFRM.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TerminalMap\TerminalMapFRM.Sava.cs">
+      <DependentUpon>TerminalMapFRM.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="TerminalMap\TerminalMapFRM.Designer.cs">
@@ -4450,6 +4662,10 @@
     <Compile Include="TrackModal\Sifarnici\frmTipPalete.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="TrackModal\Sifarnici\frmTipPalete.Sava.cs">
+      <DependentUpon>frmTipPalete.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="TrackModal\Sifarnici\frmTipPalete.Designer.cs">
       <DependentUpon>frmTipPalete.cs</DependentUpon>
     </Compile>
@@ -4634,6 +4850,7 @@
     </Compile>
     <Compile Include="Theme\SavaTheme.cs" />
     <Compile Include="Theme\ThemeHelper.cs" />
+    <Compile Include="Theme\SavaForme.cs" />
     <Compile Include="TrackModal\Sifarnici\frmPregledSkladistaGrupa.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -4826,6 +5043,10 @@
     <Compile Include="Uvoz\frmDodatneUsluge.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Uvoz\frmDodatneUsluge.Sava.cs">
+      <DependentUpon>frmDodatneUsluge.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Uvoz\frmDodatneUsluge.Designer.cs">
       <DependentUpon>frmDodatneUsluge.cs</DependentUpon>
     </Compile>
@@ -4854,6 +5075,10 @@
       <DependentUpon>frmKontejnerskiTerminali.cs</DependentUpon>
     </Compile>
     <Compile Include="Uvoz\frmKontejnerTekuce.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Uvoz\frmKontejnerTekuce.Sava.cs">
+      <DependentUpon>frmKontejnerTekuce.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Uvoz\frmKontejnerTekuce.Designer.cs">
@@ -4932,6 +5157,10 @@
       <DependentUpon>frmPrijemVozaIzPlana.cs</DependentUpon>
     </Compile>
     <Compile Include="Uvoz\frmRadniNalogInterniPregled.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Uvoz\frmRadniNalogInterniPregled.NoviID.cs">
+      <DependentUpon>frmRadniNalogInterniPregled.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Uvoz\frmRadniNalogInterniPregled.Designer.cs">
@@ -5078,6 +5307,10 @@
       <DependentUpon>Uvoz.cs</DependentUpon>
     </Compile>
     <Compile Include="Uvoz\UvozDokumenta.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Uvoz\UvozDokumenta.Sava.cs">
+      <DependentUpon>UvozDokumenta.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Uvoz\UvozDokumenta.Designer.cs">
@@ -6753,6 +6986,9 @@
     <EmbeddedResource Include="TerminalMap\frmRN12InterniPrenos.resx">
       <DependentUpon>frmRN12InterniPrenos.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Mapa3D\TerminalSlika.png">
+      <LogicalName>Saobracaj.Mapa3D.TerminalSlika.png</LogicalName>
+    </EmbeddedResource>
     <EmbeddedResource Include="TerminalMap\TerminalMapFRM.resx">
       <DependentUpon>TerminalMapFRM.cs</DependentUpon>
     </EmbeddedResource>
@@ -7930,6 +8166,33 @@
       <Link>pdfium.dll</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <Content Include="Mapa3D\Skladiste-3D-polja-sa-slike.csv">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Mapa3D\web\index.html">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Mapa3D\web\app.js">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Mapa3D\web\elementi.js">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Mapa3D\web\sadrzaj.js">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Mapa3D\web\three.module.js">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Mapa3D\web\three.core.js">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Mapa3D\web\OrbitControls.js">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Mapa3D\web\three-LICENSE.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="Dokumenta\map.html" />
     <Content Include="itextsharp.dll" />
     <None Include="Resources\baner.png" />
@@ -8045,11 +8308,13 @@
     <Error Condition="!Exists('..\packages\System.Text.Json.6.0.2\build\System.Text.Json.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\System.Text.Json.6.0.2\build\System.Text.Json.targets'))" />
     <Error Condition="!Exists('..\packages\Microsoft.SqlServer.Types.160.1000.6\build\net462\Microsoft.SqlServer.Types.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.SqlServer.Types.160.1000.6\build\net462\Microsoft.SqlServer.Types.props'))" />
     <Error Condition="!Exists('..\packages\PdfiumViewer.Native.x86.v8-xfa.2018.4.8.256\build\PdfiumViewer.Native.x86.v8-xfa.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\PdfiumViewer.Native.x86.v8-xfa.2018.4.8.256\build\PdfiumViewer.Native.x86.v8-xfa.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.Web.WebView2.1.0.4370.26\build\Microsoft.Web.WebView2.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Web.WebView2.1.0.4370.26\build\Microsoft.Web.WebView2.targets'))" />
   </Target>
   <Import Project="..\packages\EntityFramework.6.4.4\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.4.4\build\EntityFramework.targets')" />
   <Import Project="..\packages\Stub.System.Data.SQLite.Core.NetFramework.1.0.115.5\build\net46\Stub.System.Data.SQLite.Core.NetFramework.targets" Condition="Exists('..\packages\Stub.System.Data.SQLite.Core.NetFramework.1.0.115.5\build\net46\Stub.System.Data.SQLite.Core.NetFramework.targets')" />
   <Import Project="..\packages\Microsoft.Data.SqlClient.SNI.4.0.0\build\net46\Microsoft.Data.SqlClient.SNI.targets" Condition="Exists('..\packages\Microsoft.Data.SqlClient.SNI.4.0.0\build\net46\Microsoft.Data.SqlClient.SNI.targets')" />
   <Import Project="..\packages\System.Text.Json.6.0.2\build\System.Text.Json.targets" Condition="Exists('..\packages\System.Text.Json.6.0.2\build\System.Text.Json.targets')" />
+  <Import Project="..\packages\Microsoft.Web.WebView2.1.0.4370.26\build\Microsoft.Web.WebView2.targets" Condition="Exists('..\packages\Microsoft.Web.WebView2.1.0.4370.26\build\Microsoft.Web.WebView2.targets')" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.
   <Target Name="BeforeBuild">

@@ -95,6 +95,8 @@ namespace Saobracaj.Servis
         }
         private void tsDelete_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertPlombe ins = new InsertPlombe();
             ins.DelPlombe(Convert.ToInt32(txt_ID.Text));
             FillGV();
@@ -137,7 +139,7 @@ namespace Saobracaj.Servis
             string result = Path.GetFileName(fileName);
             string targetPath = "";
 
-            targetPath = @"\\192.168.129.7\TA\Plombe\" + FolderDestinacije + ID;
+            targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaTA") + @"Plombe\" + FolderDestinacije + ID;
 
             string sourceFile = putanja;
             string destFile = System.IO.Path.Combine(targetPath, result);

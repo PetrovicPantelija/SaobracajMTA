@@ -159,7 +159,7 @@ namespace Saobracaj.Mobile
             {
                 MessageBox.Show("Nije uspela selekcija stavki");
             }
-            string path = Path.Combine(@"//192.168.129.7/TA/ZavrsnaDokumenta/", txtSifra.Text + "/");
+            string path = Path.Combine(Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaTA") + @"ZavrsnaDokumenta\", txtSifra.Text + "/");
             DirectoryInfo dir_info = new DirectoryInfo(path);
             txtDirectory.Text = dir_info.FullName;
         }

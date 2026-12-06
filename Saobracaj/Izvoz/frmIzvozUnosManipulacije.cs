@@ -70,7 +70,7 @@ namespace Saobracaj.Izvoz
                     if (control is System.Windows.Forms.Button buttons)
                     {
 
-                        buttons.BackColor = Color.FromArgb(90, 199, 249); // Example: Change background color  -- Svetlo plava
+                        if (buttons.BackColor != Saobracaj.Theme.SavaTheme.BezFunkcije) buttons.BackColor = Color.FromArgb(90, 199, 249); // Example: Change background color  -- Svetlo plava
                         buttons.ForeColor = Color.White;  //51; 51; 54  - Pozadina Bela
                         buttons.Font = new System.Drawing.Font("Helvetica", 9);  // Example: Change font
                         buttons.FlatStyle = FlatStyle.Flat;
@@ -299,11 +299,11 @@ namespace Saobracaj.Izvoz
             con.Open();
             if (txtNadredjeni.Text != "0")
             {
-                Komanda = "select VrstaManipulacije.ID from UvozKonacnaVrstaManipulacije  inner join vrstamanipulacije on VrstaManipulacije.ID = IDVrstaManipulacije where GrupaVrsteManipulacijeID = 1 and IDNadredjena= ";
+                Komanda = "select VrstaManipulacije.ID from IzvozKonacnaVrstaManipulacije  inner join vrstamanipulacije on VrstaManipulacije.ID = IDVrstaManipulacije where GrupaVrsteManipulacijeID = 1 and IDNadredjena= ";
             }
             else
             {
-                Komanda = "select VrstaManipulacije.ID from UvozVrstaManipulacije  inner join vrstamanipulacije on VrstaManipulacije.ID = IDVrstaManipulacije where GrupaVrsteManipulacijeID = 1 and IDNadredjena= ";
+                Komanda = "select VrstaManipulacije.ID from IzvozVrstaManipulacije  inner join vrstamanipulacije on VrstaManipulacije.ID = IDVrstaManipulacije where GrupaVrsteManipulacijeID = 1 and IDNadredjena= ";
             }
 
             SqlCommand cmd = new SqlCommand(Komanda + ID, con);
@@ -395,8 +395,13 @@ namespace Saobracaj.Izvoz
 
                 con2.Open();
 
-                SqlCommand cmd2 = new SqlCommand("update IzvozVrstaManipulacije set IDVrstaManipulacije = " + ZelezninaNova + ", Cena = " + pomCena + " where IDVrstaManipulacije = " + ZelezninaStara + " and IDNAdredjena = " + pID, con2);
-                SqlDataReader dr2 = cmd2.ExecuteReader();
+                // IZV-13: cena kao parametar (12,5 sa srpskim regionalnim podešavanjima je davalo sintaksnu grešku)
+                SqlCommand cmd2 = new SqlCommand("update IzvozVrstaManipulacije set IDVrstaManipulacije = @Nova, Cena = @Cena where IDVrstaManipulacije = @Stara and IDNAdredjena = @ID", con2);
+                cmd2.Parameters.AddWithValue("@Nova", ZelezninaNova);
+                cmd2.Parameters.AddWithValue("@Cena", pomCena);
+                cmd2.Parameters.AddWithValue("@Stara", ZelezninaStara);
+                cmd2.Parameters.AddWithValue("@ID", pID);
+                cmd2.ExecuteNonQuery();
 
 
 
@@ -451,8 +456,12 @@ namespace Saobracaj.Izvoz
 
                 con2.Open();
 
-                SqlCommand cmd2 = new SqlCommand("update IzvozVrstaManipulacije set IDVrstaManipulacije = " + RepozicijaNova + ", Cena = " + pomCena + " where IDVrstaManipulacije = " + RepozicijaStara + " and IDNAdredjena = " + pID, con2);
-                SqlDataReader dr2 = cmd2.ExecuteReader();
+                SqlCommand cmd2 = new SqlCommand("update IzvozVrstaManipulacije set IDVrstaManipulacije = @Nova, Cena = @Cena where IDVrstaManipulacije = @Stara and IDNAdredjena = @ID", con2);
+                cmd2.Parameters.AddWithValue("@Nova", RepozicijaNova);
+                cmd2.Parameters.AddWithValue("@Cena", pomCena);
+                cmd2.Parameters.AddWithValue("@Stara", RepozicijaStara);
+                cmd2.Parameters.AddWithValue("@ID", pID);
+                cmd2.ExecuteNonQuery();
 
 
 
@@ -2567,11 +2576,89 @@ namespace Saobracaj.Izvoz
             }
         }
 
+        // Broj izabranih redova u tabeli usluga.
+        private static int BrojIzabranihUsluga(DataGridView dgv)
+        {
+            int broj = 0;
+            foreach (DataGridViewRow row in dgv.Rows)
+            {
+                if (row.Selected && !row.IsNewRow)
+                    broj++;
+            }
+            return broj;
+        }
+
+        // ID-jevi izabranih usluga (izvoz konačna) za koje je već izdat radni nalog interni.
+        private string UslugeSaIzdatimRN()
+        {
+            string lista = "";
+            if (txtNadredjeni.Text == "0")
+                return lista;
+
+            using (SqlConnection con = new SqlConnection(connection))
+            {
+                con.Open();
+                foreach (DataGridView dgv in new DataGridView[] { dataGridView7, dataGridView2, dataGridView3 })
+                {
+                    foreach (DataGridViewRow row in dgv.Rows)
+                    {
+                        if (!row.Selected || row.IsNewRow)
+                            continue;
+                        int idUsluge = Convert.ToInt32(row.Cells[0].Value.ToString());
+                        using (SqlCommand cmd = new SqlCommand("SELECT COUNT(*) FROM RadniNalogInterni " +
+                            " INNER JOIN IzvozKonacnaVrstaManipulacije ON IzvozKonacnaVrstaManipulacije.ID = RadniNalogInterni.KonkretaIDUsluge " +
+                            " AND IzvozKonacnaVrstaManipulacije.IDNadredjena = RadniNalogInterni.BrojOsnov " +
+                            " WHERE IzvozKonacnaVrstaManipulacije.ID = @ID", con))
+                        {
+                            cmd.Parameters.AddWithValue("@ID", idUsluge);
+                            if (Convert.ToInt32(cmd.ExecuteScalar()) > 0)
+                                lista += (lista == "" ? "" : ", ") + idUsluge;
+                        }
+                    }
+                }
+            }
+            return lista;
+        }
+
         private void button8_Click(object sender, EventArgs e)
         {
+            int brojOsnovne = BrojIzabranihUsluga(dataGridView7);
+            int brojDodatne = BrojIzabranihUsluga(dataGridView2);
+            int brojAdministrativne = BrojIzabranihUsluga(dataGridView3);
+            int ukupno = brojOsnovne + brojDodatne + brojAdministrativne;
+            if (ukupno == 0)
+            {
+                MessageBox.Show("Izaberite usluge koje se brišu.", "Obrisi selektovane", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            string saRN;
+            try
+            {
+                saRN = UslugeSaIzdatimRN();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Obrisi selektovane", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            if (saRN != "")
+            {
+                MessageBox.Show("Za izabrane usluge je izdat radni nalog (ID usluge: " + saRN + "). Te usluge se ne mogu brisati; izuzmite ih iz izbora.", "Obrisi selektovane", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (MessageBox.Show("Da li ste sigurni da želite da obrišete izabrane usluge (" + ukupno + ")?\n\n" +
+                "Osnovne usluge: " + brojOsnovne + "\n" +
+                "Dodatne usluge: " + brojDodatne + "\n" +
+                "Administrativne usluge: " + brojAdministrativne + "\n\n" +
+                "Brišu se izabrani redovi u sve tri tabele, i u onoj koja se trenutno ne vidi.", "Obrisi selektovane",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+                return;
             int pom = 0;
             InsertIzvoz uvK = new InsertIzvoz();
-          
+            bool uspelo = false;
+
             try
             {
               
@@ -2626,14 +2713,25 @@ namespace Saobracaj.Izvoz
                     }
                 }
 
+                uspelo = true;
             }
-            catch
+            catch (Exception ex)
             {
-                MessageBox.Show("Nije uspelo brisanje");
+                MessageBox.Show("Nije uspelo brisanje. " + ex.Message, "Obrisi selektovane", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-            FillDG8();
-            FillDG8Dodatna();
-            FillDG8Administrativna();
+            try
+            {
+                FillDG8();
+                FillDG8Dodatna();
+                FillDG8Administrativna();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Obrisi selektovane", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            if (uspelo)
+                MessageBox.Show("Obrisano usluga: " + ukupno + ".", "Obrisi selektovane", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void button9_Click(object sender, EventArgs e)
@@ -3179,35 +3277,52 @@ namespace Saobracaj.Izvoz
         private void dataGridView7_CellLeave(object sender, DataGridViewCellEventArgs e)
         {
 
-            if (Usao == 1)
+            try
             {
+                if (Usao == 1)
+                {
 
-                int columnIndex = dataGridView7.CurrentCell.ColumnIndex;
-                int rowIndex = dataGridView7.CurrentCell.RowIndex;
+                    int columnIndex = dataGridView7.CurrentCell.ColumnIndex;
+                    int rowIndex = dataGridView7.CurrentCell.RowIndex;
 
 
 
-                if (columnIndex == 6)
-                {   string value = dataGridView7.Rows[rowIndex].Cells[0].EditedFormattedValue.ToString();
-                    string value1 = dataGridView7.Rows[rowIndex].Cells[6].EditedFormattedValue.ToString();
-                    string value2 = dataGridView7.Rows[rowIndex].Cells[6].Value.ToString();
-                    if (txtNadredjeni.Text != "0")
-                    {
-                        InsertIzvoz uvK = new InsertIzvoz();
-                        uvK.UpdCENAIzvozKonacnaUsluga(Convert.ToInt32(value), Convert.ToDouble(value1));
-                       // FillDG8();
+                    if (columnIndex == 6)
+                    {   string value = dataGridView7.Rows[rowIndex].Cells[0].EditedFormattedValue.ToString();
+                        string value1 = dataGridView7.Rows[rowIndex].Cells[6].EditedFormattedValue.ToString();
+                        // IZV-13: prazna ili neispravna cena daje poruku (ranije Convert.ToDouble("") je obarao formu)
+                        double cena;
+                        int idUsluge;
+                        if (!int.TryParse(value, out idUsluge))
+                            return;
+                        if (!double.TryParse(value1, out cena))
+                        {
+                            MessageBox.Show("Cena mora biti broj (npr. 12,5).");
+                            return;
+                        }
+                        if (txtNadredjeni.Text != "0")
+                        {
+                            InsertIzvoz uvK = new InsertIzvoz();
+                            uvK.UpdCENAIzvozKonacnaUsluga(idUsluge, cena);
+                           // FillDG8();
+                        }
+                        else
+                        {
+                            InsertIzvoz uvK = new InsertIzvoz();
+                            uvK.UpdCENAIzvozUsluga(idUsluge, cena);
+                            //FillDG8();
+
+                        }
+
+
                     }
-                    else
-                    {
-                        InsertIzvoz uvK = new InsertIzvoz();
-                        uvK.UpdCENAIzvozUsluga(Convert.ToInt32(value), Convert.ToDouble(value1));
-                        //FillDG8();
-
-                    }
-
 
                 }
-
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Cena usluge", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
         }
         private void dataGridView7_CellValueChanged(object sender, DataGridViewCellEventArgs e)
@@ -3217,49 +3332,57 @@ namespace Saobracaj.Izvoz
 
         private void dataGridView7_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (Usao == 1)
+            try
             {
-                int columnIndex = dataGridView7.CurrentCell.ColumnIndex;
-                int rowIndex = dataGridView7.CurrentCell.RowIndex;
-                int tmp = 0;
-                
-                if (columnIndex == 11)
+                if (Usao == 1)
                 {
-                    string value = dataGridView7.Rows[rowIndex].Cells[0].Value.ToString();
-                    DataGridViewCheckBoxCell chk = (DataGridViewCheckBoxCell)dataGridView7.Rows[rowIndex].Cells[11];
-                    if (chk.EditedFormattedValue.ToString() == "True")
+                    int columnIndex = dataGridView7.CurrentCell.ColumnIndex;
+                    int rowIndex = dataGridView7.CurrentCell.RowIndex;
+                    int tmp = 0;
+                
+                    if (columnIndex == 11)
                     {
-                        chk.Selected = false;
-                        tmp = 0;
-                        //Update PDV
-                    }
-                    else
-                    {
-                        chk.Selected = true;
-                        tmp = 1;
-                        //Update PDV
-                    }
+                        string value = dataGridView7.Rows[rowIndex].Cells[0].Value.ToString();
+                        DataGridViewCheckBoxCell chk = (DataGridViewCheckBoxCell)dataGridView7.Rows[rowIndex].Cells[11];
+                        if (chk.EditedFormattedValue.ToString() == "True")
+                        {
+                            chk.Selected = false;
+                            tmp = 0;
+                            //Update PDV
+                        }
+                        else
+                        {
+                            chk.Selected = true;
+                            tmp = 1;
+                            //Update PDV
+                        }
 
-                    if (txtNadredjeni.Text != "0")
-                    {
-                        InsertIzvoz uvK = new InsertIzvoz();
-                        uvK.UpdPDVIzvozKonacnaUsluga(Convert.ToInt32(value), tmp);
-                       // FillDG8();
-                    }
-                    else
-                    {
-                        InsertIzvoz uvK = new InsertIzvoz();
-                        uvK.UpdPDVIzvozUsluga(Convert.ToInt32(value), tmp);
-                       // FillDG8();
+                        if (txtNadredjeni.Text != "0")
+                        {
+                            InsertIzvoz uvK = new InsertIzvoz();
+                            uvK.UpdPDVIzvozKonacnaUsluga(Convert.ToInt32(value), tmp);
+                           // FillDG8();
+                        }
+                        else
+                        {
+                            InsertIzvoz uvK = new InsertIzvoz();
+                            uvK.UpdPDVIzvozUsluga(Convert.ToInt32(value), tmp);
+                           // FillDG8();
 
-                    }
+                        }
 
-                    // string value1 = dataGridView7.Rows[rowIndex].Cells[6].EditedFormattedValue.ToString();
-                    // string value2 = dataGridView7.Rows[rowIndex].Cells[6].Value.ToString();
-                    //Promeni cenu
-                }
+                        // string value1 = dataGridView7.Rows[rowIndex].Cells[6].EditedFormattedValue.ToString();
+                        // string value2 = dataGridView7.Rows[rowIndex].Cells[6].Value.ToString();
+                        //Promeni cenu
+                    }
 
                
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "PDV usluge", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
         }
 
@@ -3366,59 +3489,66 @@ namespace Saobracaj.Izvoz
 
         private void toolStripButton2_Click(object sender, EventArgs e)
         {
-            if (txtNadredjeni.Text != "0")
+            try
             {
-                InsertIzvoz uvK = new InsertIzvoz();
-                uvK.InsUbaciUsluguKonacnaPlan(Convert.ToInt32(txtID.Text), Convert.ToInt32(txtNadredjeni.Text));
-              
-                using (SqlConnection conn = new SqlConnection(connection))
+                if (txtNadredjeni.Text != "0")
                 {
-                    using (SqlCommand cmd = conn.CreateCommand())
+                    InsertIzvoz uvK = new InsertIzvoz();
+                    uvK.InsUbaciUsluguKonacnaPlan(Convert.ToInt32(txtID.Text), Convert.ToInt32(txtNadredjeni.Text));
+              
+                    using (SqlConnection conn = new SqlConnection(connection))
                     {
-                        cmd.CommandText = "UPDATE Izvoz Set Scenario="+11+" Where ID="+Convert.ToInt32(txtID.Text);
-                        conn.Open();
-                        cmd.ExecuteNonQuery();
-                        conn.Close();
+                        using (SqlCommand cmd = conn.CreateCommand())
+                        {
+                            cmd.CommandText = "UPDATE Izvoz Set Scenario="+11+" Where ID="+Convert.ToInt32(txtID.Text);
+                            conn.Open();
+                            cmd.ExecuteNonQuery();
+                            conn.Close();
+                        }
+                        using (SqlCommand cmd = conn.CreateCommand())
+                        {
+                            cmd.CommandText = "UPDATE IzvozKonacna Set Scenario=" + 11 + " Where ID=" + Convert.ToInt32(txtID.Text);
+                            conn.Open();
+                            cmd.ExecuteNonQuery();
+                            conn.Close();
+                        }
                     }
-                    using (SqlCommand cmd = conn.CreateCommand())
-                    {
-                        cmd.CommandText = "UPDATE IzvozKonacna Set Scenario=" + 11 + " Where ID=" + Convert.ToInt32(txtID.Text);
-                        conn.Open();
-                        cmd.ExecuteNonQuery();
-                        conn.Close();
-                    }
-                }
 
-            }
-            else
-            {
-                InsertIzvoz uvK = new InsertIzvoz();
-                uvK.InsUbaciUsluguPlan(Convert.ToInt32(txtID.Text), Convert.ToInt32(txtNadredjeni.Text));
+                }
+                else
+                {
+                    InsertIzvoz uvK = new InsertIzvoz();
+                    uvK.InsUbaciUsluguPlan(Convert.ToInt32(txtID.Text), Convert.ToInt32(txtNadredjeni.Text));
+                    FillDG8();
+                    FillDG8Dodatna();
+                    FillDG8Administrativna();
+                    using (SqlConnection conn = new SqlConnection(connection))
+                    {
+                        using (SqlCommand cmd = conn.CreateCommand())
+                        {
+                            cmd.CommandText = "UPDATE Izvoz Set Scenario=" + Convert.ToInt32(cboScenario.SelectedValue) + " Where ID=" + Convert.ToInt32(txtID.Text);
+                            conn.Open();
+                            cmd.ExecuteNonQuery();
+                            conn.Close();
+                        }
+                        using (SqlCommand cmd = conn.CreateCommand())
+                        {
+                            cmd.CommandText = "UPDATE IzvozKonacna Set Scenario=" + Convert.ToInt32(cboScenario.SelectedValue) + " Where ID=" + Convert.ToInt32(txtID.Text);
+                            conn.Open();
+                            cmd.ExecuteNonQuery();
+                            conn.Close();
+                        }
+                    }
+
+                }
                 FillDG8();
                 FillDG8Dodatna();
                 FillDG8Administrativna();
-                using (SqlConnection conn = new SqlConnection(connection))
-                {
-                    using (SqlCommand cmd = conn.CreateCommand())
-                    {
-                        cmd.CommandText = "UPDATE Izvoz Set Scenario=" + Convert.ToInt32(cboScenario.SelectedValue) + " Where ID=" + Convert.ToInt32(txtID.Text);
-                        conn.Open();
-                        cmd.ExecuteNonQuery();
-                        conn.Close();
-                    }
-                    using (SqlCommand cmd = conn.CreateCommand())
-                    {
-                        cmd.CommandText = "UPDATE IzvozKonacna Set Scenario=" + Convert.ToInt32(cboScenario.SelectedValue) + " Where ID=" + Convert.ToInt32(txtID.Text);
-                        conn.Open();
-                        cmd.ExecuteNonQuery();
-                        conn.Close();
-                    }
-                }
-
             }
-            FillDG8();
-            FillDG8Dodatna();
-            FillDG8Administrativna();
+            catch (Exception ex)
+            {
+                MessageBox.Show("Prenos uvoznih usluga pakovanja voza nije završen: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void button17_Click(object sender, EventArgs e)

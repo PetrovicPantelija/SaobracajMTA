@@ -128,23 +128,25 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
             var select = "";
 
 
+            // Stavke otpreme (OtpremaKontejneraVozStavke) pripadaju zaglavlju OtpremaKontejnera, ne PrijemKontejneraVoz;
+            // otprema kamionom (NacinOtpreme = 0), cerada (VrstaKamiona = 1), kao u frmPlatformaOtprema
             select = "     SELECT RadniNalogInterni.[ID] as KomNalID, RadniNalogInterni.BrojOsnov as KontID," +
-            " DatumPrijema as DatumPrijema, " +
-            "  CASE WHEN n1.StatusPrijema = 0 THEN '1-Najava' ELSE '2-Prijem' END as Status,  " +
+            " DatumOtpreme as DatumOtpreme, " +
+            "  CASE WHEN n1.StatusOtpreme = 0 THEN '1-Najava' ELSE '2-Otprema' END as Status,  " +
             "  REgBrKamiona, ImeVozaca, " +
-            "  n1.VremeDolaska as VremeDol,  " +
+            "  n1.VremeOdlaska as VremeOdl,  " +
             "  n1.[Datum] ,n1.[Korisnik] ,  RadniNalogInterniPotvrda.KapijaUlaz, RadniNalogInterniPotvrda.Pregledac," +
 
              "  (SELECT  STUFF((SELECT distinct   '/ ' + Cast(ts.BrojKontejnera as nvarchar(20)) " +
              "  FROM OtpremaKontejneraVozStavke ts where n1.ID = ts.IDNadredjenog " +
             "  FOR XML PATH('')), 1, 1, ''  ) As Skupljen)  " +
-             "  as Kontejner , OrganizacioneJedinice.Naziv as Modul,  CASE WHEN n1.Poreklo = 0 THEN 'PLATFORMA' ELSE 'CIRADA' END as POREKLO, RadniNalogInterniPotvrda.Scenario " +
-            "  FROM[dbo].[PrijemKontejneraVoz] as n1 " +
-            "  inner join organizacioneJedinice on OrganizacioneJedinice.ID = n1.Modul " +
+             "  as Kontejner , OrganizacioneJedinice.Naziv as Modul,  CASE WHEN n1.VrstaKamiona = 0 THEN 'PLATFORMA' ELSE 'CIRADA' END as POREKLO, RadniNalogInterniPotvrda.Scenario " +
+            "  FROM[dbo].[OtpremaKontejnera] as n1 " +
+            "  inner join organizacioneJedinice on OrganizacioneJedinice.ID = n1.Poreklo " +
             "  inner join OtpremaKontejneraVozStavke on OtpremaKontejneraVozStavke.IDNadredjenog = n1.ID " +
             "  inner join RadniNalogInterni on RadniNalogInterni.ID = OtpremaKontejneraVozStavke.NalogID " +
             "  inner join RadniNalogInterniPotvrda on RadniNalogInterni.ID = RadniNalogInterniPotvrda.IDNaloga " +
-            "  where Vozom = 0  and RadniNalogInterniPotvrda.Kamion = 0 and RadniNalogInterniPotvrda.FazaUsluge = 1   And radninaloginterni.idmanipulacijajed IN ( 70,71)  and n1.Poreklo = 1 order by n1.ID desc";
+            "  where n1.NacinOtpreme = 0  and RadniNalogInterniPotvrda.Kamion = 0 and RadniNalogInterniPotvrda.FazaUsluge = 1   And radninaloginterni.idmanipulacijajed IN ( 70,71)  and n1.VrstaKamiona = 1 order by n1.ID desc";
 
 
             var s_connection = Sifarnici.frmLogovanje.connectionString;

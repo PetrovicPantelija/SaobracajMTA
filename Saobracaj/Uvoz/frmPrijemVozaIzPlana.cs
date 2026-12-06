@@ -294,68 +294,76 @@ namespace Saobracaj.Uvoz
 
         private void tsSave_Click(object sender, EventArgs e)
         {
-            //Kamion = 1 znaci da je voz
-            if (Kamion == 1)
+            try
             {
-                //Panta 1
-                int i = ProveriDaLIPostojiVoz(Convert.ToInt32(cboBukingPrijema.SelectedValue));
-                if (i > 0)
+                //Kamion = 1 znaci da je voz
+                if (Kamion == 1)
                 {
-                    DialogResult dialogResult = MessageBox.Show("Već postoji GATE IN za taj voz, da li želite da nastavite?", "GATE IN VOZ", MessageBoxButtons.YesNo);
-                    if (dialogResult == DialogResult.Yes)
+                    //Panta 1
+                    int i = ProveriDaLIPostojiVoz(Convert.ToInt32(cboBukingPrijema.SelectedValue));
+                    if (i > 0)
                     {
-                        /// ,  string RegBrKamiona,   string ImeVozaca,   int Vozom
-                        VratiIDPrijemnice(Convert.ToInt32(cboBukingPrijema.SelectedValue));
-                        Dokumeta.InsertPrijemKontejneraVoz upd = new Dokumeta.InsertPrijemKontejneraVoz();
-                        upd.UpdPrijemKontejneraVoz(Convert.ToInt32(txtSifra.Text), Convert.ToDateTime(dtpDatumPrijema.Text), Convert.ToInt32(cboStatusPrijema.SelectedIndex), Convert.ToInt32(cboBukingPrijema.SelectedValue), Convert.ToDateTime(dtpVremeDolaska.Value), Convert.ToDateTime(DateTime.Now), KorisnikCene, "", "", 1, txtNapomena.Text, Convert.ToInt32(cboPredefinisanePoruke.SelectedValue), Convert.ToInt32(cboOperater.SelectedValue), 0, 0, Convert.ToInt32(cboOperaterHR.SelectedValue), OJD);
-                        status = false;
+                        DialogResult dialogResult = MessageBox.Show("Već postoji GATE IN za taj voz, da li želite da nastavite?", "GATE IN VOZ", MessageBoxButtons.YesNo);
+                        if (dialogResult == DialogResult.Yes)
+                        {
+                            /// ,  string RegBrKamiona,   string ImeVozaca,   int Vozom
+                            VratiIDPrijemnice(Convert.ToInt32(cboBukingPrijema.SelectedValue));
+                            Dokumeta.InsertPrijemKontejneraVoz upd = new Dokumeta.InsertPrijemKontejneraVoz();
+                            upd.UpdPrijemKontejneraVoz(Convert.ToInt32(txtSifra.Text), dtpDatumPrijema.Value, Convert.ToInt32(cboStatusPrijema.SelectedIndex), Convert.ToInt32(cboBukingPrijema.SelectedValue), Convert.ToDateTime(dtpVremeDolaska.Value), Convert.ToDateTime(DateTime.Now), KorisnikCene, "", "", 1, txtNapomena.Text, Convert.ToInt32(cboPredefinisanePoruke.SelectedValue), Convert.ToInt32(cboOperater.SelectedValue), 0, 0, Convert.ToInt32(cboOperaterHR.SelectedValue), OJD);
+                            status = false;
 
 
                        
                      
-                    }
-                    else if (dialogResult == DialogResult.No)
-                    {
-                        /*
+                        }
+                        else if (dialogResult == DialogResult.No)
+                        {
+                            /*
                          *  Dokumeta.InsertPrijemKontejneraVoz ins = new Dokumeta.InsertPrijemKontejneraVoz();
-                             ins.InsertPrijemKontVoz(Convert.ToDateTime(dtpDatumPrijema.Text), Convert.ToInt32(cboStatusPrijema.SelectedIndex), Convert.ToInt32(cboBukingPrijema.SelectedValue), Convert.ToDateTime(dtpVremeDolaska.Value), Convert.ToDateTime(DateTime.Now), KorisnikCene, "", "", 1, txtNapomena.Text, Convert.ToInt32(cboPredefinisanePoruke.SelectedValue), Convert.ToInt32(cboOperater.SelectedValue), 0, 0, Convert.ToInt32(cboOperaterHR.SelectedValue), OJD);
+                             ins.InsertPrijemKontVoz(dtpDatumPrijema.Value, Convert.ToInt32(cboStatusPrijema.SelectedIndex), Convert.ToInt32(cboBukingPrijema.SelectedValue), Convert.ToDateTime(dtpVremeDolaska.Value), Convert.ToDateTime(DateTime.Now), KorisnikCene, "", "", 1, txtNapomena.Text, Convert.ToInt32(cboPredefinisanePoruke.SelectedValue), Convert.ToInt32(cboOperater.SelectedValue), 0, 0, Convert.ToInt32(cboOperaterHR.SelectedValue), OJD);
                              status = false;
                              VratiPodatkeMax();
                          */
 
+                        }
+
+                        ///
+
                     }
 
-                    ///
+                    else
+                    {
+                        Dokumeta.InsertPrijemKontejneraVoz ins = new Dokumeta.InsertPrijemKontejneraVoz();
+                        ins.InsertPrijemKontVoz(dtpDatumPrijema.Value, Convert.ToInt32(cboStatusPrijema.SelectedIndex), Convert.ToInt32(cboBukingPrijema.SelectedValue), Convert.ToDateTime(dtpVremeDolaska.Value), Convert.ToDateTime(DateTime.Now), KorisnikCene, "", "", 1, txtNapomena.Text, Convert.ToInt32(cboPredefinisanePoruke.SelectedValue), Convert.ToInt32(cboOperater.SelectedValue), 0, 0, Convert.ToInt32(cboOperaterHR.SelectedValue), OJD);
+                        status = false;
+                        VratiPodatkeMax();
 
-                }
-
-                else
-                {
-                    Dokumeta.InsertPrijemKontejneraVoz ins = new Dokumeta.InsertPrijemKontejneraVoz();
-                    ins.InsertPrijemKontVoz(Convert.ToDateTime(dtpDatumPrijema.Text), Convert.ToInt32(cboStatusPrijema.SelectedIndex), Convert.ToInt32(cboBukingPrijema.SelectedValue), Convert.ToDateTime(dtpVremeDolaska.Value), Convert.ToDateTime(DateTime.Now), KorisnikCene, "", "", 1, txtNapomena.Text, Convert.ToInt32(cboPredefinisanePoruke.SelectedValue), Convert.ToInt32(cboOperater.SelectedValue), 0, 0, Convert.ToInt32(cboOperaterHR.SelectedValue), OJD);
-                    status = false;
-                    VratiPodatkeMax();
-
-                }
+                    }
                
 
 
-            }
-         
-            else if (Kamion == 0)
-            {
-                if (status == true)
-                {
-                    //Ovde unosim Kamion Zaglavlje
-                    
-                    Dokumeta.InsertPrijemKontejneraVoz ins = new Dokumeta.InsertPrijemKontejneraVoz();
-                    ins.InsertPrijemKontVoz(Convert.ToDateTime(dtpDatumPrijema.Text), Convert.ToInt32(cboStatusPrijema.SelectedIndex), Convert.ToInt32(cboBukingPrijema.SelectedValue), Convert.ToDateTime(dtpVremeDolaska.Value), Convert.ToDateTime(DateTime.Now), KorisnikCene, txtRegBrKamiona.Text, txtImeVozaca.Text, 0, txtNapomena.Text, Convert.ToInt32(cboPredefinisanePoruke.SelectedValue), Convert.ToInt32(cboOperater.SelectedValue), 0, 0, Convert.ToInt32(cboOperaterHR.SelectedValue), OJD);
-                    status = false;
-                    VratiPodatkeMax();
                 }
-            }
+         
+                else if (Kamion == 0)
+                {
+                    if (status == true)
+                    {
+                        //Ovde unosim Kamion Zaglavlje
+                    
+                        Dokumeta.InsertPrijemKontejneraVoz ins = new Dokumeta.InsertPrijemKontejneraVoz();
+                        ins.InsertPrijemKontVoz(dtpDatumPrijema.Value, Convert.ToInt32(cboStatusPrijema.SelectedIndex), Convert.ToInt32(cboBukingPrijema.SelectedValue), Convert.ToDateTime(dtpVremeDolaska.Value), Convert.ToDateTime(DateTime.Now), KorisnikCene, txtRegBrKamiona.Text, txtImeVozaca.Text, 0, txtNapomena.Text, Convert.ToInt32(cboPredefinisanePoruke.SelectedValue), Convert.ToInt32(cboOperater.SelectedValue), 0, 0, Convert.ToInt32(cboOperaterHR.SelectedValue), OJD);
+                        status = false;
+                        VratiPodatkeMax();
+                    }
+                }
 
-            PrenesiStavkeIRN();
+                PrenesiStavkeIRN();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
         }
         private void VratiIDPrijemnice(int Voz)
@@ -552,11 +560,21 @@ namespace Saobracaj.Uvoz
 
         }
 
+        string prenetoUPrijem;   // prijemnica|nalog koji je već prenet iz ove forme
+
         private void PrenesiStavkeIRN()
         {
             int Usluga = VratiUsluguPoNalogu(txtNalogID.Text);
             if (txtSifra.Text == "")
             {
+                // KAP-11: ranije bez poruke, pa je korisnik mislio da je GATE IN urađen
+                MessageBox.Show("Prijemnica nije formirana. Kliknite Novi, pa Sačuvaj.");
+                return;
+            }
+            else if (Kamion == 0 && prenetoUPrijem == txtSifra.Text + "|" + txtNalogID.Text)
+            {
+                // drugi klik na Sačuvaj ponovo bi preneo isti nalog na istu prijemnicu i ponovo ponudio RN4
+                MessageBox.Show("Kontejner je već prenet na ovu prijemnicu.");
                 return;
             }
             else
@@ -604,7 +622,8 @@ namespace Saobracaj.Uvoz
                     {
                         ins.PrenesiPlanUtovaraUPrijemPLatforma(Convert.ToInt32(txtSifra.Text), Convert.ToInt32(txtNalogID.Text));
                     }
-               
+                    prenetoUPrijem = txtSifra.Text + "|" + txtNalogID.Text;
+
                     VratiPodatkeMax();
                     RefreshDataGrid();
                     int Modul = 0;
@@ -626,7 +645,8 @@ namespace Saobracaj.Uvoz
                     else if (chkUvoz.Checked == true)
                     {
                         ProveriDaLijeFormiranVecRN4();
-                        if (txtPostoji.Text == "1")
+                        int postojiRN4;
+                        if (int.TryParse(txtPostoji.Text, out postojiRN4) && postojiRN4 > 0)   // i kad ih ima više od jednog
                         {
                             MessageBox.Show("Vec je napravljen RN");
                             return;
@@ -833,8 +853,20 @@ namespace Saobracaj.Uvoz
 
         }
 
+        // Dugmad OTVORI rade nad formiranom prijemnicom; bez šifre Convert.ToInt32("") obara formu
+        private bool ImaSifruPrijemnice()
+        {
+            int sifra;
+            if (int.TryParse(txtSifra.Text, out sifra) && sifra > 0)
+                return true;
+            MessageBox.Show("Morate prvo formirati zapis (Sačuvaj).");
+            return false;
+        }
+
         private void toolStripButton1_Click(object sender, EventArgs e)
         {
+            if (!ImaSifruPrijemnice())
+                return;
             string Company = Saobracaj.Sifarnici.frmLogovanje.Firma;
             switch (Company)
             {
@@ -863,18 +895,25 @@ namespace Saobracaj.Uvoz
 
         private void toolStripButton3_Click(object sender, EventArgs e)
         {
+            if (!ImaSifruPrijemnice())
+                return;
             frmPrijemKontejneraKamionLegetIzvoz li = new frmPrijemKontejneraKamionLegetIzvoz(txtSifra.Text,0, OJD);
             li.Show();
         }
 
         private void toolStripButton2_Click(object sender, EventArgs e)
         {
-            frmPrijemKontejneraKamionLegetUvoz lu = new frmPrijemKontejneraKamionLegetUvoz(txtSifra.Text, 0);
+            if (!ImaSifruPrijemnice())
+                return;
+            // (sifra, korisnik, vozom): ranije je šifra prijemnice išla u parametar Korisnik, pa se forma otvarala prazna
+            frmPrijemKontejneraKamionLegetUvoz lu = new frmPrijemKontejneraKamionLegetUvoz(Convert.ToInt32(txtSifra.Text), KorisnikCene, 0);
             lu.Show();
         }
 
         private void toolStripButton4_Click(object sender, EventArgs e)
         {
+            if (!ImaSifruPrijemnice())
+                return;
             frmPrijemKontejneraKamionLegetIzvoz li = new frmPrijemKontejneraKamionLegetIzvoz(txtSifra.Text, 0, OJD);
             li.Show();
         }

@@ -338,7 +338,7 @@ namespace Saobracaj.Uvoz
 
             con.Open();
 
-            SqlCommand cmd = new SqlCommand("select isnull(BrojSerija,0) as BrojKontejnera from VozSerijeKola " +
+            SqlCommand cmd = new SqlCommand("select isnull(SUM(BrojSerija),0) as BrojKontejnera from VozSerijeKola " + // zbir svih serija kola, ne poslednja
             " inner join SerijeKola on SerijeKola.Id = VozSerijeKola.TipKontejnera where IDVoza = (Select Top 1 IDVoza from UvozKonacnaZaglavlje where ID = " + cboPlanUtovara.SelectedValue + " ) ", con);
             SqlDataReader dr = cmd.ExecuteReader();
 

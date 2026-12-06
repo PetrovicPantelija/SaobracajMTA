@@ -17,6 +17,7 @@ namespace Saobracaj.Izvoz
         public frmIzvozDokumenta()
         {
             InitializeComponent();
+            PrimeniSava();   // redizajn Sava (frmIzvozDokumenta.Sava.cs)
         }
 
         public frmIzvozDokumenta(string sifra)
@@ -25,6 +26,7 @@ namespace Saobracaj.Izvoz
             txtSifraUvoza.Text = sifra;
             FillCombo();
             RefreshDataGrid();
+            PrimeniSava();   // redizajn Sava (frmIzvozDokumenta.Sava.cs)
         }
 
         public frmIzvozDokumenta(string sifra, string Buking, string Voz)
@@ -37,6 +39,7 @@ namespace Saobracaj.Izvoz
             RefreshDataGrid();
             RefreshDataGrid2();
             RefreshDataGrid3();
+            PrimeniSava();   // redizajn Sava (frmIzvozDokumenta.Sava.cs)
         }
 
         private void RefreshDataGrid()
@@ -60,17 +63,7 @@ namespace Saobracaj.Izvoz
             dataGridView1.DataSource = ds.Tables[0];
 
 
-            dataGridView1.BorderStyle = BorderStyle.None;
-            dataGridView1.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(238, 239, 249);
-            dataGridView1.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            dataGridView1.DefaultCellStyle.SelectionBackColor = Color.DarkTurquoise;
-            dataGridView1.DefaultCellStyle.SelectionForeColor = Color.WhiteSmoke;
-            dataGridView1.BackgroundColor = Color.White;
-
-            dataGridView1.EnableHeadersVisualStyles = false;
-            dataGridView1.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dataGridView1.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(20, 25, 72);
-            dataGridView1.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            Saobracaj.Theme.ThemeHelper.StyleGrid(dataGridView1);   // redizajn Sava
 
             DataGridViewColumn column = dataGridView1.Columns[0];
             dataGridView1.Columns[0].HeaderText = "ID";
@@ -107,17 +100,7 @@ namespace Saobracaj.Izvoz
             dataGridView2.DataSource = ds.Tables[0];
 
 
-            dataGridView2.BorderStyle = BorderStyle.None;
-            dataGridView2.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(238, 239, 249);
-            dataGridView2.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            dataGridView2.DefaultCellStyle.SelectionBackColor = Color.DarkTurquoise;
-            dataGridView2.DefaultCellStyle.SelectionForeColor = Color.WhiteSmoke;
-            dataGridView2.BackgroundColor = Color.White;
-
-            dataGridView2.EnableHeadersVisualStyles = false;
-            dataGridView2.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dataGridView2.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(20, 25, 72);
-            dataGridView2.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            Saobracaj.Theme.ThemeHelper.StyleGrid(dataGridView2);   // redizajn Sava
 
             DataGridViewColumn column = dataGridView2.Columns[0];
             dataGridView2.Columns[0].HeaderText = "ID";
@@ -154,17 +137,7 @@ namespace Saobracaj.Izvoz
             dataGridView3.DataSource = ds.Tables[0];
 
 
-            dataGridView3.BorderStyle = BorderStyle.None;
-            dataGridView3.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(238, 239, 249);
-            dataGridView3.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            dataGridView3.DefaultCellStyle.SelectionBackColor = Color.DarkTurquoise;
-            dataGridView3.DefaultCellStyle.SelectionForeColor = Color.WhiteSmoke;
-            dataGridView3.BackgroundColor = Color.White;
-
-            dataGridView3.EnableHeadersVisualStyles = false;
-            dataGridView3.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dataGridView3.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(20, 25, 72);
-            dataGridView3.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            Saobracaj.Theme.ThemeHelper.StyleGrid(dataGridView3);   // redizajn Sava
 
             DataGridViewColumn column = dataGridView3.Columns[0];
             dataGridView3.Columns[0].HeaderText = "ID";
@@ -222,7 +195,7 @@ namespace Saobracaj.Izvoz
             string result = Path.GetFileName(fileName);
             string targetPath = "";
 
-            targetPath = @"\\192.168.150.110\Leget\IZVOZ\" + FolderDestinacije + @"\Izvoz";
+            targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.Dokumenta") + @"IZVOZ\" + FolderDestinacije + @"\Izvoz";
 
             string sourceFile = putanja;
             string destFile = System.IO.Path.Combine(targetPath, result);
@@ -258,7 +231,7 @@ namespace Saobracaj.Izvoz
             string result = Path.GetFileName(fileName);
             string targetPath = "";
 
-            targetPath = @"\\192.168.150.110\Leget\IZVOZBUKING\" + FolderDestinacije + @"\Izvoz";
+            targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.Dokumenta") + @"IZVOZBUKING\" + FolderDestinacije + @"\Izvoz";
 
             string sourceFile = putanja;
             string destFile = System.IO.Path.Combine(targetPath, result);
@@ -294,7 +267,7 @@ namespace Saobracaj.Izvoz
             string result = Path.GetFileName(fileName);
             string targetPath = "";
 
-            targetPath = @"\\192.168.150.110\Leget\IZVOZVOZ\" + FolderDestinacije + @"\Izvoz";
+            targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.Dokumenta") + @"IZVOZVOZ\" + FolderDestinacije + @"\Izvoz";
 
             string sourceFile = putanja;
             string destFile = System.IO.Path.Combine(targetPath, result);
@@ -345,38 +318,70 @@ namespace Saobracaj.Izvoz
 
         private void button4_Click(object sender, EventArgs e)
         {
-            //UVodimo novo polje kod insert u tabelu
-            // 1- Point kontejneru
-            //    2- Point bukingu
-            //   3 - Point vozu
-            //  if (status == true)
-            // {
-            InsertIzvozDokumenta ins = new InsertIzvozDokumenta();
-            KopirajFajlPoTipu(txtPutanja.Text, txtSifraUvoza.Text, 6);
-            // uzmi vrednost iz combo
-            int? tipDokValue = null;
-            if (cboTipDokumenta1.SelectedValue != null &&
-                int.TryParse(cboTipDokumenta1.SelectedValue.ToString(), out int tipID) &&
-                tipID > 0)
+            try
             {
-                tipDokValue = tipID;
+                //UVodimo novo polje kod insert u tabelu
+                // 1- Point kontejneru
+                //    2- Point bukingu
+                //   3 - Point vozu
+                //  if (status == true)
+                // {
+                InsertIzvozDokumenta ins = new InsertIzvozDokumenta();
+                KopirajFajlPoTipu(txtPutanja.Text, txtSifraUvoza.Text, 6);
+                // uzmi vrednost iz combo
+                int? tipDokValue = null;
+                if (cboTipDokumenta1.SelectedValue != null &&
+                    int.TryParse(cboTipDokumenta1.SelectedValue.ToString(), out int tipID) &&
+                    tipID > 0)
+                {
+                    tipDokValue = tipID;
+                }
+                ins.InsIzvozDokumenta(Convert.ToInt32(txtSifraUvoza.Text), txtPutanja.Text, 1, tipDokValue);
+                RefreshDataGrid();
+
+                status = true;
+                //  }
+                //  else
+                //  {
+
+                //  }
             }
-            ins.InsIzvozDokumenta(Convert.ToInt32(txtSifraUvoza.Text), txtPutanja.Text, 1, tipDokValue);
-            RefreshDataGrid();
-
-            status = true;
-            //  }
-            //  else
-            //  {
-
-            //  }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void button3_Click(object sender, EventArgs e)
         {
+            try
+            {
+                ObrisiDokument(txtSifra, RefreshDataGrid);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Izbriši", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+        }
+
+        // Svaki tab briše dokument izabran u svojoj tabeli (Kontejner: txtSifra, Buking: txtSifra2, Voz: txtSifra3);
+        // ranije su Buking i Voz brisali dokument izabran na tabu Kontejner.
+        private void ObrisiDokument(TextBox sifra, Action osvezi)
+        {
+            int id;
+            if (!int.TryParse(sifra.Text, out id) || id <= 0)
+            {
+                MessageBox.Show("Izaberite dokument u tabeli.");
+                return;
+            }
+            if (MessageBox.Show("Obrisati izabrani dokument?", "Brisanje dokumenta", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertIzvozDokumenta ins = new InsertIzvozDokumenta();
-            ins.DelIzvozDokumenta(Convert.ToInt32(txtSifra.Text));
-            RefreshDataGrid();
+            ins.DelIzvozDokumenta(id);
+            sifra.Text = "";
+            osvezi();
 
             status = true;
         }
@@ -440,64 +445,88 @@ namespace Saobracaj.Izvoz
 
         private void button7_Click(object sender, EventArgs e)
         {
-            //  if (status == true)
-            // {
-            // 2 - buking
-            InsertIzvozDokumenta ins = new InsertIzvozDokumenta();
-            KopirajFajlPoTipu2(txtPutanja2.Text, txtSifraUvoza2.Text, 6);
-            // uzmi vrednost iz combo
-            int? tipDokValue = null;
-            if (cboTipDokumenta2.SelectedValue != null &&
-                int.TryParse(cboTipDokumenta2.SelectedValue.ToString(), out int tipID) &&
-                tipID > 0)
+            try
             {
-                tipDokValue = tipID;
+                //  if (status == true)
+                // {
+                // 2 - buking
+                InsertIzvozDokumenta ins = new InsertIzvozDokumenta();
+                KopirajFajlPoTipu2(txtPutanja2.Text, txtSifraUvoza2.Text, 6);
+                // uzmi vrednost iz combo
+                int? tipDokValue = null;
+                if (cboTipDokumenta2.SelectedValue != null &&
+                    int.TryParse(cboTipDokumenta2.SelectedValue.ToString(), out int tipID) &&
+                    tipID > 0)
+                {
+                    tipDokValue = tipID;
+                }
+                ins.InsIzvozDokumenta(Convert.ToInt32(txtSifraUvoza2.Text), txtPutanja2.Text, 2, tipDokValue);
+                RefreshDataGrid2();
+
+                status = true;
+                //  }
+                //  else
+                //  {
+
+                //  }
             }
-            ins.InsIzvozDokumenta(Convert.ToInt32(txtSifraUvoza2.Text), txtPutanja2.Text, 2, tipDokValue);
-            RefreshDataGrid2();
-
-            status = true;
-            //  }
-            //  else
-            //  {
-
-            //  }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void button11_Click(object sender, EventArgs e)
         {
-            //Po vozu
-            InsertIzvozDokumenta ins = new InsertIzvozDokumenta();
-            KopirajFajlPoTipu3(txtPutanja3.Text, txtSifraUvoza3.Text, 3);
-            int? tipDokValue = null;
-            if (cboTipDokumenta3.SelectedValue != null &&
-                int.TryParse(cboTipDokumenta3.SelectedValue.ToString(), out int tipID) &&
-                tipID > 0)
+            try
             {
-                tipDokValue = tipID;
-            }
-            ins.InsIzvozDokumenta(Convert.ToInt32(txtSifraUvoza3.Text), txtPutanja3.Text, 3, tipDokValue);
-            RefreshDataGrid3();
+                //Po vozu
+                InsertIzvozDokumenta ins = new InsertIzvozDokumenta();
+                KopirajFajlPoTipu3(txtPutanja3.Text, txtSifraUvoza3.Text, 3);
+                int? tipDokValue = null;
+                if (cboTipDokumenta3.SelectedValue != null &&
+                    int.TryParse(cboTipDokumenta3.SelectedValue.ToString(), out int tipID) &&
+                    tipID > 0)
+                {
+                    tipDokValue = tipID;
+                }
+                ins.InsIzvozDokumenta(Convert.ToInt32(txtSifraUvoza3.Text), txtPutanja3.Text, 3, tipDokValue);
+                RefreshDataGrid3();
 
-            status = true;
+                status = true;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void button5_Click(object sender, EventArgs e)
         {
-            InsertIzvozDokumenta ins = new InsertIzvozDokumenta();
-            ins.DelIzvozDokumenta(Convert.ToInt32(txtSifra.Text));
-            RefreshDataGrid2();
-
-            status = true;
+            try
+            {
+                ObrisiDokument(txtSifra2, RefreshDataGrid2);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Izbriši", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void button9_Click(object sender, EventArgs e)
         {
-            InsertIzvozDokumenta ins = new InsertIzvozDokumenta();
-            ins.DelIzvozDokumenta(Convert.ToInt32(txtSifra.Text));
-            RefreshDataGrid3();
-
-            status = true;
+            try
+            {
+                ObrisiDokument(txtSifra3, RefreshDataGrid3);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Izbriši", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void dataGridView2_SelectionChanged(object sender, EventArgs e)
@@ -509,7 +538,7 @@ namespace Saobracaj.Izvoz
                     if (row.Selected)
                     {
                         txtSifra2.Text = row.Cells[0].Value.ToString();
-                        txtPutanja.Text = row.Cells[2].Value.ToString();
+                        txtPutanja2.Text = row.Cells[2].Value.ToString();   // putanja bukinga, ne kontejnera
 
                     }
                 }

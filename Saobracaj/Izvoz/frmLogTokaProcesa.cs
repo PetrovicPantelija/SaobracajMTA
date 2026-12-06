@@ -292,7 +292,7 @@ namespace Saobracaj.Izvoz
                 }
                 catch (Exception ex)
                 {
-
+                    MessageBox.Show("Učitavanje podataka nije uspelo: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
 

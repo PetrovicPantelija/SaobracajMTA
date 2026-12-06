@@ -180,7 +180,7 @@ namespace TrackModal.Promet
             if (status == true)
                 {
                 InsertPopis ins = new InsertPopis();
-                ins.InsPopis(Convert.ToDateTime(dtpDatumPopisa.Text), txtNapomena.Text, Convert.ToDateTime(DateTime.Now), KorisnikCene);
+                ins.InsPopis(dtpDatumPopisa.Value, txtNapomena.Text, Convert.ToDateTime(DateTime.Now), KorisnikCene);
                 VratiPodatkeMax();
                 if (chkPoSkladistu.Checked == true)
                 {
@@ -198,7 +198,7 @@ namespace TrackModal.Promet
                 {
                     //int TipCenovnika ,int Komitent, double Cena , int VrstaManipulacije ,DateTime  Datum , string Korisnik
                     InsertPopis upd = new InsertPopis();
-                    upd.UpdPopis(Convert.ToInt32(txtSifra.Text), Convert.ToDateTime(dtpDatumPopisa.Text), txtNapomena.Text, Convert.ToDateTime(DateTime.Now), KorisnikCene);
+                    upd.UpdPopis(Convert.ToInt32(txtSifra.Text), dtpDatumPopisa.Value, txtNapomena.Text, Convert.ToDateTime(DateTime.Now), KorisnikCene);
                     status = false;
                 }
             if (chkPoSkladistu.Checked == true)

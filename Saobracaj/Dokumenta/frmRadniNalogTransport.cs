@@ -192,36 +192,52 @@ namespace Saobracaj.Dokumenta
         private void tsSave_Click(object sender, EventArgs e)
         {
 
-            if (status == true)
+            try
             {
-                Saobracaj.Dokumenta.InsertRadniNalogTransport ins = new InsertRadniNalogTransport();
-                ins.InsRadniNalogZaTransport(Convert.ToInt32(txtNalogZaPrevozID.Text), Convert.ToInt32(txtPutniNalogID.Text), Convert.ToInt32(txtAutoprevozniListID.Text), Convert.ToInt32(cboVozilo.SelectedValue), Convert.ToDateTime(dtpDana.Value), Convert.ToInt32(cboTransportniDispičer.SelectedValue), txtMestoIzdavanja.Text, Convert.ToDateTime(dtpDatumPrevoza.Value), DateTime.Now, KorisnikCene, Convert.ToInt32(cboPrikljucnoVozilo.SelectedValue), txtRelacija1.Text, txtRelacija2.Text, txtBrojOtpravljanja.Text, Convert.ToDouble(txtBrojVagona.Value), Convert.ToDouble(txtNetoMasa.Value), Convert.ToDateTime(dtpDatumIstovara.Value), txtRBRVoza.Text);
-                status = false;
-                VratiPodatkeMax();
-            }
-            else
-            {
-
                 if (status == true)
                 {
-                    Saobracaj.Dokumenta.InsertRadniNalogTransport upd = new InsertRadniNalogTransport();
-                    upd.UpdRadniNalogZaTransport(Convert.ToInt32(txtSifra.Text), Convert.ToInt32(txtNalogZaPrevozID.Text), Convert.ToInt32(txtPutniNalogID.Text), Convert.ToInt32(txtAutoprevozniListID.Text), Convert.ToInt32(cboVozilo.SelectedValue), Convert.ToDateTime(dtpDana.Value), Convert.ToInt32(cboTransportniDispičer.SelectedValue), txtMestoIzdavanja.Text, Convert.ToDateTime(dtpDatumPrevoza.Value), DateTime.Now, KorisnikCene, Convert.ToInt32(cboPrikljucnoVozilo.SelectedValue), txtRelacija1.Text, txtRelacija2.Text, txtBrojOtpravljanja.Text, Convert.ToDouble(txtBrojVagona.Value), Convert.ToDouble(txtNetoMasa.Value), Convert.ToDateTime(dtpDatumIstovara.Value), txtRBRVoza.Text);
+                    Saobracaj.Dokumenta.InsertRadniNalogTransport ins = new InsertRadniNalogTransport();
+                    ins.InsRadniNalogZaTransport(Convert.ToInt32(txtNalogZaPrevozID.Text), Convert.ToInt32(txtPutniNalogID.Text), Convert.ToInt32(txtAutoprevozniListID.Text), Convert.ToInt32(cboVozilo.SelectedValue), Convert.ToDateTime(dtpDana.Value), Convert.ToInt32(cboTransportniDispičer.SelectedValue), txtMestoIzdavanja.Text, Convert.ToDateTime(dtpDatumPrevoza.Value), DateTime.Now, KorisnikCene, Convert.ToInt32(cboPrikljucnoVozilo.SelectedValue), txtRelacija1.Text, txtRelacija2.Text, txtBrojOtpravljanja.Text, Convert.ToDouble(txtBrojVagona.Value), Convert.ToDouble(txtNetoMasa.Value), Convert.ToDateTime(dtpDatumIstovara.Value), txtRBRVoza.Text);
                     status = false;
+                    VratiPodatkeMax();
                 }
+                else
+                {
+
+                    if (status == true)
+                    {
+                        Saobracaj.Dokumenta.InsertRadniNalogTransport upd = new InsertRadniNalogTransport();
+                        upd.UpdRadniNalogZaTransport(Convert.ToInt32(txtSifra.Text), Convert.ToInt32(txtNalogZaPrevozID.Text), Convert.ToInt32(txtPutniNalogID.Text), Convert.ToInt32(txtAutoprevozniListID.Text), Convert.ToInt32(cboVozilo.SelectedValue), Convert.ToDateTime(dtpDana.Value), Convert.ToInt32(cboTransportniDispičer.SelectedValue), txtMestoIzdavanja.Text, Convert.ToDateTime(dtpDatumPrevoza.Value), DateTime.Now, KorisnikCene, Convert.ToInt32(cboPrikljucnoVozilo.SelectedValue), txtRelacija1.Text, txtRelacija2.Text, txtBrojOtpravljanja.Text, Convert.ToDouble(txtBrojVagona.Value), Convert.ToDouble(txtNetoMasa.Value), Convert.ToDateTime(dtpDatumIstovara.Value), txtRBRVoza.Text);
+                        status = false;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
         }
 
         private void button14_Click(object sender, EventArgs e)
         {
-            if (txtSifra.Text == "")
+            try
             {
-                MessageBox.Show("Niste uneli zaglavlje");
+                if (txtSifra.Text == "")
+                {
+                    MessageBox.Show("Niste uneli zaglavlje");
+                }
+                else
+                {
+                    Saobracaj.Dokumenta.InsertRadniNalogTransportStavke ins = new InsertRadniNalogTransportStavke();
+                    ins.InsRadniNalogTransportStavke(Convert.ToInt32(txtSifra.Text), txtKorisnik.Text, txtTovarniList.Text, txtRačun.Text, Convert.ToDouble(txtDencano.Value), Convert.ToDouble(txtKolsko.Value), Convert.ToDouble(txtPrihodDencano.Value), Convert.ToDouble(txtPrihodOstalo.Value), txtPrimedba.Text, txtPotpisao.Text);
+                    RefreshDataGridStavke();
+                }
             }
-            else
+            catch (Exception ex)
             {
-                Saobracaj.Dokumenta.InsertRadniNalogTransportStavke ins = new InsertRadniNalogTransportStavke();
-                ins.InsRadniNalogTransportStavke(Convert.ToInt32(txtSifra.Text), txtKorisnik.Text, txtTovarniList.Text, txtRačun.Text, Convert.ToDouble(txtDencano.Value), Convert.ToDouble(txtKolsko.Value), Convert.ToDouble(txtPrihodDencano.Value), Convert.ToDouble(txtPrihodOstalo.Value), txtPrimedba.Text, txtPotpisao.Text);
-                RefreshDataGridStavke();
+                MessageBox.Show(ex.Message, "Unesi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
         }
         private void RefreshDataGridStavke()
@@ -294,24 +310,40 @@ namespace Saobracaj.Dokumenta
 
         private void button13_Click(object sender, EventArgs e)
         {
-            InsertRadniNalogTransportStavke ins = new InsertRadniNalogTransportStavke();
-            ins.UpdRadniNalogTransportStavke(Convert.ToInt32(txtStavka.Text), Convert.ToInt32(txtSifra.Text), txtKorisnik.Text, txtTovarniList.Text, txtRačun.Text, Convert.ToDouble(txtDencano.Value), Convert.ToDouble(txtKolsko.Value), Convert.ToDouble(txtPrihodDencano.Value), Convert.ToDouble(txtPrihodOstalo.Value), txtPrimedba.Text, txtPotpisao.Text);
-            RefreshDataGridStavke();
+            try
+            {
+                InsertRadniNalogTransportStavke ins = new InsertRadniNalogTransportStavke();
+                ins.UpdRadniNalogTransportStavke(Convert.ToInt32(txtStavka.Text), Convert.ToInt32(txtSifra.Text), txtKorisnik.Text, txtTovarniList.Text, txtRačun.Text, Convert.ToDouble(txtDencano.Value), Convert.ToDouble(txtKolsko.Value), Convert.ToDouble(txtPrihodDencano.Value), Convert.ToDouble(txtPrihodOstalo.Value), txtPrimedba.Text, txtPotpisao.Text);
+                RefreshDataGridStavke();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Promeni", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void button12_Click(object sender, EventArgs e)
         {
-            DialogResult dialogResult = MessageBox.Show("Da li ste sigurni da želite da brišete?", "Izbor", MessageBoxButtons.YesNo);
+            try
+            {
+                DialogResult dialogResult = MessageBox.Show("Da li ste sigurni da želite da brišete?", "Izbor", MessageBoxButtons.YesNo);
 
-            if (dialogResult == DialogResult.Yes)
-            {
-                InsertRadniNalogTransportStavke del = new InsertRadniNalogTransportStavke();
-                del.DeleteRadniNalogTransportStavke(Convert.ToInt32(txtStavka.Text));
-                RefreshDataGridStavke();
+                if (dialogResult == DialogResult.Yes)
+                {
+                    InsertRadniNalogTransportStavke del = new InsertRadniNalogTransportStavke();
+                    del.DeleteRadniNalogTransportStavke(Convert.ToInt32(txtStavka.Text));
+                    RefreshDataGridStavke();
+                }
+                else if (dialogResult == DialogResult.No)
+                {
+                    //do something else
+                }
             }
-            else if (dialogResult == DialogResult.No)
+            catch (Exception ex)
             {
-                //do something else
+                MessageBox.Show(ex.Message, "Izbriši", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
 
 

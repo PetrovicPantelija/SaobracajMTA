@@ -1975,7 +1975,7 @@ namespace Saobracaj.Dokumenta
             // 
             // button9
             // 
-            this.button9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(88)))), ((int)(((byte)(185)))), ((int)(((byte)(87)))));
+            this.button9.BackColor = System.Drawing.Color.Orange;
             this.button9.FlatStyle = System.Windows.Forms.FlatStyle.Popup;
             this.button9.Font = new System.Drawing.Font("Arial", 9.75F, System.Drawing.FontStyle.Bold);
             this.button9.ForeColor = System.Drawing.Color.White;
@@ -2357,6 +2357,7 @@ namespace Saobracaj.Dokumenta
             // button8
             // 
             this.button8.AutoSize = true;
+            this.button8.BackColor = System.Drawing.Color.Orange;
             this.button8.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.button8.Dock = System.Windows.Forms.DockStyle.Left;
             this.button8.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(248)))));
@@ -2372,7 +2373,7 @@ namespace Saobracaj.Dokumenta
             this.button8.TabIndex = 18;
             this.button8.Text = "Radni nalozi";
             this.button8.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
-            this.button8.UseVisualStyleBackColor = true;
+            this.button8.UseVisualStyleBackColor = false;
             // 
             // button24
             // 
@@ -2398,6 +2399,7 @@ namespace Saobracaj.Dokumenta
             // button23
             // 
             this.button23.AutoSize = true;
+            this.button23.BackColor = System.Drawing.Color.Orange;
             this.button23.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.button23.Dock = System.Windows.Forms.DockStyle.Left;
             this.button23.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(248)))));
@@ -2413,7 +2415,7 @@ namespace Saobracaj.Dokumenta
             this.button23.TabIndex = 16;
             this.button23.Text = "Pošalji mail";
             this.button23.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
-            this.button23.UseVisualStyleBackColor = true;
+            this.button23.UseVisualStyleBackColor = false;
             // 
             // panel9
             // 

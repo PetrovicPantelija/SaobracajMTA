@@ -1001,6 +1001,8 @@ namespace Saobracaj.Dokumenta
 
         private void button1_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertTrainList del = new InsertTrainList();
 
             del.DelSveStavkeTrainLista(Convert.ToInt32(textBoxSearch.Text));
@@ -1115,6 +1117,8 @@ namespace Saobracaj.Dokumenta
 
         private void button7_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrane stavke?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             try
             {
                 foreach (DataGridViewRow row in dataGrid2.Rows)

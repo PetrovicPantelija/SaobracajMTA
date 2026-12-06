@@ -1097,100 +1097,110 @@ namespace Saobracaj.Drumski
 
         private void button2_Click(object sender, EventArgs e)
         {
+            try
+            {
 
-            //var s_connection = Saobracaj.Sifarnici.frmLogovanje.connectionString;
+                //var s_connection = Saobracaj.Sifarnici.frmLogovanje.connectionString;
 
-            //int? ulaznaID = null;
-            //int? fakturaDrumskogID = null;
-            //int izmena = 0;
-            //int FakturaID = -1;
+                //int? ulaznaID = null;
+                //int? fakturaDrumskogID = null;
+                //int izmena = 0;
+                //int FakturaID = -1;
 
-            //// 1. Provera da li postoje zapisi
-            //using (var con = new SqlConnection(s_connection))
-            //using (var cmd = new SqlCommand(@"
-            //SELECT MAX(rn.ID) as ID,
-            //       MAX(CASE WHEN f.TipFakture = 1 THEN f.ID END) AS UlaznaID
-            //FROM FakturaDrumski rn LEFT JOIN FakturaDrumskiStavka f on f.FaktureDrumskogID = rn.ID
-            //WHERE rn.RadniNalogDrumskiID = @fid;", con))
-            //{
-            //    cmd.Parameters.AddWithValue("@fid", @RadniNalogID);
+                //// 1. Provera da li postoje zapisi
+                //using (var con = new SqlConnection(s_connection))
+                //using (var cmd = new SqlCommand(@"
+                //SELECT MAX(rn.ID) as ID,
+                //       MAX(CASE WHEN f.TipFakture = 1 THEN f.ID END) AS UlaznaID
+                //FROM FakturaDrumski rn LEFT JOIN FakturaDrumskiStavka f on f.FaktureDrumskogID = rn.ID
+                //WHERE rn.RadniNalogDrumskiID = @fid;", con))
+                //{
+                //    cmd.Parameters.AddWithValue("@fid", @RadniNalogID);
 
-            //    con.Open();
-            //    using (var dr = cmd.ExecuteReader())
-            //    {
-            //        if (dr.Read())
-            //        {
-            //            ulaznaID = dr["UlaznaID"] == DBNull.Value ? (int?)null : Convert.ToInt32(dr["UlaznaID"]);
-            //            fakturaDrumskogID = dr["ID"] == DBNull.Value ? (int?)null : Convert.ToInt32(dr["ID"]);
-            //            FakturaID = dr["ID"] == DBNull.Value ? -1 : Convert.ToInt32(dr["ID"]);
-            //        }
-            //    }
-            //}
+                //    con.Open();
+                //    using (var dr = cmd.ExecuteReader())
+                //    {
+                //        if (dr.Read())
+                //        {
+                //            ulaznaID = dr["UlaznaID"] == DBNull.Value ? (int?)null : Convert.ToInt32(dr["UlaznaID"]);
+                //            fakturaDrumskogID = dr["ID"] == DBNull.Value ? (int?)null : Convert.ToInt32(dr["ID"]);
+                //            FakturaID = dr["ID"] == DBNull.Value ? -1 : Convert.ToInt32(dr["ID"]);
+                //        }
+                //    }
+                //}
 
-            //var ins = new InsertFakture();
-            //int zaposleni = PostaviVrednostZaposleni();
+                //var ins = new InsertFakture();
+                //int zaposleni = PostaviVrednostZaposleni();
 
-            //// 2. ULAZNA FAKTURA
+                //// 2. ULAZNA FAKTURA
 
 
-            //if (ulaznaID == null)
-            //{
-            //    // Insert
-            //    ins.InsStavkeFakture(1, fakturaDrumskogID, null, txtBrojUlazneFakture.Text.Trim(), null, null, DateTime.Now, zaposleni);
-            //    izmena = 1;
-            //}
-            //else
-            //{
-            //    // Update
-            //    ins.UpdateFakturaDrumskiStavka(1, ulaznaID, txtBrojUlazneFakture.Text.Trim(), null, null, DateTime.Now, zaposleni);
-            //    izmena = 1;
-            //}
+                //if (ulaznaID == null)
+                //{
+                //    // Insert
+                //    ins.InsStavkeFakture(1, fakturaDrumskogID, null, txtBrojUlazneFakture.Text.Trim(), null, null, DateTime.Now, zaposleni);
+                //    izmena = 1;
+                //}
+                //else
+                //{
+                //    // Update
+                //    ins.UpdateFakturaDrumskiStavka(1, ulaznaID, txtBrojUlazneFakture.Text.Trim(), null, null, DateTime.Now, zaposleni);
+                //    izmena = 1;
+                //}
 
-            //if (brojDokumenata == 0)
-            //{
+                //if (brojDokumenata == 0)
+                //{
 
-            //    MessageBox.Show(
-            //      "Ova ulazna faktura nema dodatu ulaznu dokumentaciju!\n\n",
-            //      "Upozorenje!",
-            //      MessageBoxButtons.OK,
-            //      MessageBoxIcon.Warning
-            //  );
-            //}
+                //    MessageBox.Show(
+                //      "Ova ulazna faktura nema dodatu ulaznu dokumentaciju!\n\n",
+                //      "Upozorenje!",
+                //      MessageBoxButtons.OK,
+                //      MessageBoxIcon.Warning
+                //  );
+                //}
 
-            //if (izmena == 1)
-            //    MessageBox.Show("Podaci su uspešno sačuvani.");
+                //if (izmena == 1)
+                //    MessageBox.Show("Podaci su uspešno sačuvani.");
 
-            //if (brojRedova > 1)
-            //{
-            //    panel3.Visible = false;
-            //    panel2.Visible = true;
-            //}
+                //if (brojRedova > 1)
+                //{
+                //    panel3.Visible = false;
+                //    panel2.Visible = true;
+                //}
 
-            SacuvajIliAzurirajUlaznuFakturu(txtBrojUlazneFakture.Text, null);
+                SacuvajIliAzurirajUlaznuFakturu(txtBrojUlazneFakture.Text, null);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Potvrdi ulaznu fakturu", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
         private int PostaviVrednostZaposleni()
         {
-
             var s_connection = Saobracaj.Sifarnici.frmLogovanje.connectionString;
-            SqlConnection con = new SqlConnection(s_connection);
             int ulogovaniZaposleniID = 0;
 
-            con.Open();
-
-            SqlCommand cmd = new SqlCommand("Select  k.DeSifra as ID, (RTrim(DeIme) + ' ' + Rtrim(DePriimek)) as Zaposleni " +
-                                            " FROM Korisnici k " +
-                                            "INNER JOIN Delavci d ON k.DeSifra = d.DeSifra " +
-                                            "where Trim(Korisnik) like '" + Saobracaj.Sifarnici.frmLogovanje.user.Trim() + "'", con);
-
-            SqlDataReader dr = cmd.ExecuteReader();
-
-            while (dr.Read())
+            // Korisnik ide kao parametar (apostrof u imenu ne obara upit); konekcija i reader se zatvaraju
+            using (SqlConnection con = new SqlConnection(s_connection))
+            using (SqlCommand cmd = new SqlCommand("Select  k.DeSifra as ID, (RTrim(DeIme) + ' ' + Rtrim(DePriimek)) as Zaposleni " +
+                                                   " FROM Korisnici k " +
+                                                   " INNER JOIN Delavci d ON k.DeSifra = d.DeSifra " +
+                                                   " where Trim(Korisnik) = @Korisnik", con))
             {
-                if (dr["ID"] != DBNull.Value)
-                    ulogovaniZaposleniID = Convert.ToInt32(dr["ID"].ToString());
+                cmd.Parameters.AddWithValue("@Korisnik", (Saobracaj.Sifarnici.frmLogovanje.user ?? "").Trim());
+                con.Open();
+
+                using (SqlDataReader dr = cmd.ExecuteReader())
+                {
+                    while (dr.Read())
+                    {
+                        if (dr["ID"] != DBNull.Value)
+                            ulogovaniZaposleniID = Convert.ToInt32(dr["ID"].ToString());
+                    }
+                }
             }
             return ulogovaniZaposleniID;
-
         }
 
      
@@ -1257,7 +1267,7 @@ namespace Saobracaj.Drumski
 
                 // Putanja na server   192.168.99.10
                 // Leget\DRUMSKI\DOKUMENTA
-                string targetPath = $@"\\192.168.150.110\Leget\Drumski\Dokumenta\ID_{radniNalogDrumskiID}";
+                string targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.Dokumenta") + $@"Drumski\Dokumenta\ID_{radniNalogDrumskiID}";
                 string destinacija = Path.Combine(targetPath, nazivFajla);
 
                 try
@@ -1480,32 +1490,40 @@ namespace Saobracaj.Drumski
 
         private void dataGridProtokol_CellEndEdit(object sender, DataGridViewCellEventArgs e)
         {
-
-            if (e.RowIndex < 0) return;
-
-            string columnName = dataGridProtokol.Columns[e.ColumnIndex].Name;
-
-            // Proveravamo da li je izmenjena kolona za broj ulazne fakture
-            if (columnName == "BrojUlazneFakture" || columnName == "BrojFakture")
+            try
             {
-                var currentRow = dataGridProtokol.Rows[e.RowIndex];
 
-                // 1. Izvlačimo ID protokola iz sakrivene ili vidljive "id" kolone istog reda
-                int? protokolID = null;
-                if (currentRow.Cells["id"].Value != null && currentRow.Cells["id"].Value != DBNull.Value)
+                if (e.RowIndex < 0) return;
+
+                string columnName = dataGridProtokol.Columns[e.ColumnIndex].Name;
+
+                // Proveravamo da li je izmenjena kolona za broj ulazne fakture
+                if (columnName == "BrojUlazneFakture" || columnName == "BrojFakture")
                 {
-                    protokolID = Convert.ToInt32(currentRow.Cells["id"].Value);
+                    var currentRow = dataGridProtokol.Rows[e.RowIndex];
+
+                    // 1. Izvlačimo ID protokola iz sakrivene ili vidljive "id" kolone istog reda
+                    int? protokolID = null;
+                    if (currentRow.Cells["id"].Value != null && currentRow.Cells["id"].Value != DBNull.Value)
+                    {
+                        protokolID = Convert.ToInt32(currentRow.Cells["id"].Value);
+                    }
+
+                    // 2. Izvlačimo novouneti broj fakture
+                    var cellValue = currentRow.Cells[e.ColumnIndex].Value;
+                    string unetiBrojFakture = (cellValue != null && cellValue != DBNull.Value)
+                                              ? cellValue.ToString().Trim()
+                                              : string.Empty;
+
+                    // 3. Pozivamo metodu za snimanje prosleđujući broj fakture i ID protokola
+                    SacuvajIliAzurirajUlaznuFakturu(unetiBrojFakture, protokolID);
+
                 }
-
-                // 2. Izvlačimo novouneti broj fakture
-                var cellValue = currentRow.Cells[e.ColumnIndex].Value;
-                string unetiBrojFakture = (cellValue != null && cellValue != DBNull.Value)
-                                          ? cellValue.ToString().Trim()
-                                          : string.Empty;
-
-                // 3. Pozivamo metodu za snimanje prosleđujući broj fakture i ID protokola
-                SacuvajIliAzurirajUlaznuFakturu(unetiBrojFakture, protokolID);
-
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Broj ulazne fakture", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
         }
     }

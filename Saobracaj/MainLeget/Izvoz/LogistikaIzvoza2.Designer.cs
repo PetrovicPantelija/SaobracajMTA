@@ -118,7 +118,7 @@
             // 
             this.sfButton4.AccessibleName = "Button";
             this.sfButton4.AllowWrapText = true;
-            this.sfButton4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.sfButton4.BackColor = System.Drawing.Color.Orange;
             this.sfButton4.Font = new System.Drawing.Font("Segoe UI Semibold", 18F);
             this.sfButton4.ForeColor = System.Drawing.Color.White;
             this.sfButton4.ImageMargin = new System.Windows.Forms.Padding(20, 20, 20, 10);
@@ -126,7 +126,7 @@
             this.sfButton4.Location = new System.Drawing.Point(68, 360);
             this.sfButton4.Name = "sfButton4";
             this.sfButton4.Size = new System.Drawing.Size(289, 225);
-            this.sfButton4.Style.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.sfButton4.Style.BackColor = System.Drawing.Color.Orange;
             this.sfButton4.Style.ForeColor = System.Drawing.Color.White;
             this.sfButton4.Style.Image = ((System.Drawing.Image)(resources.GetObject("resource.Image1")));
             this.sfButton4.TabIndex = 486;
@@ -139,7 +139,7 @@
             // 
             this.sfButton5.AccessibleName = "Button";
             this.sfButton5.AllowWrapText = true;
-            this.sfButton5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.sfButton5.BackColor = System.Drawing.Color.Orange;
             this.sfButton5.Font = new System.Drawing.Font("Calibri", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.sfButton5.ForeColor = System.Drawing.Color.White;
             this.sfButton5.ImageMargin = new System.Windows.Forms.Padding(20, 20, 20, 10);
@@ -147,7 +147,7 @@
             this.sfButton5.Location = new System.Drawing.Point(390, 360);
             this.sfButton5.Name = "sfButton5";
             this.sfButton5.Size = new System.Drawing.Size(288, 225);
-            this.sfButton5.Style.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.sfButton5.Style.BackColor = System.Drawing.Color.Orange;
             this.sfButton5.Style.ForeColor = System.Drawing.Color.White;
             this.sfButton5.Style.Image = ((System.Drawing.Image)(resources.GetObject("resource.Image2")));
             this.sfButton5.TabIndex = 487;

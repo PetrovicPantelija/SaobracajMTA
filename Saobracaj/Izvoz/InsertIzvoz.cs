@@ -37,7 +37,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -46,26 +45,15 @@ namespace Saobracaj.Izvoz
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis ");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -93,7 +81,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -102,26 +89,15 @@ namespace Saobracaj.Izvoz
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis ");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -144,7 +120,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -153,26 +128,15 @@ namespace Saobracaj.Izvoz
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis ");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
 
         }
@@ -194,7 +158,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -203,26 +166,15 @@ namespace Saobracaj.Izvoz
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis ");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -243,7 +195,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -252,26 +203,15 @@ namespace Saobracaj.Izvoz
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis ");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -292,7 +232,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -301,26 +240,15 @@ namespace Saobracaj.Izvoz
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis ");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -344,7 +272,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -353,26 +280,15 @@ namespace Saobracaj.Izvoz
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis ");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -402,7 +318,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -411,26 +326,15 @@ namespace Saobracaj.Izvoz
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis ");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -458,7 +362,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -467,26 +370,15 @@ namespace Saobracaj.Izvoz
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis ");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -514,7 +406,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -523,26 +414,15 @@ namespace Saobracaj.Izvoz
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis ");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -570,7 +450,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -579,26 +458,15 @@ namespace Saobracaj.Izvoz
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis ");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -626,7 +494,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -635,26 +502,15 @@ namespace Saobracaj.Izvoz
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis ");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -682,7 +538,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -691,26 +546,15 @@ namespace Saobracaj.Izvoz
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis ");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -738,7 +582,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -747,26 +590,15 @@ namespace Saobracaj.Izvoz
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis ");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -790,7 +622,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -799,26 +630,15 @@ namespace Saobracaj.Izvoz
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis ");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -839,7 +659,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -848,26 +667,15 @@ namespace Saobracaj.Izvoz
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis ");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
         public void InsUbaciUslugu(int IDNadredjena, int IDVrstaManipulacije, double Cena, double Kolicina, int OrgJed, int Platilac, int SaPDV, string Pokret, int StatusKontejnera, string Forma)
@@ -957,7 +765,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -966,26 +773,15 @@ namespace Saobracaj.Izvoz
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis ");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -1017,7 +813,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1026,26 +821,15 @@ namespace Saobracaj.Izvoz
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis ");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
         public void InsUbaciUsluguPlan(int ID, int IDNAdredjena)
@@ -1076,7 +860,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1085,26 +868,15 @@ namespace Saobracaj.Izvoz
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis ");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -1197,7 +969,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1206,26 +977,15 @@ namespace Saobracaj.Izvoz
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis ");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -1246,7 +1006,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1255,26 +1014,15 @@ namespace Saobracaj.Izvoz
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis ");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -1302,7 +1050,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1311,26 +1058,15 @@ namespace Saobracaj.Izvoz
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis ");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -1351,7 +1087,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1360,26 +1095,15 @@ namespace Saobracaj.Izvoz
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis ");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -1407,7 +1131,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1416,26 +1139,15 @@ namespace Saobracaj.Izvoz
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis ");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -1963,7 +1675,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1979,19 +1690,8 @@ namespace Saobracaj.Izvoz
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -2520,7 +2220,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -2536,19 +2235,8 @@ namespace Saobracaj.Izvoz
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
         public void InsVaganje(int KontID, string Vozilo, string BrojKontejnera, string VagarskaPotvrdaBroj,decimal Bruto,decimal Tara,decimal Neto,DateTime DatumMerenja, string Korisnik, string Roba)
@@ -2640,7 +2328,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -2649,26 +2336,15 @@ namespace Saobracaj.Izvoz
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis ");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -2759,7 +2435,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -2768,26 +2443,15 @@ namespace Saobracaj.Izvoz
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis ");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -2810,7 +2474,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -2819,26 +2482,15 @@ namespace Saobracaj.Izvoz
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis ");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -2868,7 +2520,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -2877,26 +2528,15 @@ namespace Saobracaj.Izvoz
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis ");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -2926,7 +2566,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -2935,26 +2574,15 @@ namespace Saobracaj.Izvoz
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis ");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -2982,7 +2610,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -2991,26 +2618,15 @@ namespace Saobracaj.Izvoz
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis ");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -3047,7 +2663,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -3056,26 +2671,15 @@ namespace Saobracaj.Izvoz
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis ");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -3112,7 +2716,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -3121,26 +2724,15 @@ namespace Saobracaj.Izvoz
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis ");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -3177,7 +2769,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -3186,26 +2777,15 @@ namespace Saobracaj.Izvoz
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis ");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -3304,7 +2884,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -3320,19 +2899,8 @@ namespace Saobracaj.Izvoz
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -4323,7 +3891,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -4332,26 +3899,15 @@ namespace Saobracaj.Izvoz
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis ");
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
         public void InsertKontejnerLog(int KontejnetID, string Poruka, DateTime? Datum, string Lokacija, string Korisnik)
@@ -4406,7 +3962,6 @@ namespace Saobracaj.Izvoz
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -4423,19 +3978,8 @@ namespace Saobracaj.Izvoz
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 

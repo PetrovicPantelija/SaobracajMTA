@@ -773,7 +773,7 @@
             // 
             // btnUnesiNHMI4
             // 
-            this.btnUnesiNHMI4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(88)))), ((int)(((byte)(185)))), ((int)(((byte)(87)))));
+            this.btnUnesiNHMI4.BackColor = System.Drawing.Color.Orange;
             this.btnUnesiNHMI4.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
             this.btnUnesiNHMI4.Location = new System.Drawing.Point(859, 426);
             this.btnUnesiNHMI4.Margin = new System.Windows.Forms.Padding(4);
@@ -1711,6 +1711,7 @@
             // 
             // button21
             // 
+            this.button21.BackColor = System.Drawing.Color.Orange;
             this.button21.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("button21.BackgroundImage")));
             this.button21.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
             this.button21.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(248)))));
@@ -1725,7 +1726,7 @@
             this.button21.Size = new System.Drawing.Size(36, 33);
             this.button21.TabIndex = 19;
             this.button21.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
-            this.button21.UseVisualStyleBackColor = true;
+            this.button21.UseVisualStyleBackColor = false;
             this.button21.Visible = false;
             // 
             // button2
@@ -3374,7 +3375,7 @@
             // 
             // btnUnesiNHMI3
             // 
-            this.btnUnesiNHMI3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(88)))), ((int)(((byte)(185)))), ((int)(((byte)(87)))));
+            this.btnUnesiNHMI3.BackColor = System.Drawing.Color.Orange;
             this.btnUnesiNHMI3.ForeColor = System.Drawing.SystemColors.ButtonHighlight;
             this.btnUnesiNHMI3.Location = new System.Drawing.Point(859, 426);
             this.btnUnesiNHMI3.Margin = new System.Windows.Forms.Padding(4);

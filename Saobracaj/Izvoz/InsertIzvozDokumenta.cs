@@ -52,7 +52,6 @@ namespace Saobracaj.Izvoz
             myConnection.Open();
             SqlTransaction myTransaction = myConnection.BeginTransaction();
             myCommand.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 myCommand.ExecuteNonQuery();
@@ -61,26 +60,15 @@ namespace Saobracaj.Izvoz
                 myCommand.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis dokumenta u Bazu");
+                throw new Exception("Neuspešan upis dokumenta u Bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis dokumenta u bazu", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 myConnection.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
 
 
@@ -107,7 +95,6 @@ namespace Saobracaj.Izvoz
             myConnection.Open();
             SqlTransaction myTransaction = myConnection.BeginTransaction();
             myCommand.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 myCommand.ExecuteNonQuery();
@@ -116,26 +103,15 @@ namespace Saobracaj.Izvoz
                 myCommand.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis dokumenta u Bazu");
+                throw new Exception("Neuspešan upis dokumenta u Bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis dokumenta u bazu", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 myConnection.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
 
 

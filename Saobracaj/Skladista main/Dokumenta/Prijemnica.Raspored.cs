@@ -107,7 +107,8 @@ namespace Saobracaj.Skladista_main.Dokumenta
                     BackColor = Color.FromArgb(0xEA, 0xF0, 0xF6),
                     Font = new Font(Font, FontStyle.Bold),
                     Cursor = Cursors.Hand,
-                    TabStop = false
+                    TabStop = false,
+                    Tag = "grupa"   // Sava: ThemeHelper je stilizuje kao traku grupe, ne kao dugme
                 }
             };
             sekcija.Traka.FlatAppearance.BorderColor = Color.FromArgb(0xD4, 0xDD, 0xE6);
@@ -252,6 +253,9 @@ namespace Saobracaj.Skladista_main.Dokumenta
                 btnDodeliPalete.Margin = new Padding(16, 0, 0, 0);
                 traka.Controls.Add(btnDodeliPalete);
             }
+            var raspodela = NapraviDugmeRaspodele();   // RAZ-08 (Prijemnica.Kontejneri.cs)
+            if (raspodela != null)
+                traka.Controls.Add(raspodela);
             var potvrda = NapraviDugmePotvrde();
             if (potvrda != null)
                 traka.Controls.Add(potvrda);
@@ -272,7 +276,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
             {
                 if (ciljArtikla == null || panel9.Visible) return;
                 ciljArtikla.IDArtikla = idArtikla;
-                ciljArtikla.NHM = 0;
+                ciljArtikla.NHM = "";
                 ciljArtikla.Naziv = txtArtikal.Text.Trim();
                 if (cboJM.SelectedValue != null) ciljArtikla.JM = cboJM.SelectedValue.ToString();
                 ciljArtikla = null;

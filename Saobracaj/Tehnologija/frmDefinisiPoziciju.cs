@@ -130,6 +130,7 @@ namespace Saobracaj.Tehnologija
         {
             InitializeComponent();
             ChangeTextBox();
+            PrimeniSava();   // redizajn Sava (frmDefinisiPoziciju.Sava.cs)
         }
         int Pozicija=0;
         public frmDefinisiPoziciju(int pozicija) 
@@ -137,6 +138,7 @@ namespace Saobracaj.Tehnologija
             InitializeComponent();
             Pozicija = pozicija;
             ProveriPoziciju();
+            PrimeniSava();   // redizajn Sava (frmDefinisiPoziciju.Sava.cs)
         }
         private void ProveriPoziciju()
         {
@@ -342,17 +344,33 @@ namespace Saobracaj.Tehnologija
 
         private void toolStripButton1_Click(object sender, EventArgs e)
         {
-            InsertDefinisiPoziciju ins = new InsertDefinisiPoziciju();
+            try
+            {
+                InsertDefinisiPoziciju ins = new InsertDefinisiPoziciju();
            
-                ins.InsDefinisiPoziciju(0, Convert.ToInt32(cboBrodar.SelectedValue), Convert.ToInt32(txtTipKont.SelectedValue), Convert.ToInt32(cboKvalitet.SelectedValue), 0, 0, 0, Convert.ToInt32(cboNaSkladiste.SelectedValue), Convert.ToInt32(cboNaSkladiste2.SelectedValue), Convert.ToInt32(cboNaSkladiste3.SelectedValue));
+                    ins.InsDefinisiPoziciju(0, Convert.ToInt32(cboBrodar.SelectedValue), Convert.ToInt32(txtTipKont.SelectedValue), Convert.ToInt32(cboKvalitet.SelectedValue), 0, 0, 0, Convert.ToInt32(cboNaSkladiste.SelectedValue), Convert.ToInt32(cboNaSkladiste2.SelectedValue), Convert.ToInt32(cboNaSkladiste3.SelectedValue));
         
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Snimi prazan", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void toolStripButton3_Click(object sender, EventArgs e)
         {
-            InsertDefinisiPoziciju ins = new InsertDefinisiPoziciju();
+            try
+            {
+                InsertDefinisiPoziciju ins = new InsertDefinisiPoziciju();
 
-            ins.InsDefinisiPoziciju(1, Convert.ToInt32(cboBrodar2.SelectedValue), Convert.ToInt32(txtTipKont2.SelectedValue), Convert.ToInt32(cboKvalitet2.SelectedValue), Convert.ToInt32(cboBooking.SelectedValue), Convert.ToInt32(cboIzvoznik.SelectedValue), Convert.ToInt32(cboNalogodavac1.SelectedValue), Convert.ToInt32(cboNaSkladiste4.SelectedValue), Convert.ToInt32(cboNaSkladiste5.SelectedValue), Convert.ToInt32(cboNaSkladiste6.SelectedValue));
+                ins.InsDefinisiPoziciju(1, Convert.ToInt32(cboBrodar2.SelectedValue), Convert.ToInt32(txtTipKont2.SelectedValue), Convert.ToInt32(cboKvalitet2.SelectedValue), Convert.ToInt32(cboBooking.SelectedValue), Convert.ToInt32(cboIzvoznik.SelectedValue), Convert.ToInt32(cboNalogodavac1.SelectedValue), Convert.ToInt32(cboNaSkladiste4.SelectedValue), Convert.ToInt32(cboNaSkladiste5.SelectedValue), Convert.ToInt32(cboNaSkladiste6.SelectedValue));
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Snimi pun", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void gridGroupingControl1_TableControlCellClick(object sender, Syncfusion.Windows.Forms.Grid.Grouping.GridTableControlCellClickEventArgs e)

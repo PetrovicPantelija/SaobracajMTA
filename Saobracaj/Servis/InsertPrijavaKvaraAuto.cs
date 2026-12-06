@@ -79,7 +79,6 @@ namespace Saobracaj.Servis
             conn.Open();
             SqlTransaction tran = conn.BeginTransaction();
             cmd.Transaction = tran;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -87,22 +86,13 @@ namespace Saobracaj.Servis
                 tran = conn.BeginTransaction();
                 cmd.Transaction = tran;
             }
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis NHM brojeva");
+                throw new Exception("Neuspešan upis NHM brojeva: " + ex.Message, ex);
             }
             finally
             {
-                if (!error)
-                {
-                    tran.Commit();
-                    MessageBox.Show("Unos NHM broja je uspešeno završen", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
                 conn.Close();
-                if (error)
-                {
-
-                }
             }
 
         }
@@ -182,7 +172,6 @@ namespace Saobracaj.Servis
             conn.Open();
             SqlTransaction tran = conn.BeginTransaction();
             cmd.Transaction = tran;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -192,21 +181,11 @@ namespace Saobracaj.Servis
             }
             catch (SqlException ex)
             {
-                MessageBox.Show(ex.ToString());
-                throw new Exception("Neuspešna promena prijave kvarova");
+                throw new Exception("Neuspešna promena prijave kvarova: " + ex.Message, ex);
             }
             finally
             {
-                if (!error)
-                {
-                    tran.Commit();
-                    MessageBox.Show("Promena NHM broja je uspešno završena", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
                 conn.Close();
-                if (error)
-                {
-
-                }
             }
 
         }
@@ -227,7 +206,6 @@ namespace Saobracaj.Servis
             conn.Open();
             SqlTransaction tran = conn.BeginTransaction();
             cmd.Transaction = tran;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -235,22 +213,13 @@ namespace Saobracaj.Servis
                 tran = conn.BeginTransaction();
                 cmd.Transaction = tran;
             }
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Brisanje neuspešno");
+                throw new Exception("Brisanje neuspešno: " + ex.Message, ex);
             }
             finally
             {
-                if (!error)
-                {
-                    tran.Commit();
-                    MessageBox.Show("Uspešno obrisano", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
                 conn.Close();
-                if (error)
-                {
-
-                }
             }
         }
     }

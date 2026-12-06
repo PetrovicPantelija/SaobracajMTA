@@ -314,7 +314,7 @@ namespace Saobracaj.Izvoz
                 }
                 catch (Exception ex)
                 {
-
+                    MessageBox.Show("Učitavanje podataka nije uspelo: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
 
@@ -349,33 +349,40 @@ namespace Saobracaj.Izvoz
 
         private void gridGroupingControl1_TableControlCellClick_1(object sender, GridTableControlCellClickEventArgs e)
         {
-            int id = 0;
-            if (statusizmene == 2)
+            try
             {
-                InsertIzvoz ins = new InsertIzvoz();
-                if (gridGroupingControl1.Table.CurrentRecord != null)
+                int id = 0;
+                if (statusizmene == 2)
                 {
-                    id = Convert.ToInt32(gridGroupingControl1.Table.CurrentRecord.GetValue("ID"));
-
-                    //InsertProdajniNalogIzvoz ipnk = new InsertProdajniNalogIzvoz();
-
-                    DialogResult result = System.Windows.Forms.MessageBox.Show(
-                    "Da li ste sigurni da želite da otkažete stavku?", // Message text
-                    "Potvrdite", // Title
-                    MessageBoxButtons.YesNoCancel, // Buttons
-                    MessageBoxIcon.Question // Icon
-                    );
-
-                    // Handle the result based on user selection
-                    if (result == DialogResult.Yes)
+                    InsertIzvoz ins = new InsertIzvoz();
+                    if (gridGroupingControl1.Table.CurrentRecord != null)
                     {
+                        id = Convert.ToInt32(gridGroupingControl1.Table.CurrentRecord.GetValue("ID"));
+
+                        //InsertProdajniNalogIzvoz ipnk = new InsertProdajniNalogIzvoz();
+
+                        DialogResult result = System.Windows.Forms.MessageBox.Show(
+                        "Da li ste sigurni da želite da otkažete stavku?", // Message text
+                        "Potvrdite", // Title
+                        MessageBoxButtons.YesNoCancel, // Buttons
+                        MessageBoxIcon.Question // Icon
+                        );
+
+                        // Handle the result based on user selection
+                        if (result == DialogResult.Yes)
+                        {
                        
-                        ins.DelKontejnerIzvoz(id);
-                        this.BeginInvoke(new Action(() => {
-                            RefreshGridControl();
-                        }));
+                            ins.DelKontejnerIzvoz(id);
+                            this.BeginInvoke(new Action(() => {
+                                RefreshGridControl();
+                            }));
+                        }
                     }
                 }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Brisanje kontejnera nije završeno: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

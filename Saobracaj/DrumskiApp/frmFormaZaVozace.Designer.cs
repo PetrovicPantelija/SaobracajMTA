@@ -365,7 +365,7 @@
             // 
             // btnDodajDokumentaciju
             // 
-            this.btnDodajDokumentaciju.BackColor = System.Drawing.Color.LightSkyBlue;
+            this.btnDodajDokumentaciju.BackColor = System.Drawing.Color.Orange;
             this.tableLayoutPanel2.SetColumnSpan(this.btnDodajDokumentaciju, 2);
             this.btnDodajDokumentaciju.Dock = System.Windows.Forms.DockStyle.Fill;
             this.btnDodajDokumentaciju.FlatAppearance.BorderSize = 0;

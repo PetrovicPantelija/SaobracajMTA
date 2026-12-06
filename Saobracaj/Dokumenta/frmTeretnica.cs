@@ -522,12 +522,16 @@ namespace Saobracaj.Dokumenta
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertTeretnica del = new InsertTeretnica();
             del.DeleteTeretnica(Convert.ToInt32(txtSifra.Text));
         }
 
         private void button3_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertTeretnicaStavke dels = new InsertTeretnicaStavke();
             dels.DeleteTeretnicaStavke(Convert.ToInt32(txtSifra.Text), Convert.ToInt32(txtRB.Text));
             RefreshDataGrid();

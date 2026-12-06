@@ -43,6 +43,7 @@ namespace Saobracaj.TerminalMap
             btnResetViews.Click += BtnResetViews_Click;
 
             Load += TerminalMapFRM_Load;
+            PrimeniSava();   // redizajn Sava (TerminalMapFRM.Sava.cs)
         }
 
         private void TerminalMapFRM_Load(object sender, EventArgs e)
@@ -50,15 +51,13 @@ namespace Saobracaj.TerminalMap
             this.KeyPreview = true;
             this.KeyDown += TerminalMapFRM_KeyDown;
 
-            // Slika
-            var imgPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "TerminalSlika.png");
-            if (!File.Exists(imgPath))
+            // Slika: TerminalSlika.png pored programa, inače iz baze (3D mapa), inače ugrađena u program (Mapa3D/SlikaTerminala.cs)
+            _full = Saobracaj.Mapa3D.SlikaTerminala.Ucitaj();
+            if (_full == null)
             {
-                MessageBox.Show("Ne mogu da nađem sliku:\n" + imgPath);
+                MessageBox.Show("Nema slike plana terminala (" + Saobracaj.Mapa3D.SlikaTerminala.Fajl + ").");
                 return;
             }
-
-            _full = new Bitmap(imgPath);
 
             // Pravougaonici iz baze
             _regions.Clear();

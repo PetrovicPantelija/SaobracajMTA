@@ -95,6 +95,8 @@ namespace Saobracaj.Sifarnici
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertDelovnaMesta del = new InsertDelovnaMesta();
             del.DelDelovnaMesta(Convert.ToInt32(txtDmSifra.Text));
         }

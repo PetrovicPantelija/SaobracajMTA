@@ -44,7 +44,7 @@
             // 
             this.btnUpravljanjeSkladistem.AccessibleName = "Button";
             this.btnUpravljanjeSkladistem.AllowWrapText = true;
-            this.btnUpravljanjeSkladistem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnUpravljanjeSkladistem.BackColor = System.Drawing.Color.Orange;
             this.btnUpravljanjeSkladistem.Font = new System.Drawing.Font("Segoe UI Semibold", 18F);
             this.btnUpravljanjeSkladistem.ForeColor = System.Drawing.Color.White;
             this.btnUpravljanjeSkladistem.ImageMargin = new System.Windows.Forms.Padding(20, 20, 20, 10);
@@ -53,7 +53,7 @@
             this.btnUpravljanjeSkladistem.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnUpravljanjeSkladistem.Name = "btnUpravljanjeSkladistem";
             this.btnUpravljanjeSkladistem.Size = new System.Drawing.Size(384, 277);
-            this.btnUpravljanjeSkladistem.Style.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnUpravljanjeSkladistem.Style.BackColor = System.Drawing.Color.Orange;
             this.btnUpravljanjeSkladistem.Style.ForeColor = System.Drawing.Color.White;
             this.btnUpravljanjeSkladistem.Style.Image = ((System.Drawing.Image)(resources.GetObject("resource.Image")));
             this.btnUpravljanjeSkladistem.TabIndex = 515;
@@ -65,7 +65,7 @@
             // 
             this.btnPretovarRobe.AccessibleName = "Button";
             this.btnPretovarRobe.AllowWrapText = true;
-            this.btnPretovarRobe.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnPretovarRobe.BackColor = System.Drawing.Color.Orange;
             this.btnPretovarRobe.Font = new System.Drawing.Font("Segoe UI Semibold", 18F);
             this.btnPretovarRobe.ForeColor = System.Drawing.Color.White;
             this.btnPretovarRobe.ImageMargin = new System.Windows.Forms.Padding(20, 20, 20, 10);
@@ -74,7 +74,7 @@
             this.btnPretovarRobe.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnPretovarRobe.Name = "btnPretovarRobe";
             this.btnPretovarRobe.Size = new System.Drawing.Size(384, 277);
-            this.btnPretovarRobe.Style.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnPretovarRobe.Style.BackColor = System.Drawing.Color.Orange;
             this.btnPretovarRobe.Style.ForeColor = System.Drawing.Color.White;
             this.btnPretovarRobe.Style.Image = ((System.Drawing.Image)(resources.GetObject("resource.Image1")));
             this.btnPretovarRobe.TabIndex = 516;
@@ -86,7 +86,7 @@
             // 
             this.btnPregledNerazduzenih.AccessibleName = "Button";
             this.btnPregledNerazduzenih.AllowWrapText = true;
-            this.btnPregledNerazduzenih.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnPregledNerazduzenih.BackColor = System.Drawing.Color.Orange;
             this.btnPregledNerazduzenih.Font = new System.Drawing.Font("Segoe UI Semibold", 18F);
             this.btnPregledNerazduzenih.ForeColor = System.Drawing.Color.White;
             this.btnPregledNerazduzenih.ImageMargin = new System.Windows.Forms.Padding(20, 20, 20, 10);
@@ -95,7 +95,7 @@
             this.btnPregledNerazduzenih.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnPregledNerazduzenih.Name = "btnPregledNerazduzenih";
             this.btnPregledNerazduzenih.Size = new System.Drawing.Size(384, 277);
-            this.btnPregledNerazduzenih.Style.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnPregledNerazduzenih.Style.BackColor = System.Drawing.Color.Orange;
             this.btnPregledNerazduzenih.Style.ForeColor = System.Drawing.Color.White;
             this.btnPregledNerazduzenih.Style.Image = ((System.Drawing.Image)(resources.GetObject("resource.Image2")));
             this.btnPregledNerazduzenih.TabIndex = 512;
@@ -107,7 +107,7 @@
             // 
             this.btnPregledKartica.AccessibleName = "Button";
             this.btnPregledKartica.AllowWrapText = true;
-            this.btnPregledKartica.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnPregledKartica.BackColor = System.Drawing.Color.Orange;
             this.btnPregledKartica.Font = new System.Drawing.Font("Segoe UI Semibold", 18F);
             this.btnPregledKartica.ForeColor = System.Drawing.Color.White;
             this.btnPregledKartica.ImageMargin = new System.Windows.Forms.Padding(20, 20, 20, 10);
@@ -116,7 +116,7 @@
             this.btnPregledKartica.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnPregledKartica.Name = "btnPregledKartica";
             this.btnPregledKartica.Size = new System.Drawing.Size(384, 277);
-            this.btnPregledKartica.Style.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnPregledKartica.Style.BackColor = System.Drawing.Color.Orange;
             this.btnPregledKartica.Style.ForeColor = System.Drawing.Color.White;
             this.btnPregledKartica.Style.Image = ((System.Drawing.Image)(resources.GetObject("resource.Image3")));
             this.btnPregledKartica.TabIndex = 513;
@@ -128,7 +128,7 @@
             // 
             this.btnPregledLagera.AccessibleName = "Button";
             this.btnPregledLagera.AllowWrapText = true;
-            this.btnPregledLagera.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnPregledLagera.BackColor = System.Drawing.Color.Orange;
             this.btnPregledLagera.Font = new System.Drawing.Font("Segoe UI Semibold", 18F);
             this.btnPregledLagera.ForeColor = System.Drawing.Color.White;
             this.btnPregledLagera.ImageMargin = new System.Windows.Forms.Padding(20, 20, 20, 10);
@@ -137,7 +137,7 @@
             this.btnPregledLagera.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnPregledLagera.Name = "btnPregledLagera";
             this.btnPregledLagera.Size = new System.Drawing.Size(384, 277);
-            this.btnPregledLagera.Style.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnPregledLagera.Style.BackColor = System.Drawing.Color.Orange;
             this.btnPregledLagera.Style.ForeColor = System.Drawing.Color.White;
             this.btnPregledLagera.Style.Image = ((System.Drawing.Image)(resources.GetObject("resource.Image4")));
             this.btnPregledLagera.TabIndex = 514;
@@ -148,7 +148,7 @@
             // btnMagacinskaKnjiga
             // 
             this.btnMagacinskaKnjiga.AccessibleName = "Button";
-            this.btnMagacinskaKnjiga.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnMagacinskaKnjiga.BackColor = System.Drawing.Color.Orange;
             this.btnMagacinskaKnjiga.Font = new System.Drawing.Font("Segoe UI Semibold", 18F);
             this.btnMagacinskaKnjiga.ForeColor = System.Drawing.Color.White;
             this.btnMagacinskaKnjiga.ImageMargin = new System.Windows.Forms.Padding(20, 20, 20, 10);
@@ -157,13 +157,13 @@
             this.btnMagacinskaKnjiga.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnMagacinskaKnjiga.Name = "btnMagacinskaKnjiga";
             this.btnMagacinskaKnjiga.Size = new System.Drawing.Size(384, 277);
-            this.btnMagacinskaKnjiga.Style.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
-            this.btnMagacinskaKnjiga.Style.DisabledBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
-            this.btnMagacinskaKnjiga.Style.FocusedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnMagacinskaKnjiga.Style.BackColor = System.Drawing.Color.Orange;
+            this.btnMagacinskaKnjiga.Style.DisabledBackColor = System.Drawing.Color.Orange;
+            this.btnMagacinskaKnjiga.Style.FocusedBackColor = System.Drawing.Color.Orange;
             this.btnMagacinskaKnjiga.Style.FocusedForeColor = System.Drawing.Color.White;
             this.btnMagacinskaKnjiga.Style.ForeColor = System.Drawing.Color.White;
             this.btnMagacinskaKnjiga.Style.Image = ((System.Drawing.Image)(resources.GetObject("resource.Image5")));
-            this.btnMagacinskaKnjiga.Style.PressedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnMagacinskaKnjiga.Style.PressedBackColor = System.Drawing.Color.Orange;
             this.btnMagacinskaKnjiga.Style.PressedForeColor = System.Drawing.Color.White;
             this.btnMagacinskaKnjiga.TabIndex = 511;
             this.btnMagacinskaKnjiga.Text = "Magacinska knjiga";
@@ -174,7 +174,7 @@
             // 
             this.btnOtpremaRobe.AccessibleName = "Button";
             this.btnOtpremaRobe.AllowWrapText = true;
-            this.btnOtpremaRobe.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnOtpremaRobe.BackColor = System.Drawing.Color.Orange;
             this.btnOtpremaRobe.Font = new System.Drawing.Font("Segoe UI Semibold", 18F);
             this.btnOtpremaRobe.ForeColor = System.Drawing.Color.White;
             this.btnOtpremaRobe.ImageMargin = new System.Windows.Forms.Padding(20, 20, 20, 10);
@@ -183,7 +183,7 @@
             this.btnOtpremaRobe.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnOtpremaRobe.Name = "btnOtpremaRobe";
             this.btnOtpremaRobe.Size = new System.Drawing.Size(384, 277);
-            this.btnOtpremaRobe.Style.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnOtpremaRobe.Style.BackColor = System.Drawing.Color.Orange;
             this.btnOtpremaRobe.Style.ForeColor = System.Drawing.Color.White;
             this.btnOtpremaRobe.Style.Image = ((System.Drawing.Image)(resources.GetObject("resource.Image6")));
             this.btnOtpremaRobe.TabIndex = 509;

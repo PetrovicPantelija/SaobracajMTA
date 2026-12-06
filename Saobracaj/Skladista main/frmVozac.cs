@@ -29,6 +29,7 @@ namespace Saobracaj.Skladista_main
             IdNaloga = idNaloga;
             ChangeTextBox();
             this.Text = "Vozač";
+            PrimeniSava();   // redizajn Sava (frmVozac.Sava.cs)
         }
 
         private void ChangeTextBox()
@@ -163,31 +164,39 @@ namespace Saobracaj.Skladista_main
 
         private void btnSnimi_Click(object sender, EventArgs e)
         {
-            //tipTransporta, vrstaKamionaPrijem,
-            //                  voziloPrijem, vozacPrijem, lKPrijem, telefonPrijem,
-            bool potvrdjenNalog = proveriDaLiJePotvrdioLO();
-
-            if (potvrdjenNalog == true)
+            try
             {
-                MessageBox.Show("Nalog je već potvrđen i njije moguće snimiti izmene!");
+                //tipTransporta, vrstaKamionaPrijem,
+                //                  voziloPrijem, vozacPrijem, lKPrijem, telefonPrijem,
+                bool potvrdjenNalog = proveriDaLiJePotvrdioLO();
+
+                if (potvrdjenNalog == true)
+                {
+                    MessageBox.Show("Nalog je već potvrđen i njije moguće snimiti izmene!");
+                    return;
+                }
+
+                int? vrstaKamionaPrijem = null;
+                if (int.TryParse(cboVrstaKamionaPrijem.SelectedValue.ToString(), out int vrstaKamionaPrijemInt))
+                {
+                    vrstaKamionaPrijem = vrstaKamionaPrijemInt;
+                }
+
+                string voziloPrijem = string.IsNullOrWhiteSpace(txtVoziloPrijem.Text) ? null : txtVoziloPrijem.Text.Trim();
+                string vozacPrijem = string.IsNullOrWhiteSpace(txtVozacPrijem.Text) ? null : txtVozacPrijem.Text.Trim();
+                string lKPrijem = string.IsNullOrWhiteSpace(txtLKPrijem.Text) ? null : txtLKPrijem.Text.Trim();
+                string telefonPrijem = string.IsNullOrWhiteSpace(txtTelefonPrijem.Text) ? null : txtTelefonPrijem.Text.Trim();
+
+                InsertCarinskoSkladiste insc = new InsertCarinskoSkladiste();
+                insc.UpdateRadniNalogDirektniVozilo(IdNaloga, vrstaKamionaPrijem, voziloPrijem, vozacPrijem, lKPrijem, telefonPrijem);
+
+                MessageBox.Show("Podaci su uspešno snimljeni! ");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Snimi", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-
-            int? vrstaKamionaPrijem = null;
-            if (int.TryParse(cboVrstaKamionaPrijem.SelectedValue.ToString(), out int vrstaKamionaPrijemInt))
-            {
-                vrstaKamionaPrijem = vrstaKamionaPrijemInt;
-            }
-
-            string voziloPrijem = string.IsNullOrWhiteSpace(txtVoziloPrijem.Text) ? null : txtVoziloPrijem.Text.Trim();
-            string vozacPrijem = string.IsNullOrWhiteSpace(txtVozacPrijem.Text) ? null : txtVozacPrijem.Text.Trim();
-            string lKPrijem = string.IsNullOrWhiteSpace(txtLKPrijem.Text) ? null : txtLKPrijem.Text.Trim();
-            string telefonPrijem = string.IsNullOrWhiteSpace(txtTelefonPrijem.Text) ? null : txtTelefonPrijem.Text.Trim();
-
-            InsertCarinskoSkladiste insc = new InsertCarinskoSkladiste();
-            insc.UpdateRadniNalogDirektniVozilo(IdNaloga, vrstaKamionaPrijem, voziloPrijem, vozacPrijem, lKPrijem, telefonPrijem);
-
-            MessageBox.Show("Podaci su uspešno snimljeni! ");
         }
 
         private void frmVozac_Load(object sender, EventArgs e)

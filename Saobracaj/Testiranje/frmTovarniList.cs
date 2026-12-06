@@ -174,18 +174,26 @@ namespace Saobracaj.Testiranje
 
         private void tsSave_Click(object sender, EventArgs e)
         {
-            if (status == true)
+            try
             {
-                Saobracaj.Dokumenta.InsertTovarniList ins = new Saobracaj.Dokumenta.InsertTovarniList();
-                ins.InsTovarniList(Convert.ToInt32(cboPosiljalac.SelectedValue), Convert.ToInt32(cboPrimalac.SelectedValue), txtKorisnickaSIfraPosiljalac.Text, txtKorisnickaSifraPrimalac.Text, txtFrankiraneTroskove.Text, txtNeFrankiraneTroskove.Text, txtIzjavePosiljaoca.Text, txtObavestenjePosiljaoca.Text, txtPrilozi.Text, Convert.ToInt32(cboMestoIzdavanja.SelectedValue), txtSifraMestaIzdavanja.Text, txtSifraStaniceMestaIzdavanja.Text, txtKomercijalniUslovi.Text, txtKorisnickiSporazum.Text, txtObavestenjePrimaocu.Text, txtPreuzimanjeNaPrevoz.Text, txtBrojKola.Text, txtFakturisanjeTranzita.Text, txtPlacanjeTroskova.Text, txtNarocitaPosiljka.Text, txtRID.Text, Convert.ToDouble(txtVrednost.Value), Convert.ToDouble(txtBrutoMasaRobe.Value), Convert.ToDouble(txtNetoRobe.Value), Convert.ToDouble(txtBrutoMasaVoza.Value), txtObezbedjenjeIsporuke.Text, txtPouzece.Text, txtMestoIspostavljanja.Text, dtpDatumIspostavljanja.Value, txtOznakaDokumenta.Text, txtCIMBroj.Text, txtVrstaRobe.Text, txtNHM.Text, txtMestoPreuzimanja.Text, txtDrugiPrevoznici.Text);
-                status = false;
-                VratiPodatkeMax();
+                if (status == true)
+                {
+                    Saobracaj.Dokumenta.InsertTovarniList ins = new Saobracaj.Dokumenta.InsertTovarniList();
+                    ins.InsTovarniList(Convert.ToInt32(cboPosiljalac.SelectedValue), Convert.ToInt32(cboPrimalac.SelectedValue), txtKorisnickaSIfraPosiljalac.Text, txtKorisnickaSifraPrimalac.Text, txtFrankiraneTroskove.Text, txtNeFrankiraneTroskove.Text, txtIzjavePosiljaoca.Text, txtObavestenjePosiljaoca.Text, txtPrilozi.Text, Convert.ToInt32(cboMestoIzdavanja.SelectedValue), txtSifraMestaIzdavanja.Text, txtSifraStaniceMestaIzdavanja.Text, txtKomercijalniUslovi.Text, txtKorisnickiSporazum.Text, txtObavestenjePrimaocu.Text, txtPreuzimanjeNaPrevoz.Text, txtBrojKola.Text, txtFakturisanjeTranzita.Text, txtPlacanjeTroskova.Text, txtNarocitaPosiljka.Text, txtRID.Text, Convert.ToDouble(txtVrednost.Value), Convert.ToDouble(txtBrutoMasaRobe.Value), Convert.ToDouble(txtNetoRobe.Value), Convert.ToDouble(txtBrutoMasaVoza.Value), txtObezbedjenjeIsporuke.Text, txtPouzece.Text, txtMestoIspostavljanja.Text, dtpDatumIspostavljanja.Value, txtOznakaDokumenta.Text, txtCIMBroj.Text, txtVrstaRobe.Text, txtNHM.Text, txtMestoPreuzimanja.Text, txtDrugiPrevoznici.Text);
+                    status = false;
+                    VratiPodatkeMax();
+                }
+                else
+                {
+                    Saobracaj.Dokumenta.InsertTovarniList upd = new Saobracaj.Dokumenta.InsertTovarniList();
+                    upd.UpdTovarniList(Convert.ToInt32(txtSifra.Text), Convert.ToInt32(cboPosiljalac.SelectedValue), Convert.ToInt32(cboPrimalac.SelectedValue), txtKorisnickaSIfraPosiljalac.Text, txtKorisnickaSifraPrimalac.Text, txtFrankiraneTroskove.Text, txtNeFrankiraneTroskove.Text, txtIzjavePosiljaoca.Text, txtObavestenjePosiljaoca.Text, txtPrilozi.Text, Convert.ToInt32(cboMestoIzdavanja.SelectedValue), txtSifraMestaIzdavanja.Text, txtSifraStaniceMestaIzdavanja.Text, txtKomercijalniUslovi.Text, txtKorisnickiSporazum.Text, txtObavestenjePrimaocu.Text, txtPreuzimanjeNaPrevoz.Text, txtBrojKola.Text, txtFakturisanjeTranzita.Text, txtPlacanjeTroskova.Text, txtNarocitaPosiljka.Text, txtRID.Text, Convert.ToDouble(txtVrednost.Value), Convert.ToDouble(txtBrutoMasaRobe.Value), Convert.ToDouble(txtNetoRobe.Value), Convert.ToDouble(txtBrutoMasaVoza.Value), txtObezbedjenjeIsporuke.Text, txtPouzece.Text, txtMestoIspostavljanja.Text, dtpDatumIspostavljanja.Value, txtOznakaDokumenta.Text, txtCIMBroj.Text, txtVrstaRobe.Text, txtNHM.Text, txtMestoPreuzimanja.Text, txtDrugiPrevoznici.Text);
+                    status = false;
+                }
             }
-            else
+            catch (Exception ex)
             {
-                Saobracaj.Dokumenta.InsertTovarniList upd = new Saobracaj.Dokumenta.InsertTovarniList();
-                upd.UpdTovarniList(Convert.ToInt32(txtSifra.Text), Convert.ToInt32(cboPosiljalac.SelectedValue), Convert.ToInt32(cboPrimalac.SelectedValue), txtKorisnickaSIfraPosiljalac.Text, txtKorisnickaSifraPrimalac.Text, txtFrankiraneTroskove.Text, txtNeFrankiraneTroskove.Text, txtIzjavePosiljaoca.Text, txtObavestenjePosiljaoca.Text, txtPrilozi.Text, Convert.ToInt32(cboMestoIzdavanja.SelectedValue), txtSifraMestaIzdavanja.Text, txtSifraStaniceMestaIzdavanja.Text, txtKomercijalniUslovi.Text, txtKorisnickiSporazum.Text, txtObavestenjePrimaocu.Text, txtPreuzimanjeNaPrevoz.Text, txtBrojKola.Text, txtFakturisanjeTranzita.Text, txtPlacanjeTroskova.Text, txtNarocitaPosiljka.Text, txtRID.Text, Convert.ToDouble(txtVrednost.Value), Convert.ToDouble(txtBrutoMasaRobe.Value), Convert.ToDouble(txtNetoRobe.Value), Convert.ToDouble(txtBrutoMasaVoza.Value), txtObezbedjenjeIsporuke.Text, txtPouzece.Text, txtMestoIspostavljanja.Text, dtpDatumIspostavljanja.Value, txtOznakaDokumenta.Text, txtCIMBroj.Text, txtVrstaRobe.Text, txtNHM.Text, txtMestoPreuzimanja.Text, txtDrugiPrevoznici.Text);
-                status = false;
+                MessageBox.Show(ex.Message, "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
         }
 

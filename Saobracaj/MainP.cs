@@ -4304,7 +4304,7 @@ namespace Saobracaj
 
         private void toolStripButton218_Click(object sender, EventArgs e)
         {
-            Process.Start(@"\\192.168.129.7\TA\Panta\Lupustva\Sifarnici-Upustvo.pdf");
+            Process.Start(Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaTA") + @"Panta\Lupustva\Sifarnici-Upustvo.pdf");
         }
 
         private void toolStripButton219_Click(object sender, EventArgs e)
@@ -5758,11 +5758,7 @@ namespace Saobracaj
         {
             try
             {
-                string Putanja = @"\\192.168.99.10\Leget\Upustva\UVOZ.pdf";
-                string configvalue1 = "192.168.99.10";
-                string configvalue2 = ConfigurationManager.AppSettings["server"];
-                configvalue2 = "192.168.99.10";
-                Putanja = Putanja.Replace(configvalue1, configvalue2);
+                string Putanja = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.Uputstva") + @"UVOZ.pdf";
                 System.Diagnostics.Process.Start(Putanja);
             }
             catch (Exception ex)
@@ -5776,11 +5772,7 @@ namespace Saobracaj
         {
             try
             {
-                string Putanja = @"\\192.168.99.10\Leget\Upustva\IZVOZ.pdf";
-                string configvalue1 = "192.168.99.10";
-                string configvalue2 = ConfigurationManager.AppSettings["server"];
-                configvalue2 = "192.168.99.10";
-                Putanja = Putanja.Replace(configvalue1, configvalue2);
+                string Putanja = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.Uputstva") + @"IZVOZ.pdf";
                 System.Diagnostics.Process.Start(Putanja);
             }
             catch (Exception ex)

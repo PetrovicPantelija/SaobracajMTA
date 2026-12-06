@@ -20,6 +20,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
         public PregledLagera(string ulaz)
         {
             InitializeComponent();
+            PrimeniSava();   // redizajn Sava (PregledLagera.Sava.cs)
             Ulaz = ulaz;
         }
 
@@ -57,8 +58,8 @@ namespace Saobracaj.Skladista_main.Dokumenta
 
             if (Ulaz == "Magacinski broj")
             {
-                lblPrva.Text = "Magacinski broj:";
-                lblFilter.Text = "Vlasnik robe:";
+                lblPrva.Text = "Magacinski broj";
+                lblFilter.Text = "Vlasnik robe";
 
                 cboPrvi.Enabled = true;
                 cboFilter.Enabled = false;
@@ -70,8 +71,8 @@ namespace Saobracaj.Skladista_main.Dokumenta
             }
             else if (Ulaz == "Partner")
             {
-                lblPrva.Text = "Partner:";
-                lblFilter.Text = "Magacinski broj:";
+                lblPrva.Text = "Partner";
+                lblFilter.Text = "Magacinski broj";
 
                 cboPrvi.Enabled = true;
                 cboFilter.Enabled = true;
@@ -98,7 +99,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
                 string query = OsnovniQueryBezWhere() + @"
 SELECT 
     MagacinskiBroj AS ID,
-    CAST(MagacinskiBroj AS nvarchar(20)) + ' - ' + RTRIM(ISNULL(MagacinskiBrojNaziv, '')) AS Naziv
+    " + MagacinskiBrojOznaka.IzrazSaNazivom(connection, "MagacinskiBroj", "MagacinskiBrojNaziv") + @" AS Naziv
 FROM Stock
 WHERE
     (NerazduzenoKoleta > 0.0001 OR NerazduzenaTezina > 0.0001 OR NerazduzenoNeto > 0.0001 OR OstatakValute > 0.0001)
@@ -220,7 +221,7 @@ ORDER BY RTRIM(ISNULL(VlasnikRobeNaziv, ''))";
                 string query = OsnovniQueryBezWhere() + @"
 SELECT 
     MagacinskiBroj AS ID,
-    CAST(MagacinskiBroj AS nvarchar(20)) + ' - ' + RTRIM(ISNULL(MagacinskiBrojNaziv, '')) AS Naziv
+    " + MagacinskiBrojOznaka.IzrazSaNazivom(connection, "MagacinskiBroj", "MagacinskiBrojNaziv") + @" AS Naziv
 FROM Stock
 WHERE
     VlasnikRobe = @Vlasnik
@@ -386,6 +387,57 @@ WHERE
 ";
         }
 
+        // RAZ-13: izlaz po paletama; bez skripte Carina_Izlaz_2026_11.sql (tabele ne postoje) upit radi kao do sada
+        bool? imaIzlazPaleta;
+
+        private bool ImaIzlazPaleta()
+        {
+            if (!imaIzlazPaleta.HasValue)
+            {
+                try
+                {
+                    using (SqlConnection conn = new SqlConnection(connection))
+                    using (SqlCommand cmd = new SqlCommand(@"SELECT CASE WHEN OBJECT_ID('dbo.RNCarinskoPaletaIzlaz', 'U') IS NULL
+                                                                   OR OBJECT_ID('dbo.RNCarinskoPaletaStavka', 'U') IS NULL THEN 0 ELSE 1 END", conn))
+                    {
+                        conn.Open();
+                        imaIzlazPaleta = Convert.ToInt32(cmd.ExecuteScalar()) == 1;
+                    }
+                }
+                catch (SqlException)
+                {
+                    imaIzlazPaleta = false;
+                }
+            }
+            return imaIzlazPaleta.Value;
+        }
+
+        // izdato (status 2) i rezervisano (status 1) po paletama za stavku prijemnice s
+        private string KolonePaleta()
+        {
+            if (!ImaIzlazPaleta())
+                return @"
+        CAST(0 AS decimal(18, 3)) AS IzdatoPalete, CAST(0 AS decimal(18, 3)) AS IzdatoPaleteBruto,
+        CAST(0 AS decimal(18, 3)) AS IzdatoPaleteNeto, CAST(0 AS decimal(18, 2)) AS IzdatoPaleteVrednost,
+        CAST(0 AS decimal(18, 3)) AS RezervisanoPalete, CAST(0 AS decimal(18, 3)) AS RezervisanoPaleteBruto,
+        CAST(0 AS decimal(18, 3)) AS RezervisanoPaleteNeto, CAST(0 AS decimal(18, 2)) AS RezervisanaPaleteVrednost,
+        CAST(NULL AS nvarchar(max)) AS RezervisanoPaleteRN, 0 AS ImaPalete,";
+
+            return @"
+        (SELECT ISNULL(SUM(x.Koleta), 0) FROM RNCarinskoPaletaIzlaz x WHERE x.IDStavke = s.ID AND x.Status = 2) AS IzdatoPalete,
+        (SELECT ISNULL(SUM(x.Bruto), 0) FROM RNCarinskoPaletaIzlaz x WHERE x.IDStavke = s.ID AND x.Status = 2) AS IzdatoPaleteBruto,
+        (SELECT ISNULL(SUM(x.Neto), 0) FROM RNCarinskoPaletaIzlaz x WHERE x.IDStavke = s.ID AND x.Status = 2) AS IzdatoPaleteNeto,
+        (SELECT ISNULL(SUM(x.Vrednost), 0) FROM RNCarinskoPaletaIzlaz x WHERE x.IDStavke = s.ID AND x.Status = 2) AS IzdatoPaleteVrednost,
+        (SELECT ISNULL(SUM(x.Koleta), 0) FROM RNCarinskoPaletaIzlaz x WHERE x.IDStavke = s.ID AND x.Status = 1) AS RezervisanoPalete,
+        (SELECT ISNULL(SUM(x.Bruto), 0) FROM RNCarinskoPaletaIzlaz x WHERE x.IDStavke = s.ID AND x.Status = 1) AS RezervisanoPaleteBruto,
+        (SELECT ISNULL(SUM(x.Neto), 0) FROM RNCarinskoPaletaIzlaz x WHERE x.IDStavke = s.ID AND x.Status = 1) AS RezervisanoPaleteNeto,
+        (SELECT ISNULL(SUM(x.Vrednost), 0) FROM RNCarinskoPaletaIzlaz x WHERE x.IDStavke = s.ID AND x.Status = 1) AS RezervisanaPaleteVrednost,
+        STUFF((SELECT DISTINCT ', ' + CAST(x.RN AS varchar(20)) FROM RNCarinskoPaletaIzlaz x
+               WHERE x.IDStavke = s.ID AND x.Status = 1
+               FOR XML PATH(''), TYPE).value('.', 'nvarchar(max)'), 1, 2, '') AS RezervisanoPaleteRN,
+        CASE WHEN EXISTS (SELECT 1 FROM RNCarinskoPaletaStavka ps WHERE ps.IDStavke = s.ID) THEN 1 ELSE 0 END AS ImaPalete,";
+        }
+
         private string OsnovniQueryBezWhere()
         {
             return @"
@@ -404,6 +456,8 @@ WITH Primljeno AS
         s.Naziv,
         s.JM,
         ISNULL(SUM(p.PrPrimKol), 0) - ISNULL(SUM(p.PrIzdKol), 0) AS KoletaPoPrometu,
+        ISNULL(SUM(p.PrIzdKol), 0) AS IzdatoPoPrometu,
+" + KolonePaleta() + @"
         s.Koleta AS PrimljenoKoleta,
         s.Bruto AS PrimljenoBruto,
         ISNULL(s.Neto, 0) AS PrimljenoNeto,
@@ -413,7 +467,7 @@ WITH Primljeno AS
         s.Paleta,
         s.VrstaPaleta,
         tp.Dimenzije AS DimenzijePalete,
-        s.NHM AS SifraArtikla,
+        (SELECT RTRIM(CONVERT(nvarchar(50), art.Sifra)) FROM Artikli art WHERE art.ID = s.IDArtikla) AS SifraArtikla,   -- RAZ-03: šifra artikla, ne tarifni broj
         s.PDV,
         s.Carina,
         ISNULL(MAX(p.SkladisteU), '') AS TabelaPozicija
@@ -425,13 +479,13 @@ WITH Primljeno AS
     INNER JOIN Promet p 
         ON s.ID = p.IDSaDokumenta
        AND p.MagacinskiBroj = rn.MagacinskiBroj
-    INNER JOIN TipPalete tp 
+    LEFT JOIN TipPalete tp   -- RAZ-12: stavka bez vrste palete ostaje na lageru
         ON s.VrstaPaleta = tp.ID
     LEFT JOIN Skladista skl 
         ON s.Pozicija = skl.Naziv
     LEFT JOIN MagacinskiBrojCarinski mb
         ON rn.MagacinskiBroj = mb.ID
-    LEFT JOIN Partnerji pa
+    LEFT JOIN (SELECT id AS PaSifra, Naziv AS PaNaziv FROM VlasniciRobe) pa   -- RAZ-06: vlasnik robe iz VlasniciRobe
         ON rn.VlasnikRobe = pa.PaSifra
     WHERE pr.Status = 'ZA'
     GROUP BY 
@@ -456,6 +510,7 @@ WITH Primljeno AS
         s.Paleta,
         s.VrstaPaleta,
         tp.Dimenzije,
+        s.IDArtikla,
         s.PDV,
         s.Carina
 ),
@@ -549,21 +604,21 @@ Stock AS
         p.JM,
 
         NerazduzenoKoleta =
-            CASE WHEN p.KoletaPoPrometu < 0 THEN 0 ELSE p.KoletaPoPrometu END,
+            CASE WHEN e.KoletaPoPrometu < 0 THEN 0 ELSE e.KoletaPoPrometu END,
 
         TezinaKomad = CAST(p.PrimljenoBruto / NULLIF(p.PrimljenoKoleta, 0) AS decimal(18, 2)),
 
         NerazduzenaTezina =
             CAST(
-                CASE WHEN p.PrimljenoBruto - ISNULL(z.ZavrsenoBruto, 0) < 0 THEN 0
-                     ELSE p.PrimljenoBruto - ISNULL(z.ZavrsenoBruto, 0) END
+                CASE WHEN p.PrimljenoBruto - e.ZavrsenoBruto < 0 THEN 0
+                     ELSE p.PrimljenoBruto - e.ZavrsenoBruto END
                 AS decimal(18, 2)
             ),
 
         NerazduzenoNeto =
             CAST(
-                CASE WHEN p.PrimljenoNeto - ISNULL(z.ZavrsenoNeto, 0) < 0 THEN 0
-                     ELSE p.PrimljenoNeto - ISNULL(z.ZavrsenoNeto, 0) END
+                CASE WHEN p.PrimljenoNeto - e.ZavrsenoNeto < 0 THEN 0
+                     ELSE p.PrimljenoNeto - e.ZavrsenoNeto END
                 AS decimal(18, 2)
             ),
 
@@ -571,54 +626,55 @@ Stock AS
 
         OstatakValute =
             CAST(
-                CASE WHEN p.PrimljenaVrednost - ISNULL(z.ZavrsenaVrednost, 0) < 0 THEN 0
-                     ELSE p.PrimljenaVrednost - ISNULL(z.ZavrsenaVrednost, 0) END
+                CASE WHEN p.PrimljenaVrednost - e.ZavrsenaVrednost < 0 THEN 0
+                     ELSE p.PrimljenaVrednost - e.ZavrsenaVrednost END
                 AS decimal(18, 2)
             ),
 
-        RezervisanoKoleta = ISNULL(r.RezervisanoKoleta, 0),
-        RezervisanoBruto = ISNULL(r.RezervisanoBruto, 0),
-        RezervisanoNeto = ISNULL(r.RezervisanoNeto, 0),
-        RezervisanaVrednost = ISNULL(r.RezervisanaVrednost, 0),
+        RezervisanoKoleta = e.RezervisanoKoleta,
+        RezervisanoBruto = e.RezervisanoBruto,
+        RezervisanoNeto = e.RezervisanoNeto,
+        RezervisanaVrednost = e.RezervisanaVrednost,
 
         SlobodnoKoleta =
             CAST(
-                CASE WHEN p.KoletaPoPrometu - ISNULL(r.RezervisanoKoleta, 0) < 0 THEN 0
-                     ELSE p.KoletaPoPrometu - ISNULL(r.RezervisanoKoleta, 0) END
+                CASE WHEN e.KoletaPoPrometu - e.RezervisanoKoleta < 0 THEN 0
+                     ELSE e.KoletaPoPrometu - e.RezervisanoKoleta END
                 AS decimal(18, 2)
             ),
 
         SlobodnaTezina =
             CAST(
-                CASE WHEN (p.PrimljenoBruto - ISNULL(z.ZavrsenoBruto, 0)) - ISNULL(r.RezervisanoBruto, 0) < 0 THEN 0
-                     ELSE (p.PrimljenoBruto - ISNULL(z.ZavrsenoBruto, 0)) - ISNULL(r.RezervisanoBruto, 0) END
+                CASE WHEN (p.PrimljenoBruto - e.ZavrsenoBruto) - e.RezervisanoBruto < 0 THEN 0
+                     ELSE (p.PrimljenoBruto - e.ZavrsenoBruto) - e.RezervisanoBruto END
                 AS decimal(18, 2)
             ),
 
         SlobodanNeto =
             CAST(
-                CASE WHEN (p.PrimljenoNeto - ISNULL(z.ZavrsenoNeto, 0)) - ISNULL(r.RezervisanoNeto, 0) < 0 THEN 0
-                     ELSE (p.PrimljenoNeto - ISNULL(z.ZavrsenoNeto, 0)) - ISNULL(r.RezervisanoNeto, 0) END
+                CASE WHEN (p.PrimljenoNeto - e.ZavrsenoNeto) - e.RezervisanoNeto < 0 THEN 0
+                     ELSE (p.PrimljenoNeto - e.ZavrsenoNeto) - e.RezervisanoNeto END
                 AS decimal(18, 2)
             ),
 
         SlobodnaVrednost =
             CAST(
-                CASE WHEN (p.PrimljenaVrednost - ISNULL(z.ZavrsenaVrednost, 0)) - ISNULL(r.RezervisanaVrednost, 0) < 0 THEN 0
-                     ELSE (p.PrimljenaVrednost - ISNULL(z.ZavrsenaVrednost, 0)) - ISNULL(r.RezervisanaVrednost, 0) END
+                CASE WHEN (p.PrimljenaVrednost - e.ZavrsenaVrednost) - e.RezervisanaVrednost < 0 THEN 0
+                     ELSE (p.PrimljenaVrednost - e.ZavrsenaVrednost) - e.RezervisanaVrednost END
                 AS decimal(18, 2)
             ),
 
         Rezervisano =
-            CASE WHEN ISNULL(r.RezervisanoKoleta, 0) > 0
-                   OR ISNULL(r.RezervisanoBruto, 0) > 0
-                   OR ISNULL(r.RezervisanoNeto, 0) > 0
-                   OR ISNULL(r.RezervisanaVrednost, 0) > 0
+            CASE WHEN e.RezervisanoKoleta > 0
+                   OR e.RezervisanoBruto > 0
+                   OR e.RezervisanoNeto > 0
+                   OR e.RezervisanaVrednost > 0
                  THEN CAST(1 AS bit)
                  ELSE CAST(0 AS bit)
             END,
 
-        RezervisanoRN = ISNULL(r.RezervisanoRN, ''),
+        RezervisanoRN = e.RezervisanoRN,
+        IzdatoKoleta = e.IzdatoKoleta,
 
         p.Valuta,
         '' AS DokumentRazduzenja,
@@ -652,6 +708,21 @@ Stock AS
        AND RTRIM(ISNULL(r.Valuta, '')) = RTRIM(ISNULL(p.Valuta, ''))
        AND RTRIM(ISNULL(r.Pozicija, '')) = RTRIM(ISNULL(p.Pozicija, ''))
        AND ISNULL(r.VrstaPaleta, 0) = ISNULL(p.VrstaPaleta, 0)
+    -- RAZ-13: izlaz po paletama (RNCarinskoPaletaIzlaz) ne upisuje Promet ni stavke otpremnice, a da li to radi
+    -- stara otpremnica nije poznato (procedure nisu u repozitorijumu). Izdato je zato veće od dva izvora, ne zbir:
+    -- isti izlaz se ne oduzima dva puta. Stavka na paletama ima rezervaciju iz izbora paleta (status 1), ne iz stavki otpreme.
+    CROSS APPLY (SELECT
+        KoletaPoPrometu = p.KoletaPoPrometu - CASE WHEN p.IzdatoPalete > p.IzdatoPoPrometu THEN p.IzdatoPalete - p.IzdatoPoPrometu ELSE 0 END,
+        IzdatoKoleta = CASE WHEN p.IzdatoPalete > p.IzdatoPoPrometu THEN p.IzdatoPalete ELSE p.IzdatoPoPrometu END,
+        ZavrsenoBruto = CASE WHEN p.IzdatoPaleteBruto > ISNULL(z.ZavrsenoBruto, 0) THEN p.IzdatoPaleteBruto ELSE ISNULL(z.ZavrsenoBruto, 0) END,
+        ZavrsenoNeto = CASE WHEN p.IzdatoPaleteNeto > ISNULL(z.ZavrsenoNeto, 0) THEN p.IzdatoPaleteNeto ELSE ISNULL(z.ZavrsenoNeto, 0) END,
+        ZavrsenaVrednost = CASE WHEN p.IzdatoPaleteVrednost > ISNULL(z.ZavrsenaVrednost, 0) THEN p.IzdatoPaleteVrednost ELSE ISNULL(z.ZavrsenaVrednost, 0) END,
+        RezervisanoKoleta = CASE WHEN p.ImaPalete = 1 THEN p.RezervisanoPalete ELSE ISNULL(r.RezervisanoKoleta, 0) END,
+        RezervisanoBruto = CASE WHEN p.ImaPalete = 1 THEN p.RezervisanoPaleteBruto ELSE ISNULL(r.RezervisanoBruto, 0) END,
+        RezervisanoNeto = CASE WHEN p.ImaPalete = 1 THEN p.RezervisanoPaleteNeto ELSE ISNULL(r.RezervisanoNeto, 0) END,
+        RezervisanaVrednost = CASE WHEN p.ImaPalete = 1 THEN p.RezervisanaPaleteVrednost ELSE ISNULL(r.RezervisanaVrednost, 0) END,
+        RezervisanoRN = CASE WHEN p.ImaPalete = 1 THEN ISNULL(p.RezervisanoPaleteRN, '') ELSE ISNULL(r.RezervisanoRN, '') END
+    ) e
 )
 ";
         }
@@ -682,7 +753,7 @@ ORDER BY
 
                 RB = 0,
                 Naimenovanje = GetString(dr, "Naimenovanje"),
-                NHM = GetInt(dr, "NHM"),
+                NHM = TarifniBroj.Normalizuj(dr["NHM"]),
                 Naziv = GetString(dr, "Naziv"),
                 JM = GetString(dr, "JM"),
 
@@ -703,6 +774,7 @@ ORDER BY
                 SlobodnaVrednost = GetDecimal(dr, "SlobodnaVrednost"),
                 Rezervisano = GetBool(dr, "Rezervisano"),
                 RezervisanoRN = GetString(dr, "RezervisanoRN"),
+                IzdatoKoleta = GetDecimal(dr, "IzdatoKoleta"),
 
                 Valuta = GetString(dr, "Valuta"),
                 DokumentRazduzenja = GetString(dr, "DokumentRazduzenja"),
@@ -713,7 +785,7 @@ ORDER BY
                 Paleta = GetInt(dr, "Paleta"),
                 VrstaPalete = GetInt(dr, "VrstaPalete"),
                 DimenzijePalete = GetString(dr, "DimenzijePalete"),
-                SifraArtikla = GetInt(dr, "SifraArtikla"),
+                SifraArtikla = GetString(dr, "SifraArtikla"),
                 PDV = GetDecimal(dr, "PDV"),
                 Carina = GetDecimal(dr, "Carina"),
                 TabelaPozicija = GetString(dr, "TabelaPozicija")
@@ -749,17 +821,7 @@ ORDER BY
 
         private void SrediGrid()
         {
-            dataGridView1.BorderStyle = BorderStyle.None;
-            dataGridView1.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(238, 239, 249);
-            dataGridView1.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            dataGridView1.DefaultCellStyle.SelectionBackColor = Color.DarkTurquoise;
-            dataGridView1.DefaultCellStyle.SelectionForeColor = Color.WhiteSmoke;
-            dataGridView1.BackgroundColor = Color.White;
-
-            dataGridView1.EnableHeadersVisualStyles = false;
-            dataGridView1.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dataGridView1.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(20, 25, 72);
-            dataGridView1.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            Saobracaj.Theme.ThemeHelper.StyleGrid(dataGridView1);   // redizajn Sava
 
             dataGridView1.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
 
@@ -780,7 +842,7 @@ ORDER BY
 
             PodesiVidljivuKolonu("Prijemnica", "Prijemnica", ref index);
             PodesiVidljivuKolonu("MagacinskiBroj", "Magacinski broj", ref index);
-            PodesiVidljivuKolonu("VlasnikRobe", "Vlasnik robe", ref index);
+            PodesiVidljivuKolonu("VlasnikRobeNaziv", "Vlasnik robe", ref index);   // RAZ-06: naziv iz VlasniciRobe, ne ID
             PodesiVidljivuKolonu("RB", "RB", ref index);
             PodesiVidljivuKolonu("NHM", "NHM", ref index);
             PodesiVidljivuKolonu("Naziv", "Naziv", ref index);
@@ -790,6 +852,7 @@ ORDER BY
             PodesiVidljivuKolonu("SlobodnoKoleta", "Nerazduženo koleta", ref index);
             PodesiVidljivuKolonu("SlobodnaTezina", "Nerazdužena težina", ref index);
             PodesiVidljivuKolonu("SlobodnaVrednost", "Nerazdužena vrednost", ref index);
+            PodesiVidljivuKolonu("IzdatoKoleta", "Izdato koleta", ref index);
 
             PodesiVidljivuKolonu("Rezervisano", "Rezervisano", ref index);
             PodesiVidljivuKolonu("RezervisanoRN", "RN rezervacije", ref index);
@@ -814,6 +877,11 @@ ORDER BY
             col.HeaderText = headerText;
             col.DisplayIndex = displayIndex;
             displayIndex++;
+
+            // Sava: brojevi (koleta, težine, vrednosti) poravnati desno
+            Type tip = Nullable.GetUnderlyingType(col.ValueType ?? typeof(string)) ?? col.ValueType;
+            if (tip == typeof(decimal) || tip == typeof(double) || tip == typeof(float))
+                col.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
         }
 
         private void SetHeader(string columnName, string headerText)
@@ -833,21 +901,20 @@ ORDER BY
             if (stavka == null)
                 return;
 
+            // Sava: rezervisane stavke ostaju označene; ostali redovi beli (bez zebra redova), izabrani red svetlo plav
             if (stavka.Rezervisano)
             {
                 row.DefaultCellStyle.BackColor = Color.Khaki;
-                row.DefaultCellStyle.ForeColor = Color.Black;
+                row.DefaultCellStyle.ForeColor = Saobracaj.Theme.SavaTheme.Text;
                 row.DefaultCellStyle.SelectionBackColor = Color.DarkGoldenrod;
                 row.DefaultCellStyle.SelectionForeColor = Color.White;
             }
             else
             {
-                row.DefaultCellStyle.BackColor = e.RowIndex % 2 == 0
-                    ? Color.White
-                    : Color.FromArgb(238, 239, 249);
-                row.DefaultCellStyle.ForeColor = Color.Black;
-                row.DefaultCellStyle.SelectionBackColor = Color.DarkTurquoise;
-                row.DefaultCellStyle.SelectionForeColor = Color.WhiteSmoke;
+                row.DefaultCellStyle.BackColor = Saobracaj.Theme.SavaTheme.White;
+                row.DefaultCellStyle.ForeColor = Saobracaj.Theme.SavaTheme.Text;
+                row.DefaultCellStyle.SelectionBackColor = Saobracaj.Theme.SavaTheme.SelectedRow;
+                row.DefaultCellStyle.SelectionForeColor = Saobracaj.Theme.SavaTheme.Text;
             }
         }
 
@@ -931,7 +998,7 @@ ORDER BY
             public string VlasnikRobeNaziv { get; set; }
 
             public string Naimenovanje { get; set; }
-            public int NHM { get; set; }
+            public string NHM { get; set; } = "";   // RAZ-02: tarifni broj kao tekst
             public string Naziv { get; set; }
             public string JM { get; set; }
 
@@ -956,6 +1023,7 @@ ORDER BY
 
             public bool Rezervisano { get; set; }
             public string RezervisanoRN { get; set; }
+            public decimal IzdatoKoleta { get; set; }   // RAZ-13: izdato (palete ili promet, veće od dva)
 
             public string DokumentRazduzenja { get; set; }
             public DateTime DatumRazduzenja { get; set; }
@@ -968,7 +1036,7 @@ ORDER BY
             public int VrstaPalete { get; set; }
             public string DimenzijePalete { get; set; }
 
-            public int SifraArtikla { get; set; }
+            public string SifraArtikla { get; set; }
             public decimal PDV { get; set; }
             public decimal Carina { get; set; }
 

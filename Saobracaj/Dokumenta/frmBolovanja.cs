@@ -183,6 +183,8 @@ namespace Saobracaj.Dokumenta
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             insertBolovanja del = new insertBolovanja();
             del.DeleteBolovanje(Convert.ToInt32(txtSifra.Text));
             RefreshDataGrid1();

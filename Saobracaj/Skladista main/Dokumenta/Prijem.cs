@@ -49,7 +49,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
 
             if (Vrsta == "Carinsko")
             {
-                textBox1.Text = "1008";
+                textBox1.Text = Saobracaj.Administracija.Podesavanja.CarinskoSkladiste(); // OSK-34: Leget 1008
             }
         }
         public Prijem(int iDInterni, string ulaz, string vrsta, string korisnik,int brojRN)
@@ -77,7 +77,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
 
             if (Vrsta == "Carinsko")
             {
-                textBox1.Text = "1008";
+                textBox1.Text = Saobracaj.Administracija.Podesavanja.CarinskoSkladiste(); // OSK-34: Leget 1008
             }
         }
         public Prijem(int id, string ulaz,string vrsta)
@@ -332,7 +332,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
 
             if (Vrsta == "Carinsko")
             {
-                var partner5 = "Select ID, cast(ID as nvarchar(5))+' - '+Naziv as Naziv from MagacinskiBrojCarinski order by ID Desc";
+                var partner5 = "Select ID, " + MagacinskiBrojOznaka.IzrazSaNazivom(connection, "ID", "Naziv") + " as Naziv from MagacinskiBrojCarinski order by ID Desc";
                 var partAD5 = new SqlDataAdapter(partner5, conn);
                 var partDS5 = new System.Data.DataSet();
                 partAD5.Fill(partDS5);
@@ -401,53 +401,61 @@ namespace Saobracaj.Skladista_main.Dokumenta
         }
         private void btnMbSave_Click(object sender, EventArgs e)
         {
-            InsertCarinskoSkladiste ins = new InsertCarinskoSkladiste();
-
-            if (Vrsta == "Carinsko")
+            try
             {
-                int magacinskiBroj;
+                InsertCarinskoSkladiste ins = new InsertCarinskoSkladiste();
 
-                if (!int.TryParse(txtMbID.Text, out magacinskiBroj))
+                if (Vrsta == "Carinsko")
                 {
-                    MessageBox.Show("ID magacinskog broja nije ispravan.");
-                    return;
+                    int magacinskiBroj;
+
+                    if (!int.TryParse(txtMbID.Text, out magacinskiBroj))
+                    {
+                        MessageBox.Show("ID magacinskog broja nije ispravan.");
+                        return;
+                    }
+
+                    string naziv = txtMbNaziv.Text.Trim();
+
+                    using (SqlConnection conn = new SqlConnection(connection))
+                    {
+                        conn.Open();
+
+                        bool postoji;
+
+                        using (SqlCommand cmd = new SqlCommand(
+                            "SELECT COUNT(*) FROM MagacinskiBrojCarinski WHERE ID = @ID", conn))
+                        {
+                            cmd.Parameters.AddWithValue("@ID", magacinskiBroj);
+
+                            int brojRedova = Convert.ToInt32(cmd.ExecuteScalar());
+                            postoji = brojRedova > 0;
+                        }
+
+                        if (postoji)
+                        {
+                            ins.UpdateMagacinskiBrojCarinski(magacinskiBroj, naziv);
+                        }
+                        else
+                        {
+                            ins.InsertMagacinskiBrojCarinski(magacinskiBroj, naziv);
+                        }
+                    }
+
+                    MagacinskiBroj = magacinskiBroj;
+
+                    FillMagacinskiBroj();
+
+                    cboMagacinskiBroj.SelectedValue = MagacinskiBroj;
+
+                    Aktivan = 1;
+                    panel5.Visible = false;
                 }
-
-                string naziv = txtMbNaziv.Text.Trim();
-
-                using (SqlConnection conn = new SqlConnection(connection))
-                {
-                    conn.Open();
-
-                    bool postoji;
-
-                    using (SqlCommand cmd = new SqlCommand(
-                        "SELECT COUNT(*) FROM MagacinskiBrojCarinski WHERE ID = @ID", conn))
-                    {
-                        cmd.Parameters.AddWithValue("@ID", magacinskiBroj);
-
-                        int brojRedova = Convert.ToInt32(cmd.ExecuteScalar());
-                        postoji = brojRedova > 0;
-                    }
-
-                    if (postoji)
-                    {
-                        ins.UpdateMagacinskiBrojCarinski(magacinskiBroj, naziv);
-                    }
-                    else
-                    {
-                        ins.InsertMagacinskiBrojCarinski(magacinskiBroj, naziv);
-                    }
-                }
-
-                MagacinskiBroj = magacinskiBroj;
-
-                FillMagacinskiBroj();
-
-                cboMagacinskiBroj.SelectedValue = MagacinskiBroj;
-
-                Aktivan = 1;
-                panel5.Visible = false;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Snimi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
         }
 
@@ -497,6 +505,41 @@ namespace Saobracaj.Skladista_main.Dokumenta
         }
         int Formiran = 0;
 
+        // OS-03: dodatne usluge naloga se brišu i ponovo upisuju u jednoj transakciji (iste procedure kao
+        // InsertSkladista.DeleteDodatneUsluge i InsertDodatneUsluge); greška u sredini vraća usluge kakve su bile pre snimanja.
+        // idPoStavci: svaka usluga dobija sledeći ID (kao petlja sa idUsluge++); vraća ID posle poslednje usluge.
+        private int SnimiDodatneUslugeTransakcijom(int idUsluge, int rn, bool idPoStavci = false)
+        {
+            using (SqlConnection conn = new SqlConnection(connection))
+            {
+                conn.Open();
+                using (SqlTransaction tran = conn.BeginTransaction())
+                {
+                    using (SqlCommand cmd = new SqlCommand("DeleteRnCarinskoSkladisteDodatneUsluge", conn, tran))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.Add("@RN", SqlDbType.Int).Value = rn;
+                        cmd.ExecuteNonQuery();
+                    }
+                    foreach (DataRow row in dtUsluge.Rows)
+                    {
+                        using (SqlCommand cmd = new SqlCommand("InsertRnCarinskoSkladisteDodatneUsluge", conn, tran))
+                        {
+                            cmd.CommandType = CommandType.StoredProcedure;
+                            cmd.Parameters.Add("@ID", SqlDbType.Int).Value = idUsluge;
+                            cmd.Parameters.Add("@RN", SqlDbType.Int).Value = rn;
+                            cmd.Parameters.Add("@Usluga", SqlDbType.Int).Value = Convert.ToInt32(row["UslugaID"]);
+                            cmd.ExecuteNonQuery();
+                        }
+                        if (idPoStavci)
+                            idUsluge++;
+                    }
+                    tran.Commit();
+                }
+            }
+            return idUsluge;
+        }
+
         private void btnSnimi_Click(object sender, EventArgs e)
         {
             InsertSkladista ins = new InsertSkladista();
@@ -518,14 +561,8 @@ namespace Saobracaj.Skladista_main.Dokumenta
                             }
                         }
                     }
-                    ins.DeleteDodatneUsluge(Convert.ToInt32(txtID.Text));
-
-                    foreach (DataRow row in dtUsluge.Rows)
-                    {
-                        int valueMember = Convert.ToInt32(row["UslugaID"]);
-                        ins.InsertDodatneUsluge(idUsluge, Convert.ToInt32(txtID.Text), valueMember);
-                        idUsluge++;
-                    }
+                    // OS-03: brisanje i ponovni upis dodatnih usluga u jednoj transakciji
+                    idUsluge = SnimiDodatneUslugeTransakcijom(idUsluge, Convert.ToInt32(txtID.Text), true);
 
                     ins.UpdateRadniNalog(Convert.ToInt32(txtID.Text), "Kreiran", DateTime.Now, Korisnik, Vrsta, Tip, textBox1.Text.ToString().TrimEnd(), MagacinskiBroj, Convert.ToInt32(cboNalogodavac.SelectedValue),
                         Convert.ToInt32(cboCarinskiPostupak.SelectedValue), txtOpisPosla.Text.ToString().TrimEnd(), Convert.ToInt32(cboVlasnikRobe.SelectedValue), txtVrstaRobe.Text.ToString().TrimEnd(),
@@ -675,13 +712,8 @@ namespace Saobracaj.Skladista_main.Dokumenta
                             }
                         }
                     }
-                    ins.DeleteDodatneUsluge(Convert.ToInt32(txtID.Text));
-
-                    foreach (DataRow row in dtUsluge.Rows)
-                    {
-                        int valueMember = Convert.ToInt32(row["UslugaID"]);
-                        ins.InsertDodatneUsluge(idUsluge, Convert.ToInt32(txtID.Text), valueMember);
-                    }
+                    // OS-03: brisanje i ponovni upis dodatnih usluga u jednoj transakciji
+                    SnimiDodatneUslugeTransakcijom(idUsluge, Convert.ToInt32(txtID.Text));
 
                     ins.UpdateRadniNalog(Convert.ToInt32(txtID.Text), "Kreiran", DateTime.Now, Korisnik, Vrsta, Tip, textBox1.Text.ToString().TrimEnd(), MagacinskiBroj, Convert.ToInt32(cboNalogodavac.SelectedValue),
                         Convert.ToInt32(cboCarinskiPostupak.SelectedValue), txtOpisPosla.Text.ToString().TrimEnd(), Convert.ToInt32(cboVlasnikRobe.SelectedValue), txtVrstaRobe.Text.ToString().TrimEnd(),
@@ -805,13 +837,8 @@ namespace Saobracaj.Skladista_main.Dokumenta
                             }
                         }
                     }
-                    ins.DeleteDodatneUsluge(Convert.ToInt32(txtID.Text));
-
-                    foreach (DataRow row in dtUsluge.Rows)
-                    {
-                        int valueMember = Convert.ToInt32(row["UslugaID"]);
-                        ins.InsertDodatneUsluge(idUsluge, Convert.ToInt32(txtID.Text), valueMember);
-                    }
+                    // OS-03: brisanje i ponovni upis dodatnih usluga u jednoj transakciji
+                    SnimiDodatneUslugeTransakcijom(idUsluge, Convert.ToInt32(txtID.Text));
 
                     ins.UpdateRadniNalog(Convert.ToInt32(txtID.Text), "Kreiran", DateTime.Now, Korisnik, Vrsta, Tip, textBox1.Text.ToString().TrimEnd(), MagacinskiBroj, Convert.ToInt32(cboNalogodavac.SelectedValue),
                         Convert.ToInt32(cboCarinskiPostupak.SelectedValue), txtOpisPosla.Text.ToString().TrimEnd(), Convert.ToInt32(cboVlasnikRobe.SelectedValue), txtVrstaRobe.Text.ToString().TrimEnd(),
@@ -898,14 +925,8 @@ namespace Saobracaj.Skladista_main.Dokumenta
                             }
                         }
                     }
-                    ins.DeleteDodatneUsluge(Convert.ToInt32(txtID.Text));
-
-                    foreach (DataRow row in dtUsluge.Rows)
-                    {
-                        int valueMember = Convert.ToInt32(row["UslugaID"]);
-                        ins.InsertDodatneUsluge(idUsluge, Convert.ToInt32(txtID.Text), valueMember);
-                        idUsluge++;
-                    }
+                    // OS-03: brisanje i ponovni upis dodatnih usluga u jednoj transakciji
+                    idUsluge = SnimiDodatneUslugeTransakcijom(idUsluge, Convert.ToInt32(txtID.Text), true);
 
                     ins.UpdateRadniNalog(Convert.ToInt32(txtID.Text), "Kreiran", DateTime.Now, Korisnik, Vrsta, Tip, textBox1.Text.ToString().TrimEnd(), MagacinskiBroj, Convert.ToInt32(cboNalogodavac.SelectedValue),
                         Convert.ToInt32(cboCarinskiPostupak.SelectedValue), txtOpisPosla.Text.ToString().TrimEnd(), Convert.ToInt32(cboVlasnikRobe.SelectedValue), txtVrstaRobe.Text.ToString().TrimEnd(),
@@ -1031,11 +1052,18 @@ namespace Saobracaj.Skladista_main.Dokumenta
 
         private void button25_Click(object sender, EventArgs e)
         {
-            int VratiNalogID = VratiNalogIDF();
-            Saobracaj.Uvoz.InsertRadniNalogInterni ins1 = new Saobracaj.Uvoz.InsertRadniNalogInterni();
-            ins1.UpdRadniNalogInterniIzvozSkladistePotvrdjen(Convert.ToInt32(VratiNalogID));
+            try
+            {
+                int VratiNalogID = VratiNalogIDF();
+                Saobracaj.Uvoz.InsertRadniNalogInterni ins1 = new Saobracaj.Uvoz.InsertRadniNalogInterni();
+                ins1.UpdRadniNalogInterniIzvozSkladistePotvrdjen(Convert.ToInt32(VratiNalogID));
 
-            MessageBox.Show("LO nalog potvrdjen");
+                MessageBox.Show("LO nalog potvrdjen");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Potvrda LO naloga nije završena: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         int VratiNalogIDF()
@@ -1123,52 +1151,68 @@ namespace Saobracaj.Skladista_main.Dokumenta
 
         private void btnNoviMP_Click(object sender, EventArgs e)
         {
-            InsertCarinskoSkladiste ins = new InsertCarinskoSkladiste();
-            bool ima = false;
-            using (SqlConnection conn = new SqlConnection(connection))
+            try
             {
-                
-                conn.Open();
-                var cmd = new SqlCommand(@"SELECT IsNull(ID,0) From MagacinskiPredmet Where RN=" + Convert.ToInt32(txtID.Text), conn);
-                SqlDataReader dr = cmd.ExecuteReader();
-                if (!dr.HasRows)
+                InsertCarinskoSkladiste ins = new InsertCarinskoSkladiste();
+                bool ima = false;
+                using (SqlConnection conn = new SqlConnection(connection))
                 {
+                
+                    conn.Open();
+                    var cmd = new SqlCommand(@"SELECT IsNull(ID,0) From MagacinskiPredmet Where RN=" + Convert.ToInt32(txtID.Text), conn);
+                    SqlDataReader dr = cmd.ExecuteReader();
+                    if (!dr.HasRows)
+                    {
 
-                    ima = true;
+                        ima = true;
+                    }
+                }
+                if (ima == true)
+                {
+                    ins.InsertMagacinskiPredmet(Convert.ToInt32(txtID.Text), MagacinskiBroj, DateTime.Now, Convert.ToInt32(cboVlasnikRobe.SelectedValue),
+                        Convert.ToInt32(cboTipSkladista.SelectedValue), textBox3.Text.ToString(), cboSklad.SelectedValue.ToString(), txtVrstaCP.Text.ToString(),
+                        textBox4.Text.ToString(), Convert.ToDateTime(dateTimePicker1.Value), txtOpisRobe.Text.ToString(), Convert.ToDecimal(txtKoleta.Text), Convert.ToDecimal(txtNeto.Text),
+                        Convert.ToDecimal(txtBruto.Text), cboValutaMP.SelectedValue.ToString(), Convert.ToDecimal(txtVrednost.Text), txtSpedicija.Text);
+
+                    MessageBox.Show("Upisan magacinski predmet!");
+                }
+                else
+                {
+                    MessageBox.Show("Za ovaj RN vec postoji magacinski predmet!");
+                    return;
                 }
             }
-            if (ima == true)
+            catch (Exception ex)
             {
-                ins.InsertMagacinskiPredmet(Convert.ToInt32(txtID.Text), MagacinskiBroj, DateTime.Now, Convert.ToInt32(cboVlasnikRobe.SelectedValue),
-                    Convert.ToInt32(cboTipSkladista.SelectedValue), textBox3.Text.ToString(), cboSklad.SelectedValue.ToString(), txtVrstaCP.Text.ToString(),
-                    textBox4.Text.ToString(), Convert.ToDateTime(dateTimePicker1.Value), txtOpisRobe.Text.ToString(), Convert.ToDecimal(txtKoleta.Text), Convert.ToDecimal(txtNeto.Text),
-                    Convert.ToDecimal(txtBruto.Text), cboValutaMP.SelectedValue.ToString(), Convert.ToDecimal(txtVrednost.Text), txtSpedicija.Text);
-
-                MessageBox.Show("Upisan magacinski predmet!");
-            }
-            else
-            {
-                MessageBox.Show("Za ovaj RN vec postoji magacinski predmet!");
+                MessageBox.Show(ex.Message, "Novi MP", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
         }
 
         private void btnUpdateMP_Click(object sender, EventArgs e)
         {
-            if (txtIDMP.Text != "")
+            try
             {
-                InsertCarinskoSkladiste ins = new InsertCarinskoSkladiste();
-                ins.UpdateMagacinskiPredmet(Convert.ToInt32(txtIDMP.Text),Convert.ToInt32(txtID.Text), MagacinskiBroj, DateTime.Now, Convert.ToInt32(cboVlasnikRobe.SelectedValue),
-                    Convert.ToInt32(cboTipSkladista.SelectedValue), textBox3.Text.ToString(), cboSklad.SelectedValue.ToString(), txtVrstaCP.Text.ToString(),
-                    textBox4.Text.ToString(), Convert.ToDateTime(dateTimePicker1.Value), txtOpisRobe.Text.ToString(), Convert.ToDecimal(txtKoleta.Text), Convert.ToDecimal(txtNeto.Text),
-                    Convert.ToDecimal(txtBruto.Text), cboValutaMP.SelectedValue.ToString(), Convert.ToDecimal(txtVrednost.Text), txtSpedicija.Text);
+                if (txtIDMP.Text != "")
+                {
+                    InsertCarinskoSkladiste ins = new InsertCarinskoSkladiste();
+                    ins.UpdateMagacinskiPredmet(Convert.ToInt32(txtIDMP.Text),Convert.ToInt32(txtID.Text), MagacinskiBroj, DateTime.Now, Convert.ToInt32(cboVlasnikRobe.SelectedValue),
+                        Convert.ToInt32(cboTipSkladista.SelectedValue), textBox3.Text.ToString(), cboSklad.SelectedValue.ToString(), txtVrstaCP.Text.ToString(),
+                        textBox4.Text.ToString(), Convert.ToDateTime(dateTimePicker1.Value), txtOpisRobe.Text.ToString(), Convert.ToDecimal(txtKoleta.Text), Convert.ToDecimal(txtNeto.Text),
+                        Convert.ToDecimal(txtBruto.Text), cboValutaMP.SelectedValue.ToString(), Convert.ToDecimal(txtVrednost.Text), txtSpedicija.Text);
 
-                MessageBox.Show("Upisan magacinski predmet!");
+                    MessageBox.Show("Upisan magacinski predmet!");
 
+                }
+                else
+                {
+                    MessageBox.Show("Za ovaj RN nije kreiran magacinski predmet!");
+                    return;
+                }
             }
-            else
+            catch (Exception ex)
             {
-                MessageBox.Show("Za ovaj RN nije kreiran magacinski predmet!");
+                MessageBox.Show(ex.Message, "Izmeni MP", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
         }

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Windows.Forms;
 
 namespace Saobracaj.Skladista_main
@@ -15,11 +16,9 @@ namespace Saobracaj.Skladista_main
             PostaviMaksimum(999999999.999m, txtNeto, txtBruto, txtNetoE, txtBrutoE, txtVrednost, txtVrednostE);
             PostaviMaksimum(100m, txtPDV, txtCarina);
 
-            // ISP-04: NHM naimenovanja ima 7 cifara (0 = nije unet)
-            txtNHMNaimenovanje.Minimum = 0;
-            txtNHMNaimenovanje.DecimalPlaces = 0;
-            txtNHMNaimenovanje.Maximum = 9999999m;
-            // dvoklik na naimenovanje (obrada iz dizajnera puni polja) pamti učitani NHM, da izmena ne traži 7 cifara
+            // RAZ-01/02: tarifni broj je tekst od 8 (ili 10) cifara, sa vodećom nulom; brojčano polje iz dizajnera se skriva
+            NapraviPoljeTarifnogBroja();
+            // dvoklik na naimenovanje (obrada iz dizajnera puni polja) pamti učitani broj, da izmena starog naimenovanja prođe
             gridGroupingControl1.TableControlCurrentCellControlDoubleClick += (s, e) => ZapamtiUcitaniNHM();
 
             // ISP-06: klik ili ulazak u brojčano polje označava ceo sadržaj, pa novi broj zamenjuje stari
@@ -56,8 +55,48 @@ namespace Saobracaj.Skladista_main
             }
         }
 
-        // NHM naimenovanja učitanog dvoklikom iz tabele (null kad nije učitano)
-        decimal? nhmUcitan;
+        // tarifni broj naimenovanja (zamena za brojčano polje txtNHMNaimenovanje)
+        TextBox txtTarifniBroj;
+
+        private void NapraviPoljeTarifnogBroja()
+        {
+            txtTarifniBroj = new TextBox
+            {
+                Name = "txtTarifniBroj",
+                Location = txtNHMNaimenovanje.Location,
+                Size = txtNHMNaimenovanje.Size,
+                Anchor = txtNHMNaimenovanje.Anchor,
+                Font = txtNHMNaimenovanje.Font,
+                TabIndex = txtNHMNaimenovanje.TabIndex,
+                MaxLength = TarifniBroj.MaxDuzina,
+                TextAlign = HorizontalAlignment.Right
+            };
+            // samo cifre (i kontrolni tasteri, npr. Backspace); odbijen znak dobija kratko objašnjenje pored polja
+            var napomena = new ToolTip();
+            txtTarifniBroj.KeyPress += (s, e) =>
+            {
+                if (char.IsControl(e.KeyChar) || char.IsDigit(e.KeyChar))
+                    return;
+                e.Handled = true;
+                napomena.Show("Samo cifre: 8, ili 10 za TARIC.", txtTarifniBroj, 0, txtTarifniBroj.Height + 2, 2500);
+            };
+            // nalepljen tekst (npr. "7321 19 00") gubi razmake i tačke; slova ostaju, pa ih Dodaj/Izmeni prijavi
+            txtTarifniBroj.Leave += (s, e) => txtTarifniBroj.Text = TarifniBroj.BezRazdvajanja(txtTarifniBroj.Text);
+            txtNHMNaimenovanje.Parent.Controls.Add(txtTarifniBroj);
+            txtTarifniBroj.BringToFront();
+            txtNHMNaimenovanje.Visible = false;
+            txtNHMNaimenovanje.TabStop = false;
+        }
+
+        // tarifni broj iz polja, samo cifre; "" kad nije unet
+        private string TarifniBrojNaimenovanja
+        {
+            get { return TarifniBroj.Normalizuj(txtTarifniBroj.Text); }
+            set { txtTarifniBroj.Text = TarifniBroj.Normalizuj(value); }
+        }
+
+        // tarifni broj naimenovanja učitanog dvoklikom iz tabele (null kad nije učitano)
+        string nhmUcitan;
 
         private void ZapamtiUcitaniNHM()
         {
@@ -66,30 +105,64 @@ namespace Saobracaj.Skladista_main
             {
                 var zapis = gridGroupingControl1.Table.CurrentRecord;
                 object v = zapis == null ? null : zapis.GetValue("NHM naimenovanja");
-                decimal d;
-                if (v != null && v != DBNull.Value && decimal.TryParse(v.ToString(), out d))
-                    nhmUcitan = d;
+                nhmUcitan = TarifniBroj.Normalizuj(v);
+                TarifniBrojNaimenovanja = nhmUcitan;
             }
             catch
             {
-                // bez učitane vrednosti važi pravilo od 7 cifara
+                // bez učitane vrednosti važi pravilo od 8 cifara
             }
         }
 
-        // ISP-04: NHM mora imati tačno 7 cifara ili biti 0 (nije unet).
-        // Izmena postojećeg naimenovanja prolazi dok se NHM ne menja: stara naimenovanja imaju NHM unet pre ovog pravila.
+        // RAZ-01: tarifni broj ima 8 cifara (10 za TARIC) ili je prazan.
+        // Izmena postojećeg naimenovanja prolazi dok se broj ne menja: stara naimenovanja imaju 7 cifara iz ranijeg pravila.
         private bool NHMIspravan(bool izmenaPostojeceg = false)
         {
-            decimal nhm = txtNHMNaimenovanje.Value;
-            if (izmenaPostojeceg && nhmUcitan.HasValue && nhm == nhmUcitan.Value)
+            string uneto = TarifniBroj.BezRazdvajanja(txtTarifniBroj.Text);
+            bool samoCifre = uneto.All(char.IsDigit);
+            string nhm = TarifniBrojNaimenovanja;
+            if (izmenaPostojeceg && samoCifre && nhmUcitan != null && nhm == nhmUcitan)
                 return true;
-            if (nhm != 0 && (nhm < 1000000m || nhm > 9999999m))
+            string greska = TarifniBroj.Provera(samoCifre ? nhm : uneto);
+            if (greska != null)
             {
-                MessageBox.Show("NHM mora imati 7 cifara.");
-                txtNHMNaimenovanje.Focus();
+                MessageBox.Show(greska, "Tarifni broj", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtTarifniBroj.Focus();
+                txtTarifniBroj.SelectAll();
                 return false;
             }
             return true;
+        }
+
+        // Dodaj: magacinski predmet u koji se upisuje mora postojati i pripadati otvorenom nalogu, jer tabela
+        // naimenovanja prikazuje stavke po nalogu (MagacinskiPredmet.RN). null = u redu, inače poruka.
+        private string PredmetZaNaimenovanje(int magacinskiPredmet)
+        {
+            using (var conn = new System.Data.SqlClient.SqlConnection(connection))
+            using (var cmd = new System.Data.SqlClient.SqlCommand("SELECT RN FROM dbo.MagacinskiPredmet WHERE ID = @ID", conn))
+            {
+                cmd.Parameters.AddWithValue("@ID", magacinskiPredmet);
+                conn.Open();
+                object rn = cmd.ExecuteScalar();
+                if (rn == null)
+                    return "Magacinski predmet " + magacinskiPredmet + " ne postoji u bazi.\n\nZatvorite nalog, otvorite ga ponovo i kliknite Snimi.";
+                if (rn == DBNull.Value || Convert.ToString(rn).Trim() != txtID.Text.Trim())
+                    return "Magacinski predmet " + magacinskiPredmet + " pripada nalogu " + Convert.ToString(rn) + ", a otvoren je nalog " + txtID.Text.Trim() +
+                           ".\nNaimenovanje se ne bi videlo u tabeli ovog naloga.\n\nZatvorite nalog i otvorite ga ponovo.";
+                return null;
+            }
+        }
+
+        // broj naimenovanja magacinskog predmeta; Dodaj poredi broj pre i posle upisa
+        private int BrojNaimenovanja(int magacinskiPredmet)
+        {
+            using (var conn = new System.Data.SqlClient.SqlConnection(connection))
+            using (var cmd = new System.Data.SqlClient.SqlCommand("SELECT COUNT(*) FROM dbo.RNCarinskoStavke WHERE IDNadredjena = @ID", conn))
+            {
+                cmd.Parameters.AddWithValue("@ID", magacinskiPredmet);
+                conn.Open();
+                return Convert.ToInt32(cmd.ExecuteScalar());
+            }
         }
 
         // Raspored kao na Prijemnici: grupe koje se skrivaju i pokazuju, bez praznih delova; tabela naimenovanja
@@ -116,6 +189,20 @@ namespace Saobracaj.Skladista_main
             traka.Controls.Add(new Label { Text = "Desni klik na tabelu: izbor kolona koje se prikazuju.", AutoSize = true, Margin = new Padding(12, 9, 0, 0) });
 
             grupeForme.Zavrsi(panelStavke, traka, panelMPEdit);
+        }
+
+        // Da li stavke prijemnice upućuju na naimenovanje (kolona IDNaimenovanja postoji tek posle skripte packing liste)
+        private bool NaimenovanjeKoristePrijemnice(int idNaimenovanja)
+        {
+            const string upit = "IF COL_LENGTH('dbo.RNCarinskoPrijemnicaStavke', 'IDNaimenovanja') IS NULL SELECT 0 " +
+                "ELSE EXEC sp_executesql N'SELECT COUNT(*) FROM dbo.RNCarinskoPrijemnicaStavke WHERE IDNaimenovanja = @ID', N'@ID int', @ID = @ID";
+            using (var conn = new System.Data.SqlClient.SqlConnection(connection))
+            using (var cmd = new System.Data.SqlClient.SqlCommand(upit, conn))
+            {
+                cmd.Parameters.AddWithValue("@ID", idNaimenovanja);
+                conn.Open();
+                return Convert.ToInt32(cmd.ExecuteScalar()) > 0;
+            }
         }
 
         // Vrsta komercijalnog naloga stiže kao „Komercijalno“ (TipSkladista, VrstaRN iz baze);

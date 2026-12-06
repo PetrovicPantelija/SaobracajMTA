@@ -42,7 +42,6 @@ namespace Saobracaj.Dokumenta
             conn.Open();
             SqlTransaction tran = conn.BeginTransaction();
             cmd.Transaction = tran;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -57,13 +56,7 @@ namespace Saobracaj.Dokumenta
             }
             finally
             {
-                if (!error)
-                {
-                    tran.Commit();
-                    MessageBox.Show("Uspesno upisan zapis", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
                 conn.Close();
-                if (error) { }
             }
         }
     }

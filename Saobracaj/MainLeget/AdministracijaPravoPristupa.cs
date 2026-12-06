@@ -51,6 +51,12 @@ namespace Saobracaj.MainLeget
         {
             FillComboBox();
             FillTreeView();
+
+            // ADM-01: prikaži prava korisnika koji je izabran na otvaranju,
+            // inače Sačuvaj briše sva njegova prava (stablo je prazno)
+            var korisnik = cboKorisnik.SelectedValue?.ToString().Trim();
+            if (!string.IsNullOrEmpty(korisnik))
+                LoadRightsForUser(korisnik);
         }
 
         // model za red iz mainNoviKartice

@@ -637,6 +637,8 @@ namespace Saobracaj.Dokumenta
 
         private void button3_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
 
 
             InsertPopisKontejnera ins = new InsertPopisKontejnera();

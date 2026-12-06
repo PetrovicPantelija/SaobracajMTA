@@ -330,6 +330,8 @@ namespace Saobracaj.Dokumenta
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertNarocilo del = new InsertNarocilo();
             del.DeleteNarocilo(Convert.ToInt32(txtNaStNar.Text));
             RefreshDataGridPoStavkeMAX();
@@ -435,6 +437,8 @@ namespace Saobracaj.Dokumenta
 
         private void button2_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertNarocilo ins = new InsertNarocilo();
             ins.DeleteNarociloStavka(Convert.ToInt32(txtNaPNarZap.Text));
             RefreshDataGridPoStavkeMAX();

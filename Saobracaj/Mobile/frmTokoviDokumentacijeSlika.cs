@@ -24,7 +24,7 @@ namespace Saobracaj.Mobile
 
         private void button1_Click(object sender, EventArgs e)
         {
-            txtPutanja.Text = @"\\192.168.129.7\TA\TokoviDokumentacijeSlike\" + txtSifraNajave.Text;
+            txtPutanja.Text = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaTA") + @"TokoviDokumentacijeSlike\" + txtSifraNajave.Text;
 
             string PictureFolder = txtPutanja.Text;
             ofd1.InitialDirectory = PictureFolder;
@@ -51,7 +51,7 @@ namespace Saobracaj.Mobile
             string result = Path.GetFileName(fileName);
             string targetPath = "";
 
-            targetPath = @"\\192.168.129.7\TA\TokoviDokumentacijeSlike\" + FolderDestinacije + @"\TokoviDokumentacijeSlike";
+            targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaTA") + @"TokoviDokumentacijeSlike\" + FolderDestinacije + @"\TokoviDokumentacijeSlike";
 
             string sourceFile = putanja;
             string destFile = System.IO.Path.Combine(targetPath, result);

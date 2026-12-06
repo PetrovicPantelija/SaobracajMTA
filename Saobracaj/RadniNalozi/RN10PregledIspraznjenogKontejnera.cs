@@ -222,6 +222,8 @@ namespace Saobracaj.RadniNalozi
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             if (txtID.Text != "")
             {
                 InsertRN rn = new InsertRN();
@@ -260,7 +262,7 @@ namespace Saobracaj.RadniNalozi
             if (dialogResult == DialogResult.Yes)
             {
                 RadniNalozi.InsertRN ir = new InsertRN();
-                ir.InsRN10PregledCeoVoz(Convert.ToDateTime(dtpDatumRasporeda.Value), txtNalogIzdao.Text, Convert.ToDateTime(dtpDatumRealizacije.Text), Convert.ToInt32(cboSaSklad.SelectedValue), Convert.ToInt32(cboSaPoz.SelectedValue), Convert.ToInt32(cboNaSklad.SelectedValue), Convert.ToInt32(cboNaPoz.SelectedValue), Convert.ToInt32(cboUsluga.SelectedValue), "", txtNapomena.Text, Convert.ToInt32(txtPrijemID.Text), txtKamion.Text);
+                ir.InsRN10PregledCeoVoz(Convert.ToDateTime(dtpDatumRasporeda.Value), txtNalogIzdao.Text, dtpDatumRealizacije.Value, Convert.ToInt32(cboSaSklad.SelectedValue), Convert.ToInt32(cboSaPoz.SelectedValue), Convert.ToInt32(cboNaSklad.SelectedValue), Convert.ToInt32(cboNaPoz.SelectedValue), Convert.ToInt32(cboUsluga.SelectedValue), "", txtNapomena.Text, Convert.ToInt32(txtPrijemID.Text), txtKamion.Text);
                 FillGV();
             }
             else if (dialogResult == DialogResult.No)

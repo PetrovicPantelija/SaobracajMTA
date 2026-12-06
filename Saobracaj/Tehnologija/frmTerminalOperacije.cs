@@ -207,6 +207,8 @@ namespace Saobracaj.Tehnologija
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertTerminalOperacije del = new InsertTerminalOperacije();
             del.DelTerminalOperacija(Convert.ToInt32(txtID.Text));
             RefreshDataGrid();

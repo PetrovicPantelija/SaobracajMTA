@@ -3399,6 +3399,8 @@ int terminal;
 
         private void button8_Click(object sender, EventArgs e)
         {
+            if (System.Windows.Forms.MessageBox.Show("Obrisati izabrane stavke?", "Brisanje", System.Windows.Forms.MessageBoxButtons.YesNo, System.Windows.Forms.MessageBoxIcon.Question) != System.Windows.Forms.DialogResult.Yes)
+                return;
             int pom = 0;
             InsertUvozKonacna uvK = new InsertUvozKonacna();
 

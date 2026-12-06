@@ -237,6 +237,8 @@ namespace Saobracaj.Uvoz
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertVrstaRobeHS ins = new InsertVrstaRobeHS();
             ins.DelVrstaRobeHS(Convert.ToInt32(txtID.Text.ToString()));
             FillGV();

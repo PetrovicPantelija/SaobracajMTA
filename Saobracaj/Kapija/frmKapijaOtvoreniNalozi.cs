@@ -167,6 +167,8 @@ namespace Saobracaj.Kapija
 /*" where KapijaUlaz = 0 or KapijaUlaz = 10" +  */
 " WHERE (KapijaUlaz = 0 OR KapijaUlaz = 10) AND RadniNalogInterniPotvrda.FazaUsluge = 1 " +
 "AND ((RadniNalogInterniPotvrda.Scenario <> 3  AND radninaloginterni.idmanipulacijajed in( 69,70,71))   OR    (RadniNalogInterniPotvrda.Scenario = 3 AND RadniNalogInterni.IDManipulacijaJed = 69) )" +
+// KPJ-13: BrojOsnov pokazuje na IzvozKonacna samo za izvozne naloge (OJIzdavanja = 2)
+" AND RadniNalogInterni.OJIzdavanja = 2 " +
 "    union  select RadniNalogInterni.ID as KomNalogID, 'Izvoz' as Izvor, 'ODLAZAK',  KorisnikIzdao, IZvozKonacna.BrojKontejnera, " +
 " TipKontenjera.SkNaziv as VrstaKontejnera, " +
 " (Select Top 1 Scenario.Naziv from Scenario where Scenario.ID = IzvozKonacna.Scenario) as SC, " +
@@ -188,7 +190,8 @@ namespace Saobracaj.Kapija
 " WHERE Kalmar = 1 AND KapijaIzlaz = 0  " +
 " AND ( ( RadniNalogInterniPotvrda.FazaUsluge = 1 AND RadniNalogInterniPotvrda.Scenario = 1 AND RadniNalogInterniPotvrda.Kalmar = 1) " +
 " OR (RadniNalogInterniPotvrda.FazaUsluge = 1 AND RadniNalogInterniPotvrda.Scenario = 2 AND ( ( radninaloginterni.idmanipulacijajed = 69 AND radninaloginternipotvrda.dozvolaizlaz = 1) OR   ( radninaloginterni.idmanipulacijajed in ( 70, 71)  AND radninaloginternipotvrda.kalmar = 1)) )" +
-"  OR (RadniNalogInterniPotvrda.FazaUsluge = 2 AND RadniNalogInterniPotvrda.Scenario = 3 AND radninaloginternipotvrda.dozvolaizlaz = 1)) ";
+"  OR (RadniNalogInterniPotvrda.FazaUsluge = 2 AND RadniNalogInterniPotvrda.Scenario = 3 AND radninaloginternipotvrda.dozvolaizlaz = 1)) " +
+" AND RadniNalogInterni.OJIzdavanja = 2 ";
 
 
             var s_connection = Sifarnici.frmLogovanje.connectionString;
@@ -232,7 +235,9 @@ namespace Saobracaj.Kapija
             string vozac = "";
             string registarskibroj = "";
             string kontakt = "";
+            // prazan tekst, ne null: SqlParameter sa Value = null se ne šalje proceduri
             string kontaktunutarfirme = "";
+            string razlogdolaska = "";
             int NalogID = 0;
             string smer = "";
             if (gridGroupingControl2.Table.CurrentRecord != null)
@@ -242,11 +247,14 @@ namespace Saobracaj.Kapija
                 kontakt = gridGroupingControl2.Table.CurrentRecord.GetValue("BrojTelefona").ToString();
                 NalogID = Convert.ToInt32(gridGroupingControl2.Table.CurrentRecord.GetValue("KomNalogID").ToString());
                 smer = gridGroupingControl2.Table.CurrentRecord.GetValue("Smer").ToString();
-
+                // KPJ-11: kontakt unutar firme je korisnik koji je izdao nalog (ne telefon vozača); razlog dolaska iz naloga
+                kontaktunutarfirme = Convert.ToString(gridGroupingControl2.Table.CurrentRecord.GetValue("KorisnikIzdao")).Trim();
+                razlogdolaska = Convert.ToString(gridGroupingControl2.Table.CurrentRecord.GetValue("Izvor")).Trim();
             }
 
             if (smer.Trim().ToUpper() != "DOLAZAK")
             {
+                MessageBox.Show("Izaberite nalog za DOLAZAK.");
 
                 return;
             }
@@ -264,7 +272,7 @@ namespace Saobracaj.Kapija
             }
 
             InsertKapija ins = new InsertKapija();
-                int noviID = ins.InsKapija(1, vozac, registarskibroj, kontakt, "Izvoz", null, kontakt, kor, NalogID);
+                int noviID = ins.InsKapija(1, vozac, registarskibroj, kontakt, razlogdolaska, null, kontaktunutarfirme, kor, NalogID);
              txtID.Text = noviID.ToString();
              VratiPodatke();
 
@@ -272,24 +280,17 @@ namespace Saobracaj.Kapija
 
         private void button1_Click(object sender, EventArgs e)
         {
-            DialogResult rezultat = MessageBox.Show(
-               "Da li ste sigurni da želite da prijavite neslaganje?",
-               "Potvrda neslaganja",
-               MessageBoxButtons.YesNo,
-               MessageBoxIcon.Question
-           );
-
-            if (rezultat != DialogResult.Yes)
+            // KAP-04: nalog se uzima iz izabranog reda; txtID posle „Potvrdi dolazak“ sadrži ID iz tabele Kapija, ne nalog
+            int nalogID;
+            var zapis = gridGroupingControl2.Table.CurrentRecord;
+            if (zapis == null || !int.TryParse(Convert.ToString(zapis.GetValue("KomNalogID")), out nalogID) || nalogID <= 0)
             {
-                return;
-            }
-            if (txtID.Text == "")
-            {
-                MessageBox.Show("Izaberite zapis");
+                MessageBox.Show("Izaberite nalog u listi.");
                 return;
             }
             InsertKapija ukn = new InsertKapija();
-            ukn.UpdeteKapijaNeslaganje(Convert.ToInt32(txtID.Text));
+            ukn.UpdeteKapijaNeslaganje(nalogID);
+            VratiPodatke();
         }
 
         private void gridGroupingControl2_TableControlCellClick(object sender, GridTableControlCellClickEventArgs e)
@@ -683,7 +684,12 @@ namespace Saobracaj.Kapija
                 return;
             }
 
-            int scenario = Convert.ToInt32(dtPodaci.Rows[0]["Scenario"].ToString());
+            // KPJ-10: Scenario NULL ne obara petlju potvrde odlaska
+            int scenario;
+            if (!int.TryParse(Convert.ToString(dtPodaci.Rows[0]["Scenario"]), out scenario))
+            {
+                return;
+            }
             switch (scenario)
             {
                 // GRUPA I
@@ -729,16 +735,19 @@ namespace Saobracaj.Kapija
             using (SqlConnection con = new SqlConnection(s_connection))
             {
 
-                string query = @"SELECT i.ID, Scenario,
+                // KPJ-10: kod više zapisa u Kapiji za isti nalog uzima se poslednji (TOP 1 ... ORDER BY ka.ID DESC)
+                string query = @"SELECT TOP 1 i.ID, i.Scenario,
                         LTRIM(RTRIM(mu.Naziv)) AS MestoSpustanjaPunogKontejnera,
                         ka.DatumOdlaska
                         FROM IzvozKonacna i
                              LEFT JOIN MestaUtovara mu ON i.MestoPreuzimanja2 = mu.ID
                              LEFT JOIN RadniNalogInterni rni on rni.BrojOsnov =  i.ID
 							 LEFT JOIN Kapija ka on ka.NalogID =  rni.ID
-                        WHERE rni.ID = " + kontejnerID;
+                        WHERE rni.ID = @NalogID AND rni.OJIzdavanja = 2
+                        ORDER BY ka.ID DESC";
 
                 SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@NalogID", (object)kontejnerID ?? DBNull.Value);
 
                 try
                 {
@@ -746,16 +755,11 @@ namespace Saobracaj.Kapija
                     SqlDataReader dr = cmd.ExecuteReader();
 
                     dt.Load(dr);
-
-                    foreach (DataColumn col in dt.Columns)
-                    {
-                        Console.WriteLine("Kolona: " + col.ColumnName + " | Tip: " + col.DataType);
-                    }
                     dr.Close();
                 }
                 catch (Exception ex)
                 {
-
+                    MessageBox.Show("Greška pri čitanju podataka za log kontejnera (nalog " + kontejnerID + "): " + ex.Message);
                 }
             }
 

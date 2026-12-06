@@ -1226,7 +1226,7 @@ namespace Saobracaj.Dokumenta
                     {
                         txtSifra.Text = row.Cells[1].Value.ToString();
                         txtPutanja.Text = row.Cells[2].Value.ToString();
-                        txtPutanja.Text = txtPutanja.Text.Replace("192.168.129.7", "\\\\192.168.129.7\\TA");
+                        txtPutanja.Text = txtPutanja.Text.Replace("192.168.129.7", Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaTA").TrimEnd('\\'));
 
                     }
                 }

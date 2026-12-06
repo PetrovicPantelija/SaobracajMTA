@@ -26,6 +26,7 @@ namespace Saobracaj.Skladista_main
             IdNaloga = idNaloga;
             ChangeTextBox();
             this.Text = "Mesto Istovara";
+            PrimeniSava();   // redizajn Sava (frmMestoIsporuke.Sava.cs)
         }
 
         private void ChangeTextBox()
@@ -355,36 +356,44 @@ namespace Saobracaj.Skladista_main
 
         private void btnSnimi_Click(object sender, EventArgs e)
         {
-            int? mestoIstovara = null;
-            bool potvrdjenNalog = proveriDaLiJePotvrdioLO();
-
-            if (potvrdjenNalog == true)
+            try
             {
-                MessageBox.Show("Nalog je već potvrđen i njije moguće snimiti izmene!");
-                return;
-            }
+                int? mestoIstovara = null;
+                bool potvrdjenNalog = proveriDaLiJePotvrdioLO();
+
+                if (potvrdjenNalog == true)
+                {
+                    MessageBox.Show("Nalog je već potvrđen i njije moguće snimiti izmene!");
+                    return;
+                }
                
 
-            if (int.TryParse(cboMestoIstovaraPrijem.SelectedValue.ToString(), out int mestoIstovaraInt))
-            {
+                if (int.TryParse(cboMestoIstovaraPrijem.SelectedValue.ToString(), out int mestoIstovaraInt))
+                {
 
-                mestoIstovara = mestoIstovaraInt;
-            }
-            int? adresaPrijem = null;
-            if (cboAdresaPrijem.SelectedValue != null)
-            {
-                adresaPrijem = Convert.ToInt32(cboAdresaPrijem.SelectedValue);
-            }
-            int? kontaktOsobaPrijem = null;
-            if (cboKontaktOsobaPrijem.SelectedValue != null)
-            {
-                kontaktOsobaPrijem = Convert.ToInt32(cboKontaktOsobaPrijem.SelectedValue);
-            }
+                    mestoIstovara = mestoIstovaraInt;
+                }
+                int? adresaPrijem = null;
+                if (cboAdresaPrijem.SelectedValue != null)
+                {
+                    adresaPrijem = Convert.ToInt32(cboAdresaPrijem.SelectedValue);
+                }
+                int? kontaktOsobaPrijem = null;
+                if (cboKontaktOsobaPrijem.SelectedValue != null)
+                {
+                    kontaktOsobaPrijem = Convert.ToInt32(cboKontaktOsobaPrijem.SelectedValue);
+                }
 
-            InsertCarinskoSkladiste insc = new InsertCarinskoSkladiste();
-            insc.UpdateRadniNalogDirektniIstovar(IdNaloga, mestoIstovara, adresaPrijem, kontaktOsobaPrijem);
+                InsertCarinskoSkladiste insc = new InsertCarinskoSkladiste();
+                insc.UpdateRadniNalogDirektniIstovar(IdNaloga, mestoIstovara, adresaPrijem, kontaktOsobaPrijem);
 
-            MessageBox.Show("Podaci su uspešno snimljeni! ");
+                MessageBox.Show("Podaci su uspešno snimljeni! ");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Snimi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
     }
     

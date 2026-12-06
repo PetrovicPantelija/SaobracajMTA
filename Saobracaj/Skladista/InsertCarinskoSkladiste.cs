@@ -35,7 +35,6 @@ namespace Saobracaj.Skladista
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -51,19 +50,8 @@ namespace Saobracaj.Skladista
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
         public void InsertDodatneUsluge(int ID,int RN,int Usluga)
@@ -98,7 +86,6 @@ namespace Saobracaj.Skladista
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -114,19 +101,8 @@ namespace Saobracaj.Skladista
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
         public int InsertRadniNalogDirektni(string Status, DateTime Datum, string Korisnik, string VrstaRN, string TipRN, string CarinskoSkladiste, int? Nalogodavac, int? CarinskiPostupak,
@@ -904,7 +880,6 @@ DateTime PlaniraniDatum2Prijem,string BrojKontejneraPrijem,string PosebniUslovi,
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -920,19 +895,8 @@ DateTime PlaniraniDatum2Prijem,string BrojKontejneraPrijem,string PosebniUslovi,
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
         public void UpdateRN(int ID,string TipRn, string CarinskoSkladiste, int MagacinskiBroj, int Nalogodavac, int VlasnikRobe, string VrstaRobe, string NacinPakovanja, int OstalaSkladista,
@@ -1175,7 +1139,6 @@ DateTime PlaniraniDatum2Prijem,string BrojKontejneraPrijem,string PosebniUslovi,
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1191,19 +1154,8 @@ DateTime PlaniraniDatum2Prijem,string BrojKontejneraPrijem,string PosebniUslovi,
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -1225,7 +1177,6 @@ DateTime PlaniraniDatum2Prijem,string BrojKontejneraPrijem,string PosebniUslovi,
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1241,19 +1192,8 @@ DateTime PlaniraniDatum2Prijem,string BrojKontejneraPrijem,string PosebniUslovi,
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nalog je uspešno izbrisan!", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -1283,7 +1223,6 @@ DateTime PlaniraniDatum2Prijem,string BrojKontejneraPrijem,string PosebniUslovi,
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1299,19 +1238,8 @@ DateTime PlaniraniDatum2Prijem,string BrojKontejneraPrijem,string PosebniUslovi,
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -1340,7 +1268,6 @@ DateTime PlaniraniDatum2Prijem,string BrojKontejneraPrijem,string PosebniUslovi,
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1356,19 +1283,8 @@ DateTime PlaniraniDatum2Prijem,string BrojKontejneraPrijem,string PosebniUslovi,
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
         public void DeleteMagacinskiBrojCarinski(int ID)
@@ -1388,7 +1304,6 @@ DateTime PlaniraniDatum2Prijem,string BrojKontejneraPrijem,string PosebniUslovi,
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1404,19 +1319,8 @@ DateTime PlaniraniDatum2Prijem,string BrojKontejneraPrijem,string PosebniUslovi,
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -1494,7 +1398,6 @@ DateTime PlaniraniDatum2Prijem,string BrojKontejneraPrijem,string PosebniUslovi,
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1510,19 +1413,8 @@ DateTime PlaniraniDatum2Prijem,string BrojKontejneraPrijem,string PosebniUslovi,
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -1612,7 +1504,6 @@ DateTime PlaniraniDatum2Prijem,string BrojKontejneraPrijem,string PosebniUslovi,
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1628,19 +1519,8 @@ DateTime PlaniraniDatum2Prijem,string BrojKontejneraPrijem,string PosebniUslovi,
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -1779,7 +1659,6 @@ DateTime PlaniraniDatum2Prijem,string BrojKontejneraPrijem,string PosebniUslovi,
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1795,19 +1674,8 @@ DateTime PlaniraniDatum2Prijem,string BrojKontejneraPrijem,string PosebniUslovi,
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
         public void InsertMagacinskiPredmet(int RN,int MB,DateTime Godina,int VlasnikRobe,int TipSkladista,string CI,string SifraSkladista,string VrstaCP,string BrojJCI,
@@ -1941,7 +1809,6 @@ DateTime PlaniraniDatum2Prijem,string BrojKontejneraPrijem,string PosebniUslovi,
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1957,19 +1824,8 @@ DateTime PlaniraniDatum2Prijem,string BrojKontejneraPrijem,string PosebniUslovi,
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
         public void UpdateMagacinskiPredmet(int ID,int RN, int MB, DateTime Godina, int VlasnikRobe, int TipSkladista, string CI, string SifraSkladista, string VrstaCP, string BrojJCI,
@@ -2111,7 +1967,6 @@ DateTime PlaniraniDatum2Prijem,string BrojKontejneraPrijem,string PosebniUslovi,
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -2127,19 +1982,8 @@ DateTime PlaniraniDatum2Prijem,string BrojKontejneraPrijem,string PosebniUslovi,
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
         public void InsertNalogRukovalac(int ID, int Prijemnica, int Rukovalac, string Pozicija, decimal Koleta, int Paleta, int PaletaTip, decimal Bruto, int DodatneUsluge, string Napomena,
@@ -2248,7 +2092,6 @@ DateTime PlaniraniDatum2Prijem,string BrojKontejneraPrijem,string PosebniUslovi,
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -2264,19 +2107,8 @@ DateTime PlaniraniDatum2Prijem,string BrojKontejneraPrijem,string PosebniUslovi,
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos uspešno završen", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
     }

@@ -57,7 +57,7 @@ namespace Saobracaj.Uvoz
                     if (control is System.Windows.Forms.Button buttons)
                     {
 
-                        buttons.BackColor = Color.FromArgb(90, 199, 249); // Example: Change background color  -- Svetlo plava
+                        if (buttons.BackColor != Saobracaj.Theme.SavaTheme.BezFunkcije) buttons.BackColor = Color.FromArgb(90, 199, 249); // Example: Change background color  -- Svetlo plava
                         buttons.ForeColor = Color.White;  //51; 51; 54  - Pozadina Bela
                         buttons.Font = new System.Drawing.Font("Helvetica", 9);  // Example: Change font
                         buttons.FlatStyle = FlatStyle.Flat;
@@ -134,6 +134,7 @@ namespace Saobracaj.Uvoz
         {
             InitializeComponent();
             ChangeTextBox();
+            PrimeniSava();   // redizajn Sava (frmDodatneUsluge.Sava.cs)
         }
 
 
@@ -144,6 +145,7 @@ namespace Saobracaj.Uvoz
             OJPF = OJ;
             OsnovPF = Osnov;
             ChangeTextBox();
+            PrimeniSava();   // redizajn Sava (frmDodatneUsluge.Sava.cs)
         }
 
         private void button3_Click(object sender, EventArgs e)
@@ -275,7 +277,8 @@ namespace Saobracaj.Uvoz
             if (OJPF == 2)
             {
                 chkIzvoz.Checked = true;
-                select = " Select RadniNalogInterni.ID as ID,  " +
+                // BrojOsnov je potreban klikom na red (GetValue("BrojOsnov"))
+                select = " Select RadniNalogInterni.ID as ID, RadniNalogInterni.BrojOsnov, " +
      " RadniNalogInterni.IDManipulacijaJed, VrstaManipulacije.Naziv, Uradjen , RadniNalogInterni.KonkretaIDUsluge from RadniNalogInterni " +
      " inner join IzvozKonacna on IzvozKonacna.ID = RadniNalogInterni.BrojOsnov " +
      " inner join VrstaManipulacije on VrstaManipulacije.ID = RadniNalogInterni.IDManipulacijaJed " +
@@ -285,7 +288,7 @@ namespace Saobracaj.Uvoz
             else if (OJPF==1)
             {
                 chkUvoz.Checked = true;
-                select = " Select RadniNalogInterni.ID as ID, RadniNalogInterni.IDManipulacijaJed, VrstaManipulacije.Naziv,  RadniNalogInterni.KonkretaIDUsluge from RadniNalogInterni " +
+                select = " Select RadniNalogInterni.ID as ID, RadniNalogInterni.BrojOsnov, RadniNalogInterni.IDManipulacijaJed, VrstaManipulacije.Naziv, RadniNalogInterni.Uradjen, RadniNalogInterni.KonkretaIDUsluge from RadniNalogInterni " +
                    " inner join UvozKonacna on UvozKOnacna.ID = RadniNalogInterni.BrojOsnov " +
      "  inner join VrstaManipulacije on VrstaManipulacije.ID = RadniNalogInterni.IDManipulacijaJed " +
      "  where RadniNalogInterni.OJIzdavanja = 1 and VrstaManipulacije.Dodatna = 1 " +
@@ -321,61 +324,74 @@ namespace Saobracaj.Uvoz
 
         private void button4_Click(object sender, EventArgs e)
         {
-            int pom = 0;
-            int pomPotvrdiUradjen = 0;
-            if (chkPotvrdiUradjen.Checked == true)
+            try
             {
-                pomPotvrdiUradjen = 1;
-            }
-            InsertUvozKonacna uvK = new InsertUvozKonacna();
-            if (chkIzvoz.Checked == true)
-            {
-                try
+                int pom = 0;
+                int pomPotvrdiUradjen = 0;
+                if (chkPotvrdiUradjen.Checked == true)
                 {
-                    uvK.ZavrsiDodatnuUsluguIzvozZadata(Convert.ToInt32(txtNalogID.Text), Convert.ToInt32(txtKonkretnaMan.Text), Convert.ToDecimal(num1.Value), txtNapomena.Text, pomPotvrdiUradjen, Convert.ToDecimal(num2.Value));
+                    pomPotvrdiUradjen = 1;
+                }
+                InsertUvozKonacna uvK = new InsertUvozKonacna();
+                if (chkIzvoz.Checked == true)
+                {
+                    try
+                    {
+                        uvK.ZavrsiDodatnuUsluguIzvozZadata(Convert.ToInt32(txtNalogID.Text), Convert.ToInt32(txtKonkretnaMan.Text), Convert.ToDecimal(num1.Value), txtNapomena.Text, pomPotvrdiUradjen, Convert.ToDecimal(num2.Value));
+
+                    }
+                    catch
+                    {
+                        MessageBox.Show("Nije uspela promena usluge");
+                    }
+
 
                 }
-                catch
+                else if (chkUvoz.Checked == true)
                 {
-                    MessageBox.Show("Nije uspela promena usluge");
+                    try
+                    {
+                       uvK.ZavrsiDodatnuUsluguUvozZadata(Convert.ToInt32(txtNalogID.Text), Convert.ToInt32(txtKonkretnaMan.Text), Convert.ToDecimal(num1.Value), txtNapomena.Text, pomPotvrdiUradjen, Convert.ToDecimal(num2.Value));
+
+                    }
+                    catch
+                    {
+                        MessageBox.Show("Nije uspela promena usluge");
+                    }
+
                 }
-
-
-            }
-            else if (chkUvoz.Checked == true)
-            {
-                try
+                else if (chkDodatne.Checked == true)
                 {
-                   uvK.ZavrsiDodatnuUsluguUvozZadata(Convert.ToInt32(txtNalogID.Text), Convert.ToInt32(txtKonkretnaMan.Text), Convert.ToDecimal(num1.Value), txtNapomena.Text, pomPotvrdiUradjen, Convert.ToDecimal(num2.Value));
-
-                }
-                catch
-                {
-                    MessageBox.Show("Nije uspela promena usluge");
-                }
-
-            }
-            else if (chkDodatne.Checked == true)
-            {
                
 
-                    string kor = Sifarnici.frmLogovanje.user;
-                if (chkUvozniPosao.Checked == true )
-                {
+                        string kor = Sifarnici.frmLogovanje.user;
+                    if (txtBrojOsnov.Text.Trim() == "")   // OSK-06
+                    {
+                        MessageBox.Show("Kontejner " + txtkontejner.Text + " nije pronađen u " + (chkUvozniPosao.Checked ? "uvozu" : "izvozu") + ". Usluga nije upisana.");
+                        return;
+                    }
+                    if (chkUvozniPosao.Checked == true )
+                    {
 
-                    uvK.InsUbaciDodatnuUsluguUvoz(Convert.ToInt32(txtBrojOsnov.Text), Convert.ToInt32(cboUsluga.SelectedValue), Convert.ToDouble(num1.Value), txtNapomena.Text, kor.ToString().TrimEnd(), pomPotvrdiUradjen, Convert.ToDecimal(num2.Value));
+                        uvK.InsUbaciDodatnuUsluguUvoz(Convert.ToInt32(txtBrojOsnov.Text), Convert.ToInt32(cboUsluga.SelectedValue), Convert.ToDouble(num1.Value), txtNapomena.Text, kor.ToString().TrimEnd(), pomPotvrdiUradjen, Convert.ToDecimal(num2.Value));
                   
 
-                }
-                else
-                {
-                    uvK.InsUbaciDodatnuUsluguIzvoz(Convert.ToInt32(txtBrojOsnov.Text), Convert.ToInt32(cboUsluga.SelectedValue), Convert.ToDouble(num1.Value), txtNapomena.Text, kor, pomPotvrdiUradjen, Convert.ToDecimal(num2.Value));
-                }
+                    }
+                    else
+                    {
+                        uvK.InsUbaciDodatnuUsluguIzvoz(Convert.ToInt32(txtBrojOsnov.Text), Convert.ToInt32(cboUsluga.SelectedValue), Convert.ToDouble(num1.Value), txtNapomena.Text, kor, pomPotvrdiUradjen, Convert.ToDecimal(num2.Value));
+                    }
                    
           
 
-            }
+                }
          
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Sačuvaj promenu", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void VratiPodatkeZaUslugu(int ID)
@@ -454,7 +470,9 @@ namespace Saobracaj.Uvoz
 
             con.Open();
 
-            SqlCommand cmd = new SqlCommand("SELECT top 1 ID from UvozKonacna where BrojKontejnera= '" + Kontejner + "' Order By ID Desc", con);
+            txtBrojOsnov.Text = "";   // OSK-06: bez reda za kontejner ne ostaje broj prethodnog kontejnera
+            SqlCommand cmd = new SqlCommand("SELECT top 1 ID from UvozKonacna where BrojKontejnera = @Kontejner Order By ID Desc", con);
+            cmd.Parameters.AddWithValue("@Kontejner", Kontejner);
             SqlDataReader dr = cmd.ExecuteReader();
 
             while (dr.Read())
@@ -473,7 +491,9 @@ namespace Saobracaj.Uvoz
 
             con.Open();
 
-            SqlCommand cmd = new SqlCommand("SELECT top 1 ID from IzvozKonacna where BrojKontejnera= '" + Kontejner + "' Order By ID Desc", con);
+            txtBrojOsnov.Text = "";   // OSK-06: bez reda za kontejner ne ostaje broj prethodnog kontejnera
+            SqlCommand cmd = new SqlCommand("SELECT top 1 ID from IzvozKonacna where BrojKontejnera = @Kontejner Order By ID Desc", con);
+            cmd.Parameters.AddWithValue("@Kontejner", Kontejner);
             SqlDataReader dr = cmd.ExecuteReader();
 
             while (dr.Read())
@@ -506,10 +526,13 @@ namespace Saobracaj.Uvoz
                     }
                     else
                     {
-                        txtBrojOsnov.Text = gridGroupingControl1.Table.CurrentRecord.GetValue("BrojOsnov").ToString();
-                        txtKonkretnaMan.Text = gridGroupingControl1.Table.CurrentRecord.GetValue("KonkretaIDUsluge").ToString();
-                        txtNalogID.Text = gridGroupingControl1.Table.CurrentRecord.GetValue("ID").ToString();
-                        cboUsluga.SelectedValue = Convert.ToInt32(gridGroupingControl1.Table.CurrentRecord.GetValue("IDManipulacijaJed").ToString());
+                        // Convert.ToString: NULL vrednost u redu ne obara klik
+                        txtBrojOsnov.Text = Convert.ToString(gridGroupingControl1.Table.CurrentRecord.GetValue("BrojOsnov"));
+                        txtKonkretnaMan.Text = Convert.ToString(gridGroupingControl1.Table.CurrentRecord.GetValue("KonkretaIDUsluge"));
+                        txtNalogID.Text = Convert.ToString(gridGroupingControl1.Table.CurrentRecord.GetValue("ID"));
+                        int idManipulacije;
+                        int.TryParse(Convert.ToString(gridGroupingControl1.Table.CurrentRecord.GetValue("IDManipulacijaJed")), out idManipulacije);
+                        cboUsluga.SelectedValue = idManipulacije;
                         VratiPodatkeZaUslugu(Convert.ToInt32(cboUsluga.SelectedValue));
                     }
                    

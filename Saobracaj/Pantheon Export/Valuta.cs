@@ -126,7 +126,7 @@ namespace Saobracaj.Pantheon_Export
                     foreach (var item in combinedData)
                     {
                         string jsonOutput = JsonConvert.SerializeObject(item, Formatting.Indented);
-                        var httpWebRequest = (HttpWebRequest)WebRequest.Create("http://192.168.129.2:3333/api/Faktura/FakturaPost");
+                        var httpWebRequest = (HttpWebRequest)WebRequest.Create(Saobracaj.Administracija.Podesavanja.PantheonApi("api/Faktura/FakturaPost"));
                         httpWebRequest.ContentType = "application/json";
                         httpWebRequest.Method = "POST";
                         httpWebRequest.Timeout = 120000;
@@ -247,7 +247,7 @@ namespace Saobracaj.Pantheon_Export
                     {
                         string jsonOutput = JsonConvert.SerializeObject(item, Formatting.Indented);
 
-                        var httpWebRequest = (HttpWebRequest)WebRequest.Create("http://192.168.129.2:3333/api/RacunDobavljaca/RacunDobavljacaPost");
+                        var httpWebRequest = (HttpWebRequest)WebRequest.Create(Saobracaj.Administracija.Podesavanja.PantheonApi("api/RacunDobavljaca/RacunDobavljacaPost"));
                         httpWebRequest.ContentType = "application/json";
                         httpWebRequest.Method = "POST";
                         using (var streamWriter = new StreamWriter(httpWebRequest.GetRequestStream()))
@@ -384,7 +384,7 @@ namespace Saobracaj.Pantheon_Export
                     foreach (var item in combinedData)
                     {
                         string jsonOutput = JsonConvert.SerializeObject(item, Formatting.Indented);
-                        var httpWebRequest = (HttpWebRequest)WebRequest.Create("http://192.168.129.2:3333/api/Faktura/FakturaPost");
+                        var httpWebRequest = (HttpWebRequest)WebRequest.Create(Saobracaj.Administracija.Podesavanja.PantheonApi("api/Faktura/FakturaPost"));
                         httpWebRequest.ContentType = "application/json";
                         httpWebRequest.Method = "POST";
                         httpWebRequest.Timeout = 120000;
@@ -505,7 +505,7 @@ namespace Saobracaj.Pantheon_Export
                     {
                         string jsonOutput = JsonConvert.SerializeObject(item, Formatting.Indented);
 
-                        var httpWebRequest = (HttpWebRequest)WebRequest.Create("http://192.168.129.2:3333/api/RacunDobavljaca/RacunDobavljacaPost");
+                        var httpWebRequest = (HttpWebRequest)WebRequest.Create(Saobracaj.Administracija.Podesavanja.PantheonApi("api/RacunDobavljaca/RacunDobavljacaPost"));
                         httpWebRequest.ContentType = "application/json";
                         httpWebRequest.Method = "POST";
                         using (var streamWriter = new StreamWriter(httpWebRequest.GetRequestStream()))

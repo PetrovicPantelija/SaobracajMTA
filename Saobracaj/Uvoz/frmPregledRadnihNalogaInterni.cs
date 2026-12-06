@@ -438,7 +438,10 @@ namespace Saobracaj.Uvoz
                     }
                 }
             }
-            catch { }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Završavanje naloga nije uspelo: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
             FillGVOtvoreni();
 
         }

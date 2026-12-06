@@ -325,6 +325,8 @@ namespace Saobracaj.Uvoz
 
         private void button1_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrane stavke?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             foreach (DataGridViewRow row in dataGridView2.Rows)
             {
                 if (row.Selected == true)

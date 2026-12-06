@@ -44,7 +44,7 @@
             // 
             this.btnUpravljanjeSkladistem.AccessibleName = "Button";
             this.btnUpravljanjeSkladistem.AllowWrapText = true;
-            this.btnUpravljanjeSkladistem.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnUpravljanjeSkladistem.BackColor = System.Drawing.Color.Orange;
             this.btnUpravljanjeSkladistem.Font = new System.Drawing.Font("Segoe UI Semibold", 18F);
             this.btnUpravljanjeSkladistem.ForeColor = System.Drawing.Color.White;
             this.btnUpravljanjeSkladistem.ImageMargin = new System.Windows.Forms.Padding(20, 20, 20, 10);
@@ -52,7 +52,7 @@
             this.btnUpravljanjeSkladistem.Location = new System.Drawing.Point(952, 85);
             this.btnUpravljanjeSkladistem.Name = "btnUpravljanjeSkladistem";
             this.btnUpravljanjeSkladistem.Size = new System.Drawing.Size(288, 225);
-            this.btnUpravljanjeSkladistem.Style.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnUpravljanjeSkladistem.Style.BackColor = System.Drawing.Color.Orange;
             this.btnUpravljanjeSkladistem.Style.ForeColor = System.Drawing.Color.White;
             this.btnUpravljanjeSkladistem.Style.Image = ((System.Drawing.Image)(resources.GetObject("resource.Image")));
             this.btnUpravljanjeSkladistem.TabIndex = 515;

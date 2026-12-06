@@ -41,7 +41,7 @@ namespace Saobracaj.MainLeget.Izvoz
             if (main == null) return;
 
             main.OtvoriFormuSaPravom(
-                btnLogistikaIzvoza0Kreiraj.Text,
+                sfButton2.Text,
                 () => new Saobracaj.Izvoz.frmPregledPorudzbenica(1)
             );
         }
@@ -52,7 +52,7 @@ namespace Saobracaj.MainLeget.Izvoz
             if (main == null) return;
 
             main.OtvoriFormuSaPravom(
-                btnLogistikaIzvoza0Kreiraj.Text,
+                sfButton3.Text,
                 () => new Saobracaj.Izvoz.frmPregledPorudzbenica(2)
             );
         }

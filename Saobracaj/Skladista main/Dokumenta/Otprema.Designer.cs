@@ -531,7 +531,7 @@
             // 
             // btnSaglasnost
             // 
-            this.btnSaglasnost.BackColor = System.Drawing.SystemColors.Highlight;
+            this.btnSaglasnost.BackColor = System.Drawing.Color.Orange;
             this.btnSaglasnost.ForeColor = System.Drawing.SystemColors.Control;
             this.btnSaglasnost.Location = new System.Drawing.Point(1174, 403);
             this.btnSaglasnost.Name = "btnSaglasnost";
@@ -542,7 +542,7 @@
             // 
             // btnIspravka
             // 
-            this.btnIspravka.BackColor = System.Drawing.SystemColors.Highlight;
+            this.btnIspravka.BackColor = System.Drawing.Color.Orange;
             this.btnIspravka.ForeColor = System.Drawing.SystemColors.Control;
             this.btnIspravka.Location = new System.Drawing.Point(1174, 347);
             this.btnIspravka.Name = "btnIspravka";
@@ -553,7 +553,7 @@
             // 
             // btnStorno
             // 
-            this.btnStorno.BackColor = System.Drawing.SystemColors.Highlight;
+            this.btnStorno.BackColor = System.Drawing.Color.Orange;
             this.btnStorno.ForeColor = System.Drawing.SystemColors.Control;
             this.btnStorno.Location = new System.Drawing.Point(1174, 293);
             this.btnStorno.Name = "btnStorno";

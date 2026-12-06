@@ -34,6 +34,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
             InitUvozPL();
             FillDodatneUsluge(RN.ToString());
             VratiPodatke(RN);
+            PreuzmiIzNaloga();   // polja naloga koja VratiPodatke ne prenosi (Prijemnica.IzNaloga.cs)
 
             if (txtPrijemnica.Text != "")
             {
@@ -45,7 +46,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
             panel6.Visible = false;
             panel7.Visible = false;
             panel9.Visible = false;
-
+            PrimeniSava();   // redizajn Sava (Prijemnica.Sava.cs)
         }
         DataTable dtUsluge = new DataTable();
         DataTable dtArtikli = new DataTable();
@@ -120,13 +121,14 @@ namespace Saobracaj.Skladista_main.Dokumenta
             cboNalogodavac.DisplayMember = "PaNaziv";
             cboNalogodavac.ValueMember = "PaSifra";
 
-            var partner = "Select PaSifra,PaNaziv From Partnerji order by PaNaziv";
+            // RAZ-06: vlasnik robe je iz VlasniciRobe, kao na magacinskom predmetu (RadniNalogSkladista.VlasnikRobe = VlasniciRobe.id)
+            var partner = "Select id, Naziv From VlasniciRobe order by Naziv";
             var partAD = new SqlDataAdapter(partner, conn);
             var partDS = new System.Data.DataSet();
             partAD.Fill(partDS);
             cboVlasnikRobe.DataSource = partDS.Tables[0];
-            cboVlasnikRobe.DisplayMember = "PaNaziv";
-            cboVlasnikRobe.ValueMember = "PaSifra";
+            cboVlasnikRobe.DisplayMember = "Naziv";
+            cboVlasnikRobe.ValueMember = "id";
 
 
             var spediter = "Select PaSifra,PaNaziv From Partnerji Where Spediter=1 order by PaSifra desc";
@@ -502,7 +504,7 @@ Where RadniNalogSkladista.ID=" + id, conn);
         public class PrijemnicaStavke
         {
             public int RB { get; set; }
-            public int NHM { get; set; }
+            public string NHM { get; set; } = "";   // RAZ-02: tarifni broj kao tekst
             public int IDArtikla { get; set; }
             public string Naziv { get; set; }
             public string Naimenovanje { get; set; }
@@ -587,7 +589,7 @@ Where RadniNalogSkladista.ID=" + id, conn);
                             var stavka = new PrijemnicaStavke
                             {
                                 RB = Convert.ToInt32(dr["RB"]),
-                                NHM = dr["NHM"] == DBNull.Value ? 0 : Convert.ToInt32(dr["NHM"]),
+                                NHM = TarifniBroj.Normalizuj(dr["NHM"]),
                                 IDArtikla = dr["IDArtikla"] == DBNull.Value ? 0 : Convert.ToInt32(dr["IDArtikla"]),
                                 Naziv = dr["Naziv"] == DBNull.Value ? "" : dr["Naziv"].ToString(),
                                 Naimenovanje = dr["Naimenovanje"] == DBNull.Value ? "" : dr["Naimenovanje"].ToString(),
@@ -662,7 +664,7 @@ Where RadniNalogSkladista.ID=" + id, conn);
         {
             selektovanaStavka = null;
             selektovaniRB = 0;
-            nhm = 0;
+            nhm = "";
             idArtikla = 0;
 
             txtArtikal.Text = "";
@@ -683,7 +685,7 @@ Where RadniNalogSkladista.ID=" + id, conn);
         }
         private PrijemnicaStavke selektovanaStavka = null;
         private int selektovaniRB = 0;
-        int nhm = 0;
+        string nhm = "";   // tarifni broj (NHM.Broj), ne ID iz šifarnika (RAZ-03)
         int idArtikla = 0;
         private void PopuniPoljaIzStavke(PrijemnicaStavke stavka)
         {
@@ -762,8 +764,10 @@ Where RadniNalogSkladista.ID=" + id, conn);
         private void NHMKod()
         {
             SqlConnection conn = new SqlConnection(connection);
-            var query = "select ID,Broj,RTRIM(Naziv) as Naziv from NHM Where Broj like '%" + txtNhm.Text.ToString().TrimEnd() + "%'order by ID asc";
+            // tekst pretrage ide kao parametar (apostrof u tekstu je obarao formu)
+            var query = "select ID,Broj,RTRIM(Naziv) as Naziv from NHM Where Broj like '%' + @T + '%' order by ID asc";
             var da = new SqlDataAdapter(query, conn);
+            da.SelectCommand.Parameters.AddWithValue("@T", TekstZaLike(txtNhm.Text));
             var ds = new System.Data.DataSet();
 
             da.Fill(ds);
@@ -774,8 +778,9 @@ Where RadniNalogSkladista.ID=" + id, conn);
         private void NHMNaziv()
         {
             SqlConnection conn = new SqlConnection(connection);
-            var query = "select ID,Broj,RTRIM(Naziv) as Naziv from NHM Where Naziv like '%" + txtNhmNaziv.Text.ToString().TrimEnd() + "%'order by ID asc";
+            var query = "select ID,Broj,RTRIM(Naziv) as Naziv from NHM Where Naziv like '%' + @T + '%' order by ID asc";
             var da = new SqlDataAdapter(query, conn);
+            da.SelectCommand.Parameters.AddWithValue("@T", TekstZaLike(txtNhmNaziv.Text));
             var ds = new System.Data.DataSet();
 
             da.Fill(ds);
@@ -932,6 +937,11 @@ Where RadniNalogSkladista.ID=" + id, conn);
         }
         private void btnNalog_Click(object sender, EventArgs e)
         {
+            if (txtPrijemnica.Text.Trim() == "")   // OSK-17
+            {
+                MessageBox.Show("Prvo snimite prijemnicu, pa izdajte nalog rukovaocima.");
+                return;
+            }
             panel7.Visible = true;
             NalogZaViljuskaristu();
         }
@@ -950,9 +960,18 @@ Where RadniNalogSkladista.ID=" + id, conn);
             }
         }
 
+        // OSK-35: magacinski broj pripada nalogu (RadniNalogSkladista) i prijemnica ga ne snima
+        // (Insert/UpdatePrijemnicaCarinska nemaju taj parametar). Lista je samo za čitanje (Enabled = false u dizajneru);
+        // ako se ipak promeni, vraća se broj sa naloga, da izmena ne bi tiho nestala pri snimanju.
+        // Isti događaj je vezan i za cboCarinskiPostupak, pa se tada ništa ne menja.
         private void cboMagacinskiBroj_SelectionChangeCommitted(object sender, EventArgs e)
         {
-            MagacinskiBroj = Convert.ToInt32(cboMagacinskiBroj.SelectedValue);
+            if (sender != cboMagacinskiBroj)
+                return;
+            if (MagacinskiBroj != 0)
+                cboMagacinskiBroj.SelectedValue = MagacinskiBroj;
+            else
+                cboMagacinskiBroj.SelectedIndex = -1;
         }
 
         private void btnPaleta_Click(object sender, EventArgs e)
@@ -1078,17 +1097,25 @@ Where RadniNalogSkladista.ID=" + id, conn);
             panel6.Visible = false;
         }
 
+        // %, _ i [ u tekstu pretrage traže se kao obični znaci
+        private static string TekstZaLike(string tekst)
+        {
+            return (tekst ?? "").TrimEnd().Replace("[", "[[]").Replace("%", "[%]").Replace("_", "[_]");
+        }
+
         private void btnNHMDodaj_Click(object sender, EventArgs e)
         {
-            foreach (DataGridViewRow row in dataGridView1.Rows)
+            // izabran red ili red sa kursorom (klik na ćeliju ne označava red); bez izbora panel ostaje otvoren
+            DataGridViewRow row = dataGridView1.SelectedRows.Count > 0 ? dataGridView1.SelectedRows[0] : dataGridView1.CurrentRow;
+            if (row == null || row.IsNewRow || row.Cells["ID"].Value == null || row.Cells["ID"].Value == DBNull.Value)
             {
-                if (row.Selected)
-                {
-                    nhm = Convert.ToInt32(row.Cells["ID"].Value);
-                    idArtikla = 0;
-                    txtArtikal.Text = row.Cells["Naziv"].Value.ToString().TrimEnd();
-                }
+                MessageBox.Show("Izaberite NHM u listi.");
+                return;
             }
+            // RAZ-03: na stavku ide tarifni broj iz šifarnika (Broj), ne ID reda
+            nhm = TarifniBroj.Normalizuj(row.Cells["Broj"].Value);
+            idArtikla = 0;
+            txtArtikal.Text = row.Cells["Naziv"].Value.ToString().TrimEnd();
             panel6.Visible = false;
         }
 
@@ -1252,7 +1279,7 @@ Where RadniNalogSkladista.ID=" + id, conn);
                     {
                         RB = ToIntExcel(rbObj),
                         Naziv = ToStringExcel(nazivObj),
-                        NHM = ToIntExcel(nhmObj),
+                        NHM = TarifniBroj.Normalizuj(nhmObj),
                         IDArtikla = 0,
                         Koleta = ToDecimalExcel(koletaObj),
                         Neto = ToDecimalExcel(netoObj),
@@ -1329,7 +1356,7 @@ Where RadniNalogSkladista.ID=" + id, conn);
             using (SqlConnection conn = new SqlConnection(connection))
             {
                 conn.Open();
-                using (SqlCommand cmd = new SqlCommand("select ID from RadniNalogInterni where TipRN = 'RN20' and BrojRN =" + txtID.Text, conn))
+                using (SqlCommand cmd = new SqlCommand("select ID from RadniNalogInterni where TipRN = 'RN20' and IDManipulacijaJED = 74 and BrojRN =" + txtID.Text, conn))
                 {
                     SqlDataReader dr = cmd.ExecuteReader();
                     while (dr.Read())
@@ -1366,6 +1393,7 @@ Where RadniNalogSkladista.ID=" + id, conn);
                 if (ImaPLKolone && !ProveriStavkePreSnimanja())
                     return;
 
+                bool novaPrijemnica = txtPrijemnica.Text == "";   // OSK-05
                 if (txtPrijemnica.Text == "")
                 {
                     ins.InsertPrijemnicaCarinska(Korisnik, Convert.ToInt32(txtID.Text), Convert.ToInt32(cboCarinskiPostupak.SelectedValue), txtSmestajniDokument.Text.ToString().TrimEnd(),
@@ -1400,19 +1428,31 @@ Where RadniNalogSkladista.ID=" + id, conn);
                 }
                 else
                 {
+                    // OSK-05: brisanje i upis stavki u jednoj transakciji; greška u sredini vraća stavke kakve su bile
                     using (SqlConnection conn = new SqlConnection(connection))
                     {
                         conn.Open();
-                        using (SqlCommand cmd = new SqlCommand("DELETE FROM RNCarinskoPrijemnicaStavke Where IDNadredjena=" + Convert.ToInt32(txtPrijemnica.Text), conn))
+                        SqlTransaction tran = conn.BeginTransaction();
+                        try
                         {
-                            cmd.ExecuteNonQuery();
-                        }
-                    }
+                            using (SqlCommand cmd = new SqlCommand("DELETE FROM RNCarinskoPrijemnicaStavke Where IDNadredjena=" + Convert.ToInt32(txtPrijemnica.Text), conn, tran))
+                            {
+                                cmd.ExecuteNonQuery();
+                            }
 
-                    foreach (var i in list)
-                    {
-                        ins.InsertPrijemnicaCarinskaStavke(Convert.ToInt32(txtPrijemnica.Text), i.RB, i.NHM, i.IDArtikla, i.Naziv, i.Naimenovanje, i.JM, i.Koleta, i.Bruto, i.Vrednost, i.Valuta,
-                            i.Pozicija, i.Paleta, i.VrstaPaleta, Convert.ToInt32(i.PDV), Convert.ToInt32(i.Carina), Convert.ToDecimal(i.Neto), i.Napomena);
+                            foreach (var i in list)
+                            {
+                                ins.InsertPrijemnicaCarinskaStavke(Convert.ToInt32(txtPrijemnica.Text), i.RB, i.NHM, i.IDArtikla, i.Naziv, i.Naimenovanje, i.JM, i.Koleta, i.Bruto, i.Vrednost, i.Valuta,
+                                    i.Pozicija, i.Paleta, i.VrstaPaleta, Convert.ToInt32(i.PDV), Convert.ToInt32(i.Carina), Convert.ToDecimal(i.Neto), i.Napomena, conn, tran);
+                            }
+                            tran.Commit();
+                        }
+                        catch (Exception exStavke)
+                        {
+                            try { tran.Rollback(); } catch { }
+                            MessageBox.Show("Prijemnica je snimljena, ali stavke nisu. Stavke su ostale kakve su bile pre snimanja.\n\n" + exStavke.Message);
+                            return;
+                        }
                     }
                 }
                 if (ImaPLKolone)
@@ -1422,12 +1462,21 @@ Where RadniNalogSkladista.ID=" + id, conn);
                     return;
                 }
 
-                int VratiNalogID = VratiNalogIDF();
-                Saobracaj.Uvoz.InsertRadniNalogInterni ins1 = new Saobracaj.Uvoz.InsertRadniNalogInterni();
-                ins1.UpdRadniNalogInterniIzvozPrijemnicaPotvrdjen(Convert.ToInt32(VratiNalogID));
-
-                MessageBox.Show("Prijemnica potvrdjena");
-                MessageBox.Show("Sačuvane stavke prijemnice");
+                // OSK-05: interni nalog se potvrđuje samo pri prvom snimanju prijemnice, ne pri svakom Snimi
+                if (novaPrijemnica)
+                {
+                    int VratiNalogID = VratiNalogIDF();
+                    if (VratiNalogID > 0)
+                    {
+                        Saobracaj.Uvoz.InsertRadniNalogInterni ins1 = new Saobracaj.Uvoz.InsertRadniNalogInterni();
+                        ins1.UpdRadniNalogInterniIzvozPrijemnicaPotvrdjen(Convert.ToInt32(VratiNalogID));
+                    }
+                    MessageBox.Show("Prijemnica i stavke su sačuvane, prijemnica je potvrđena.");
+                }
+                else
+                {
+                    MessageBox.Show("Sačuvane stavke prijemnice.");
+                }
             }
             catch (Exception ex)
             {
@@ -1445,6 +1494,11 @@ Where RadniNalogSkladista.ID=" + id, conn);
 
         private void button2_Click(object sender, EventArgs e)
         {
+            if (txtPrijemnica.Text.Trim() == "")   // OSK-17
+            {
+                MessageBox.Show("Prvo snimite prijemnicu, pa izdajte nalog rukovaocima.");
+                return;
+            }
             panel7.Visible = true;
             NalogZaViljuskaristu();
         }
@@ -1496,7 +1550,7 @@ Where RadniNalogSkladista.ID=" + id, conn);
                 }
 
                 idArtikla = Convert.ToInt32(row.Cells["ID"].Value);
-                nhm = 0;
+                nhm = "";
 
                 if (row.Cells["Artikal"].Value != null && row.Cells["Artikal"].Value != DBNull.Value)
                 {

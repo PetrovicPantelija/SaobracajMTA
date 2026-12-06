@@ -308,11 +308,7 @@ namespace TrackModal
         {
             try
             {
-                string Putanja = @"\\192.168.100.2\mta\HELP\Korisničko upustvo- šifarnici.pdf";
-                string configvalue1 = ConfigurationManager.AppSettings["ip"];
-                string configvalue2 = ConfigurationManager.AppSettings["server"];
-                configvalue2 = "192.168.100.2";
-                Putanja = Putanja.Replace(configvalue1, configvalue2);
+                string Putanja = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.UputstvaTrackModal") + @"Korisničko upustvo- šifarnici.pdf";
                 System.Diagnostics.Process.Start(Putanja);
             }
             catch (Exception ex)
@@ -326,11 +322,7 @@ namespace TrackModal
         {
             try
             {
-                string Putanja = @"\\192.168.100.2\mta\HELP\Korisničko upustvo- prevoz.pdf";
-                string configvalue1 = ConfigurationManager.AppSettings["ip"];
-                string configvalue2 = ConfigurationManager.AppSettings["server"];
-                configvalue2 = "192.168.100.2";
-                Putanja = Putanja.Replace(configvalue1, configvalue2);
+                string Putanja = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.UputstvaTrackModal") + @"Korisničko upustvo- prevoz.pdf";
                 System.Diagnostics.Process.Start(Putanja);
             }
             catch (Exception ex)
@@ -362,11 +354,7 @@ namespace TrackModal
         {
             try
             {
-                string Putanja = @"\\192.168.100.2\mta\HELP\Korisničko upustvo - manipulacije.pdf";
-                string configvalue1 = ConfigurationManager.AppSettings["ip"];
-                string configvalue2 = ConfigurationManager.AppSettings["server"];
-                configvalue2 = "192.168.100.2";
-                Putanja = Putanja.Replace(configvalue1, configvalue2);
+                string Putanja = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.UputstvaTrackModal") + @"Korisničko upustvo - manipulacije.pdf";
                 System.Diagnostics.Process.Start(Putanja);
             }
             catch (Exception ex)
@@ -392,11 +380,7 @@ namespace TrackModal
         {
             try
             {
-                string Putanja = @"\\192.168.100.2\mta\HELP\Korisničko upustvo - Skladišno poslovanje.pdf";
-                string configvalue1 = ConfigurationManager.AppSettings["ip"];
-                string configvalue2 = ConfigurationManager.AppSettings["server"];
-                configvalue2 = "192.168.100.2";
-                Putanja = Putanja.Replace(configvalue1, configvalue2);
+                string Putanja = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.UputstvaTrackModal") + @"Korisničko upustvo - Skladišno poslovanje.pdf";
                 System.Diagnostics.Process.Start(Putanja);
             }
             catch (Exception ex)
@@ -446,11 +430,7 @@ namespace TrackModal
         {
             try
             {
-                string Putanja = @"\\192.168.100.2\mta\HELP\Korisničko upustvo – Izvestaji.pdf";
-                string configvalue1 = ConfigurationManager.AppSettings["ip"];
-                string configvalue2 = ConfigurationManager.AppSettings["server"];
-                configvalue2 = "192.168.100.2";
-                Putanja = Putanja.Replace(configvalue1, configvalue2);
+                string Putanja = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.UputstvaTrackModal") + @"Korisničko upustvo – Izvestaji.pdf";
                 System.Diagnostics.Process.Start(Putanja);
             }
             catch (Exception ex)
@@ -624,11 +604,7 @@ namespace TrackModal
         {
             try
             {
-                string Putanja = @"\\192.168.100.2\mta\HELP\KorisnickoUpustvoTransport.pdf";
-                string configvalue1 = ConfigurationManager.AppSettings["ip"];
-                string configvalue2 = ConfigurationManager.AppSettings["server"];
-                configvalue2 = "192.168.100.2";
-                Putanja = Putanja.Replace(configvalue1, configvalue2);
+                string Putanja = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.UputstvaTrackModal") + @"KorisnickoUpustvoTransport.pdf";
                 System.Diagnostics.Process.Start(Putanja);
             }
             catch (Exception ex)

@@ -415,7 +415,7 @@
             // 
             this.btnLogistikaIzvozaPM1.AccessibleName = "Button";
             this.btnLogistikaIzvozaPM1.AllowWrapText = true;
-            this.btnLogistikaIzvozaPM1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnLogistikaIzvozaPM1.BackColor = System.Drawing.Color.Orange;
             this.btnLogistikaIzvozaPM1.Font = new System.Drawing.Font("Segoe UI Semibold", 18F);
             this.btnLogistikaIzvozaPM1.ForeColor = System.Drawing.Color.White;
             this.btnLogistikaIzvozaPM1.ImageMargin = new System.Windows.Forms.Padding(20, 20, 20, 10);
@@ -423,8 +423,8 @@
             this.btnLogistikaIzvozaPM1.Location = new System.Drawing.Point(1043, 50);
             this.btnLogistikaIzvozaPM1.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnLogistikaIzvozaPM1.Name = "btnLogistikaIzvozaPM1";
-            this.btnLogistikaIzvozaPM1.Size = new System.Drawing.Size(219, 160);
-            this.btnLogistikaIzvozaPM1.Style.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnLogistikaIzvozaPM1.Size = new System.Drawing.Size(164, 130);
+            this.btnLogistikaIzvozaPM1.Style.BackColor = System.Drawing.Color.Orange;
             this.btnLogistikaIzvozaPM1.Style.DisabledBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
             this.btnLogistikaIzvozaPM1.Style.FocusedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
             this.btnLogistikaIzvozaPM1.Style.FocusedForeColor = System.Drawing.Color.White;

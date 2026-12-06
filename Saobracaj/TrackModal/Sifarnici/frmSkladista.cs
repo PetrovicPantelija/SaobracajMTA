@@ -558,6 +558,8 @@ namespace Testiranje.Sifarnici
         {
             // dugme za pregled cele hijerarhije (Zona -> Lokacija -> Objekat -> Polje -> Pozicija)
             frmPregledSkladistaGrupa.DodajDugme(panelHeader, meniHeader);
+            // povezivanje izabranog polja sa elementom 3D mape (Mapa3D/Mapa3DPoljeVeza.cs)
+            Saobracaj.Mapa3D.Mapa3DPoljeVeza.DodajDugme(this, panelHeader, meniHeader, () => HijerarhijaSkladista.CeoBroj(txtSifra.Text));
             cboVrstaPozicija.DataSource = HijerarhijaSkladista.VrstePozicija();
             cboVrstaPozicija.DisplayMember = "Naziv";
             cboVrstaPozicija.ValueMember = "ID";

@@ -40,7 +40,7 @@
             // btmKomercijalni1
             // 
             this.btmKomercijalni1.AccessibleName = "Button";
-            this.btmKomercijalni1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btmKomercijalni1.BackColor = System.Drawing.Color.Orange;
             this.btmKomercijalni1.Font = new System.Drawing.Font("Segoe UI Semibold", 18F);
             this.btmKomercijalni1.ForeColor = System.Drawing.Color.White;
             this.btmKomercijalni1.ImageMargin = new System.Windows.Forms.Padding(20, 20, 20, 10);
@@ -48,7 +48,7 @@
             this.btmKomercijalni1.Location = new System.Drawing.Point(83, 112);
             this.btmKomercijalni1.Name = "btmKomercijalni1";
             this.btmKomercijalni1.Size = new System.Drawing.Size(288, 225);
-            this.btmKomercijalni1.Style.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btmKomercijalni1.Style.BackColor = System.Drawing.Color.Orange;
             this.btmKomercijalni1.Style.DisabledBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
             this.btmKomercijalni1.Style.FocusedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
             this.btmKomercijalni1.Style.FocusedForeColor = System.Drawing.Color.White;
@@ -63,7 +63,7 @@
             // btmKomercijalni2
             // 
             this.btmKomercijalni2.AccessibleName = "Button";
-            this.btmKomercijalni2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btmKomercijalni2.BackColor = System.Drawing.Color.Orange;
             this.btmKomercijalni2.Font = new System.Drawing.Font("Segoe UI Semibold", 18F);
             this.btmKomercijalni2.ForeColor = System.Drawing.Color.White;
             this.btmKomercijalni2.ImageMargin = new System.Windows.Forms.Padding(20, 20, 20, 10);
@@ -71,7 +71,7 @@
             this.btmKomercijalni2.Location = new System.Drawing.Point(394, 112);
             this.btmKomercijalni2.Name = "btmKomercijalni2";
             this.btmKomercijalni2.Size = new System.Drawing.Size(288, 225);
-            this.btmKomercijalni2.Style.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btmKomercijalni2.Style.BackColor = System.Drawing.Color.Orange;
             this.btmKomercijalni2.Style.DisabledBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
             this.btmKomercijalni2.Style.FocusedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
             this.btmKomercijalni2.Style.FocusedForeColor = System.Drawing.Color.White;
@@ -86,7 +86,7 @@
             // btmKomercijalni3
             // 
             this.btmKomercijalni3.AccessibleName = "Button";
-            this.btmKomercijalni3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btmKomercijalni3.BackColor = System.Drawing.Color.Orange;
             this.btmKomercijalni3.Font = new System.Drawing.Font("Segoe UI Semibold", 18F);
             this.btmKomercijalni3.ForeColor = System.Drawing.Color.White;
             this.btmKomercijalni3.ImageMargin = new System.Windows.Forms.Padding(20, 20, 20, 10);
@@ -94,7 +94,7 @@
             this.btmKomercijalni3.Location = new System.Drawing.Point(712, 112);
             this.btmKomercijalni3.Name = "btmKomercijalni3";
             this.btmKomercijalni3.Size = new System.Drawing.Size(288, 225);
-            this.btmKomercijalni3.Style.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btmKomercijalni3.Style.BackColor = System.Drawing.Color.Orange;
             this.btmKomercijalni3.Style.DisabledBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
             this.btmKomercijalni3.Style.FocusedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
             this.btmKomercijalni3.Style.FocusedForeColor = System.Drawing.Color.White;
@@ -133,7 +133,7 @@
             // btmKomercijalni5
             // 
             this.btmKomercijalni5.AccessibleName = "Button";
-            this.btmKomercijalni5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btmKomercijalni5.BackColor = System.Drawing.Color.Orange;
             this.btmKomercijalni5.Font = new System.Drawing.Font("Segoe UI Semibold", 18F);
             this.btmKomercijalni5.ForeColor = System.Drawing.Color.White;
             this.btmKomercijalni5.ImageMargin = new System.Windows.Forms.Padding(20, 20, 20, 10);
@@ -141,7 +141,7 @@
             this.btmKomercijalni5.Location = new System.Drawing.Point(394, 356);
             this.btmKomercijalni5.Name = "btmKomercijalni5";
             this.btmKomercijalni5.Size = new System.Drawing.Size(288, 225);
-            this.btmKomercijalni5.Style.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btmKomercijalni5.Style.BackColor = System.Drawing.Color.Orange;
             this.btmKomercijalni5.Style.DisabledBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
             this.btmKomercijalni5.Style.FocusedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
             this.btmKomercijalni5.Style.FocusedForeColor = System.Drawing.Color.White;

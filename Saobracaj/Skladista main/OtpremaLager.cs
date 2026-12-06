@@ -48,6 +48,7 @@ namespace Saobracaj.Skladista_main
             InitializeComponent();
             postojeceStavke = new List<Otprema.OtpremaStavke>();
             IzabraneStavke = new List<Otprema.OtpremaStavke>();
+            PrimeniSava();   // redizajn Sava (OtpremaLager.Sava.cs)
         }
 
         public OtpremaLager(
@@ -70,6 +71,7 @@ namespace Saobracaj.Skladista_main
                     .ToList();
 
             IzabraneStavke = new List<Otprema.OtpremaStavke>();
+            PrimeniSava();   // redizajn Sava (OtpremaLager.Sava.cs)
         }
 
         private void OtpremaLager_Load(object sender, EventArgs e)
@@ -265,7 +267,7 @@ namespace Saobracaj.Skladista_main
                 string mb = @"
 SELECT 
     Promet.MagacinskiBroj AS ID,
-    CAST(Promet.MagacinskiBroj AS nvarchar(20)) + ' - ' + RTRIM(ISNULL(MagacinskiBrojCarinski.Naziv, '')) AS Naziv
+    " + MagacinskiBrojOznaka.IzrazSaNazivom(connection, "Promet.MagacinskiBroj", "MagacinskiBrojCarinski.Naziv") + @" AS Naziv
 FROM RNCarinskoPrijemnicaStavke
 INNER JOIN RNCarinskoSkladistePrijemnica 
     ON RNCarinskoPrijemnicaStavke.IDNadredjena = RNCarinskoSkladistePrijemnica.ID
@@ -299,9 +301,9 @@ INNER JOIN RNCarinskoSkladistePrijemnica
     ON RNCarinskoPrijemnicaStavke.IDNadredjena = RNCarinskoSkladistePrijemnica.ID
 INNER JOIN RadniNalogSkladista 
     ON RNCarinskoSkladistePrijemnica.RN = RadniNalogSkladista.ID
-INNER JOIN Partnerji 
+INNER JOIN (SELECT id AS PaSifra, Naziv AS PaNaziv FROM VlasniciRobe) Partnerji   -- RAZ-06: vlasnik robe iz VlasniciRobe
     ON RadniNalogSkladista.VlasnikRobe = Partnerji.PaSifra
-INNER JOIN Promet 
+INNER JOIN Promet
     ON RNCarinskoPrijemnicaStavke.ID = Promet.IDSaDokumenta
 WHERE RNCarinskoSkladistePrijemnica.Status = 'ZA'
 GROUP BY 
@@ -336,7 +338,7 @@ ORDER BY RTRIM(Partnerji.PaNaziv)";
             using (SqlCommand cmd = new SqlCommand(@"
 SELECT TOP 1
     Promet.MagacinskiBroj AS MagacinskiBroj,
-    CAST(Promet.MagacinskiBroj AS nvarchar(20)) + ' - ' + RTRIM(ISNULL(MagacinskiBrojCarinski.Naziv, '')) AS MagacinskiBrojNaziv,
+    " + MagacinskiBrojOznaka.IzrazSaNazivom(connection, "Promet.MagacinskiBroj", "MagacinskiBrojCarinski.Naziv") + @" AS MagacinskiBrojNaziv,
     Partnerji.PaSifra AS VlasnikID,
     RTRIM(Partnerji.PaNaziv) AS VlasnikNaziv
 FROM RNCarinskoPrijemnicaStavke
@@ -348,7 +350,7 @@ INNER JOIN Promet
     ON RNCarinskoPrijemnicaStavke.ID = Promet.IDSaDokumenta
 LEFT JOIN MagacinskiBrojCarinski 
     ON Promet.MagacinskiBroj = MagacinskiBrojCarinski.ID
-LEFT JOIN Partnerji 
+LEFT JOIN (SELECT id AS PaSifra, Naziv AS PaNaziv FROM VlasniciRobe) Partnerji   -- RAZ-06: vlasnik robe iz VlasniciRobe
     ON RadniNalogSkladista.VlasnikRobe = Partnerji.PaSifra
 WHERE 
     RNCarinskoSkladistePrijemnica.Status = 'ZA'
@@ -523,7 +525,7 @@ ORDER BY Promet.MagacinskiBroj DESC", conn))
         s.Paleta,
         s.VrstaPaleta,
         tp.Dimenzije AS DimenzijePalete,
-        s.NHM AS SifraArtikla,
+        (SELECT RTRIM(CONVERT(nvarchar(50), art.Sifra)) FROM Artikli art WHERE art.ID = s.IDArtikla) AS SifraArtikla,   -- RAZ-03: šifra artikla, ne tarifni broj
         s.PDV,
         s.Carina,
         ISNULL(MAX(p.SkladisteU), '') AS TabelaPozicija
@@ -535,7 +537,7 @@ ORDER BY Promet.MagacinskiBroj DESC", conn))
     LEFT JOIN Promet p 
         ON s.ID = p.IDSaDokumenta
        AND p.MagacinskiBroj = rn.MagacinskiBroj
-    INNER JOIN TipPalete tp 
+    LEFT JOIN TipPalete tp   -- RAZ-12: stavka bez vrste palete ostaje na lageru
         ON s.VrstaPaleta = tp.ID
     LEFT JOIN Skladista skl 
         ON s.Pozicija = skl.Naziv
@@ -560,6 +562,7 @@ ORDER BY Promet.MagacinskiBroj DESC", conn))
         s.Paleta,
         s.VrstaPaleta,
         tp.Dimenzije,
+        s.IDArtikla,
         s.PDV,
         s.Carina
 ),
@@ -730,7 +733,7 @@ ORDER BY IDSkladisneStavke";
                 PrijemRB = GetInt(dr, "PrijemRB"),
                 Prijemnica = GetInt(dr, "Prijemnica"),
                 Naimenovanje = GetString(dr, "Naimenovanje"),
-                NHM = GetInt(dr, "NHM"),
+                NHM = TarifniBroj.Normalizuj(dr["NHM"]),
                 Naziv = GetString(dr, "Naziv"),
                 JM = GetString(dr, "JM"),
 
@@ -758,7 +761,7 @@ ORDER BY IDSkladisneStavke";
                 Paleta = GetInt(dr, "Paleta"),
                 VrstaPalete = GetInt(dr, "VrstaPaleta"),
                 DimenzijePalete = GetString(dr, "DimenzijePalete"),
-                SifraArtikla = GetInt(dr, "SifraArtikla"),
+                SifraArtikla = GetString(dr, "SifraArtikla"),
                 PDV = GetDecimal(dr, "PDV"),
                 Carina = GetDecimal(dr, "Carina"),
                 TabelaPozicija = GetString(dr, "TabelaPozicija")
@@ -1001,7 +1004,8 @@ ORDER BY IDSkladisneStavke";
             decimal ukupnoNeto = VratiUkupnoNeto(stavka);
             decimal ukupnoVrednost = VratiUkupnoVrednost(stavka);
 
-            if (ukupnoKoleta > 0 && novaKoleta > ukupnoKoleta)
+            // SKK-01: i kad je raspoloživo 0 koleta (a bruto > 0), veća količina se odbija
+            if (novaKoleta > ukupnoKoleta)
             {
                 MessageBox.Show("Uneta koleta ne mogu biti veća od nerazduženih koleta.");
                 return false;
@@ -1154,7 +1158,7 @@ ORDER BY IDSkladisneStavke";
                 return;
 
             decimal ukupnoKoleta = VratiUkupnoKoleta(stavka);
-            if (ukupnoKoleta > 0 && stavka.Koleta > ukupnoKoleta)
+            if (stavka.Koleta > ukupnoKoleta)   // SKK-01: i kad je raspoloživo 0
                 stavka.Koleta = ukupnoKoleta;
 
             decimal ukupnoBruto = VratiUkupnoBruto(stavka);
@@ -1176,7 +1180,7 @@ ORDER BY IDSkladisneStavke";
                 return;
 
             decimal ukupnoKoleta = VratiUkupnoKoleta(stavka);
-            if (ukupnoKoleta > 0 && stavka.Koleta > ukupnoKoleta)
+            if (stavka.Koleta > ukupnoKoleta)   // SKK-01: i kad je raspoloživo 0
                 stavka.Koleta = ukupnoKoleta;
 
             decimal ukupnoBruto = VratiUkupnoBruto(stavka);
@@ -1569,17 +1573,7 @@ ORDER BY IDSkladisneStavke";
 
         private void SrediGrid(DataGridView dgv)
         {
-            dgv.BorderStyle = BorderStyle.None;
-            dgv.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(238, 239, 249);
-            dgv.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            dgv.DefaultCellStyle.SelectionBackColor = Color.DarkTurquoise;
-            dgv.DefaultCellStyle.SelectionForeColor = Color.WhiteSmoke;
-            dgv.BackgroundColor = Color.White;
-
-            dgv.EnableHeadersVisualStyles = false;
-            dgv.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dgv.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(20, 25, 72);
-            dgv.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            Saobracaj.Theme.ThemeHelper.StyleGrid(dgv);   // redizajn Sava
         }
 
         private void SakrijKolonuAkoPostoji(DataGridView dgv, string nazivKolone)

@@ -344,15 +344,15 @@ namespace Saobracaj.Drumski
                 if (noviNalogID == "NOVINALOG")
                 {
                     var cboTipNaloga = this.Controls.Find("cboTipNaloga" + sfx, true).FirstOrDefault() as ComboBox;
-                    cboTipNaloga.SelectedValue = 3;
-                    cboTipNaloga.Enabled = false;
+                    if (cboTipNaloga != null) cboTipNaloga.SelectedValue = 3;
+                    if (cboTipNaloga != null) cboTipNaloga.Enabled = false;
                     Uvoz = 3; //3PI
                 }
                 else
                 {
                     var cboTipNaloga = this.Controls.Find("cboTipNaloga" + sfx, true).FirstOrDefault() as ComboBox;
-                    cboTipNaloga.SelectedValue = 5;
-                    cboTipNaloga.Enabled = false;
+                    if (cboTipNaloga != null) cboTipNaloga.SelectedValue = 5;
+                    if (cboTipNaloga != null) cboTipNaloga.Enabled = false;
                 }
 
             }
@@ -822,7 +822,7 @@ namespace Saobracaj.Drumski
                 PopuniCheck("chkVaganje", sfx, dr["Vaganje"]);
 
                 Uvoz = Convert.ToInt32(dr["Uvoz"].ToString());
-                scenario = Convert.ToInt32(dr["Scenario"].ToString());
+                scenario = int.TryParse(dr["Scenario"].ToString(), out int scenarioIzBaze) ? scenarioIzBaze : (int?)null; // NULL scenario ne obara formu
 
                 string tipNaloga = Uvoz == 1 ? "Uvoz" : "Izvoz";
                 int TipNaloga = Convert.ToInt32(dr["Uvoz"].ToString());
@@ -1467,19 +1467,20 @@ namespace Saobracaj.Drumski
             prazanRed["Naziv"] = "";
             dt.Rows.InsertAt(prazanRed, 0);
 
-            cboStatusI1.DataSource = dt;
+            // Svaka lista dobija svoju kopiju tabele, da izbor u jednoj ne menja ostale
+            cboStatusI1.DataSource = dt.Copy();
             cboStatusI1.DisplayMember = "Naziv";
             cboStatusI1.ValueMember = "ID";
 
-            cboStatusI2.DataSource = dt;
+            cboStatusI2.DataSource = dt.Copy();
             cboStatusI2.DisplayMember = "Naziv";
             cboStatusI2.ValueMember = "ID";
 
-            cboStatusI3.DataSource = dt;
+            cboStatusI3.DataSource = dt.Copy();
             cboStatusI3.DisplayMember = "Naziv";
             cboStatusI3.ValueMember = "ID";
 
-            cboStatusI4.DataSource = dt;
+            cboStatusI4.DataSource = dt.Copy();
             cboStatusI4.DisplayMember = "Naziv";
             cboStatusI4.ValueMember = "ID";
 
@@ -1531,10 +1532,10 @@ namespace Saobracaj.Drumski
             dt1.Columns.Add("Naziv", typeof(string));
 
             // Prazan red (opciono)
-            DataRow prazan = dt.NewRow();
+            DataRow prazan = dt1.NewRow();
             prazan["ID"] = DBNull.Value;
             prazan["Naziv"] = "";
-            dt.Rows.Add(prazan);
+            dt1.Rows.Add(prazan);
 
             // Fiksne vrednosti
             dt1.Rows.Add(4, "Uvoz");
@@ -1542,19 +1543,19 @@ namespace Saobracaj.Drumski
             dt1.Rows.Add(2, "3PU");
             dt1.Rows.Add(3, "3PI");
 
-            cboTipNalogaI1.DataSource = dt1;
+            cboTipNalogaI1.DataSource = dt1.Copy();
             cboTipNalogaI1.DisplayMember = "Naziv";
             cboTipNalogaI1.ValueMember = "ID";
 
-            cboTipNalogaI2.DataSource = dt1;
+            cboTipNalogaI2.DataSource = dt1.Copy();
             cboTipNalogaI2.DisplayMember = "Naziv";
             cboTipNalogaI2.ValueMember = "ID";
 
-            cboTipNalogaI3.DataSource = dt1;
+            cboTipNalogaI3.DataSource = dt1.Copy();
             cboTipNalogaI3.DisplayMember = "Naziv";
             cboTipNalogaI3.ValueMember = "ID";
 
-            cboTipNalogaI4.DataSource = dt1;
+            cboTipNalogaI4.DataSource = dt1.Copy();
             cboTipNalogaI4.DisplayMember = "Naziv";
             cboTipNalogaI4.ValueMember = "ID";
 
@@ -2070,648 +2071,658 @@ namespace Saobracaj.Drumski
 
         private void button2_Click(object sender, EventArgs e)
         {
-            if (lOOdobrio > 0)
+            try
             {
-                MessageBox.Show("Podaci se ne mogu menjati jer je su potvrđeni od strane LO za transport");
-                return;
-            }
-            string referenca = null;
-            int? mestoIstovara = null;
-            int? mestoUtovara = null;
-            int? klijent = null;
-            decimal? bttoKontejnera = null;
-            decimal? bttoRobe = null;
-            string brojVoza = null;
-            string brojKontejnera = null;
-            string brodskaPlomba = null;
-            string brodskaTeretnica = null;
-            DateTime? datumIstovara = null;
-            DateTime? datumUtovara = null;
-            int? bookingBrodara = null;
-            string adresaIstovara = null;
-            string adresaUtovara = null;
-            string kontaktNaUtovaru = null;
-            int? napomenaPoz = null;
-            int? polaznaSpedicija = null;
-            int? odredisnaSpedicija = null;
-            string odredisnaSpedicijaKontakt = null;
-            string polaznaSpedicijaKontakt = null;
-            int kreirajNalogID = 0;
-            int? nalogID = null;
-            string brojPosiljke = null;
-            int? kvalitetKontejnera = null;
-            int? brodar = null;
-            int? brodskaPlombaVlasnik = null;
-            int vaganje = 0;
-            string ostalePlombe = null;
-            decimal? taraKontejnera = null;
-            decimal? nTTORobe = null;
-            int? nacinPakovanja = null;
-            int adr = 0;
-            int mestoSpustanja = 0;
-            string opisPosla = null;
-            int? mestoUtovaraCerade = null;
-            int? mestoIstovaraCerade = null;
-            string NoviSpediterP = null;
-            string NoviSpediterO = null;
-
-            int iD = 0;
-            iD = GetInt("txtID", sfx);
-
-            if (Uvoz != 1 && Uvoz != 0 && txtBokingBrodara != null && int.TryParse(txtBokingBrodara.Text, out int parsedBookingBrodara))
-                bookingBrodara = parsedBookingBrodara;
-
-
-            int? tipTransportaID = null;
-            var cboTip = this.Controls.Find("cboTipTransporta" + sfx, true).FirstOrDefault() as ComboBox;
-            if (cboTip != null)
-            {
-                if (cboTip.SelectedValue == null || !int.TryParse(cboTip.SelectedValue.ToString(), out int parsedID))
+                if (lOOdobrio > 0)
                 {
-                    MessageBox.Show(
-                        "Tip transporta je obavezno polje.",
-                        "Upozorenje",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Warning);
-
-                    cboTip.Focus(); // Fokusira tačnu kontrolu u aktivnom panelu
+                    MessageBox.Show("Podaci se ne mogu menjati jer je su potvrđeni od strane LO za transport");
                     return;
                 }
-                tipTransportaID = parsedID;
-            }
+                string referenca = null;
+                int? mestoIstovara = null;
+                int? mestoUtovara = null;
+                int? klijent = null;
+                decimal? bttoKontejnera = null;
+                decimal? bttoRobe = null;
+                string brojVoza = null;
+                string brojKontejnera = null;
+                string brodskaPlomba = null;
+                string brodskaTeretnica = null;
+                DateTime? datumIstovara = null;
+                DateTime? datumUtovara = null;
+                int? bookingBrodara = null;
+                string adresaIstovara = null;
+                string adresaUtovara = null;
+                string kontaktNaUtovaru = null;
+                int? napomenaPoz = null;
+                int? polaznaSpedicija = null;
+                int? odredisnaSpedicija = null;
+                string odredisnaSpedicijaKontakt = null;
+                string polaznaSpedicijaKontakt = null;
+                int kreirajNalogID = 0;
+                int? nalogID = null;
+                string brojPosiljke = null;
+                int? kvalitetKontejnera = null;
+                int? brodar = null;
+                int? brodskaPlombaVlasnik = null;
+                int vaganje = 0;
+                string ostalePlombe = null;
+                decimal? taraKontejnera = null;
+                decimal? nTTORobe = null;
+                int? nacinPakovanja = null;
+                int adr = 0;
+                int mestoSpustanja = 0;
+                string opisPosla = null;
+                int? mestoUtovaraCerade = null;
+                int? mestoIstovaraCerade = null;
+                string NoviSpediterP = null;
+                string NoviSpediterO = null;
 
-            if (Uvoz != 1 && Uvoz != 0 && txtReferenca != null)
-                referenca = txtReferenca.Text.Trim();
+                int iD = 0;
+                iD = GetInt("txtID", sfx);
+
+                if (Uvoz != 1 && Uvoz != 0 && txtBokingBrodara != null && int.TryParse(txtBokingBrodara.Text, out int parsedBookingBrodara))
+                    bookingBrodara = parsedBookingBrodara;
 
 
-            var cboKl = this.Controls.Find("cboKlijent" + sfx, true).FirstOrDefault() as ComboBox;
-            if (cboKl.SelectedValue != null &&
-                int.TryParse(cboKl.SelectedValue.ToString(), out int parsedKlijentID))
-            {
-                klijent = parsedKlijentID;
-            }
-            else
-            {
-                // Nije izabrao ništa iz liste → NE sme se snimi
-                MessageBox.Show("Morate izabrati nalogodavca iz liste.");
-                return; // prekida snimanje
-            }
-
-            decimal? trosak = null;
-            decimal? cena = null;
-            string valutaID = null;
-           
-
-            trosak = GetDec("txtTrosak", sfx);// nije definisan na vrhu metode, ne treba nigde osim ovde
-            cena = GetDec("txtCena", sfx);// nije definisan na vrhu metode, ne treba nigde osim ovde
-            valutaID = GetCboString("txtValuta", sfx);// nije definisan na vrhu metode, ne treba nigde osim ovde
-
-            int autoDan = GetChk("chkAutoDan", sfx); // nije definisan na vrhu metode, ne treba nigde osim ovde
-            int PDV = GetChk("chkPDV", sfx); // nije definisan na vrhu metode, ne treba nigde osim ovde
-            int dodatniTrosak = GetChk("chkDodatniTrosak", sfx); // nije definisan na vrhu metode, ne treba nigde osim ovde
-           
-            if(chkVaganje.Enabled)
-                vaganje =  (chkVaganje != null && chkVaganje.Checked) ? 1 : 0;
-
-            int? carinskiPUnutrasni = null;
-            int? polaznaCarinarnica = null;        
-            int? odredisnaCarinarnica = null;
-           
-            int? vrstaKontejnera = null;
-
-            
-            if (Uvoz != 1 && Uvoz != 0 &&  cboCarinskiPUnutrasniTransport != null && cboCarinskiPUnutrasniTransport.SelectedValue != null && cboCarinskiPUnutrasniTransport.Enabled)
-            {
-                if (int.TryParse(cboCarinskiPUnutrasniTransport.SelectedValue.ToString(), out int cpostupak))
+                int? tipTransportaID = null;
+                var cboTip = this.Controls.Find("cboTipTransporta" + sfx, true).FirstOrDefault() as ComboBox;
+                if (cboTip != null)
                 {
-                    carinskiPUnutrasni = cpostupak;
+                    if (cboTip.SelectedValue == null || !int.TryParse(cboTip.SelectedValue.ToString(), out int parsedID))
+                    {
+                        MessageBox.Show(
+                            "Tip transporta je obavezno polje.",
+                            "Upozorenje",
+                            MessageBoxButtons.OK,
+                            MessageBoxIcon.Warning);
+
+                        cboTip.Focus(); // Fokusira tačnu kontrolu u aktivnom panelu
+                        return;
+                    }
+                    tipTransportaID = parsedID;
                 }
-            }
-            if (Uvoz != 1 && Uvoz != 0 && cboPolaznaCarinarnica != null && cboPolaznaCarinarnica.SelectedValue != null &&  cboPolaznaCarinarnica.Enabled)
-            {
-                if (int.TryParse(cboPolaznaCarinarnica.SelectedValue.ToString(), out int polazna))
-                {
-                    polaznaCarinarnica = polazna;
-                }
-            }
-            if (Uvoz != 1 && Uvoz != 0 && cboPolaznaSpedicija != null && cboPolaznaSpedicija.SelectedValue != null && cboPolaznaSpedicija.Enabled)
-            {
-                if (int.TryParse(cboPolaznaSpedicija.SelectedValue.ToString(), out int polaznaS))
-                {
-                    polaznaSpedicija = polaznaS;
-                }
-            }
-            if (Uvoz != 1 && Uvoz != 0 && cboOCarinarnica != null && cboOCarinarnica.SelectedValue != null && cboOCarinarnica.Enabled)
-            {
 
-                if (int.TryParse(cboOCarinarnica.SelectedValue.ToString(), out int odredisna))
-                {
-                    odredisnaCarinarnica = odredisna;
-                }
-            }
-            if (Uvoz != 1 && Uvoz != 0 && cboOCarinarnica != null && cboOCarinarnica.SelectedValue != null && cboOCarinarnica.Enabled)
-            {
-                if (int.TryParse(cbOspedicija.SelectedValue.ToString(), out int odredisnaS))
-                {
-                    odredisnaSpedicija = odredisnaS;
-                }
-            }
-            if (Uvoz != 1 && Uvoz != 0)
-            {
-                polaznaSpedicijaKontakt = string.IsNullOrWhiteSpace(txtKontaktPolazneSpedicije.Text) ? null : txtKontaktPolazneSpedicije.Text.Trim();
-                odredisnaSpedicijaKontakt = string.IsNullOrWhiteSpace(txtKontaktOSpedicije.Text) ? null : txtKontaktOSpedicije.Text.Trim();
-            }
-            if(txtNoviSpediterP!= null)
-                NoviSpediterP = string.IsNullOrWhiteSpace(txtNoviSpediterP.Text) ? null : txtNoviSpediterP.Text.Trim();
-            if(txtNoviSpediterO != null)
-                NoviSpediterO = string.IsNullOrWhiteSpace(txtNoviSpediterO.Text) ? null : txtNoviSpediterO.Text.Trim();
+                if (Uvoz != 1 && Uvoz != 0 && txtReferenca != null)
+                    referenca = txtReferenca.Text.Trim();
 
-            string dodatniOpis = null;
-            if (Uvoz != 1 && Uvoz != 0 && txtDodatniOpis != null)
-                dodatniOpis = txtDodatniOpis.Text.Trim();
-           
 
-            if (Uvoz != 1 && Uvoz != 0 && cboNapomenaPoz != null && !string.IsNullOrWhiteSpace(cboNapomenaPoz.Text))
-            {
-                int parsedNapomenaPoz = -1;
-
-                if (cboNapomenaPoz.SelectedValue != null &&
-                    int.TryParse(cboNapomenaPoz.SelectedValue.ToString(), out int val))
+                var cboKl = this.Controls.Find("cboKlijent" + sfx, true).FirstOrDefault() as ComboBox;
+                if (cboKl.SelectedValue != null &&
+                    int.TryParse(cboKl.SelectedValue.ToString(), out int parsedKlijentID))
                 {
-                    parsedNapomenaPoz = val;
-                    napomenaPoz = parsedNapomenaPoz;
+                    klijent = parsedKlijentID;
                 }
                 else
                 {
-                    int pozicija = InsertPozicijaUsifarnik(cboNapomenaPoz.Text.Trim());
-                    napomenaPoz = pozicija > 0 ? pozicija : (int?)null;
+                    // Nije izabrao ništa iz liste → NE sme se snimi
+                    MessageBox.Show("Morate izabrati nalogodavca iz liste.");
+                    return; // prekida snimanje
                 }
-            }
 
-            if (Uvoz != 1 && Uvoz != 0)
-                brojKontejnera = txtBrojKontejnera.Text;
-
-            if ( Uvoz == 3 && !string.IsNullOrWhiteSpace(txtOpisPosla.Text))
-                opisPosla = txtOpisPosla.Text.Trim();
-
-            if (Uvoz != 1 && Uvoz != 0 && cboVrstaKontejnera != null &&  cboVrstaKontejnera.SelectedValue != null && cboVrstaKontejnera.Enabled)
-            {
-
-                if (int.TryParse(cboVrstaKontejnera.SelectedValue.ToString(), out int vrstaKontejneraConverted))
-                {
-                    vrstaKontejnera = vrstaKontejneraConverted;
-                }
-            }
-            
-            if (Uvoz != 1 && Uvoz != 0 && cboKvalitetKontejnera!= null && cboKvalitetKontejnera.SelectedValue != null && cboKvalitetKontejnera.Enabled)
-            {
-
-                if (int.TryParse(cboKvalitetKontejnera.SelectedValue.ToString(), out int kvalitetKontejneraConverted))
-                {
-                    kvalitetKontejnera = kvalitetKontejneraConverted;
-                }
-            }
-            if (Uvoz != 1 && Uvoz != 0 && cboBrodar != null && cboBrodar.SelectedValue != null && cboBrodar.Enabled)
-            {
-
-                if (int.TryParse(cboBrodar.SelectedValue.ToString(), out int brodarConverted))
-                {
-                    brodar = brodarConverted;
-                }
-            }
-            
-            if (Uvoz != 1 && Uvoz != 0 && cboBPlombaVlasnik != null && cboBPlombaVlasnik.SelectedValue != null && cboBPlombaVlasnik.Enabled)
-            {
-
-                if (int.TryParse(cboBPlombaVlasnik.SelectedValue.ToString(), out int bPlombaVlasnikConverted))
-                {
-                    brodskaPlombaVlasnik = bPlombaVlasnikConverted;
-                }
-            }
-                 
-            if (Uvoz != 1 && Uvoz != 0 &&  txtBrodskaPlomba != null)
-                brodskaPlomba = txtBrodskaPlomba.Text.Trim();
-
-            if (Uvoz != 1 && Uvoz != 0 && txtOstalePlombe != null && txtOstalePlombe.Enabled)
-                ostalePlombe = txtOstalePlombe.Text.Trim();
-
-            int? mestoPreuzimanja = null;
-
-            //if (Uvoz != 1 && Uvoz != 0)
-            //    if (decimal.TryParse(txtBrutoK.Text, out decimal brutoConverted))
-            //        bttoKontejnera = brutoConverted;
-
-            if (Uvoz != 1 && Uvoz != 0 && txtNTTOR != null)
-                if (decimal.TryParse(txtNTTOR.Text, out decimal netoConverted))
-                    nTTORobe = netoConverted;
-            
-            if (Uvoz != 1 && Uvoz != 0 && txtTaraK != null)
-                if (decimal.TryParse(txtTaraK.Text, out decimal taraConverted))
-                    taraKontejnera = taraConverted;
-
-            if (Uvoz != 1 && Uvoz != 0 && txtBrutoK != null)
-                if (decimal.TryParse(txtBrutoK.Text, out decimal brutoConverted))
-                    bttoRobe = brutoConverted;
-
-            if (Uvoz != 1 && Uvoz != 0 && cboMestoPreuzimanja != null && cboMestoPreuzimanja.Enabled)
-            {
-                // Scenarijo 1: Nešto je odabrano iz liste
-                if (cboMestoPreuzimanja.SelectedValue != null && int.TryParse(cboMestoPreuzimanja.SelectedValue.ToString(), out int parsedID))
-                {
-                    mestoPreuzimanja = parsedID;
-                }
-                // Scenarijo 2: Korisnik je ukucao novo mesto koje nije u listi
-                else if (!string.IsNullOrWhiteSpace(cboMestoPreuzimanja.Text))
-                {
-                    // Pozivamo metodu i šaljemo joj TEKST koji je ukucan u aktivni ComboBox
-                    int mestoP = InsertMestoUtovaraUSifarnik(cboMestoPreuzimanja.Text.Trim());
-                    mestoPreuzimanja = mestoP > -1 ? mestoP : (int?)null;
-                }
-            }
-
-
-            if (Uvoz != 1 && Uvoz != 0 && cboNacinPakovanja != null && cboNacinPakovanja.SelectedValue != null && cboNacinPakovanja.Enabled)
-            {
-
-                if (int.TryParse(cboNacinPakovanja.SelectedValue.ToString(), out int nacinPakovanjaConverted))
-                {
-                    nacinPakovanja = nacinPakovanjaConverted;
-                }
-            }
-
-            string kontaktOsobaistovara = GetTxt("txtkontaktNaIstovaru", sfx);
-
-            //if (dtpUtovara.Checked)
-            //    datumUtovara = dtpUtovara.Value;
-
-            //if (dtIstovara.Checked)
-            //    datumIstovara = dtIstovara.Value;
-
-            
-            if (Uvoz != 1 && Uvoz != 0 && cboMestoUtovaraCerade != null && cboMestoUtovaraCerade.SelectedValue != null && cboMestoUtovaraCerade.Enabled)
-            {
-                if (int.TryParse(cboMestoUtovaraCerade.SelectedValue.ToString(), out int mestoUtovaraCeradeConvert))
-                {
-                    mestoUtovaraCerade = mestoUtovaraCeradeConvert;
-                }
-            }
-
-            if (Uvoz != 1 && Uvoz != 0 && cboMestoIstovaraCerade != null && cboMestoUtovaraCerade.SelectedValue != null && cboMestoIstovaraCerade.Enabled)
-            {
-                if (int.TryParse(cboMestoIstovaraCerade.SelectedValue.ToString(), out int mestoIstovaraCeradeConvert))
-                {
-                    mestoIstovaraCerade = mestoIstovaraCeradeConvert;
-                }
-            }
-
-            if (Uvoz != 1 && Uvoz != 0 && cboMestoSpustanjaPunog != null && cboMestoSpustanjaPunog.SelectedValue != null && cboMestoSpustanjaPunog.Enabled)
-            {
-                if (int.TryParse(cboMestoSpustanjaPunog.SelectedValue.ToString(), out int mestoSpustanjaConvert))
-                {
-                    mestoSpustanja = mestoSpustanjaConvert;
-                }
-            }
-
-
-            datumIstovara = GetDate("dtIstovara", sfx);
-            DateTime? dtPreuzimanjaPraznog = null;
-            DateTime? dtRealizacijePreuzimanjaPraznogKont = null;
-            DateTime? dtSpustanja = null;
-            DateTime? dtRealizacijeSpustanja = null;
-            DateTime? dtPreuzimanjePraznogKNovi = null;
-            DateTime? dtUtovaraKNovi = null;
-            DateTime? dtSpustanjePunogNovi = null;
-            DateTime? dtRealiUtovara = null;
-         
-
-            DateTime? dtUtovaraCerade = null;
-            DateTime? dtIstovaraCeradeNovi = null;
-            DateTime? dtUtovaraCeradeNovi = null;
-            DateTime? dtRealizacijeUtovaraCerade = null;
-            DateTime? dtIstovaraCerade = null;
-            DateTime? dtRealizacijeIstovaraCerade = null;
-            string adresaUtovaraCerade = null;
-            string adresaIstovaraCerade = null;
-            string kontaktUtovaraCerade = null;
-            string kontaktIstovaraCerade = null;
-
-            if(((scenario == 13 || scenario == 26 ) && Uvoz == 0 )|| Uvoz == 3)
-            if (dtPreuzimanjaPraznogKontejnera != null )
-                dtPreuzimanjaPraznog = (dtPreuzimanjaPraznogKontejnera.Tag?.ToString() == "IZMENJEN") ? dtPreuzimanjaPraznogKontejnera.Value : (DateTime?)null;
-            // proveri da li izmenjen  novi datum, ako jeste ne sme biti manji od starog datuma
-            if (dtPreuzimanjaPraznogKontejneraNovi != null)
-                dtPreuzimanjePraznogKNovi = (dtPreuzimanjaPraznogKontejneraNovi.Tag?.ToString() == "IZMENJEN" ) ? 
-                    (dtPreuzimanjaPraznogKontejneraNovi.Value < dtPreuzimanjaPraznogKontejnera.Value ? dtPreuzimanjaPraznogKontejnera.Value : dtPreuzimanjaPraznogKontejneraNovi.Value)
-                : (DateTime?)null;
-            //dtPreuzimanjePraznogKNovi = (dtPreuzimanjaPraznogKontejneraNovi.Tag?.ToString() == "IZMENJEN") ? dtPreuzimanjaPraznogKontejneraNovi.Value : (DateTime?)null;
-
-            if (dtRealiPreuzimanjaPraznogKont != null)
-                dtRealizacijePreuzimanjaPraznogKont = (dtRealiPreuzimanjaPraznogKont.Tag?.ToString() == "IZMENJEN") ? dtRealiPreuzimanjaPraznogKont.Value : (DateTime?)null;
-
-            if (dtpSpustanjePunog != null )
-                dtSpustanja = (dtpSpustanjePunog.Tag?.ToString() == "IZMENJEN") ? dtpSpustanjePunog.Value : (DateTime?)null;
-
-            if (dtpSpustanjePunogNovi != null )
-                dtSpustanjePunogNovi = (dtpSpustanjePunogNovi.Tag?.ToString() == "IZMENJEN") ? dtpSpustanjePunogNovi.Value : (DateTime?)null;
-
-            if (dtpSpustanjePunogReal != null )
-                dtRealizacijeSpustanja = (dtpSpustanjePunogReal.Tag?.ToString() == "IZMENJEN") ? dtpSpustanjePunogReal.Value : (DateTime?)null;
-
-            if (dtpUtovaraNovi != null && dtpUtovaraNovi.Checked)
-                dtUtovaraKNovi = (dtpUtovaraNovi.Tag?.ToString() == "IZMENJEN") ? dtpUtovaraNovi.Value : (DateTime?)null;
-
-            if (dtpUtovara != null && dtpUtovara.Checked)
-                datumUtovara = (dtpUtovara.Tag?.ToString() == "IZMENJEN") ? dtpUtovara.Value : (DateTime?)null;
-
-            if (dtpRealiUtovara != null )
-                dtRealiUtovara = (dtpRealiUtovara.Tag?.ToString() == "IZMENJEN") ? dtpRealiUtovara.Value : (DateTime?)null;
-
-            string granicniPrelaz = "";
-            if (txtGranicniPrelaz != null && txtGranicniPrelaz.Enabled)
-                granicniPrelaz = txtGranicniPrelaz.Text.Trim();
-
-            if (dtpUtovaraCerade != null )
-                dtUtovaraCerade = (dtpUtovaraCerade.Tag?.ToString() == "IZMENJEN") ? dtpUtovaraCerade.Value : (DateTime?)null;
-
-            if (dtpUtovaraCeradeNovi  != null )
-                dtUtovaraCeradeNovi = (dtpUtovaraCeradeNovi.Tag?.ToString() == "IZMENJEN") ? dtpUtovaraCeradeNovi.Value : (DateTime?)null;
-
-            if (dtpIstovaraCeradeNovi != null )
-                dtIstovaraCeradeNovi = (dtpIstovaraCeradeNovi.Tag?.ToString() == "IZMENJEN") ? dtpIstovaraCeradeNovi.Value : (DateTime?)null;
-
-            if (dtpRealiUtovaraCerade != null )
-                dtRealizacijeUtovaraCerade = (dtpRealiUtovaraCerade.Tag?.ToString() == "IZMENJEN") ? dtpRealiUtovaraCerade.Value : (DateTime?)null;
-
-            if (dtpIstovaraCerade != null )
-                dtIstovaraCerade = (dtpIstovaraCerade.Tag?.ToString() == "IZMENJEN") ? dtpIstovaraCerade.Value : (DateTime?)null;
-
-            if (dtpRealiIstovaraCerade != null)
-                dtRealizacijeIstovaraCerade = (dtpRealiIstovaraCerade.Tag?.ToString() == "IZMENJEN") ? dtpRealiIstovaraCerade.Value : (DateTime?)null;
-
-            if (Uvoz == 3)
-            {
-                if(cboAdresaUtovaraCerade != null && !string.IsNullOrWhiteSpace(cboAdresaUtovaraCerade.Text))
-                    adresaUtovaraCerade = cboAdresaUtovaraCerade.Text.Trim();
-                if (cboAdresaIstovaraCerade != null && !string.IsNullOrWhiteSpace(cboAdresaIstovaraCerade.Text))
-                    adresaIstovaraCerade = cboAdresaIstovaraCerade.Text.Trim();
-                if (cboKontaktUtovaraCerade != null && !string.IsNullOrWhiteSpace(cboKontaktUtovaraCerade.Text))
-                    kontaktUtovaraCerade = cboKontaktUtovaraCerade.Text.Trim();
-                if (cboKontaktIstovaraCerade != null && !string.IsNullOrWhiteSpace(cboKontaktIstovaraCerade.Text))
-                    kontaktIstovaraCerade = cboKontaktIstovaraCerade.Text.Trim();
-
-               
-            }
-            
-
-            int? statusID = null;
-            statusID = GetCbo("cboStatus", sfx);
-
-            int? tipNaloga = null;
-            if (Uvoz != 1 && Uvoz != 0)
-            {
-                tipNaloga = GetCbo("cboTipNaloga", sfx);
-            }
-            else
-            {
-                tipNaloga = Uvoz;
-            }
-
-            if(txtAdresaUtovara != null)
-                adresaUtovara = GetTxt("txtAdresaUtovara", sfx);
-            if (txtkontaktNaUtovaru != null)
-                kontaktNaUtovaru = GetTxt("txtkontaktNaUtovaru", sfx);
-
-
-            var cbo1 = this.Controls.Find("cboMestoUtovara" + sfx, true).FirstOrDefault() as ComboBox;
-
-            if (cbo1 != null)
-            {
-                // Scenarijo 1: Nešto je odabrano iz liste
-                if (cbo1.SelectedValue != null && Uvoz != 0 && int.TryParse(cbo1.SelectedValue.ToString(), out int parsedMestoUtovaraID))
-                {
-                    mestoUtovara = parsedMestoUtovaraID;
-                }
-                // Scenarijo 2: Korisnik je ukucao novo mesto koje nije u listi
-                else if (!string.IsNullOrWhiteSpace(cboMestoPreuzimanja.Text))
-                {
-                    // Pozivamo metodu i šaljemo joj TEKST koji je ukucan u aktivni ComboBox
-                    int mestoU = InsertMestoUtovaraUSifarnik(cboMestoPreuzimanja.Text.Trim());
-                    mestoUtovara = mestoU > -1 ? mestoU : (int?)null;
-                }
-            }
-            //if (tipNaloga == 2)
-            //{
-            //    brojPosiljke = string.IsNullOrWhiteSpace(txtBrojPosiljke.Text) ? null : txtBrojPosiljke.Text.Trim();
-            //}
-
-            if (izborAdr == 1)
-                adr = 1;
-
-
-
-            //if (Uvoz != 1 && Uvoz != 0)
-            //    brojVoza = string.IsNullOrWhiteSpace(txtBrojVoza.Text) ? null : txtBrojVoza.Text.Trim();
-
-            if (Uvoz != 0)
-                brodskaTeretnica = GetCboString("txtBL", sfx); 
-
+                decimal? trosak = null;
+                decimal? cena = null;
+                string valutaID = null;
            
 
-            //var cboNapomenaPoz = this.Controls.Find("cboNapomenaPoz" + sfx, true).FirstOrDefault() as ComboBox;
-  
+                trosak = GetDec("txtTrosak", sfx);// nije definisan na vrhu metode, ne treba nigde osim ovde
+                cena = GetDec("txtCena", sfx);// nije definisan na vrhu metode, ne treba nigde osim ovde
+                valutaID = GetCboString("txtValuta", sfx);// nije definisan na vrhu metode, ne treba nigde osim ovde
 
+                int autoDan = GetChk("chkAutoDan", sfx); // nije definisan na vrhu metode, ne treba nigde osim ovde
+                int PDV = GetChk("chkPDV", sfx); // nije definisan na vrhu metode, ne treba nigde osim ovde
+                int dodatniTrosak = GetChk("chkDodatniTrosak", sfx); // nije definisan na vrhu metode, ne treba nigde osim ovde
            
-            int zaposleniID = PostaviVrednostZaposleni();
+                if(chkVaganje.Enabled)
+                    vaganje =  (chkVaganje != null && chkVaganje.Checked) ? 1 : 0;
 
-            InsertRadniNalogDrumski ins = new InsertRadniNalogDrumski();
-            InsertRadniNalogInterni updi = new InsertRadniNalogInterni();
+                int? carinskiPUnutrasni = null;
+                int? polaznaCarinarnica = null;        
+                int? odredisnaCarinarnica = null;
+           
+                int? vrstaKontejnera = null;
 
-            string adresaPreuzimanja = null;
-            string kontaktPreuzimanja = null;
-
-
-            if (cboAdresaPreuzimanja != null && !string.IsNullOrWhiteSpace(cboAdresaPreuzimanja.Text))
-                adresaPreuzimanja = cboAdresaPreuzimanja.Text.Trim();
-            if (cbokontaktPreuzimanja != null && !string.IsNullOrWhiteSpace(cbokontaktPreuzimanja.Text))
-                kontaktPreuzimanja = cbokontaktPreuzimanja.Text.Trim();
-
-
-            //if (txtAdresaPreuzimanja != null)
-            //    adresaPreuzimanja = txtAdresaPreuzimanja.Text.Trim();
-            //if (txtkontaktPreuzimanja != null)
-            //    kontaktPreuzimanja = txtkontaktPreuzimanja.Text.Trim();
-            if (status == true)
-            {
-                var cboTipNaloga = this.Controls.Find("cboTipNaloga" + sfx, true).FirstOrDefault() as ComboBox;
-                if (cboTipNaloga.SelectedValue == null || (int)cboTipNaloga.SelectedValue == -1)
+            
+                if (Uvoz != 1 && Uvoz != 0 &&  cboCarinskiPUnutrasniTransport != null && cboCarinskiPUnutrasniTransport.SelectedValue != null && cboCarinskiPUnutrasniTransport.Enabled)
                 {
-                    MessageBox.Show("Polje 'Tip naloga' je obavezno!", "Greška", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                    return;
-                }
-                if (noviZapisSaNovimNalogID == "NOVINALOG")
-                {
-                    kreirajNalogID = 1;
-                }
-                else if (mainNalogID != null && mainNalogID > 0)
-                {
-                    nalogID = mainNalogID;
-                }
-               
-
-
-
-                int noviID = ins.InsRadniNalogDrumskiNovi(kreirajNalogID, scenario, nalogID, tipNaloga, zaposleniID, bookingBrodara,  tipTransportaID, klijent, referenca, valutaID,
-               trosak, cena, PDV, dodatniTrosak, carinskiPUnutrasni, autoDan, polaznaCarinarnica, polaznaSpedicija, polaznaSpedicijaKontakt,
-               odredisnaCarinarnica, odredisnaSpedicija, odredisnaSpedicijaKontakt, dodatniOpis, napomenaPoz, vaganje, brojKontejnera, vrstaKontejnera,
-               kvalitetKontejnera, brodskaPlomba, brodar, brodskaPlombaVlasnik, ostalePlombe, taraKontejnera, bttoRobe, nTTORobe, adr, nacinPakovanja,
-               mestoPreuzimanja, adresaPreuzimanja, kontaktPreuzimanja, dtPreuzimanjaPraznog, dtRealizacijePreuzimanjaPraznogKont, dtPreuzimanjePraznogKNovi,
-               mestoSpustanja, mestoUtovaraCerade, mestoIstovaraCerade, dtSpustanja, dtRealizacijeSpustanja, dtSpustanjePunogNovi, mestoUtovara, datumUtovara, dtUtovaraKNovi, dtRealiUtovara, adresaUtovara, kontaktNaUtovaru,
-                dtUtovaraCerade, dtUtovaraCeradeNovi, dtRealizacijeUtovaraCerade, dtIstovaraCerade,dtIstovaraCeradeNovi, dtRealizacijeIstovaraCerade, granicniPrelaz, kontaktOsobaistovara,
-               brojVoza, brodskaTeretnica, brojPosiljke, daLiJeCarinskiPostupak, opisPosla, adresaUtovaraCerade, adresaIstovaraCerade, kontaktUtovaraCerade, kontaktIstovaraCerade, NoviSpediterP, NoviSpediterO);
-                //int noviID = ins.InsRadniNalogDrumski(tipNaloga, kreirajNalogID, nalogID, autoDan, referenca, mestoPreuzimanja, klijent, mestoUtovara, adresaUtovara, mestoIstovara, datumUtovara, datumIstovara, adresaIstovara,
-                //    dtPreuzimanjaPraznogKont, granicniPrelaz, trosak, valutaID,  statusID, dodatniOpis, cena, kontaktOsobaistovara, PDV, tipTransportaID, brojVoza, bttoKontejnera, bttoRobe, brojKontejnera, 
-                //    bookingBrodara, brodskaTeretnica, brodskaPlomba, napomenaPoz, polaznaCarinarnica, odredisnaCarinarnica, polaznaSpedicija, odredisnaSpedicija, polaznaSpedicijaKontakt, odredisnaSpedicijaKontakt, zaposleniID,
-                //    vrstaKontejnera, dodatniTrosak, brojPosiljke);
-                id = noviID;
-                foreach (var stavka in privremenaListaNHM)
-                {
-                    ins.InsRadniNalogDrumskiNHM(noviID, stavka.IDNHM);
-                }
-
-                var txtID_Aktivni = this.Controls.Find("txtID" + sfx, true).FirstOrDefault() as TextBox;
-
-                if (txtID_Aktivni != null)
-                {
-                    txtID_Aktivni.Text = noviID.ToString();
-                }
-                lbtHederTekst.Text = "Unos novog zapisa završen!";
-                status = false;
-                button1.Visible = true;
-                button4.Visible = true;
-                if (!drumskiNew)
-                    button21.Visible = true;
-                btnFormiranjeNaloga.Visible = !(nalogID > 0 || (mainNalogID.HasValue && mainNalogID > 0));
-            }
-            else
-            {
-                // 1. Proveri stari status i RadniNalogInterniID
-                int? stariStatusID = null;
-                int? radniNalogInterniID = null;
-                using (var connection = new SqlConnection(Sifarnici.frmLogovanje.connectionString))
-                {
-                    connection.Open();
-                    var cmd = new SqlCommand(@"
-                                    SELECT ISNULL(rn.Status, 0) AS Status, ri.ID AS RadniNalogInterniID
-                                    FROM RadniNalogDrumski rn
-                                    LEFT JOIN RadniNalogInterni ri ON ri.KonkretaIDUsluge = rn.UKID
-                                    WHERE rn.ID = @ID", connection);
-                    cmd.Parameters.AddWithValue("@ID", iD);
-
-                    using (var reader = cmd.ExecuteReader())
+                    if (int.TryParse(cboCarinskiPUnutrasniTransport.SelectedValue.ToString(), out int cpostupak))
                     {
-                        if (reader.Read())
-                        {
-                            if (reader["Status"] != DBNull.Value)
-                                stariStatusID = Convert.ToInt32(reader["Status"]);
-                            if (reader["RadniNalogInterniID"] != DBNull.Value)
-                                radniNalogInterniID = Convert.ToInt32(reader["RadniNalogInterniID"]);
-                        }
+                        carinskiPUnutrasni = cpostupak;
                     }
                 }
-
-                // 2. Učitaj listu završnih statusa
-                var statusiZavrsni = new List<int>();
-                using (var connection = new SqlConnection(Sifarnici.frmLogovanje.connectionString))
+                if (Uvoz != 1 && Uvoz != 0 && cboPolaznaCarinarnica != null && cboPolaznaCarinarnica.SelectedValue != null &&  cboPolaznaCarinarnica.Enabled)
                 {
-                    connection.Open();
-                    var cmd = new SqlCommand("SELECT Vrednost FROM SistemskePostavke WHERE Naziv LIKE 'StatusKamiona%'", connection);
-                    using (var reader = cmd.ExecuteReader())
+                    if (int.TryParse(cboPolaznaCarinarnica.SelectedValue.ToString(), out int polazna))
                     {
-                        while (reader.Read())
-                        {
-                            if (int.TryParse(reader.GetString(0).Trim(), out int parsed))
-                                statusiZavrsni.Add(parsed);
-                        }
+                        polaznaCarinarnica = polazna;
+                    }
+                }
+                if (Uvoz != 1 && Uvoz != 0 && cboPolaznaSpedicija != null && cboPolaznaSpedicija.SelectedValue != null && cboPolaznaSpedicija.Enabled)
+                {
+                    if (int.TryParse(cboPolaznaSpedicija.SelectedValue.ToString(), out int polaznaS))
+                    {
+                        polaznaSpedicija = polaznaS;
+                    }
+                }
+                if (Uvoz != 1 && Uvoz != 0 && cboOCarinarnica != null && cboOCarinarnica.SelectedValue != null && cboOCarinarnica.Enabled)
+                {
+
+                    if (int.TryParse(cboOCarinarnica.SelectedValue.ToString(), out int odredisna))
+                    {
+                        odredisnaCarinarnica = odredisna;
+                    }
+                }
+                if (Uvoz != 1 && Uvoz != 0 && cboOCarinarnica != null && cboOCarinarnica.SelectedValue != null && cboOCarinarnica.Enabled)
+                {
+                    if (int.TryParse(cbOspedicija.SelectedValue.ToString(), out int odredisnaS))
+                    {
+                        odredisnaSpedicija = odredisnaS;
                     }
                 }
                 if (Uvoz != 1 && Uvoz != 0)
                 {
-                       ins.UpdRadniNalogDrumskiNovi( id, bookingBrodara,  klijent, referenca, valutaID,
-                       trosak, cena, PDV, dodatniTrosak, carinskiPUnutrasni, autoDan, polaznaCarinarnica, polaznaSpedicija, polaznaSpedicijaKontakt,
-                       odredisnaCarinarnica, odredisnaSpedicija, odredisnaSpedicijaKontakt, dodatniOpis, napomenaPoz, vaganje, brojKontejnera, vrstaKontejnera,
-                       kvalitetKontejnera, brodskaPlomba, brodar, brodskaPlombaVlasnik, ostalePlombe, taraKontejnera, bttoRobe, nTTORobe, adr, nacinPakovanja,
-                       mestoPreuzimanja, adresaPreuzimanja, kontaktPreuzimanja, dtPreuzimanjaPraznog, dtRealizacijePreuzimanjaPraznogKont, dtPreuzimanjePraznogKNovi,
-                       mestoSpustanja, dtSpustanja, dtRealizacijeSpustanja, dtSpustanjePunogNovi, mestoUtovara, datumUtovara, dtUtovaraKNovi, dtRealiUtovara, adresaUtovara, kontaktNaUtovaru,
-                       granicniPrelaz, kontaktOsobaistovara,
-                       brojVoza, brodskaTeretnica, brojPosiljke, zaposleniID, opisPosla, dtUtovaraCerade, dtUtovaraCeradeNovi, dtIstovaraCerade, dtIstovaraCeradeNovi,
-                       adresaUtovaraCerade, adresaIstovaraCerade, kontaktUtovaraCerade, kontaktIstovaraCerade, NoviSpediterP, NoviSpediterO);
+                    polaznaSpedicijaKontakt = string.IsNullOrWhiteSpace(txtKontaktPolazneSpedicije.Text) ? null : txtKontaktPolazneSpedicije.Text.Trim();
+                    odredisnaSpedicijaKontakt = string.IsNullOrWhiteSpace(txtKontaktOSpedicije.Text) ? null : txtKontaktOSpedicije.Text.Trim();
                 }
-                else if(Uvoz == 0)
+                if(txtNoviSpediterP!= null)
+                    NoviSpediterP = string.IsNullOrWhiteSpace(txtNoviSpediterP.Text) ? null : txtNoviSpediterP.Text.Trim();
+                if(txtNoviSpediterO != null)
+                    NoviSpediterO = string.IsNullOrWhiteSpace(txtNoviSpediterO.Text) ? null : txtNoviSpediterO.Text.Trim();
+
+                string dodatniOpis = null;
+                if (Uvoz != 1 && Uvoz != 0 && txtDodatniOpis != null)
+                    dodatniOpis = txtDodatniOpis.Text.Trim();
+           
+
+                if (Uvoz != 1 && Uvoz != 0 && cboNapomenaPoz != null && !string.IsNullOrWhiteSpace(cboNapomenaPoz.Text))
                 {
-                    DateTime? dtPreuzimanjaPunog = null;
-                    DateTime? dtPreuzimanjePunogKNovi = null;
-                    DateTime? dtRealizacijePreuzimanjaPunogKont = null;
+                    int parsedNapomenaPoz = -1;
 
-                    if (scenario == 13 || scenario == 26) // da bi insertovala datume praznog i punog kontejnera, u izvozu su odvojena polja
+                    if (cboNapomenaPoz.SelectedValue != null &&
+                        int.TryParse(cboNapomenaPoz.SelectedValue.ToString(), out int val))
                     {
-                        dtPreuzimanjaPunog = dtPreuzimanjaPraznog;
-                        dtPreuzimanjePunogKNovi = dtPreuzimanjePraznogKNovi;
-                        dtRealizacijePreuzimanjaPunogKont = dtRealizacijePreuzimanjaPraznogKont;
-
-                        dtPreuzimanjaPraznog = null;
-                        dtPreuzimanjePraznogKNovi = null;
-                        dtRealizacijePreuzimanjaPraznogKont = null;
+                        parsedNapomenaPoz = val;
+                        napomenaPoz = parsedNapomenaPoz;
                     }
-                    ins.UpdRadniNalogDrumskiIzvoz(id, valutaID, trosak, cena, PDV, dodatniTrosak,  autoDan, odredisnaSpedicijaKontakt,
-                    polaznaSpedicijaKontakt, dtRealizacijePreuzimanjaPunogKont, dtPreuzimanjePunogKNovi, dtRealizacijePreuzimanjaPraznogKont, dtPreuzimanjePraznogKNovi, dtRealizacijeSpustanja, dtSpustanjePunogNovi, dtSpustanja, dtUtovaraKNovi, dtRealiUtovara,
-                    dtUtovaraCeradeNovi, dtRealizacijeUtovaraCerade, dtIstovaraCerade, dtIstovaraCeradeNovi, dtRealizacijeIstovaraCerade,granicniPrelaz, zaposleniID, NoviSpediterP, NoviSpediterO);
-                }
-
-            // 3. Update glavnog naloga
-            //ins.UpdateRadniNalogDrumski(iD, tipNaloga, autoDan, referenca, mestoPreuzimanja, mestoUtovara, adresaUtovara, mestoIstovara, datumUtovara, datumIstovara, adresaIstovara,
-            //    dtPreuzimanjaPraznog, granicniPrelaz, trosak, valutaID,  statusID, dodatniOpis, cena, kontaktOsobaistovara, PDV, tipTransportaID, bookingBrodara, klijent,
-            //    bttoKontejnera, bttoRobe, brojVoza, brojKontejnera, brodskaTeretnica, brodskaPlomba, napomenaPoz, polaznaCarinarnica, odredisnaCarinarnica, polaznaSpedicija, odredisnaSpedicija,
-            //    polaznaSpedicijaKontakt, odredisnaSpedicijaKontakt, zaposleniID, vrstaKontejnera, dodatniTrosak, brojPosiljke);
-
-            // 4. Ako se status promenio i novi spada u završne onda ide update internog
-            if (statusID.HasValue &&
-                   (!stariStatusID.HasValue || statusID.Value != stariStatusID.Value))
-                {
-                    if (statusiZavrsni.Contains(statusID.Value) && radniNalogInterniID.HasValue)
+                    else
                     {
-
-                        updi.UpdRadniNalogInterniZavrsen(
-                            radniNalogInterniID.Value,
-                            Saobracaj.Sifarnici.frmLogovanje.user.Trim()
-                        );
+                        int pozicija = InsertPozicijaUsifarnik(cboNapomenaPoz.Text.Trim());
+                        napomenaPoz = pozicija > 0 ? pozicija : (int?)null;
                     }
                 }
+
+                if (Uvoz != 1 && Uvoz != 0)
+                    brojKontejnera = txtBrojKontejnera.Text;
+
+                if ( Uvoz == 3 && !string.IsNullOrWhiteSpace(txtOpisPosla.Text))
+                    opisPosla = txtOpisPosla.Text.Trim();
+
+                if (Uvoz != 1 && Uvoz != 0 && cboVrstaKontejnera != null &&  cboVrstaKontejnera.SelectedValue != null && cboVrstaKontejnera.Enabled)
+                {
+
+                    if (int.TryParse(cboVrstaKontejnera.SelectedValue.ToString(), out int vrstaKontejneraConverted))
+                    {
+                        vrstaKontejnera = vrstaKontejneraConverted;
+                    }
+                }
+            
+                if (Uvoz != 1 && Uvoz != 0 && cboKvalitetKontejnera!= null && cboKvalitetKontejnera.SelectedValue != null && cboKvalitetKontejnera.Enabled)
+                {
+
+                    if (int.TryParse(cboKvalitetKontejnera.SelectedValue.ToString(), out int kvalitetKontejneraConverted))
+                    {
+                        kvalitetKontejnera = kvalitetKontejneraConverted;
+                    }
+                }
+                if (Uvoz != 1 && Uvoz != 0 && cboBrodar != null && cboBrodar.SelectedValue != null && cboBrodar.Enabled)
+                {
+
+                    if (int.TryParse(cboBrodar.SelectedValue.ToString(), out int brodarConverted))
+                    {
+                        brodar = brodarConverted;
+                    }
+                }
+            
+                if (Uvoz != 1 && Uvoz != 0 && cboBPlombaVlasnik != null && cboBPlombaVlasnik.SelectedValue != null && cboBPlombaVlasnik.Enabled)
+                {
+
+                    if (int.TryParse(cboBPlombaVlasnik.SelectedValue.ToString(), out int bPlombaVlasnikConverted))
+                    {
+                        brodskaPlombaVlasnik = bPlombaVlasnikConverted;
+                    }
+                }
+                 
+                if (Uvoz != 1 && Uvoz != 0 &&  txtBrodskaPlomba != null)
+                    brodskaPlomba = txtBrodskaPlomba.Text.Trim();
+
+                if (Uvoz != 1 && Uvoz != 0 && txtOstalePlombe != null && txtOstalePlombe.Enabled)
+                    ostalePlombe = txtOstalePlombe.Text.Trim();
+
+                int? mestoPreuzimanja = null;
+
+                //if (Uvoz != 1 && Uvoz != 0)
+                //    if (decimal.TryParse(txtBrutoK.Text, out decimal brutoConverted))
+                //        bttoKontejnera = brutoConverted;
+
+                if (Uvoz != 1 && Uvoz != 0 && txtNTTOR != null)
+                    if (decimal.TryParse(txtNTTOR.Text, out decimal netoConverted))
+                        nTTORobe = netoConverted;
+            
+                if (Uvoz != 1 && Uvoz != 0 && txtTaraK != null)
+                    if (decimal.TryParse(txtTaraK.Text, out decimal taraConverted))
+                        taraKontejnera = taraConverted;
+
+                if (Uvoz != 1 && Uvoz != 0 && txtBrutoK != null)
+                    if (decimal.TryParse(txtBrutoK.Text, out decimal brutoConverted))
+                        bttoRobe = brutoConverted;
+
+                if (Uvoz != 1 && Uvoz != 0 && cboMestoPreuzimanja != null && cboMestoPreuzimanja.Enabled)
+                {
+                    // Scenarijo 1: Nešto je odabrano iz liste
+                    if (cboMestoPreuzimanja.SelectedValue != null && int.TryParse(cboMestoPreuzimanja.SelectedValue.ToString(), out int parsedID))
+                    {
+                        mestoPreuzimanja = parsedID;
+                    }
+                    // Scenarijo 2: Korisnik je ukucao novo mesto koje nije u listi
+                    else if (!string.IsNullOrWhiteSpace(cboMestoPreuzimanja.Text))
+                    {
+                        // Pozivamo metodu i šaljemo joj TEKST koji je ukucan u aktivni ComboBox
+                        int mestoP = InsertMestoUtovaraUSifarnik(cboMestoPreuzimanja.Text.Trim());
+                        mestoPreuzimanja = mestoP > -1 ? mestoP : (int?)null;
+                    }
+                }
+
+
+                if (Uvoz != 1 && Uvoz != 0 && cboNacinPakovanja != null && cboNacinPakovanja.SelectedValue != null && cboNacinPakovanja.Enabled)
+                {
+
+                    if (int.TryParse(cboNacinPakovanja.SelectedValue.ToString(), out int nacinPakovanjaConverted))
+                    {
+                        nacinPakovanja = nacinPakovanjaConverted;
+                    }
+                }
+
+                string kontaktOsobaistovara = GetTxt("txtkontaktNaIstovaru", sfx);
+
+                //if (dtpUtovara.Checked)
+                //    datumUtovara = dtpUtovara.Value;
+
+                //if (dtIstovara.Checked)
+                //    datumIstovara = dtIstovara.Value;
+
+            
+                if (Uvoz != 1 && Uvoz != 0 && cboMestoUtovaraCerade != null && cboMestoUtovaraCerade.SelectedValue != null && cboMestoUtovaraCerade.Enabled)
+                {
+                    if (int.TryParse(cboMestoUtovaraCerade.SelectedValue.ToString(), out int mestoUtovaraCeradeConvert))
+                    {
+                        mestoUtovaraCerade = mestoUtovaraCeradeConvert;
+                    }
+                }
+
+                if (Uvoz != 1 && Uvoz != 0 && cboMestoIstovaraCerade != null && cboMestoUtovaraCerade.SelectedValue != null && cboMestoIstovaraCerade.Enabled)
+                {
+                    if (int.TryParse(cboMestoIstovaraCerade.SelectedValue.ToString(), out int mestoIstovaraCeradeConvert))
+                    {
+                        mestoIstovaraCerade = mestoIstovaraCeradeConvert;
+                    }
+                }
+
+                if (Uvoz != 1 && Uvoz != 0 && cboMestoSpustanjaPunog != null && cboMestoSpustanjaPunog.SelectedValue != null && cboMestoSpustanjaPunog.Enabled)
+                {
+                    if (int.TryParse(cboMestoSpustanjaPunog.SelectedValue.ToString(), out int mestoSpustanjaConvert))
+                    {
+                        mestoSpustanja = mestoSpustanjaConvert;
+                    }
+                }
+
+
+                datumIstovara = GetDate("dtIstovara", sfx);
+                DateTime? dtPreuzimanjaPraznog = null;
+                DateTime? dtRealizacijePreuzimanjaPraznogKont = null;
+                DateTime? dtSpustanja = null;
+                DateTime? dtRealizacijeSpustanja = null;
+                DateTime? dtPreuzimanjePraznogKNovi = null;
+                DateTime? dtUtovaraKNovi = null;
+                DateTime? dtSpustanjePunogNovi = null;
+                DateTime? dtRealiUtovara = null;
+         
+
+                DateTime? dtUtovaraCerade = null;
+                DateTime? dtIstovaraCeradeNovi = null;
+                DateTime? dtUtovaraCeradeNovi = null;
+                DateTime? dtRealizacijeUtovaraCerade = null;
+                DateTime? dtIstovaraCerade = null;
+                DateTime? dtRealizacijeIstovaraCerade = null;
+                string adresaUtovaraCerade = null;
+                string adresaIstovaraCerade = null;
+                string kontaktUtovaraCerade = null;
+                string kontaktIstovaraCerade = null;
+
+                if(((scenario == 13 || scenario == 26 ) && Uvoz == 0 )|| Uvoz == 3)
+                if (dtPreuzimanjaPraznogKontejnera != null )
+                    dtPreuzimanjaPraznog = (dtPreuzimanjaPraznogKontejnera.Tag?.ToString() == "IZMENJEN") ? dtPreuzimanjaPraznogKontejnera.Value : (DateTime?)null;
+                // proveri da li izmenjen  novi datum, ako jeste ne sme biti manji od starog datuma
+                if (dtPreuzimanjaPraznogKontejneraNovi != null)
+                    dtPreuzimanjePraznogKNovi = (dtPreuzimanjaPraznogKontejneraNovi.Tag?.ToString() == "IZMENJEN" ) ? 
+                        (dtPreuzimanjaPraznogKontejneraNovi.Value < dtPreuzimanjaPraznogKontejnera.Value ? dtPreuzimanjaPraznogKontejnera.Value : dtPreuzimanjaPraznogKontejneraNovi.Value)
+                    : (DateTime?)null;
+                //dtPreuzimanjePraznogKNovi = (dtPreuzimanjaPraznogKontejneraNovi.Tag?.ToString() == "IZMENJEN") ? dtPreuzimanjaPraznogKontejneraNovi.Value : (DateTime?)null;
+
+                if (dtRealiPreuzimanjaPraznogKont != null)
+                    dtRealizacijePreuzimanjaPraznogKont = (dtRealiPreuzimanjaPraznogKont.Tag?.ToString() == "IZMENJEN") ? dtRealiPreuzimanjaPraznogKont.Value : (DateTime?)null;
+
+                if (dtpSpustanjePunog != null )
+                    dtSpustanja = (dtpSpustanjePunog.Tag?.ToString() == "IZMENJEN") ? dtpSpustanjePunog.Value : (DateTime?)null;
+
+                if (dtpSpustanjePunogNovi != null )
+                    dtSpustanjePunogNovi = (dtpSpustanjePunogNovi.Tag?.ToString() == "IZMENJEN") ? dtpSpustanjePunogNovi.Value : (DateTime?)null;
+
+                if (dtpSpustanjePunogReal != null )
+                    dtRealizacijeSpustanja = (dtpSpustanjePunogReal.Tag?.ToString() == "IZMENJEN") ? dtpSpustanjePunogReal.Value : (DateTime?)null;
+
+                if (dtpUtovaraNovi != null && dtpUtovaraNovi.Checked)
+                    dtUtovaraKNovi = (dtpUtovaraNovi.Tag?.ToString() == "IZMENJEN") ? dtpUtovaraNovi.Value : (DateTime?)null;
+
+                if (dtpUtovara != null && dtpUtovara.Checked)
+                    datumUtovara = (dtpUtovara.Tag?.ToString() == "IZMENJEN") ? dtpUtovara.Value : (DateTime?)null;
+
+                if (dtpRealiUtovara != null )
+                    dtRealiUtovara = (dtpRealiUtovara.Tag?.ToString() == "IZMENJEN") ? dtpRealiUtovara.Value : (DateTime?)null;
+
+                string granicniPrelaz = "";
+                if (txtGranicniPrelaz != null && txtGranicniPrelaz.Enabled)
+                    granicniPrelaz = txtGranicniPrelaz.Text.Trim();
+
+                if (dtpUtovaraCerade != null )
+                    dtUtovaraCerade = (dtpUtovaraCerade.Tag?.ToString() == "IZMENJEN") ? dtpUtovaraCerade.Value : (DateTime?)null;
+
+                if (dtpUtovaraCeradeNovi  != null )
+                    dtUtovaraCeradeNovi = (dtpUtovaraCeradeNovi.Tag?.ToString() == "IZMENJEN") ? dtpUtovaraCeradeNovi.Value : (DateTime?)null;
+
+                if (dtpIstovaraCeradeNovi != null )
+                    dtIstovaraCeradeNovi = (dtpIstovaraCeradeNovi.Tag?.ToString() == "IZMENJEN") ? dtpIstovaraCeradeNovi.Value : (DateTime?)null;
+
+                if (dtpRealiUtovaraCerade != null )
+                    dtRealizacijeUtovaraCerade = (dtpRealiUtovaraCerade.Tag?.ToString() == "IZMENJEN") ? dtpRealiUtovaraCerade.Value : (DateTime?)null;
+
+                if (dtpIstovaraCerade != null )
+                    dtIstovaraCerade = (dtpIstovaraCerade.Tag?.ToString() == "IZMENJEN") ? dtpIstovaraCerade.Value : (DateTime?)null;
+
+                if (dtpRealiIstovaraCerade != null)
+                    dtRealizacijeIstovaraCerade = (dtpRealiIstovaraCerade.Tag?.ToString() == "IZMENJEN") ? dtpRealiIstovaraCerade.Value : (DateTime?)null;
+
+                if (Uvoz == 3)
+                {
+                    if(cboAdresaUtovaraCerade != null && !string.IsNullOrWhiteSpace(cboAdresaUtovaraCerade.Text))
+                        adresaUtovaraCerade = cboAdresaUtovaraCerade.Text.Trim();
+                    if (cboAdresaIstovaraCerade != null && !string.IsNullOrWhiteSpace(cboAdresaIstovaraCerade.Text))
+                        adresaIstovaraCerade = cboAdresaIstovaraCerade.Text.Trim();
+                    if (cboKontaktUtovaraCerade != null && !string.IsNullOrWhiteSpace(cboKontaktUtovaraCerade.Text))
+                        kontaktUtovaraCerade = cboKontaktUtovaraCerade.Text.Trim();
+                    if (cboKontaktIstovaraCerade != null && !string.IsNullOrWhiteSpace(cboKontaktIstovaraCerade.Text))
+                        kontaktIstovaraCerade = cboKontaktIstovaraCerade.Text.Trim();
+
+               
+                }
+            
+
+                int? statusID = null;
+                statusID = GetCbo("cboStatus", sfx);
+
+                int? tipNaloga = null;
+                if (Uvoz != 1 && Uvoz != 0)
+                {
+                    tipNaloga = GetCbo("cboTipNaloga", sfx);
+                }
+                else
+                {
+                    tipNaloga = Uvoz;
+                }
+
+                if(txtAdresaUtovara != null)
+                    adresaUtovara = GetTxt("txtAdresaUtovara", sfx);
+                if (txtkontaktNaUtovaru != null)
+                    kontaktNaUtovaru = GetTxt("txtkontaktNaUtovaru", sfx);
+
+
+                var cbo1 = this.Controls.Find("cboMestoUtovara" + sfx, true).FirstOrDefault() as ComboBox;
+
+                if (cbo1 != null)
+                {
+                    // Scenarijo 1: Nešto je odabrano iz liste
+                    if (cbo1.SelectedValue != null && Uvoz != 0 && int.TryParse(cbo1.SelectedValue.ToString(), out int parsedMestoUtovaraID))
+                    {
+                        mestoUtovara = parsedMestoUtovaraID;
+                    }
+                    // Scenarijo 2: Korisnik je ukucao novo mesto koje nije u listi
+                    else if (!string.IsNullOrWhiteSpace(cboMestoPreuzimanja.Text))
+                    {
+                        // Pozivamo metodu i šaljemo joj TEKST koji je ukucan u aktivni ComboBox
+                        int mestoU = InsertMestoUtovaraUSifarnik(cboMestoPreuzimanja.Text.Trim());
+                        mestoUtovara = mestoU > -1 ? mestoU : (int?)null;
+                    }
+                }
+                //if (tipNaloga == 2)
+                //{
+                //    brojPosiljke = string.IsNullOrWhiteSpace(txtBrojPosiljke.Text) ? null : txtBrojPosiljke.Text.Trim();
+                //}
+
+                if (izborAdr == 1)
+                    adr = 1;
+
+
+
+                //if (Uvoz != 1 && Uvoz != 0)
+                //    brojVoza = string.IsNullOrWhiteSpace(txtBrojVoza.Text) ? null : txtBrojVoza.Text.Trim();
+
+                if (Uvoz != 0)
+                    brodskaTeretnica = GetCboString("txtBL", sfx); 
+
+           
+
+                //var cboNapomenaPoz = this.Controls.Find("cboNapomenaPoz" + sfx, true).FirstOrDefault() as ComboBox;
+  
+
+           
+                int zaposleniID = PostaviVrednostZaposleni();
+
+                InsertRadniNalogDrumski ins = new InsertRadniNalogDrumski();
+                InsertRadniNalogInterni updi = new InsertRadniNalogInterni();
+
+                string adresaPreuzimanja = null;
+                string kontaktPreuzimanja = null;
+
+
+                if (cboAdresaPreuzimanja != null && !string.IsNullOrWhiteSpace(cboAdresaPreuzimanja.Text))
+                    adresaPreuzimanja = cboAdresaPreuzimanja.Text.Trim();
+                if (cbokontaktPreuzimanja != null && !string.IsNullOrWhiteSpace(cbokontaktPreuzimanja.Text))
+                    kontaktPreuzimanja = cbokontaktPreuzimanja.Text.Trim();
+
+
+                //if (txtAdresaPreuzimanja != null)
+                //    adresaPreuzimanja = txtAdresaPreuzimanja.Text.Trim();
+                //if (txtkontaktPreuzimanja != null)
+                //    kontaktPreuzimanja = txtkontaktPreuzimanja.Text.Trim();
+                if (status == true)
+                {
+                    var cboTipNaloga = this.Controls.Find("cboTipNaloga" + sfx, true).FirstOrDefault() as ComboBox;
+                    if (cboTipNaloga.SelectedValue == null || (int)cboTipNaloga.SelectedValue == -1)
+                    {
+                        MessageBox.Show("Polje 'Tip naloga' je obavezno!", "Greška", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+                    if (noviZapisSaNovimNalogID == "NOVINALOG")
+                    {
+                        kreirajNalogID = 1;
+                    }
+                    else if (mainNalogID != null && mainNalogID > 0)
+                    {
+                        nalogID = mainNalogID;
+                    }
+               
+
+
+
+                    int noviID = ins.InsRadniNalogDrumskiNovi(kreirajNalogID, scenario, nalogID, tipNaloga, zaposleniID, bookingBrodara,  tipTransportaID, klijent, referenca, valutaID,
+                   trosak, cena, PDV, dodatniTrosak, carinskiPUnutrasni, autoDan, polaznaCarinarnica, polaznaSpedicija, polaznaSpedicijaKontakt,
+                   odredisnaCarinarnica, odredisnaSpedicija, odredisnaSpedicijaKontakt, dodatniOpis, napomenaPoz, vaganje, brojKontejnera, vrstaKontejnera,
+                   kvalitetKontejnera, brodskaPlomba, brodar, brodskaPlombaVlasnik, ostalePlombe, taraKontejnera, bttoRobe, nTTORobe, adr, nacinPakovanja,
+                   mestoPreuzimanja, adresaPreuzimanja, kontaktPreuzimanja, dtPreuzimanjaPraznog, dtRealizacijePreuzimanjaPraznogKont, dtPreuzimanjePraznogKNovi,
+                   mestoSpustanja, mestoUtovaraCerade, mestoIstovaraCerade, dtSpustanja, dtRealizacijeSpustanja, dtSpustanjePunogNovi, mestoUtovara, datumUtovara, dtUtovaraKNovi, dtRealiUtovara, adresaUtovara, kontaktNaUtovaru,
+                    dtUtovaraCerade, dtUtovaraCeradeNovi, dtRealizacijeUtovaraCerade, dtIstovaraCerade,dtIstovaraCeradeNovi, dtRealizacijeIstovaraCerade, granicniPrelaz, kontaktOsobaistovara,
+                   brojVoza, brodskaTeretnica, brojPosiljke, daLiJeCarinskiPostupak, opisPosla, adresaUtovaraCerade, adresaIstovaraCerade, kontaktUtovaraCerade, kontaktIstovaraCerade, NoviSpediterP, NoviSpediterO);
+                    //int noviID = ins.InsRadniNalogDrumski(tipNaloga, kreirajNalogID, nalogID, autoDan, referenca, mestoPreuzimanja, klijent, mestoUtovara, adresaUtovara, mestoIstovara, datumUtovara, datumIstovara, adresaIstovara,
+                    //    dtPreuzimanjaPraznogKont, granicniPrelaz, trosak, valutaID,  statusID, dodatniOpis, cena, kontaktOsobaistovara, PDV, tipTransportaID, brojVoza, bttoKontejnera, bttoRobe, brojKontejnera, 
+                    //    bookingBrodara, brodskaTeretnica, brodskaPlomba, napomenaPoz, polaznaCarinarnica, odredisnaCarinarnica, polaznaSpedicija, odredisnaSpedicija, polaznaSpedicijaKontakt, odredisnaSpedicijaKontakt, zaposleniID,
+                    //    vrstaKontejnera, dodatniTrosak, brojPosiljke);
+                    id = noviID;
+                    foreach (var stavka in privremenaListaNHM)
+                    {
+                        ins.InsRadniNalogDrumskiNHM(noviID, stavka.IDNHM);
+                    }
+
+                    var txtID_Aktivni = this.Controls.Find("txtID" + sfx, true).FirstOrDefault() as TextBox;
+
+                    if (txtID_Aktivni != null)
+                    {
+                        txtID_Aktivni.Text = noviID.ToString();
+                    }
+                    lbtHederTekst.Text = "Unos novog zapisa završen!";
+                    status = false;
+                    button1.Visible = true;
+                    button4.Visible = true;
+                    if (!drumskiNew)
+                        button21.Visible = true;
+                    btnFormiranjeNaloga.Visible = !(nalogID > 0 || (mainNalogID.HasValue && mainNalogID > 0));
+                }
+                else
+                {
+                    // 1. Proveri stari status i RadniNalogInterniID
+                    int? stariStatusID = null;
+                    int? radniNalogInterniID = null;
+                    using (var connection = new SqlConnection(Sifarnici.frmLogovanje.connectionString))
+                    {
+                        connection.Open();
+                        var cmd = new SqlCommand(@"
+                                    SELECT ISNULL(rn.Status, 0) AS Status, ri.ID AS RadniNalogInterniID
+                                    FROM RadniNalogDrumski rn
+                                    LEFT JOIN RadniNalogInterni ri ON ri.KonkretaIDUsluge = rn.UKID
+                                    WHERE rn.ID = @ID", connection);
+                        cmd.Parameters.AddWithValue("@ID", iD);
+
+                        using (var reader = cmd.ExecuteReader())
+                        {
+                            if (reader.Read())
+                            {
+                                if (reader["Status"] != DBNull.Value)
+                                    stariStatusID = Convert.ToInt32(reader["Status"]);
+                                if (reader["RadniNalogInterniID"] != DBNull.Value)
+                                    radniNalogInterniID = Convert.ToInt32(reader["RadniNalogInterniID"]);
+                            }
+                        }
+                    }
+
+                    // 2. Učitaj listu završnih statusa
+                    var statusiZavrsni = new List<int>();
+                    using (var connection = new SqlConnection(Sifarnici.frmLogovanje.connectionString))
+                    {
+                        connection.Open();
+                        var cmd = new SqlCommand("SELECT Vrednost FROM SistemskePostavke WHERE Naziv LIKE 'StatusKamiona%'", connection);
+                        using (var reader = cmd.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                if (int.TryParse(reader.GetString(0).Trim(), out int parsed))
+                                    statusiZavrsni.Add(parsed);
+                            }
+                        }
+                    }
+                    if (Uvoz != 1 && Uvoz != 0)
+                    {
+                           ins.UpdRadniNalogDrumskiNovi( id, bookingBrodara,  klijent, referenca, valutaID,
+                           trosak, cena, PDV, dodatniTrosak, carinskiPUnutrasni, autoDan, polaznaCarinarnica, polaznaSpedicija, polaznaSpedicijaKontakt,
+                           odredisnaCarinarnica, odredisnaSpedicija, odredisnaSpedicijaKontakt, dodatniOpis, napomenaPoz, vaganje, brojKontejnera, vrstaKontejnera,
+                           kvalitetKontejnera, brodskaPlomba, brodar, brodskaPlombaVlasnik, ostalePlombe, taraKontejnera, bttoRobe, nTTORobe, adr, nacinPakovanja,
+                           mestoPreuzimanja, adresaPreuzimanja, kontaktPreuzimanja, dtPreuzimanjaPraznog, dtRealizacijePreuzimanjaPraznogKont, dtPreuzimanjePraznogKNovi,
+                           mestoSpustanja, dtSpustanja, dtRealizacijeSpustanja, dtSpustanjePunogNovi, mestoUtovara, datumUtovara, dtUtovaraKNovi, dtRealiUtovara, adresaUtovara, kontaktNaUtovaru,
+                           granicniPrelaz, kontaktOsobaistovara,
+                           brojVoza, brodskaTeretnica, brojPosiljke, zaposleniID, opisPosla, dtUtovaraCerade, dtUtovaraCeradeNovi, dtIstovaraCerade, dtIstovaraCeradeNovi,
+                           adresaUtovaraCerade, adresaIstovaraCerade, kontaktUtovaraCerade, kontaktIstovaraCerade, NoviSpediterP, NoviSpediterO);
+                    }
+                    else if(Uvoz == 0)
+                    {
+                        DateTime? dtPreuzimanjaPunog = null;
+                        DateTime? dtPreuzimanjePunogKNovi = null;
+                        DateTime? dtRealizacijePreuzimanjaPunogKont = null;
+
+                        if (scenario == 13 || scenario == 26) // da bi insertovala datume praznog i punog kontejnera, u izvozu su odvojena polja
+                        {
+                            dtPreuzimanjaPunog = dtPreuzimanjaPraznog;
+                            dtPreuzimanjePunogKNovi = dtPreuzimanjePraznogKNovi;
+                            dtRealizacijePreuzimanjaPunogKont = dtRealizacijePreuzimanjaPraznogKont;
+
+                            dtPreuzimanjaPraznog = null;
+                            dtPreuzimanjePraznogKNovi = null;
+                            dtRealizacijePreuzimanjaPraznogKont = null;
+                        }
+                        ins.UpdRadniNalogDrumskiIzvoz(id, valutaID, trosak, cena, PDV, dodatniTrosak,  autoDan, odredisnaSpedicijaKontakt,
+                        polaznaSpedicijaKontakt, dtRealizacijePreuzimanjaPunogKont, dtPreuzimanjePunogKNovi, dtRealizacijePreuzimanjaPraznogKont, dtPreuzimanjePraznogKNovi, dtRealizacijeSpustanja, dtSpustanjePunogNovi, dtSpustanja, dtUtovaraKNovi, dtRealiUtovara,
+                        dtUtovaraCeradeNovi, dtRealizacijeUtovaraCerade, dtIstovaraCerade, dtIstovaraCeradeNovi, dtRealizacijeIstovaraCerade,granicniPrelaz, zaposleniID, NoviSpediterP, NoviSpediterO);
+                    }
+
+                // 3. Update glavnog naloga
+                //ins.UpdateRadniNalogDrumski(iD, tipNaloga, autoDan, referenca, mestoPreuzimanja, mestoUtovara, adresaUtovara, mestoIstovara, datumUtovara, datumIstovara, adresaIstovara,
+                //    dtPreuzimanjaPraznog, granicniPrelaz, trosak, valutaID,  statusID, dodatniOpis, cena, kontaktOsobaistovara, PDV, tipTransportaID, bookingBrodara, klijent,
+                //    bttoKontejnera, bttoRobe, brojVoza, brojKontejnera, brodskaTeretnica, brodskaPlomba, napomenaPoz, polaznaCarinarnica, odredisnaCarinarnica, polaznaSpedicija, odredisnaSpedicija,
+                //    polaznaSpedicijaKontakt, odredisnaSpedicijaKontakt, zaposleniID, vrstaKontejnera, dodatniTrosak, brojPosiljke);
+
+                // 4. Ako se status promenio i novi spada u završne onda ide update internog
+                if (statusID.HasValue &&
+                       (!stariStatusID.HasValue || statusID.Value != stariStatusID.Value))
+                    {
+                        if (statusiZavrsni.Contains(statusID.Value) && radniNalogInterniID.HasValue)
+                        {
+
+                            updi.UpdRadniNalogInterniZavrsen(
+                                radniNalogInterniID.Value,
+                                Saobracaj.Sifarnici.frmLogovanje.user.Trim()
+                            );
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
         }
 
         private int PostaviVrednostZaposleni()
         {
-
             var s_connection = Saobracaj.Sifarnici.frmLogovanje.connectionString;
-            SqlConnection con = new SqlConnection(s_connection);
             int ulogovaniZaposleniID = 0;
 
-            con.Open();
-
-            SqlCommand cmd = new SqlCommand("Select  k.DeSifra as ID, (RTrim(DeIme) + ' ' + Rtrim(DePriimek)) as Zaposleni " +
-                                            " FROM Korisnici k " +
-                                            "INNER JOIN Delavci d ON k.DeSifra = d.DeSifra " +
-                                            "where Trim(Korisnik) like '" + Saobracaj.Sifarnici.frmLogovanje.user.Trim() + "'", con);
-
-            SqlDataReader dr = cmd.ExecuteReader();
-
-            while (dr.Read())
+            // Korisnik ide kao parametar (apostrof u imenu ne obara upit); konekcija i reader se zatvaraju
+            using (SqlConnection con = new SqlConnection(s_connection))
+            using (SqlCommand cmd = new SqlCommand("Select  k.DeSifra as ID, (RTrim(DeIme) + ' ' + Rtrim(DePriimek)) as Zaposleni " +
+                                                   " FROM Korisnici k " +
+                                                   " INNER JOIN Delavci d ON k.DeSifra = d.DeSifra " +
+                                                   " where Trim(Korisnik) = @Korisnik", con))
             {
-                if (dr["ID"] != DBNull.Value)
-                    ulogovaniZaposleniID = Convert.ToInt32(dr["ID"].ToString());
+                cmd.Parameters.AddWithValue("@Korisnik", (Saobracaj.Sifarnici.frmLogovanje.user ?? "").Trim());
+                con.Open();
+
+                using (SqlDataReader dr = cmd.ExecuteReader())
+                {
+                    while (dr.Read())
+                    {
+                        if (dr["ID"] != DBNull.Value)
+                            ulogovaniZaposleniID = Convert.ToInt32(dr["ID"].ToString());
+                    }
+                }
             }
             return ulogovaniZaposleniID;
-
         }
 
       
@@ -2858,17 +2869,25 @@ namespace Saobracaj.Drumski
 
         private void btnFormiranjeNaloga_Click(object sender, EventArgs e)
         {
-            InsertRadniNalogDrumski isu = new InsertRadniNalogDrumski();
-            // ostaje logika sa listom da ne bih pravila novu metodu za kreiranje naloga id, u ovom slucaju je jedna stavka jedan nalogId
-            List<int> stavke = new List<int>();
-            var txtID_Aktivni = this.Controls.Find("txtID" + sfx, true).FirstOrDefault() as TextBox;
-
-            if (txtID_Aktivni != null && int.TryParse(txtID_Aktivni.Text.Trim(), out int parsedID))
+            try
             {
-                stavke.Add((parsedID));
-                isu.PostaviNalogIDNaRedove(stavke);
-            }
+                InsertRadniNalogDrumski isu = new InsertRadniNalogDrumski();
+                // ostaje logika sa listom da ne bih pravila novu metodu za kreiranje naloga id, u ovom slucaju je jedna stavka jedan nalogId
+                List<int> stavke = new List<int>();
+                var txtID_Aktivni = this.Controls.Find("txtID" + sfx, true).FirstOrDefault() as TextBox;
+
+                if (txtID_Aktivni != null && int.TryParse(txtID_Aktivni.Text.Trim(), out int parsedID))
+                {
+                    stavke.Add((parsedID));
+                    isu.PostaviNalogIDNaRedove(stavke);
+                }
             
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Formiranje naloga", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -2898,7 +2917,7 @@ namespace Saobracaj.Drumski
 
                 // Putanja na server   192.168.99.10
                 // Leget\DRUMSKI\DOKUMENTA
-                string targetPath = $@"\\192.168.150.110\Leget\Drumski\Dokumenta\ID_{radniNalogDrumskiID}";
+                string targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.Dokumenta") + $@"Drumski\Dokumenta\ID_{radniNalogDrumskiID}";
                 string destinacija = Path.Combine(targetPath, nazivFajla);
 
                 try
@@ -3015,6 +3034,7 @@ namespace Saobracaj.Drumski
         {
             
              var dataGridView2 = this.Controls.Find("dataGridVrstaRobe" + sfx, true).FirstOrDefault() as DataGridView;
+            if (dataGridView2 == null) return; // nalog bez panela (sfx prazan)
             dataGridView2.DataSource = dt;
 
             // Provera da li kolone postoje pre formatiranja (zbog sigurnosti)
@@ -3150,14 +3170,22 @@ namespace Saobracaj.Drumski
 
         private void btnPovrdiLO_Click(object sender, EventArgs e)
         {
-            InsertRadniNalogDrumski ins = new InsertRadniNalogDrumski();
-            List<int> listaIdjeva = new List<int>();
-            listaIdjeva.Add(id);
-            int temp = PostaviVrednostZaposleni();
-            int? NajavuPoslaoKorisnik = temp == 0 ? (int?)null : temp;
-            ins.UpdateOdobrioLO(listaIdjeva, NajavuPoslaoKorisnik);
-            MessageBox.Show("Nalog je uspešno potvrđen.", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            try
+            {
+                InsertRadniNalogDrumski ins = new InsertRadniNalogDrumski();
+                List<int> listaIdjeva = new List<int>();
+                listaIdjeva.Add(id);
+                int temp = PostaviVrednostZaposleni();
+                int? NajavuPoslaoKorisnik = temp == 0 ? (int?)null : temp;
+                ins.UpdateOdobrioLO(listaIdjeva, NajavuPoslaoKorisnik);
+                MessageBox.Show("Nalog je uspešno potvrđen.", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Potvrdi LO nalog za Transport", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void PostaviTag(object vrednostIzBaze, Control kontrola)

@@ -125,6 +125,8 @@ namespace Saobracaj.Servis
 
         private void tsDelete_Click(object sender, System.EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertGrupaKvarova del = new InsertGrupaKvarova();
             del.DeleteGRKvarova(Convert.ToInt32(txtSifra.Text));
             status = false;

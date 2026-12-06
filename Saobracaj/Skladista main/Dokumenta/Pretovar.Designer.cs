@@ -545,12 +545,13 @@
             // 
             // btnIzbaci
             // 
+            this.btnIzbaci.BackColor = System.Drawing.Color.Orange;
             this.btnIzbaci.Location = new System.Drawing.Point(111, 108);
             this.btnIzbaci.Name = "btnIzbaci";
             this.btnIzbaci.Size = new System.Drawing.Size(75, 23);
             this.btnIzbaci.TabIndex = 4;
             this.btnIzbaci.Text = "Izbaci";
-            this.btnIzbaci.UseVisualStyleBackColor = true;
+            this.btnIzbaci.UseVisualStyleBackColor = false;
             // 
             // btnMbNazad
             // 
@@ -671,12 +672,13 @@
             // 
             // btnDodaj
             // 
+            this.btnDodaj.BackColor = System.Drawing.Color.Orange;
             this.btnDodaj.Location = new System.Drawing.Point(6, 108);
             this.btnDodaj.Name = "btnDodaj";
             this.btnDodaj.Size = new System.Drawing.Size(75, 23);
             this.btnDodaj.TabIndex = 4;
             this.btnDodaj.Text = "Dodaj";
-            this.btnDodaj.UseVisualStyleBackColor = true;
+            this.btnDodaj.UseVisualStyleBackColor = false;
             // 
             // cboDodatneUsluge
             // 
@@ -695,7 +697,7 @@
             // 
             // btnPrijemnica
             // 
-            this.btnPrijemnica.BackColor = System.Drawing.SystemColors.Highlight;
+            this.btnPrijemnica.BackColor = System.Drawing.Color.Orange;
             this.btnPrijemnica.ForeColor = System.Drawing.SystemColors.Control;
             this.btnPrijemnica.Location = new System.Drawing.Point(1174, 517);
             this.btnPrijemnica.Name = "btnPrijemnica";
@@ -706,7 +708,7 @@
             // 
             // btnFormiranRN
             // 
-            this.btnFormiranRN.BackColor = System.Drawing.SystemColors.Highlight;
+            this.btnFormiranRN.BackColor = System.Drawing.Color.Orange;
             this.btnFormiranRN.ForeColor = System.Drawing.SystemColors.Control;
             this.btnFormiranRN.Location = new System.Drawing.Point(1174, 457);
             this.btnFormiranRN.Name = "btnFormiranRN";
@@ -717,7 +719,7 @@
             // 
             // btnSaglasnost
             // 
-            this.btnSaglasnost.BackColor = System.Drawing.SystemColors.Highlight;
+            this.btnSaglasnost.BackColor = System.Drawing.Color.Orange;
             this.btnSaglasnost.ForeColor = System.Drawing.SystemColors.Control;
             this.btnSaglasnost.Location = new System.Drawing.Point(1174, 403);
             this.btnSaglasnost.Name = "btnSaglasnost";
@@ -728,7 +730,7 @@
             // 
             // btnIspravka
             // 
-            this.btnIspravka.BackColor = System.Drawing.SystemColors.Highlight;
+            this.btnIspravka.BackColor = System.Drawing.Color.Orange;
             this.btnIspravka.ForeColor = System.Drawing.SystemColors.Control;
             this.btnIspravka.Location = new System.Drawing.Point(1174, 347);
             this.btnIspravka.Name = "btnIspravka";
@@ -739,7 +741,7 @@
             // 
             // btnStorno
             // 
-            this.btnStorno.BackColor = System.Drawing.SystemColors.Highlight;
+            this.btnStorno.BackColor = System.Drawing.Color.Orange;
             this.btnStorno.ForeColor = System.Drawing.SystemColors.Control;
             this.btnStorno.Location = new System.Drawing.Point(1174, 293);
             this.btnStorno.Name = "btnStorno";
@@ -867,7 +869,7 @@
             // 
             // btnSnimi
             // 
-            this.btnSnimi.BackColor = System.Drawing.SystemColors.Highlight;
+            this.btnSnimi.BackColor = System.Drawing.Color.Orange;
             this.btnSnimi.ForeColor = System.Drawing.SystemColors.Control;
             this.btnSnimi.Location = new System.Drawing.Point(1174, 236);
             this.btnSnimi.Name = "btnSnimi";
@@ -997,12 +999,13 @@
             // 
             // btnMagacinskiBroj
             // 
+            this.btnMagacinskiBroj.BackColor = System.Drawing.Color.Orange;
             this.btnMagacinskiBroj.Location = new System.Drawing.Point(279, 139);
             this.btnMagacinskiBroj.Name = "btnMagacinskiBroj";
             this.btnMagacinskiBroj.Size = new System.Drawing.Size(38, 23);
             this.btnMagacinskiBroj.TabIndex = 525;
             this.btnMagacinskiBroj.Text = "?";
-            this.btnMagacinskiBroj.UseVisualStyleBackColor = true;
+            this.btnMagacinskiBroj.UseVisualStyleBackColor = false;
             // 
             // label1
             // 

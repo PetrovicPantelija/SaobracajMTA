@@ -115,6 +115,7 @@ namespace Saobracaj.Uvoz
 
             InitializeComponent();
             ChangeTextBox();
+            PrimeniSava();   // redizajn Sava (frmKontejnerTekuce.Sava.cs)
         }
 
         public frmKontejnerTekuce(string sklad)
@@ -124,6 +125,7 @@ namespace Saobracaj.Uvoz
             InitializeComponent();
             ChangeTextBox();
             Polje = sklad;
+            PrimeniSava();   // redizajn Sava (frmKontejnerTekuce.Sava.cs)
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -138,11 +140,12 @@ namespace Saobracaj.Uvoz
 " inner join KontejnerStatus on KontejnerStatus.ID = KontejnerTekuce.StatusKontejnera " +
 " inner " +
 " join Skladista on Skladista.Id = KontejnerTekuce.Skladiste " +
-" inner " +
+// OPR-22: left join, da se vide i kontejneri bez pozicije, brodara ili uvoznika (spaja se po kljucu, nema udvostrucavanja)
+" left " +
 " join Pozicija on Pozicija.Id = KontejnerTekuce.Pozicija " +
-" inner " +
+" left " +
 " join PArtnerji on KontejnerTekuce.Brodar = Partnerji.PaSifra " +
-" inner " +
+" left " +
 " join PArtnerji as PUV on KontejnerTekuce.Uvoznik = PUV.PASifra " +
 " left " +
 " join KontejnerskiTerminali on KontejnerskiTerminali.ID = KOntejnerTekuce.RLSRB";
@@ -226,20 +229,22 @@ namespace Saobracaj.Uvoz
 " inner join KontejnerStatus on KontejnerStatus.ID = KontejnerTekuce.StatusKontejnera " +
 " inner " +
 " join Skladista on Skladista.Id = KontejnerTekuce.Skladiste " +
-" inner " +
+// OPR-22: left join, da se vide i kontejneri bez pozicije, brodara ili uvoznika (spaja se po kljucu, nema udvostrucavanja)
+" left " +
 " join Pozicija on Pozicija.Id = KontejnerTekuce.Pozicija " +
-" inner " +
+" left " +
 " join PArtnerji on KontejnerTekuce.Brodar = Partnerji.PaSifra " +
-" inner " +
+" left " +
 " join PArtnerji as PUV on KontejnerTekuce.Uvoznik = PUV.PASifra " +
 " left " +
 " join KontejnerskiTerminali on KontejnerskiTerminali.ID = KOntejnerTekuce.RLSRB" +
-" where Skladista.SkNAziv = '" + Polje + "'";
+" where Skladista.SkNAziv = @Polje"; // OPR-26: parametar umesto spajanja teksta
 
             var s_connection = Sifarnici.frmLogovanje.connectionString;
             SqlConnection myConnection = new SqlConnection(s_connection);
             var c = new SqlConnection(s_connection);
             var dataAdapter = new SqlDataAdapter(select, c);
+            dataAdapter.SelectCommand.Parameters.AddWithValue("@Polje", Polje ?? "");
 
             var commandBuilder = new SqlCommandBuilder(dataAdapter);
             var ds = new DataSet();

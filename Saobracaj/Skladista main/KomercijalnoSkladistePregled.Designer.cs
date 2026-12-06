@@ -95,6 +95,7 @@
             // button5
             // 
             this.button5.AutoSize = true;
+            this.button5.BackColor = System.Drawing.Color.Orange;
             this.button5.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.button5.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(248)))));
             this.button5.FlatAppearance.BorderSize = 0;
@@ -110,11 +111,12 @@
             this.button5.TabIndex = 37;
             this.button5.Text = "Skeniraj";
             this.button5.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
-            this.button5.UseVisualStyleBackColor = true;
+            this.button5.UseVisualStyleBackColor = false;
             // 
             // button4
             // 
             this.button4.AutoSize = true;
+            this.button4.BackColor = System.Drawing.Color.Orange;
             this.button4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.button4.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(248)))));
             this.button4.FlatAppearance.BorderSize = 0;
@@ -130,11 +132,12 @@
             this.button4.TabIndex = 36;
             this.button4.Text = "Štampaj";
             this.button4.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
-            this.button4.UseVisualStyleBackColor = true;
+            this.button4.UseVisualStyleBackColor = false;
             // 
             // button3
             // 
             this.button3.AutoSize = true;
+            this.button3.BackColor = System.Drawing.Color.Orange;
             this.button3.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.button3.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(248)))));
             this.button3.FlatAppearance.BorderSize = 0;
@@ -150,11 +153,12 @@
             this.button3.TabIndex = 35;
             this.button3.Text = "Protokol";
             this.button3.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
-            this.button3.UseVisualStyleBackColor = true;
+            this.button3.UseVisualStyleBackColor = false;
             // 
             // button2
             // 
             this.button2.AutoSize = true;
+            this.button2.BackColor = System.Drawing.Color.Orange;
             this.button2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.button2.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(248)))));
             this.button2.FlatAppearance.BorderSize = 0;
@@ -170,11 +174,12 @@
             this.button2.TabIndex = 34;
             this.button2.Text = "Refresh";
             this.button2.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
-            this.button2.UseVisualStyleBackColor = true;
+            this.button2.UseVisualStyleBackColor = false;
             // 
             // button1
             // 
             this.button1.AutoSize = true;
+            this.button1.BackColor = System.Drawing.Color.Orange;
             this.button1.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.button1.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(248)))));
             this.button1.FlatAppearance.BorderSize = 0;
@@ -190,7 +195,7 @@
             this.button1.TabIndex = 33;
             this.button1.Text = "Završi proces";
             this.button1.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
-            this.button1.UseVisualStyleBackColor = true;
+            this.button1.UseVisualStyleBackColor = false;
             // 
             // cboSkeniraj
             // 
@@ -233,6 +238,7 @@
             // btnViljuskarista
             // 
             this.btnViljuskarista.AutoSize = true;
+            this.btnViljuskarista.BackColor = System.Drawing.Color.Orange;
             this.btnViljuskarista.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.btnViljuskarista.Dock = System.Windows.Forms.DockStyle.Left;
             this.btnViljuskarista.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(((int)(((byte)(240)))), ((int)(((byte)(240)))), ((int)(((byte)(248)))));
@@ -249,7 +255,7 @@
             this.btnViljuskarista.TabIndex = 19;
             this.btnViljuskarista.Text = "Radni nalozi";
             this.btnViljuskarista.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
-            this.btnViljuskarista.UseVisualStyleBackColor = true;
+            this.btnViljuskarista.UseVisualStyleBackColor = false;
             // 
             // button25
             // 

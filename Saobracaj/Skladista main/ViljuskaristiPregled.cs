@@ -28,10 +28,12 @@ namespace Saobracaj.Skladista_main
         public ViljuskaristiPregled()
         {
             InitializeComponent();
+            PrimeniSava();   // redizajn Sava (ViljuskaristiPregled.Sava.cs)
         }
         public ViljuskaristiPregled(int BrLO)
         {
             InitializeComponent();
+            PrimeniSava();   // redizajn Sava (ViljuskaristiPregled.Sava.cs)
             brLONaloga = BrLO;
         }
 
@@ -125,62 +127,85 @@ namespace Saobracaj.Skladista_main
 
         private void button3_Click(object sender, EventArgs e)
         {
-            int VratiNalogID = VratiNalogIDF();
-            Saobracaj.Uvoz.InsertRadniNalogInterni ins1 = new Saobracaj.Uvoz.InsertRadniNalogInterni();
-            int IDNajave = Convert.ToInt32(gridGroupingControl2.Table.CurrentRecord.GetValue("NalogID").ToString());
-            ins1.UpdRadniNalogInterniIzvozSkladistarPotvrdio(Convert.ToInt32(IDNajave));
-            MessageBox.Show("Skladistar potvrdio");
+            try
+            {
+                if (gridGroupingControl2.Table.CurrentRecord == null)
+                {
+                    MessageBox.Show("Izaberite nalog u tabeli.");
+                    return;
+                }
+                Saobracaj.Uvoz.InsertRadniNalogInterni ins1 = new Saobracaj.Uvoz.InsertRadniNalogInterni();
+                int IDNajave = Convert.ToInt32(gridGroupingControl2.Table.CurrentRecord.GetValue("NalogID").ToString());
+                ins1.UpdRadniNalogInterniIzvozSkladistarPotvrdio(Convert.ToInt32(IDNajave));
+                MessageBox.Show("Skladistar potvrdio");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Potvrda skladištara nije završena: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void gridGroupingControl2_TableControlCellClick(object sender, GridTableControlCellClickEventArgs e)
         {
-            var select = "";
-            /*
-                 select = "  select Distinct RadniNalogInterni.PlanID, UvozKonacna.BrojKontejnera, Scenario.Naziv, 'Uvozni' as OJ from RadniNalogInterni " +
-               "  inner join UvozKonacna on RadniNalogInterni.BrojOsnov = UvozKonacna.ID inner join Scenario on UvozKonacna.Scenario = Scenario.ID " +
-               "  where Uradjen not in (1, 2) " +
-                " union " +
-               "  select Distinct RadniNalogInterni.PlanID, IzvozKonacna.BrojKontejnera, Scenario.Naziv , 'Izvozni' as OJ  from RadniNalogInterni " +
-               "  inner join IzvozKonacna on RadniNalogInterni.BrojOsnov = IzvozKonacna.ID " +
-               "  inner   join Scenario on IzvozKonacna.Scenario = Scenario.ID " +
-               "  where Uradjen not in (1, 2)";
-            */
-            int bn = Convert.ToInt32(gridGroupingControl2.Table.CurrentRecord.GetValue("ID").ToString());
-            select = " select RNCarinskoSkladisteDodatneUsluge.* , VrstaManipulacije.Naziv as Usluga from RadniNalogSkladista " +
-" inner join RNCarinskoSkladistePrijemnica on RadniNalogSkladista.ID = RNCarinskoSkladistePrijemnica.RN " +
-" inner join RNCarinskoSkladisteDodatneUsluge on RNCarinskoSkladisteDodatneUsluge.RN = RadniNalogSkladista.ID " +
-" inner join VrstaManipulacije on VrstaManipulacije.ID = RNCarinskoSkladisteDodatneUsluge.Usluga " +
-" where RadniNalogSkladista.ID =" + bn;
-
-
-            var s_connection = Sifarnici.frmLogovanje.connectionString;
-            SqlConnection myConnection = new SqlConnection(s_connection);
-            var c = new SqlConnection(s_connection);
-            var dataAdapter = new SqlDataAdapter(select, c);
-
-            var commandBuilder = new SqlCommandBuilder(dataAdapter);
-            var ds = new System.Data.DataSet();
-            dataAdapter.Fill(ds);
-            this.gridGroupingControl1.Table.Records.DeleteAll();
-
-            gridGroupingControl1.DataSource = ds.Tables[0];
-            gridGroupingControl1.ShowGroupDropArea = true;
-            this.gridGroupingControl1.TopLevelGroupOptions.ShowFilterBar = true;
-
-            foreach (GridColumnDescriptor column in this.gridGroupingControl1.TableDescriptor.Columns)
+            try
             {
-                column.AllowFilter = true;
-            }
-            /*
-            GridConditionalFormatDescriptor gcfd3 = new GridConditionalFormatDescriptor();
-            gcfd3.Appearance.AnyRecordFieldCell.BackColor = Color.Red;
-            gcfd3.Appearance.AnyRecordFieldCell.TextColor = Color.Yellow;
+                var select = "";
+                /*
+                     select = "  select Distinct RadniNalogInterni.PlanID, UvozKonacna.BrojKontejnera, Scenario.Naziv, 'Uvozni' as OJ from RadniNalogInterni " +
+                   "  inner join UvozKonacna on RadniNalogInterni.BrojOsnov = UvozKonacna.ID inner join Scenario on UvozKonacna.Scenario = Scenario.ID " +
+                   "  where Uradjen not in (1, 2) " +
+                    " union " +
+                   "  select Distinct RadniNalogInterni.PlanID, IzvozKonacna.BrojKontejnera, Scenario.Naziv , 'Izvozni' as OJ  from RadniNalogInterni " +
+                   "  inner join IzvozKonacna on RadniNalogInterni.BrojOsnov = IzvozKonacna.ID " +
+                   "  inner   join Scenario on IzvozKonacna.Scenario = Scenario.ID " +
+                   "  where Uradjen not in (1, 2)";
+                */
+                // SKC-06: klik na zaglavlje ili filter nema izabran red
+                if (gridGroupingControl2.Table.CurrentRecord == null)
+                    return;
+                // usluge pripadaju nalogu skladišta za koji je forma otvorena; kolona ID je ID naloga rukovaocu
+                int bn = brLONaloga;
+                select =" select RNCarinskoSkladisteDodatneUsluge.* , VrstaManipulacije.Naziv as Usluga from RadniNalogSkladista " +
+    " inner join RNCarinskoSkladistePrijemnica on RadniNalogSkladista.ID = RNCarinskoSkladistePrijemnica.RN " +
+    " inner join RNCarinskoSkladisteDodatneUsluge on RNCarinskoSkladisteDodatneUsluge.RN = RadniNalogSkladista.ID " +
+    " inner join VrstaManipulacije on VrstaManipulacije.ID = RNCarinskoSkladisteDodatneUsluge.Usluga " +
+    " where RadniNalogSkladista.ID =" + bn;
 
-            gcfd3.Expression = "[KapijaUlaz] = '10'";
-            this.gridGroupingControl2.TableDescriptor.ConditionalFormats.Add(gcfd3);
-            */
-            GridDynamicFilter dynamicFilter = new GridDynamicFilter();
-            dynamicFilter.WireGrid(this.gridGroupingControl1);
+
+                var s_connection = Sifarnici.frmLogovanje.connectionString;
+                SqlConnection myConnection = new SqlConnection(s_connection);
+                var c = new SqlConnection(s_connection);
+                var dataAdapter = new SqlDataAdapter(select, c);
+
+                var commandBuilder = new SqlCommandBuilder(dataAdapter);
+                var ds = new System.Data.DataSet();
+                dataAdapter.Fill(ds);
+                this.gridGroupingControl1.Table.Records.DeleteAll();
+
+                gridGroupingControl1.DataSource = ds.Tables[0];
+                gridGroupingControl1.ShowGroupDropArea = true;
+                this.gridGroupingControl1.TopLevelGroupOptions.ShowFilterBar = true;
+
+                foreach (GridColumnDescriptor column in this.gridGroupingControl1.TableDescriptor.Columns)
+                {
+                    column.AllowFilter = true;
+                }
+                /*
+                GridConditionalFormatDescriptor gcfd3 = new GridConditionalFormatDescriptor();
+                gcfd3.Appearance.AnyRecordFieldCell.BackColor = Color.Red;
+                gcfd3.Appearance.AnyRecordFieldCell.TextColor = Color.Yellow;
+
+                gcfd3.Expression = "[KapijaUlaz] = '10'";
+                this.gridGroupingControl2.TableDescriptor.ConditionalFormats.Add(gcfd3);
+                */
+                GridDynamicFilter dynamicFilter = new GridDynamicFilter();
+                dynamicFilter.WireGrid(this.gridGroupingControl1);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Radni nalozi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
     }
 }

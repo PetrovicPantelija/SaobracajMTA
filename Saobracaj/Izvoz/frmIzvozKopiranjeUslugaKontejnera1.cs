@@ -153,6 +153,42 @@ namespace Saobracaj.Izvoz
                 VratiBrojKontejneraIzIzvoza();
             }
             else { pomIzizvoza = 2; VratiBrojKontejneraIzIzvozaKonacna(); }
+            RefreshGridControl();
+        }
+
+        // Ciljni kontejneri: ista stavka porudžbenice i ista grupa, bez izvornog kontejnera
+        private void RefreshGridControl()
+        {
+            string tabela = pomIzizvoza == 1 ? "Izvoz" : "IzvozKonacna";
+            var select = "SELECT k.ID, k.BrojKontejnera AS [Broj kontejnera], TipKontenjera.Naziv AS [Vrsta kontejnera], " +
+                " k.BrojStavkePorudzbenice AS [Stavka porudžbenice], ISNULL(k.GrupID, 0) AS Grupa " +
+                " FROM " + tabela + " k " +
+                " INNER JOIN " + tabela + " izvor ON izvor.ID = @ID " +
+                "   AND k.BrojStavkePorudzbenice = izvor.BrojStavkePorudzbenice " +
+                "   AND ISNULL(k.GrupID, 0) = ISNULL(izvor.GrupID, 0) " +
+                " LEFT JOIN TipKontenjera ON TipKontenjera.ID = k.VrstaKontejnera " +
+                " WHERE k.ID <> @ID " +
+                // IzvozKonacna se u frmPregledGrupaKontejneraIzvoz ne filtrira po statusu, pa ni ovde
+                (pomIzizvoza == 1 ? " AND (k.Status <> 'STORNIRAN' OR k.Status IS NULL) " : "") +
+                " ORDER BY k.ID";
+
+            try
+            {
+                using (var con = new SqlConnection(Saobracaj.Sifarnici.frmLogovanje.connectionString))
+                using (var da = new SqlDataAdapter(select, con))
+                {
+                    da.SelectCommand.Parameters.AddWithValue("@ID", Convert.ToInt32(txtID.Text));
+                    var dt = new DataTable();
+                    da.Fill(dt);
+                    gridGroupingControl1.DataSource = dt;
+                }
+                gridGroupingControl1.ShowGroupDropArea = false;
+                gridGroupingControl1.TableDescriptor.VisibleColumns.Remove("ID");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Kontejneri grupe nisu učitani: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void VratiBrojKontejneraIzIzvoza()
@@ -163,7 +199,7 @@ namespace Saobracaj.Izvoz
 
             con.Open();
 
-            SqlCommand cmd = new SqlCommand("select BrojKontejnera from Izvoza where ID = " + Convert.ToInt32(txtID.Text), con);
+            SqlCommand cmd = new SqlCommand("select BrojKontejnera from Izvoz where ID = " + Convert.ToInt32(txtID.Text), con);
             SqlDataReader dr = cmd.ExecuteReader();
 
             while (dr.Read())
@@ -203,55 +239,75 @@ namespace Saobracaj.Izvoz
         private void button23_Click(object sender, EventArgs e)
         {
 
-            int Terminalske = 0;
-            int Administrativne = 0;
-            int Dodatne = 0;
-
-            if (chkTerminalske.Checked == true) { Terminalske = 1; }
-            if (chkAdministrativne.Checked == true) { Administrativne = 1; }
-            if (chkDodatne.Checked == true) { Dodatne = 1; }
-
-            if (this.gridGroupingControl1.Table.SelectedRecords.Count > 0)
+            try
             {
-                InsertIzvoz uv = new InsertIzvoz();
-                foreach (SelectedRecord selectedRecord in this.gridGroupingControl1.Table.SelectedRecords)
+                int Terminalske = 0;
+                int Administrativne = 0;
+                int Dodatne = 0;
+
+                if (chkTerminalske.Checked == true) { Terminalske = 1; }
+                if (chkAdministrativne.Checked == true) { Administrativne = 1; }
+                if (chkDodatne.Checked == true) { Dodatne = 1; }
+
+                if (Terminalske == 0 && Administrativne == 0 && Dodatne == 0)
                 {
-                    if (chkTerminalske.Checked == true && pomIzizvoza == 1)
-                    {
-                        uv.KopirajKontejnerskeUslugeTerminalske(Convert.ToInt32(txtID.Text), Convert.ToInt32(selectedRecord.Record.GetValue("ID").ToString()), 1);
-
-                    }
-                    if (chkAdministrativne.Checked == true && pomIzizvoza == 1)
-                    {
-                        uv.KopirajKontejnerskeUslugeAdministrativne(Convert.ToInt32(txtID.Text), Convert.ToInt32(selectedRecord.Record.GetValue("ID").ToString()), 1);
-
-                    }
-                    if (chkDodatne.Checked == true && pomIzizvoza == 1)
-                    {
-                        uv.KopirajKontejnerskeUslugeDodatne(Convert.ToInt32(txtID.Text), Convert.ToInt32(selectedRecord.Record.GetValue("ID").ToString()), 1);
-
-                    }
-                    ///UvozKonacna
-                    if (chkTerminalske.Checked == true && pomIzizvoza == 2)
-                    {
-                        uv.KopirajKontejnerskeUslugeTerminalske(Convert.ToInt32(txtID.Text), Convert.ToInt32(selectedRecord.Record.GetValue("ID").ToString()), 2);
-
-                    }
-                    if (chkAdministrativne.Checked == true && pomIzizvoza == 2)
-                    {
-                        uv.KopirajKontejnerskeUslugeAdministrativne(Convert.ToInt32(txtID.Text), Convert.ToInt32(selectedRecord.Record.GetValue("ID").ToString()), 2);
-
-                    }
-                    if (chkDodatne.Checked == true && pomIzizvoza== 2)
-                    {
-
-                        uv.KopirajKontejnerskeUslugeDodatne(Convert.ToInt32(txtID.Text), Convert.ToInt32(selectedRecord.Record.GetValue("ID").ToString()), 2);
-                    }
-
-
-
-
+                    MessageBox.Show("Izaberite koje usluge se kopiraju (terminalske, administrativne ili dodatne).", "Kopiraj", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
                 }
+                if (this.gridGroupingControl1.Table.SelectedRecords.Count == 0)
+                {
+                    MessageBox.Show("Izaberite bar jedan kontejner na koji se kopiraju usluge.", "Kopiraj", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+
+                if (this.gridGroupingControl1.Table.SelectedRecords.Count > 0)
+                {
+                    InsertIzvoz uv = new InsertIzvoz();
+                    foreach (SelectedRecord selectedRecord in this.gridGroupingControl1.Table.SelectedRecords)
+                    {
+                        if (chkTerminalske.Checked == true && pomIzizvoza == 1)
+                        {
+                            uv.KopirajKontejnerskeUslugeTerminalske(Convert.ToInt32(txtID.Text), Convert.ToInt32(selectedRecord.Record.GetValue("ID").ToString()), 1);
+
+                        }
+                        if (chkAdministrativne.Checked == true && pomIzizvoza == 1)
+                        {
+                            uv.KopirajKontejnerskeUslugeAdministrativne(Convert.ToInt32(txtID.Text), Convert.ToInt32(selectedRecord.Record.GetValue("ID").ToString()), 1);
+
+                        }
+                        if (chkDodatne.Checked == true && pomIzizvoza == 1)
+                        {
+                            uv.KopirajKontejnerskeUslugeDodatne(Convert.ToInt32(txtID.Text), Convert.ToInt32(selectedRecord.Record.GetValue("ID").ToString()), 1);
+
+                        }
+                        ///UvozKonacna
+                        if (chkTerminalske.Checked == true && pomIzizvoza == 2)
+                        {
+                            uv.KopirajKontejnerskeUslugeTerminalske(Convert.ToInt32(txtID.Text), Convert.ToInt32(selectedRecord.Record.GetValue("ID").ToString()), 2);
+
+                        }
+                        if (chkAdministrativne.Checked == true && pomIzizvoza == 2)
+                        {
+                            uv.KopirajKontejnerskeUslugeAdministrativne(Convert.ToInt32(txtID.Text), Convert.ToInt32(selectedRecord.Record.GetValue("ID").ToString()), 2);
+
+                        }
+                        if (chkDodatne.Checked == true && pomIzizvoza== 2)
+                        {
+
+                            uv.KopirajKontejnerskeUslugeDodatne(Convert.ToInt32(txtID.Text), Convert.ToInt32(selectedRecord.Record.GetValue("ID").ToString()), 2);
+                        }
+
+
+
+
+                    }
+                    MessageBox.Show("Usluge su kopirane na " + this.gridGroupingControl1.Table.SelectedRecords.Count + " kontejnera.", "Kopiraj", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Kopiraj", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
 
             

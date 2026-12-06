@@ -513,24 +513,35 @@ namespace Saobracaj.Izvoz
 
         }
 
-        private void FormirajNoviID()
+        // IZV-12: ID novog reda iz istog upisa (SCOPE_IDENTITY), ne MAX(ID) sa druge konekcije;
+        // kad upis ne uspe, vraća false i ništa se dalje ne upisuje u tuđi kontejner
+        private bool FormirajNoviID()
         {
             try
             {
-                SqlConnection conn = new SqlConnection(connection);
-                SqlCommand cmd = new SqlCommand("Insert into Izvoz Default Values", conn);
-                conn.Open();
-                var q = cmd.ExecuteNonQuery();
-                conn.Close();
-
+                using (SqlConnection conn = new SqlConnection(connection))
+                using (SqlCommand cmd = new SqlCommand("Insert into Izvoz Default Values; SELECT CAST(SCOPE_IDENTITY() AS int);", conn))
+                {
+                    conn.Open();
+                    object id = cmd.ExecuteScalar();
+                    if (id == null || id == DBNull.Value)
+                    {
+                        MessageBox.Show("Novi kontejner nije upisan.");
+                        return false;
+                    }
+                    IDUvozni = Convert.ToInt32(id).ToString();
+                }
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message.ToString());
+                return false;
             }
-            GetID();
-
+            UpisiKorisnikaIVreme(Convert.ToInt32(IDUvozni));
+            return true;
         }
+
+        bool prenetoIzUvoza;   // nalog iz uvoza je već prenet u plan iz ove forme
 
         string IDUvozni = "0"; // Ovo je izvozni 
       
@@ -560,7 +571,11 @@ namespace Saobracaj.Izvoz
             using (SqlConnection connection1 = new SqlConnection(connection))
             using (SqlCommand command = connection1.CreateCommand())
             {
-                command.CommandText = "Update Izvoz set Korisnik = '" + frmLogovanje.user + "' , DatumKreiranja = ' " + DateTime.Now + "' where ID = " + IDpom;
+                // datum kao parametar (tekst datuma zavisi od regionalnih podešavanja računara)
+                command.CommandText = "Update Izvoz set Korisnik = @Korisnik, DatumKreiranja = @Datum where ID = @ID";
+                command.Parameters.AddWithValue("@Korisnik", frmLogovanje.user);
+                command.Parameters.AddWithValue("@Datum", DateTime.Now);
+                command.Parameters.AddWithValue("@ID", IDpom);
 
 
 
@@ -573,82 +588,97 @@ namespace Saobracaj.Izvoz
 
         private void button1_Click(object sender, EventArgs e)
         {
-            if (pomIzUvoza == 1)
+            try
             {
-                 if (this.gridGroupingControl1.Table.SelectedRecords.Count > 0)
+                if (pomIzUvoza == 1)
                 {
-                    foreach (SelectedRecord selectedRecord in this.gridGroupingControl1.Table.SelectedRecords)
+                    // Forma je otvorena za jedan nalog iz uvoza (pomRadniNalogInterni): prenosi se jednom, bez obzira
+                    // na broj označenih redova; drugi klik bi napravio još jedan kontejner i još jedan radni nalog
+                    if (prenetoIzUvoza)
                     {
-
-                        FormirajNoviID();
-                        
-                        //Updejtuj podatke
-                        
-                        InsertIzvozKonacna ins = new InsertIzvozKonacna();
-                        ins.UpdejtujPodatkeIzUvoza(Convert.ToInt32(IDUvozni), Convert.ToInt32(cboPlanUtovara.SelectedValue), Convert.ToInt32(pomRadniNalogInterni));
-                        
-
-                        //Ubaciti uslugu
-                        InsertIzvoz uvK = new InsertIzvoz();
-                        uvK.InsUbaciUsluguPlan(Convert.ToInt32(IDUvozni), Convert.ToInt32(cboPlanUtovara.SelectedValue));
-                       
-                        using (SqlConnection conn = new SqlConnection(connection))
+                        MessageBox.Show("Nalog iz uvoza je već prenet u plan.");
+                        return;
+                    }
+                     if (this.gridGroupingControl1.Table.SelectedRecords.Count > 0)
+                    {
                         {
-                            using (SqlCommand cmd = conn.CreateCommand())
+
+                            if (!FormirajNoviID())
+                                return;
+                            prenetoIzUvoza = true;
+
+                            //Updejtuj podatke
+                        
+                            InsertIzvozKonacna ins = new InsertIzvozKonacna();
+                            ins.UpdejtujPodatkeIzUvoza(Convert.ToInt32(IDUvozni), Convert.ToInt32(cboPlanUtovara.SelectedValue), Convert.ToInt32(pomRadniNalogInterni));
+                        
+
+                            //Ubaciti uslugu
+                            InsertIzvoz uvK = new InsertIzvoz();
+                            uvK.InsUbaciUsluguPlan(Convert.ToInt32(IDUvozni), Convert.ToInt32(cboPlanUtovara.SelectedValue));
+                       
+                            using (SqlConnection conn = new SqlConnection(connection))
                             {
-                                cmd.CommandText = "UPDATE Izvoz Set Scenario=" + Convert.ToInt32(11) + " Where ID=" + Convert.ToInt32(IDUvozni);
-                                conn.Open();
-                                cmd.ExecuteNonQuery();
-                                conn.Close();
+                                using (SqlCommand cmd = conn.CreateCommand())
+                                {
+                                    cmd.CommandText = "UPDATE Izvoz Set Scenario=" + Convert.ToInt32(11) + " Where ID=" + Convert.ToInt32(IDUvozni);
+                                    conn.Open();
+                                    cmd.ExecuteNonQuery();
+                                    conn.Close();
+                                }
+                                using (SqlCommand cmd = conn.CreateCommand())
+                                {
+                                    cmd.CommandText = "UPDATE IzvozKonacna Set Scenario=" + Convert.ToInt32(11) + " Where ID=" + Convert.ToInt32(IDUvozni);
+                                    conn.Open();
+                                    cmd.ExecuteNonQuery();
+                                    conn.Close();
+                                }
                             }
-                            using (SqlCommand cmd = conn.CreateCommand())
-                            {
-                                cmd.CommandText = "UPDATE IzvozKonacna Set Scenario=" + Convert.ToInt32(11) + " Where ID=" + Convert.ToInt32(IDUvozni);
-                                conn.Open();
-                                cmd.ExecuteNonQuery();
-                                conn.Close();
-                            }
+
+                            ins.PrenesiUPlanUtovaraIzvoz(Convert.ToInt32(IDUvozni), Convert.ToInt32(cboPlanUtovara.SelectedValue));
+
+                           // InsertIzvoz uvK3 = new InsertIzvoz();
+                           // uvK3.InsUbaciUsluguKonacna(Convert.ToInt32(IDUvozni), 96, 0, 1, 4, 0, 0, "GATE OUT EMPTY", 12, "GATE OUT VOZ");
+
+                            Uvoz.InsertRadniNalogInterni ins4 = new Uvoz.InsertRadniNalogInterni();
+                            //ins.InsRadniNalogInterni(Convert.ToInt32(1), Convert.ToInt32(4), Convert.ToDateTime(DateTime.Now), new DateTime(1900, 1, 1), "", Convert.ToInt32(0), "PlanUtovara", Convert.ToInt32(txtNadredjeni.Text), KorisnikTekuci, "");
+                            ins4.InsRadniNalogInterniIzvoz(Convert.ToInt32(2), Convert.ToInt32(4), Convert.ToDateTime(DateTime.Now), new DateTime(1900, 1, 1), " ", Convert.ToInt32(0), "PlanUtovaraIZ", Convert.ToInt32(cboPlanUtovara.SelectedValue), frmLogovanje.user, " ");
+
+                            //To get the cell value of particular column of selected records   
+                            //  string cellValue = selectedRecord.Record.GetValue("ID").ToString();
+                            // MessageBox.Show(cellValue);
                         }
-
-                        ins.PrenesiUPlanUtovaraIzvoz(Convert.ToInt32(IDUvozni), Convert.ToInt32(cboPlanUtovara.SelectedValue));
-
-                       // InsertIzvoz uvK3 = new InsertIzvoz();
-                       // uvK3.InsUbaciUsluguKonacna(Convert.ToInt32(IDUvozni), 96, 0, 1, 4, 0, 0, "GATE OUT EMPTY", 12, "GATE OUT VOZ");
-
-                        Uvoz.InsertRadniNalogInterni ins4 = new Uvoz.InsertRadniNalogInterni();
-                        //ins.InsRadniNalogInterni(Convert.ToInt32(1), Convert.ToInt32(4), Convert.ToDateTime(DateTime.Now), Convert.ToDateTime("1.1.1900. 00:00:00"), "", Convert.ToInt32(0), "PlanUtovara", Convert.ToInt32(txtNadredjeni.Text), KorisnikTekuci, "");
-                        ins4.InsRadniNalogInterniIzvoz(Convert.ToInt32(2), Convert.ToInt32(4), Convert.ToDateTime(DateTime.Now), Convert.ToDateTime("1.1.1900. 00:00:00"), " ", Convert.ToInt32(0), "PlanUtovaraIZ", Convert.ToInt32(cboPlanUtovara.SelectedValue), frmLogovanje.user, " ");
-
-                        //To get the cell value of particular column of selected records   
-                        //  string cellValue = selectedRecord.Record.GetValue("ID").ToString();
-                        // MessageBox.Show(cellValue);
                     }
-                }
 
-            }
-            else
-            {
-                if (this.gridGroupingControl1.Table.SelectedRecords.Count > 0)
+                }
+                else
                 {
-                    foreach (SelectedRecord selectedRecord in this.gridGroupingControl1.Table.SelectedRecords)
+                    if (this.gridGroupingControl1.Table.SelectedRecords.Count > 0)
                     {
-                        InsertIzvozKonacna ins = new InsertIzvozKonacna();
-                        ins.PrenesiUPlanUtovaraIzvoz(Convert.ToInt32(selectedRecord.Record.GetValue("ID").ToString()), Convert.ToInt32(cboPlanUtovara.SelectedValue));
+                        foreach (SelectedRecord selectedRecord in this.gridGroupingControl1.Table.SelectedRecords)
+                        {
+                            InsertIzvozKonacna ins = new InsertIzvozKonacna();
+                            ins.PrenesiUPlanUtovaraIzvoz(Convert.ToInt32(selectedRecord.Record.GetValue("ID").ToString()), Convert.ToInt32(cboPlanUtovara.SelectedValue));
 
-                        //To get the cell value of particular column of selected records   
-                        //  string cellValue = selectedRecord.Record.GetValue("ID").ToString();
-                        // MessageBox.Show(cellValue);
+                            //To get the cell value of particular column of selected records   
+                            //  string cellValue = selectedRecord.Record.GetValue("ID").ToString();
+                            // MessageBox.Show(cellValue);
+                        }
                     }
-                }
 
-                RefreshSync();
-            }
+                    RefreshSync();
+                }
         
-            // RefreshDataGrid1();
-            RefreshDataGrid2();
-            VratiUkupanBrojKontejnera();
-            VratiUkupanBrojKontejneraPrenetih();
-            VratiUkupanBrojKontejneraPrenetihBezSerije();
+                // RefreshDataGrid1();
+                RefreshDataGrid2();
+                VratiUkupanBrojKontejnera();
+                VratiUkupanBrojKontejneraPrenetih();
+                VratiUkupanBrojKontejneraPrenetihBezSerije();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Prenos u plan nije završen: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void button2_Click(object sender, EventArgs e)
@@ -723,27 +753,35 @@ namespace Saobracaj.Izvoz
 
         private void button3_Click(object sender, EventArgs e)
         {
-            foreach (DataGridViewRow row in dataGridView2.Rows)
+            try
             {
-                if (row.Selected)
+                foreach (DataGridViewRow row in dataGridView2.Rows)
                 {
+                    if (row.Selected)
+                    {
 
-                    InsertIzvozKonacna ins = new InsertIzvozKonacna();
-                    ins.VratiUNerasporedjene(Convert.ToInt32(row.Cells[0].Value.ToString()));
+                        InsertIzvozKonacna ins = new InsertIzvozKonacna();
+                        ins.VratiUNerasporedjene(Convert.ToInt32(row.Cells[0].Value.ToString()));
 
+                    }
                 }
+
+                //Panta
+                // InsertIzvozKonacna ins = new InsertIzvozKonacna();
+                //    ins.PrenesiUPlanUtovaraIzvoz(Convert.ToInt32(txtSifra.Text), Convert.ToInt32(cboPlanUtovara.SelectedValue));
+
+                RefreshSync();
+                //RefreshDataGrid1();
+                RefreshDataGrid2();
+                VratiUkupanBrojKontejnera();
+                VratiUkupanBrojKontejneraPrenetih();
+                VratiUkupanBrojKontejneraPrenetihBezSerije();
             }
-
-            //Panta
-            // InsertIzvozKonacna ins = new InsertIzvozKonacna();
-            //    ins.PrenesiUPlanUtovaraIzvoz(Convert.ToInt32(txtSifra.Text), Convert.ToInt32(cboPlanUtovara.SelectedValue));
-
-            RefreshSync();
-            //RefreshDataGrid1();
-            RefreshDataGrid2();
-            VratiUkupanBrojKontejnera();
-            VratiUkupanBrojKontejneraPrenetih();
-            VratiUkupanBrojKontejneraPrenetihBezSerije();
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Vrati selektovano", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void button4_Click(object sender, EventArgs e)

@@ -1085,283 +1085,306 @@ namespace Saobracaj.Drumski
         }
         private void btnSave_Click(object sender, EventArgs e)
         {
-            int? polaznaCarinarnica = null;
-            int? polaznaSpedicija = null;
-            string polaznaSpedicijaKontakt = null;
-            string polaznaSpedicijaKontaktNovi = null;
-            int? odredisnaCarinarnica = null;
-            int? odredisnaSpedicija = null;
-            string odredisnaSpedicijaKontakt = null;
-            string odredisnaSpedicijaKontaktNovi = null;
-            int? mestoUtovara = null;
-            string adresaUtovara = null;
-            string kontaktOsobaNaUtovaru = null;
-            DateTime? datumUtovara = null; 
-            DateTime? dtNoviUtovaraKontejnera = null;
-            int? mestoSpustanjaPunog = null;
-            DateTime? datSpustanja = null;
-            DateTime? dtNoviSpustanja = null;
-            int? mestoPreuzimanjaKontejnera = null;
-            DateTime? dtPreuzimanjaPraznog = null;
-            DateTime? dtNoviPreuzimanjaPraznog = null;
-            string protokolKreirao = null;
-            decimal? trosak = 0;
-            decimal? cena =  0;
-            string opis = null;
-            int? situacija = null;
-            int? mestoIstovaraCerade = null;
-            int? mestoUtovaraCerade = null;
-            string adresaIstovaraCerade = null;
-            string adresaUtovaraCerade = null;
-            string kontaktUtovaraCerade = null;
-            string kontaktIstovaraCerade = null;
-            DateTime? dtUtovaraCerade = null;
-            DateTime? dtIstovaraCeradeNovi = null;
-            DateTime? dtUtovaraCeradeNovi = null;
-            DateTime? dtRealizacijeUtovaraCerade = null;
-            DateTime? dtIstovaraCerade = null;
-            DateTime? dtRealizacijeIstovaraCerade = null;
-
-
-            if (tipTransporta == 1)
+            try
             {
-                txtKorisnik.Text = tKorisnik;
+                int? polaznaCarinarnica = null;
+                int? polaznaSpedicija = null;
+                string polaznaSpedicijaKontakt = null;
+                string polaznaSpedicijaKontaktNovi = null;
+                int? odredisnaCarinarnica = null;
+                int? odredisnaSpedicija = null;
+                string odredisnaSpedicijaKontakt = null;
+                string odredisnaSpedicijaKontaktNovi = null;
+                int? mestoUtovara = null;
+                string adresaUtovara = null;
+                string kontaktOsobaNaUtovaru = null;
+                DateTime? datumUtovara = null; 
+                DateTime? dtNoviUtovaraKontejnera = null;
+                int? mestoSpustanjaPunog = null;
+                DateTime? datSpustanja = null;
+                DateTime? dtNoviSpustanja = null;
+                int? mestoPreuzimanjaKontejnera = null;
+                DateTime? dtPreuzimanjaPraznog = null;
+                DateTime? dtNoviPreuzimanjaPraznog = null;
+                string protokolKreirao = null;
+                decimal? trosak = 0;
+                decimal? cena =  0;
+                string opis = null;
+                int? situacija = null;
+                int? mestoIstovaraCerade = null;
+                int? mestoUtovaraCerade = null;
+                string adresaIstovaraCerade = null;
+                string adresaUtovaraCerade = null;
+                string kontaktUtovaraCerade = null;
+                string kontaktIstovaraCerade = null;
+                DateTime? dtUtovaraCerade = null;
+                DateTime? dtIstovaraCeradeNovi = null;
+                DateTime? dtUtovaraCeradeNovi = null;
+                DateTime? dtRealizacijeUtovaraCerade = null;
+                DateTime? dtIstovaraCerade = null;
+                DateTime? dtRealizacijeIstovaraCerade = null;
 
-                if (cboPolaznaCarinarnica.Visible && cboPolaznaCarinarnica.SelectedValue != null && cboPolaznaCarinarnica.Enabled == true)
+
+                if (tipTransporta == 1)
                 {
-                    polaznaCarinarnica = (int)cboPolaznaCarinarnica.SelectedValue;
-                }
-                if (cboPolaznaSpedicija.Visible && cboPolaznaSpedicija.SelectedValue != null && cboPolaznaSpedicija.Enabled == true)
-                {
-                    polaznaSpedicija = (int)cboPolaznaSpedicija.SelectedValue;
-                }
-                if (txtKontaktPolazneSpedicije.Visible && !string.IsNullOrWhiteSpace(txtKontaktPolazneSpedicije.Text) && txtKontaktPolazneSpedicije.ReadOnly != true)
-                {
-                    polaznaSpedicijaKontakt = txtKontaktPolazneSpedicije.Text.Trim();
-                }
-                if (txtNoviSpediterP.Visible && !string.IsNullOrWhiteSpace(txtNoviSpediterP.Text) && txtNoviSpediterP.ReadOnly != true)
-                {
-                    polaznaSpedicijaKontaktNovi = txtNoviSpediterP.Text.Trim();
-                }
-                if (cboOCarinarnica.Visible && cboOCarinarnica.SelectedValue != null && cboOCarinarnica.Enabled == true)
-                {
-                    odredisnaCarinarnica = (int)cboOCarinarnica.SelectedValue;
-                }
-                if (cbOspedicija.Visible && cbOspedicija.SelectedValue != null && cbOspedicija.Enabled == true)
-                {
-                    odredisnaSpedicija = (int)cbOspedicija.SelectedValue;
-                }
-                if (txtKontaktOSpedicije.Visible && !string.IsNullOrWhiteSpace(txtKontaktOSpedicije.Text) && txtKontaktOSpedicije.ReadOnly != true)
-                {
-                    odredisnaSpedicijaKontakt = txtKontaktOSpedicije.Text.Trim();
-                }
-                if (txtNoviSpediterO.Visible && !string.IsNullOrWhiteSpace(txtNoviSpediterO.Text) && txtNoviSpediterO.ReadOnly != true)
-                {
-                    odredisnaSpedicijaKontaktNovi = txtNoviSpediterO.Text.Trim();
-                }
-                if (cboMestoUtovara.Visible && cboMestoUtovara.SelectedValue != null && cboMestoUtovara.Enabled == true)
-                {
-                    mestoUtovara = (int)cboMestoUtovara.SelectedValue;
-                }
-                if (txtAdresaUtovara.Visible && !string.IsNullOrWhiteSpace(txtAdresaUtovara.Text) && txtAdresaUtovara.ReadOnly != true)
-                {
-                    adresaUtovara = txtAdresaUtovara.Text.Trim();
-                }
-                if (txtkontaktNaUtovaru.Visible && !string.IsNullOrWhiteSpace(txtkontaktNaUtovaru.Text) && txtkontaktNaUtovaru.ReadOnly != true)
-                    kontaktOsobaNaUtovaru = txtkontaktNaUtovaru.Text.Trim();
+                    txtKorisnik.Text = tKorisnik;
+
+                    if (cboPolaznaCarinarnica.Visible && cboPolaznaCarinarnica.SelectedValue != null && cboPolaznaCarinarnica.Enabled == true)
+                    {
+                        polaznaCarinarnica = (int)cboPolaznaCarinarnica.SelectedValue;
+                    }
+                    if (cboPolaznaSpedicija.Visible && cboPolaznaSpedicija.SelectedValue != null && cboPolaznaSpedicija.Enabled == true)
+                    {
+                        polaznaSpedicija = (int)cboPolaznaSpedicija.SelectedValue;
+                    }
+                    if (txtKontaktPolazneSpedicije.Visible && !string.IsNullOrWhiteSpace(txtKontaktPolazneSpedicije.Text) && txtKontaktPolazneSpedicije.ReadOnly != true)
+                    {
+                        polaznaSpedicijaKontakt = txtKontaktPolazneSpedicije.Text.Trim();
+                    }
+                    if (txtNoviSpediterP.Visible && !string.IsNullOrWhiteSpace(txtNoviSpediterP.Text) && txtNoviSpediterP.ReadOnly != true)
+                    {
+                        polaznaSpedicijaKontaktNovi = txtNoviSpediterP.Text.Trim();
+                    }
+                    if (cboOCarinarnica.Visible && cboOCarinarnica.SelectedValue != null && cboOCarinarnica.Enabled == true)
+                    {
+                        odredisnaCarinarnica = (int)cboOCarinarnica.SelectedValue;
+                    }
+                    if (cbOspedicija.Visible && cbOspedicija.SelectedValue != null && cbOspedicija.Enabled == true)
+                    {
+                        odredisnaSpedicija = (int)cbOspedicija.SelectedValue;
+                    }
+                    if (txtKontaktOSpedicije.Visible && !string.IsNullOrWhiteSpace(txtKontaktOSpedicije.Text) && txtKontaktOSpedicije.ReadOnly != true)
+                    {
+                        odredisnaSpedicijaKontakt = txtKontaktOSpedicije.Text.Trim();
+                    }
+                    if (txtNoviSpediterO.Visible && !string.IsNullOrWhiteSpace(txtNoviSpediterO.Text) && txtNoviSpediterO.ReadOnly != true)
+                    {
+                        odredisnaSpedicijaKontaktNovi = txtNoviSpediterO.Text.Trim();
+                    }
+                    if (cboMestoUtovara.Visible && cboMestoUtovara.SelectedValue != null && cboMestoUtovara.Enabled == true)
+                    {
+                        mestoUtovara = (int)cboMestoUtovara.SelectedValue;
+                    }
+                    if (txtAdresaUtovara.Visible && !string.IsNullOrWhiteSpace(txtAdresaUtovara.Text) && txtAdresaUtovara.ReadOnly != true)
+                    {
+                        adresaUtovara = txtAdresaUtovara.Text.Trim();
+                    }
+                    if (txtkontaktNaUtovaru.Visible && !string.IsNullOrWhiteSpace(txtkontaktNaUtovaru.Text) && txtkontaktNaUtovaru.ReadOnly != true)
+                        kontaktOsobaNaUtovaru = txtkontaktNaUtovaru.Text.Trim();
                 
-                if (dtpUtovara.Visible)
-                {
-                    datumUtovara = dtpUtovara.Value; 
-                }
-                if (dtpUtovaraNovi.Visible)
-                {
-                    dtNoviUtovaraKontejnera = dtpUtovaraNovi.Value;
-                }
+                    if (dtpUtovara.Visible)
+                    {
+                        datumUtovara = dtpUtovara.Value; 
+                    }
+                    if (dtpUtovaraNovi.Visible)
+                    {
+                        dtNoviUtovaraKontejnera = dtpUtovaraNovi.Value;
+                    }
                     
-                if (cboMestoSpustanjaPunog.Visible && cboMestoSpustanjaPunog.SelectedValue != null && cboMestoSpustanjaPunog.Enabled == true)
-                {
-                    mestoSpustanjaPunog = (int)cboMestoSpustanjaPunog.SelectedValue;
-                }
-                if (dtpSpustanjePunog.Visible)
-                {
-                    datSpustanja = dtpSpustanjePunog.Value;
-                }
-                if (dtpSpustanjePunogNovi.Visible)
-                {
-                    dtNoviSpustanja = dtpSpustanjePunogNovi.Value;
-                }
-
-                if (cboMestoPreuzimanja.Visible && cboMestoPreuzimanja.SelectedValue != null && cboMestoPreuzimanja.Enabled == true)
-                {
-                    mestoPreuzimanjaKontejnera = (int)cboMestoPreuzimanja.SelectedValue;
-                }
-                if (dtPreuzimanjaPraznogKontejnera.Visible)
-                {
-                    dtPreuzimanjaPraznog = dtPreuzimanjaPraznogKontejnera.Value;
-                }
-                if (dtPreuzimanjaPraznogKontejneraNovi.Visible)
-                {
-                    dtNoviPreuzimanjaPraznog = dtPreuzimanjaPraznogKontejneraNovi.Value;
-                }
-                if (cboSituacija.Visible != false && cboSituacija.SelectedValue != null &&  cboSituacija.SelectedValue != DBNull.Value)
-                {
-                    if (int.TryParse(cboSituacija.SelectedValue.ToString(), out int parsedSituacija))
+                    if (cboMestoSpustanjaPunog.Visible && cboMestoSpustanjaPunog.SelectedValue != null && cboMestoSpustanjaPunog.Enabled == true)
                     {
-                        situacija = parsedSituacija;
+                        mestoSpustanjaPunog = (int)cboMestoSpustanjaPunog.SelectedValue;
                     }
-                }
-
-
-                trosak = decimal.TryParse(txtTrosak.Text, out decimal valTrosak) ? valTrosak : 0;
-                cena = decimal.TryParse(txtCena.Text, out decimal valCena) ? valCena : 0;
-                opis = string.IsNullOrEmpty(txtOpis.Text.Trim()) ? null : txtOpis.Text.Trim();
-
-            }
-            else if(tipTransporta == 2)
-            {
-                txtKorisnikCerada.Text = tKorisnik;
-
-                if (cboPolaznaCarinarnicaCerada.Visible && cboPolaznaCarinarnicaCerada.SelectedValue != null && cboPolaznaCarinarnicaCerada.Enabled == true)
-                {
-                    polaznaCarinarnica = (int)cboPolaznaCarinarnicaCerada.SelectedValue;
-                }
-                if (cboPolaznaSpedicijaCerada.Visible && cboPolaznaSpedicijaCerada.SelectedValue != null && cboPolaznaSpedicijaCerada.Enabled == true)
-                {
-                    polaznaSpedicija = (int)cboPolaznaSpedicijaCerada.SelectedValue;
-                }
-                if (txtKontaktPolazneSpedicijeCerada.Visible && !string.IsNullOrWhiteSpace(txtKontaktPolazneSpedicijeCerada.Text) && txtKontaktPolazneSpedicijeCerada.ReadOnly != true)
-                {
-                    polaznaSpedicijaKontakt = txtKontaktPolazneSpedicijeCerada.Text.Trim();
-                }
-                if (txtNoviSpediterPCerada.Visible && !string.IsNullOrWhiteSpace(txtNoviSpediterPCerada.Text) && txtNoviSpediterPCerada.ReadOnly != true)
-                {
-                    polaznaSpedicijaKontaktNovi = txtNoviSpediterPCerada.Text.Trim();
-                }
-                if (cboOCarinarnicaCerada.Visible && cboOCarinarnicaCerada.SelectedValue != null && cboOCarinarnicaCerada.Enabled == true)
-                {
-                    odredisnaCarinarnica = (int)cboOCarinarnicaCerada.SelectedValue;
-                }
-                if (cbOspedicijaCerada.Visible && cbOspedicijaCerada.SelectedValue != null && cbOspedicijaCerada.Enabled == true)
-                {
-                    odredisnaSpedicija = (int)cbOspedicijaCerada.SelectedValue;
-                }
-                if (txtKontaktOSpedicijeCerada.Visible && !string.IsNullOrWhiteSpace(txtKontaktOSpedicijeCerada.Text) && txtKontaktOSpedicijeCerada.ReadOnly != true)
-                {
-                    odredisnaSpedicijaKontakt = txtKontaktOSpedicijeCerada.Text.Trim();
-                }
-                if (txtNoviSpediterOCerada.Visible && !string.IsNullOrWhiteSpace(txtNoviSpediterOCerada.Text) && txtNoviSpediterOCerada.ReadOnly != true)
-                {
-                    odredisnaSpedicijaKontaktNovi = txtNoviSpediterOCerada.Text.Trim();
-                }
-                if (cboAdresaUtovaraCerade != null && !string.IsNullOrWhiteSpace(cboAdresaUtovaraCerade.Text))
-                    adresaUtovaraCerade = cboAdresaUtovaraCerade.Text.Trim();
-
-                if (cboAdresaIstovaraCerade != null && !string.IsNullOrWhiteSpace(cboAdresaIstovaraCerade.Text))
-                    adresaIstovaraCerade = cboAdresaIstovaraCerade.Text.Trim();
-
-                if (cboKontaktUtovaraCerade != null && !string.IsNullOrWhiteSpace(cboKontaktUtovaraCerade.Text))
-                    kontaktUtovaraCerade = cboKontaktUtovaraCerade.Text.Trim();
-
-                if (cboKontaktIstovaraCerade != null && !string.IsNullOrWhiteSpace(cboKontaktIstovaraCerade.Text))
-                    kontaktIstovaraCerade = cboKontaktIstovaraCerade.Text.Trim();
-
-                if (cboMestoIstovaraCerade.Visible && cboMestoIstovaraCerade.SelectedValue != null && cboMestoIstovaraCerade.Enabled == true)
-                {
-                    mestoIstovaraCerade = (int)cboMestoIstovaraCerade.SelectedValue;
-                }
-                if (cboMestoUtovaraCerade.Visible && cboMestoUtovaraCerade.SelectedValue != null && cboMestoUtovaraCerade.Enabled == true)
-                {
-                    mestoUtovaraCerade = (int)cboMestoUtovaraCerade.SelectedValue;
-                }
-                if (dtPreuzimanjaPraznogKontejnera.Visible)
-                {
-                    dtPreuzimanjaPraznog = dtPreuzimanjaPraznogKontejnera.Value;
-                }
-                if (dtPreuzimanjaPraznogKontejneraNovi.Visible)
-                {
-                    dtNoviPreuzimanjaPraznog = dtPreuzimanjaPraznogKontejneraNovi.Value;
-                }
-                if (cboSituacijaCerada.Visible != false && cboSituacijaCerada.SelectedValue != null && cboSituacijaCerada.SelectedValue != DBNull.Value)
-                {
-                    if (int.TryParse(cboSituacijaCerada.SelectedValue.ToString(), out int parsedSituacija))
+                    if (dtpSpustanjePunog.Visible)
                     {
-                        situacija = parsedSituacija;
+                        datSpustanja = dtpSpustanjePunog.Value;
                     }
+                    if (dtpSpustanjePunogNovi.Visible)
+                    {
+                        dtNoviSpustanja = dtpSpustanjePunogNovi.Value;
+                    }
+
+                    if (cboMestoPreuzimanja.Visible && cboMestoPreuzimanja.SelectedValue != null && cboMestoPreuzimanja.Enabled == true)
+                    {
+                        mestoPreuzimanjaKontejnera = (int)cboMestoPreuzimanja.SelectedValue;
+                    }
+                    if (dtPreuzimanjaPraznogKontejnera.Visible)
+                    {
+                        dtPreuzimanjaPraznog = dtPreuzimanjaPraznogKontejnera.Value;
+                    }
+                    if (dtPreuzimanjaPraznogKontejneraNovi.Visible)
+                    {
+                        dtNoviPreuzimanjaPraznog = dtPreuzimanjaPraznogKontejneraNovi.Value;
+                    }
+                    if (cboSituacija.Visible != false && cboSituacija.SelectedValue != null &&  cboSituacija.SelectedValue != DBNull.Value)
+                    {
+                        if (int.TryParse(cboSituacija.SelectedValue.ToString(), out int parsedSituacija))
+                        {
+                            situacija = parsedSituacija;
+                        }
+                    }
+
+
+                    trosak = decimal.TryParse(txtTrosak.Text, out decimal valTrosak) ? valTrosak : 0;
+                    cena = decimal.TryParse(txtCena.Text, out decimal valCena) ? valCena : 0;
+                    opis = string.IsNullOrEmpty(txtOpis.Text.Trim()) ? null : txtOpis.Text.Trim();
+
                 }
+                else if(tipTransporta == 2)
+                {
+                    txtKorisnikCerada.Text = tKorisnik;
 
-                if (dtpUtovaraCerade.Visible )
-                    dtUtovaraCerade = (dtpUtovaraCerade != null) ? dtpUtovaraCerade.Value : (DateTime?)null;
+                    if (cboPolaznaCarinarnicaCerada.Visible && cboPolaznaCarinarnicaCerada.SelectedValue != null && cboPolaznaCarinarnicaCerada.Enabled == true)
+                    {
+                        polaznaCarinarnica = (int)cboPolaznaCarinarnicaCerada.SelectedValue;
+                    }
+                    if (cboPolaznaSpedicijaCerada.Visible && cboPolaznaSpedicijaCerada.SelectedValue != null && cboPolaznaSpedicijaCerada.Enabled == true)
+                    {
+                        polaznaSpedicija = (int)cboPolaznaSpedicijaCerada.SelectedValue;
+                    }
+                    if (txtKontaktPolazneSpedicijeCerada.Visible && !string.IsNullOrWhiteSpace(txtKontaktPolazneSpedicijeCerada.Text) && txtKontaktPolazneSpedicijeCerada.ReadOnly != true)
+                    {
+                        polaznaSpedicijaKontakt = txtKontaktPolazneSpedicijeCerada.Text.Trim();
+                    }
+                    if (txtNoviSpediterPCerada.Visible && !string.IsNullOrWhiteSpace(txtNoviSpediterPCerada.Text) && txtNoviSpediterPCerada.ReadOnly != true)
+                    {
+                        polaznaSpedicijaKontaktNovi = txtNoviSpediterPCerada.Text.Trim();
+                    }
+                    if (cboOCarinarnicaCerada.Visible && cboOCarinarnicaCerada.SelectedValue != null && cboOCarinarnicaCerada.Enabled == true)
+                    {
+                        odredisnaCarinarnica = (int)cboOCarinarnicaCerada.SelectedValue;
+                    }
+                    if (cbOspedicijaCerada.Visible && cbOspedicijaCerada.SelectedValue != null && cbOspedicijaCerada.Enabled == true)
+                    {
+                        odredisnaSpedicija = (int)cbOspedicijaCerada.SelectedValue;
+                    }
+                    if (txtKontaktOSpedicijeCerada.Visible && !string.IsNullOrWhiteSpace(txtKontaktOSpedicijeCerada.Text) && txtKontaktOSpedicijeCerada.ReadOnly != true)
+                    {
+                        odredisnaSpedicijaKontakt = txtKontaktOSpedicijeCerada.Text.Trim();
+                    }
+                    if (txtNoviSpediterOCerada.Visible && !string.IsNullOrWhiteSpace(txtNoviSpediterOCerada.Text) && txtNoviSpediterOCerada.ReadOnly != true)
+                    {
+                        odredisnaSpedicijaKontaktNovi = txtNoviSpediterOCerada.Text.Trim();
+                    }
+                    if (cboAdresaUtovaraCerade != null && !string.IsNullOrWhiteSpace(cboAdresaUtovaraCerade.Text))
+                        adresaUtovaraCerade = cboAdresaUtovaraCerade.Text.Trim();
 
-                if (dtpUtovaraCeradeNovi.Visible)
-                    dtUtovaraCeradeNovi = (dtpUtovaraCeradeNovi != null) ? dtpUtovaraCeradeNovi.Value : (DateTime?)null;
+                    if (cboAdresaIstovaraCerade != null && !string.IsNullOrWhiteSpace(cboAdresaIstovaraCerade.Text))
+                        adresaIstovaraCerade = cboAdresaIstovaraCerade.Text.Trim();
 
-                if (dtpIstovaraCeradeNovi.Visible)
-                    dtIstovaraCeradeNovi = (dtpIstovaraCeradeNovi != null) ? dtpIstovaraCeradeNovi.Value : (DateTime?)null;
+                    if (cboKontaktUtovaraCerade != null && !string.IsNullOrWhiteSpace(cboKontaktUtovaraCerade.Text))
+                        kontaktUtovaraCerade = cboKontaktUtovaraCerade.Text.Trim();
 
-                if (dtpRealiUtovaraCerade.Visible)
-                    dtRealizacijeUtovaraCerade = (dtpRealiUtovaraCerade != null) ? dtpRealiUtovaraCerade.Value : (DateTime?)null;
+                    if (cboKontaktIstovaraCerade != null && !string.IsNullOrWhiteSpace(cboKontaktIstovaraCerade.Text))
+                        kontaktIstovaraCerade = cboKontaktIstovaraCerade.Text.Trim();
 
-                if (dtpIstovaraCerade.Visible)
-                    dtIstovaraCerade = (dtpIstovaraCerade != null) ? dtpIstovaraCerade.Value : (DateTime?)null;
+                    if (cboMestoIstovaraCerade.Visible && cboMestoIstovaraCerade.SelectedValue != null && cboMestoIstovaraCerade.Enabled == true)
+                    {
+                        mestoIstovaraCerade = (int)cboMestoIstovaraCerade.SelectedValue;
+                    }
+                    if (cboMestoUtovaraCerade.Visible && cboMestoUtovaraCerade.SelectedValue != null && cboMestoUtovaraCerade.Enabled == true)
+                    {
+                        mestoUtovaraCerade = (int)cboMestoUtovaraCerade.SelectedValue;
+                    }
+                    if (dtPreuzimanjaPraznogKontejnera.Visible)
+                    {
+                        dtPreuzimanjaPraznog = dtPreuzimanjaPraznogKontejnera.Value;
+                    }
+                    if (dtPreuzimanjaPraznogKontejneraNovi.Visible)
+                    {
+                        dtNoviPreuzimanjaPraznog = dtPreuzimanjaPraznogKontejneraNovi.Value;
+                    }
+                    if (cboSituacijaCerada.Visible != false && cboSituacijaCerada.SelectedValue != null && cboSituacijaCerada.SelectedValue != DBNull.Value)
+                    {
+                        if (int.TryParse(cboSituacijaCerada.SelectedValue.ToString(), out int parsedSituacija))
+                        {
+                            situacija = parsedSituacija;
+                        }
+                    }
 
-                if (dtpRealiIstovaraCerade.Visible)
-                    dtRealizacijeIstovaraCerade = (dtpRealiIstovaraCerade != null) ? dtpRealiIstovaraCerade.Value : (DateTime?)null;
+                    if (dtpUtovaraCerade.Visible )
+                        dtUtovaraCerade = (dtpUtovaraCerade != null) ? dtpUtovaraCerade.Value : (DateTime?)null;
 
-                trosak = decimal.TryParse(txtTrosakCerada.Text, out decimal valTrosak) ? valTrosak : 0;
-                cena = decimal.TryParse(txtCenaCerada.Text, out decimal valCena) ? valCena : 0;
-                opis = string.IsNullOrEmpty(txtOpisCerada.Text.Trim()) ? null : txtOpisCerada.Text.Trim();
+                    if (dtpUtovaraCeradeNovi.Visible)
+                        dtUtovaraCeradeNovi = (dtpUtovaraCeradeNovi != null) ? dtpUtovaraCeradeNovi.Value : (DateTime?)null;
 
-            }
-            if (protokolID == 0)
-            {
-                InsertProtokolTransportnogNaloga ins = new InsertProtokolTransportnogNaloga();
-                protokolID = ins.InsertProtokol(radniNalogDrumskiID, tipProtokola, tipTransporta, polaznaCarinarnica, polaznaSpedicija, polaznaSpedicijaKontakt,
-                polaznaSpedicijaKontaktNovi, odredisnaCarinarnica, odredisnaSpedicija, odredisnaSpedicijaKontakt, odredisnaSpedicijaKontaktNovi, mestoUtovara,
-                adresaUtovara, kontaktOsobaNaUtovaru, datumUtovara, dtNoviUtovaraKontejnera, mestoSpustanjaPunog, datSpustanja, dtNoviSpustanja,
-                mestoPreuzimanjaKontejnera, dtPreuzimanjaPraznog, dtNoviPreuzimanjaPraznog, tKorisnik, trosak, cena, opis, situacija, mestoUtovaraCerade, adresaUtovaraCerade,
-                kontaktUtovaraCerade, mestoIstovaraCerade, adresaIstovaraCerade, kontaktIstovaraCerade, dtUtovaraCerade, dtUtovaraCeradeNovi, dtRealizacijeUtovaraCerade,
-                dtIstovaraCerade, dtIstovaraCeradeNovi, dtRealizacijeIstovaraCerade);
+                    if (dtpIstovaraCeradeNovi.Visible)
+                        dtIstovaraCeradeNovi = (dtpIstovaraCeradeNovi != null) ? dtpIstovaraCeradeNovi.Value : (DateTime?)null;
 
-            }
-            else
-            {
-                InsertProtokolTransportnogNaloga ins = new InsertProtokolTransportnogNaloga();
-                ins.UpdateProtokol(protokolID, polaznaCarinarnica, polaznaSpedicija, polaznaSpedicijaKontakt,
-                polaznaSpedicijaKontaktNovi, odredisnaCarinarnica, odredisnaSpedicija, odredisnaSpedicijaKontakt, odredisnaSpedicijaKontaktNovi, mestoUtovara,
-                adresaUtovara, kontaktOsobaNaUtovaru, datumUtovara, dtNoviUtovaraKontejnera, mestoSpustanjaPunog, datSpustanja, dtNoviSpustanja,
-                mestoPreuzimanjaKontejnera, dtPreuzimanjaPraznog, dtNoviPreuzimanjaPraznog, trosak, cena, opis, situacija, mestoUtovaraCerade, adresaUtovaraCerade,
-                kontaktUtovaraCerade, mestoIstovaraCerade, adresaIstovaraCerade, kontaktIstovaraCerade, dtUtovaraCerade, dtUtovaraCeradeNovi, dtRealizacijeUtovaraCerade,
-                dtIstovaraCerade, dtIstovaraCeradeNovi, dtRealizacijeIstovaraCerade);
-            }
+                    if (dtpRealiUtovaraCerade.Visible)
+                        dtRealizacijeUtovaraCerade = (dtpRealiUtovaraCerade != null) ? dtpRealiUtovaraCerade.Value : (DateTime?)null;
+
+                    if (dtpIstovaraCerade.Visible)
+                        dtIstovaraCerade = (dtpIstovaraCerade != null) ? dtpIstovaraCerade.Value : (DateTime?)null;
+
+                    if (dtpRealiIstovaraCerade.Visible)
+                        dtRealizacijeIstovaraCerade = (dtpRealiIstovaraCerade != null) ? dtpRealiIstovaraCerade.Value : (DateTime?)null;
+
+                    trosak = decimal.TryParse(txtTrosakCerada.Text, out decimal valTrosak) ? valTrosak : 0;
+                    cena = decimal.TryParse(txtCenaCerada.Text, out decimal valCena) ? valCena : 0;
+                    opis = string.IsNullOrEmpty(txtOpisCerada.Text.Trim()) ? null : txtOpisCerada.Text.Trim();
+
+                }
+                if (protokolID == 0)
+                {
+                    InsertProtokolTransportnogNaloga ins = new InsertProtokolTransportnogNaloga();
+                    protokolID = ins.InsertProtokol(radniNalogDrumskiID, tipProtokola, tipTransporta, polaznaCarinarnica, polaznaSpedicija, polaznaSpedicijaKontakt,
+                    polaznaSpedicijaKontaktNovi, odredisnaCarinarnica, odredisnaSpedicija, odredisnaSpedicijaKontakt, odredisnaSpedicijaKontaktNovi, mestoUtovara,
+                    adresaUtovara, kontaktOsobaNaUtovaru, datumUtovara, dtNoviUtovaraKontejnera, mestoSpustanjaPunog, datSpustanja, dtNoviSpustanja,
+                    mestoPreuzimanjaKontejnera, dtPreuzimanjaPraznog, dtNoviPreuzimanjaPraznog, tKorisnik, trosak, cena, opis, situacija, mestoUtovaraCerade, adresaUtovaraCerade,
+                    kontaktUtovaraCerade, mestoIstovaraCerade, adresaIstovaraCerade, kontaktIstovaraCerade, dtUtovaraCerade, dtUtovaraCeradeNovi, dtRealizacijeUtovaraCerade,
+                    dtIstovaraCerade, dtIstovaraCeradeNovi, dtRealizacijeIstovaraCerade);
+
+                }
+                else
+                {
+                    InsertProtokolTransportnogNaloga ins = new InsertProtokolTransportnogNaloga();
+                    ins.UpdateProtokol(protokolID, polaznaCarinarnica, polaznaSpedicija, polaznaSpedicijaKontakt,
+                    polaznaSpedicijaKontaktNovi, odredisnaCarinarnica, odredisnaSpedicija, odredisnaSpedicijaKontakt, odredisnaSpedicijaKontaktNovi, mestoUtovara,
+                    adresaUtovara, kontaktOsobaNaUtovaru, datumUtovara, dtNoviUtovaraKontejnera, mestoSpustanjaPunog, datSpustanja, dtNoviSpustanja,
+                    mestoPreuzimanjaKontejnera, dtPreuzimanjaPraznog, dtNoviPreuzimanjaPraznog, trosak, cena, opis, situacija, mestoUtovaraCerade, adresaUtovaraCerade,
+                    kontaktUtovaraCerade, mestoIstovaraCerade, adresaIstovaraCerade, kontaktIstovaraCerade, dtUtovaraCerade, dtUtovaraCeradeNovi, dtRealizacijeUtovaraCerade,
+                    dtIstovaraCerade, dtIstovaraCeradeNovi, dtRealizacijeIstovaraCerade);
+                }
            
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
-            DialogResult result = MessageBox.Show(
-                                   "Da li ste sigurni da želite da stornirate protokol?",
-                                   "Potvrda storniranja",
-                                   MessageBoxButtons.YesNo,
-                                   MessageBoxIcon.Question
-                               );
-
-            // Ako korisnik klikne na 'No' (ili zatvori prozor), samo prekida se izvršavanje
-            if (result != DialogResult.Yes)
+            try
             {
+                if (protokolID <= 0)
+                {
+                    MessageBox.Show("Protokol nije sačuvan, pa nema šta da se obriše.", "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+
+                DialogResult result = MessageBox.Show(
+                                       "Da li ste sigurni da želite da obrišete (stornirate) protokol ID " + protokolID + "?\nBriše se 1 zapis.",
+                                       "Obriši",
+                                       MessageBoxButtons.YesNo,
+                                       MessageBoxIcon.Warning,
+                                       MessageBoxDefaultButton.Button2
+                                   );
+
+                // Ako korisnik klikne na 'No' (ili zatvori prozor), samo prekida se izvršavanje
+                if (result != DialogResult.Yes)
+                {
+                    return;
+                }
+
+                InsertProtokolTransportnogNaloga ins = new InsertProtokolTransportnogNaloga();
+                ins.DelProtokolRadniNalogDrumski(protokolID);
+
+                // Opciono: poruka o uspehu ili osvežavanje prikaza
+                MessageBox.Show("Protokol je uspešno storniran.", "Obaveštenje", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                this.DialogResult = DialogResult.OK;
+
+                // 2. Zatvaramo trenutnu formu
+                this.Close();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-
-            InsertProtokolTransportnogNaloga ins = new InsertProtokolTransportnogNaloga();
-            ins.DelProtokolRadniNalogDrumski(protokolID);
-
-            // Opciono: poruka o uspehu ili osvežavanje prikaza
-            MessageBox.Show("Protokol je uspešno storniran.", "Obaveštenje", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-            this.DialogResult = DialogResult.OK;
-
-            // 2. Zatvaramo trenutnu formu
-            this.Close();
         }
 
         private void PopuniAdresu(ComboBox cboIzvor, ComboBox cboCilj)

@@ -332,6 +332,8 @@ namespace Saobracaj.Dokumenta
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertAutomobiliPregledPrijava insert = new InsertAutomobiliPregledPrijava();
             insert.DeleteAutomobiliPregledPrijava(Convert.ToInt32(txt_Sifra.Text));
             FillGV();
@@ -436,7 +438,7 @@ namespace Saobracaj.Dokumenta
             else
             {
                 string folder = txt_Sifra.Text.ToString().TrimEnd();
-                string path = @"\\192.168.129.7\TA\CistocaSluzbeniAutomobili\" + folder;
+                string path = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaTA") + @"CistocaSluzbeniAutomobili\" + folder;
                 string[] files = Directory.GetFiles(path);
                 if (files.Length == 0)
                 {
@@ -506,7 +508,7 @@ namespace Saobracaj.Dokumenta
         private void button1_Click(object sender, EventArgs e)
         {
             string folder = txt_Sifra.Text.ToString().TrimEnd();
-            string path = @"\\192.168.129.7\TA\CistocaSluzbeniAutomobili\" + folder;
+            string path = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaTA") + @"CistocaSluzbeniAutomobili\" + folder;
             System.Diagnostics.Process.Start(path);
         }
 

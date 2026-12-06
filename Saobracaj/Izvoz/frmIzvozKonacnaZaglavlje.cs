@@ -189,14 +189,14 @@ namespace Saobracaj.Izvoz
             if (status == true)
             {
                 InsertIzvozKonacnaZaglavlje ins = new InsertIzvozKonacnaZaglavlje();
-                ins.InsIzvozKonacnaZaglavlje(Convert.ToInt32(cboVoz.SelectedValue), txtNapomenaZaglavlje.Text,1, "", Convert.ToDateTime("1.1.1900"), "", "", Terminal);
+                ins.InsIzvozKonacnaZaglavlje(Convert.ToInt32(cboVoz.SelectedValue), txtNapomenaZaglavlje.Text,1, "", new DateTime(1900, 1, 1), "", "", Terminal);
                 RefreshDataGrid();
                 status = false;
             }
             else
             {
                 InsertIzvozKonacnaZaglavlje ins = new InsertIzvozKonacnaZaglavlje();
-                ins.UpdIzvozKonacnaZaglavlje(Convert.ToInt32(txtID.Text), Convert.ToInt32(cboVoz.SelectedValue), txtNapomenaZaglavlje.Text, 1, "", Convert.ToDateTime("1.1.1900"), "", "", Terminal);
+                ins.UpdIzvozKonacnaZaglavlje(Convert.ToInt32(txtID.Text), Convert.ToInt32(cboVoz.SelectedValue), txtNapomenaZaglavlje.Text, 1, "", new DateTime(1900, 1, 1), "", "", Terminal);
                 RefreshDataGrid();
                 status = false;
             }
@@ -204,6 +204,8 @@ namespace Saobracaj.Izvoz
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertIzvozKonacnaZaglavlje ins = new InsertIzvozKonacnaZaglavlje();
             ins.DelIzvozKonacnaZaglavlje(Convert.ToInt32(txtID.Text));
             RefreshDataGrid();

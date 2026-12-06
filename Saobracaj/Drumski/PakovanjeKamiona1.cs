@@ -1747,7 +1747,7 @@ namespace Saobracaj.Drumski
                         string nazivFajla = string.Join("_", cleanName.Split(Path.GetInvalidFileNameChars())) + ekstenzija;
 
                         // Putanja na server
-                        string targetPath = $@"\\192.168.150.110\Leget\Drumski\Dokumenta\ID_{radniNalogDrumskiID}";
+                        string targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.Dokumenta") + $@"Drumski\Dokumenta\ID_{radniNalogDrumskiID}";
                         string destinacija = Path.Combine(targetPath, nazivFajla);
 
                         try
@@ -2813,188 +2813,196 @@ namespace Saobracaj.Drumski
     
         private void btnNajava_Click(object sender, EventArgs e)
         {
-            if (dataGridView3.SelectedRows.Count == 0)
+            try
             {
-                MessageBox.Show("Morate selektovati makar jedan red!", "Upozorenje", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            List<int> idjeviZaNajavu = new List<int>();
-
-            foreach (DataGridViewRow row in dataGridView3.SelectedRows)
-            {
-                string idString = row.Cells["ID"].Value?.ToString();
-
-                if (int.TryParse(idString, out int id))
+                if (dataGridView3.SelectedRows.Count == 0)
                 {
-                    idjeviZaNajavu.Add(id);
-                }
-            }
-
-            if (idjeviZaNajavu.Count == 0)
-            {
-                MessageBox.Show("Nijedan od selektovanih redova nema validan ID.", "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-
-            int prviID = idjeviZaNajavu.First();
-            int? poslataNajava = ProveriDaLiJeNajavaPoslata(prviID);
-
-            if (poslataNajava > 0)
-            {
-                DialogResult result = MessageBox.Show(
-                    "Najava za ovaj nalog je već poslata.\nDa li želite da je ponovo pošaljete?",
-                    "Upozorenje",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question);
-
-                if (result == DialogResult.No)
+                    MessageBox.Show("Morate selektovati makar jedan red!", "Upozorenje", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
-            }
+                }
 
-            int temp = PostaviVrednostZaposleni();
-            int? NajavuPoslaoKorisnik = temp == 0 ? (int?)null : temp;
+                List<int> idjeviZaNajavu = new List<int>();
+
+                foreach (DataGridViewRow row in dataGridView3.SelectedRows)
+                {
+                    string idString = row.Cells["ID"].Value?.ToString();
+
+                    if (int.TryParse(idString, out int id))
+                    {
+                        idjeviZaNajavu.Add(id);
+                    }
+                }
+
+                if (idjeviZaNajavu.Count == 0)
+                {
+                    MessageBox.Show("Nijedan od selektovanih redova nema validan ID.", "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+
+                int prviID = idjeviZaNajavu.First();
+                int? poslataNajava = ProveriDaLiJeNajavaPoslata(prviID);
+
+                if (poslataNajava > 0)
+                {
+                    DialogResult result = MessageBox.Show(
+                        "Najava za ovaj nalog je već poslata.\nDa li želite da je ponovo pošaljete?",
+                        "Upozorenje",
+                        MessageBoxButtons.YesNo,
+                        MessageBoxIcon.Question);
+
+                    if (result == DialogResult.No)
+                        return;
+                }
+
+                int temp = PostaviVrednostZaposleni();
+                int? NajavuPoslaoKorisnik = temp == 0 ? (int?)null : temp;
 
 
-            DataTable detaljnaTabela = DobaviDetaljeZaNajavu(idjeviZaNajavu);
+                DataTable detaljnaTabela = DobaviDetaljeZaNajavu(idjeviZaNajavu);
 
         
-            var grupe = detaljnaTabela.AsEnumerable()
-    .GroupBy(r =>
-    {
-        int uvozVal = r["Uvoz"] != DBNull.Value ? Convert.ToInt32(r["Uvoz"]) : -1;
-        bool jeUvoz = (uvozVal == 1 || uvozVal == 2 || uvozVal == 4);
-
-        int ocID = r["OdredisnaCarinaID"] != DBNull.Value ? Convert.ToInt32(r["OdredisnaCarinaID"]) : 0;
-        int pcID = r["PolaznaCarinaID"] != DBNull.Value ? Convert.ToInt32(r["PolaznaCarinaID"]) : 0;
-        bool imaCarinu = (ocID > 0 || pcID > 0);
-
-        string nalogodavac = r["Nalogodavac"]?.ToString() ?? "";
-        string napomena = r["NapomenaZaPozicioniranje"]?.ToString() ?? "";
-
-        if (!jeUvoz) // IZVOZ
+                var grupe = detaljnaTabela.AsEnumerable()
+        .GroupBy(r =>
         {
-            return new
+            int uvozVal = r["Uvoz"] != DBNull.Value ? Convert.ToInt32(r["Uvoz"]) : -1;
+            bool jeUvoz = (uvozVal == 1 || uvozVal == 2 || uvozVal == 4);
+
+            int ocID = r["OdredisnaCarinaID"] != DBNull.Value ? Convert.ToInt32(r["OdredisnaCarinaID"]) : 0;
+            int pcID = r["PolaznaCarinaID"] != DBNull.Value ? Convert.ToInt32(r["PolaznaCarinaID"]) : 0;
+            bool imaCarinu = (ocID > 0 || pcID > 0);
+
+            string nalogodavac = r["Nalogodavac"]?.ToString() ?? "";
+            string napomena = r["NapomenaZaPozicioniranje"]?.ToString() ?? "";
+
+            if (!jeUvoz) // IZVOZ
             {
-                Tip = "Izvoz",
-                Klijent = nalogodavac,
-                Lokacija = r["MestoUtovara"]?.ToString() ?? "",
-                Datum = r["DatumUtovara"]?.ToString() ?? "",
-                DopunskiPodatak = imaCarinu ? r["polaznaCarinarnica"]?.ToString() : "", // Polazna carina
-                Napomena = napomena
-            };
-        }
-        else // UVOZ
-        {
-            return new
-            {
-                Tip = "Uvoz",
-                Klijent = nalogodavac,
-                Lokacija = r["DtPreuzimanjaPraznogKontejnera"]?.ToString() ?? "", // DatumPreuzimanjaPraznog
-                Datum = r["DatumIstovara"]?.ToString() ?? "",
-                // KLJUČNA LOGIKA: Carina ako je ima, inače Mesto Istovara
-                DopunskiPodatak = imaCarinu ? r["odredisnaCarina"]?.ToString() : r["MestoIstovara"]?.ToString(),
-                Napomena = napomena
-            };
-        }
-    })
-    .ToList();
-
-            StringBuilder htmlBuilder = new StringBuilder();
-            htmlBuilder.AppendLine("<html><body style='font-family: Arial;'>");
-
-            foreach (var grupa in grupe)
-            {
-                var k = grupa.Key;
-                var prviRed = grupa.First();
-                int uvozTip = prviRed["Uvoz"] != DBNull.Value ? Convert.ToInt32(prviRed["Uvoz"]) : -1;
-                bool imaCarinu = (prviRed["OdredisnaCarinaID"] != DBNull.Value && Convert.ToInt32(prviRed["OdredisnaCarinaID"]) > 0) ||
-                                 (prviRed["PolaznaCarinaID"] != DBNull.Value && Convert.ToInt32(prviRed["PolaznaCarinaID"]) > 0);
-
-                // --- DINAMIČKO ZAGLAVLJE ---
-                htmlBuilder.AppendLine("<p>Poštovani,</p>");
-                htmlBuilder.AppendLine($"<p>Podaci vozila koje preuzima kontejner za <b>{k.Klijent}</b>.</p>");
-             
-                if (k.Tip == "Izvoz")
+                return new
                 {
-                    htmlBuilder.AppendLine($"<p>Na utovaru je <b>{k.Datum}</b> u {k.Lokacija}</p>");
-                    if (imaCarinu)
-                        htmlBuilder.AppendLine($"<p>Na <b>{k.DopunskiPodatak}</b> je {k.Datum}</p>");
-                }
-                else // UVOZ
-                {
-                    htmlBuilder.AppendLine($"<p>Kontejner preuzima {k.Lokacija}</p>"); // Datum preuzimanja praznog
-                    if (imaCarinu)
-                        htmlBuilder.AppendLine($"<p>Na {k.DopunskiPodatak} je {k.Datum} na carinjenju.</p>");
-                    else
-                        htmlBuilder.AppendLine($"<p>Na istovaru je {k.Datum} u {k.DopunskiPodatak}.</p>");
-                }
-
-                if (!string.IsNullOrEmpty(k.Napomena) && k.Napomena != "/")
-                    htmlBuilder.AppendLine($"<p>{k.Napomena}</p>");
-
-                // Cena za ovu grupu
-                string cena = prviRed["Cena"]?.ToString() ?? "0";
-                string valuta = prviRed["Valuta"]?.ToString() ?? "";
-                htmlBuilder.AppendLine($"<p>&nbsp;</p>");
-                htmlBuilder.AppendLine($"<p style='color:red; font-weight:bold;'>Molimo vas notirajte, cena za ovu relaciju je {cena} {valuta}</p>");
-
-                // --- TABELE PREVOZNIKA ---
-                foreach (var row in grupa)
-                {
-                    string kontejnerString = row["BrojKontejnera"]?.ToString() ?? "";
-                    string kontejner2 = row["BrojKontejnera2"]?.ToString() ?? "";
-                    string tipVozila = row["TipVozila"] != DBNull.Value ? row["TipVozila"].ToString() : "";
-                    string tablice = row["Kamion"] != DBNull.Value ? row["Kamion"].ToString() : "";
-                    string datumPreuzimanjaPraznog = row["DtPreuzimanjaPraznogKontejnera"] != DBNull.Value ? row["DtPreuzimanjaPraznogKontejnera"].ToString() : "";
-                    if (!string.IsNullOrEmpty(kontejner2)) kontejnerString += ", " + kontejner2;
-                    int tipTransporta = GetInt(row, "TipTransporta");
-                    int Uvoz = GetInt(row, "Uvoz");
-
-                    int kamionID = row["KamionID"] != DBNull.Value ? Convert.ToInt32(row["KamionID"]) : 0;
-                    string brojPosiljke = row["BrojPosiljke"]?.ToString() ?? "";
-                    (string vozac, string brLK, string telefon) = DobaviVozaca(kamionID);
-
-
-                    htmlBuilder.AppendLine("<table border='1' cellpadding='4' cellspacing='0' style='border-collapse: collapse;font-family: Arial; font-size: 14px;'>");
-                    htmlBuilder.AppendLine($"<tr><td><b>Kontejner:</b></td><td><b>{kontejnerString}</b></td></tr>");
-                    if((Uvoz == 0 || Uvoz == 3 || Uvoz == 5) && tipTransporta != 2)
-                        htmlBuilder.AppendLine($"<tr><td><b>Datum preuzimanja:</b></td><td>{datumPreuzimanjaPraznog}</td></tr>");
-                    //htmlBuilder.AppendLine($"<tr><td><b>Broj posiljke:</b></td><td>{brojPosiljke}</td></tr>");
-                    htmlBuilder.AppendLine($"<tr><td><b>Kamion - vrsta:</b></td><td>{tipVozila}</td></tr>");
-                    htmlBuilder.AppendLine($"<tr><td><b>Kamion - tablice:</b></td><td>{tablice}</td></tr>");
-                    htmlBuilder.AppendLine($"<tr><td><b>Vozač:</b></td><td>{vozac}</td></tr>");
-                    htmlBuilder.AppendLine($"<tr><td><b>BR. L.K:</b></td><td>{brLK}</td></tr>");
-                    htmlBuilder.AppendLine($"<tr><td><b>MOB VOZAČA:</b></td><td>{telefon}</td></tr>");
-                    htmlBuilder.AppendLine("</table>");
-
-                    htmlBuilder.AppendLine("<div style='height:15px; line-height:15px;'>&nbsp;</div>");
-
-
-                    // Ovde pozovi tvoju Update/Insert logiku
-                    int ID = GetInt(row, "ID");
-                    if (ID > 0)
-                    {
-                        InsertRadniNalogDrumski ins = new InsertRadniNalogDrumski();
-                        ins.UpdateRadniNalogDrumskiPoslataNajava(ID, NajavuPoslaoKorisnik);
-
-                        InsertFakture insf = new InsertFakture();
-                        int? vecPostojiFaktura = ProveriPostojanjeRadnogNaloga(ID);
-
-                        if (vecPostojiFaktura == 0)
-                            insf.InsFaktura(ID);
-                    }
-                }     
+                    Tip = "Izvoz",
+                    Klijent = nalogodavac,
+                    Lokacija = r["MestoUtovara"]?.ToString() ?? "",
+                    Datum = r["DatumUtovara"]?.ToString() ?? "",
+                    DopunskiPodatak = imaCarinu ? r["polaznaCarinarnica"]?.ToString() : "", // Polazna carina
+                    Napomena = napomena
+                };
             }
+            else // UVOZ
+            {
+                return new
+                {
+                    Tip = "Uvoz",
+                    Klijent = nalogodavac,
+                    Lokacija = r["DtPreuzimanjaPraznogKontejnera"]?.ToString() ?? "", // DatumPreuzimanjaPraznog
+                    Datum = r["DatumIstovara"]?.ToString() ?? "",
+                    // KLJUČNA LOGIKA: Carina ako je ima, inače Mesto Istovara
+                    DopunskiPodatak = imaCarinu ? r["odredisnaCarina"]?.ToString() : r["MestoIstovara"]?.ToString(),
+                    Napomena = napomena
+                };
+            }
+        })
+        .ToList();
 
-            htmlBuilder.AppendLine("</body></html>");
+                StringBuilder htmlBuilder = new StringBuilder();
+                htmlBuilder.AppendLine("<html><body style='font-family: Arial;'>");
 
-            // Kopiraj kao HTML u clipboard
-            SetClipboardHtml(htmlBuilder.ToString());
-            System.Threading.Thread.Sleep(100);
+                foreach (var grupa in grupe)
+                {
+                    var k = grupa.Key;
+                    var prviRed = grupa.First();
+                    int uvozTip = prviRed["Uvoz"] != DBNull.Value ? Convert.ToInt32(prviRed["Uvoz"]) : -1;
+                    bool imaCarinu = (prviRed["OdredisnaCarinaID"] != DBNull.Value && Convert.ToInt32(prviRed["OdredisnaCarinaID"]) > 0) ||
+                                     (prviRed["PolaznaCarinaID"] != DBNull.Value && Convert.ToInt32(prviRed["PolaznaCarinaID"]) > 0);
 
-            MessageBox.Show("Podaci su kopirani u clipboard.");
-            RefreshDataGrid3();
+                    // --- DINAMIČKO ZAGLAVLJE ---
+                    htmlBuilder.AppendLine("<p>Poštovani,</p>");
+                    htmlBuilder.AppendLine($"<p>Podaci vozila koje preuzima kontejner za <b>{k.Klijent}</b>.</p>");
+             
+                    if (k.Tip == "Izvoz")
+                    {
+                        htmlBuilder.AppendLine($"<p>Na utovaru je <b>{k.Datum}</b> u {k.Lokacija}</p>");
+                        if (imaCarinu)
+                            htmlBuilder.AppendLine($"<p>Na <b>{k.DopunskiPodatak}</b> je {k.Datum}</p>");
+                    }
+                    else // UVOZ
+                    {
+                        htmlBuilder.AppendLine($"<p>Kontejner preuzima {k.Lokacija}</p>"); // Datum preuzimanja praznog
+                        if (imaCarinu)
+                            htmlBuilder.AppendLine($"<p>Na {k.DopunskiPodatak} je {k.Datum} na carinjenju.</p>");
+                        else
+                            htmlBuilder.AppendLine($"<p>Na istovaru je {k.Datum} u {k.DopunskiPodatak}.</p>");
+                    }
+
+                    if (!string.IsNullOrEmpty(k.Napomena) && k.Napomena != "/")
+                        htmlBuilder.AppendLine($"<p>{k.Napomena}</p>");
+
+                    // Cena za ovu grupu
+                    string cena = prviRed["Cena"]?.ToString() ?? "0";
+                    string valuta = prviRed["Valuta"]?.ToString() ?? "";
+                    htmlBuilder.AppendLine($"<p>&nbsp;</p>");
+                    htmlBuilder.AppendLine($"<p style='color:red; font-weight:bold;'>Molimo vas notirajte, cena za ovu relaciju je {cena} {valuta}</p>");
+
+                    // --- TABELE PREVOZNIKA ---
+                    foreach (var row in grupa)
+                    {
+                        string kontejnerString = row["BrojKontejnera"]?.ToString() ?? "";
+                        string kontejner2 = row["BrojKontejnera2"]?.ToString() ?? "";
+                        string tipVozila = row["TipVozila"] != DBNull.Value ? row["TipVozila"].ToString() : "";
+                        string tablice = row["Kamion"] != DBNull.Value ? row["Kamion"].ToString() : "";
+                        string datumPreuzimanjaPraznog = row["DtPreuzimanjaPraznogKontejnera"] != DBNull.Value ? row["DtPreuzimanjaPraznogKontejnera"].ToString() : "";
+                        if (!string.IsNullOrEmpty(kontejner2)) kontejnerString += ", " + kontejner2;
+                        int tipTransporta = GetInt(row, "TipTransporta");
+                        int Uvoz = GetInt(row, "Uvoz");
+
+                        int kamionID = row["KamionID"] != DBNull.Value ? Convert.ToInt32(row["KamionID"]) : 0;
+                        string brojPosiljke = row["BrojPosiljke"]?.ToString() ?? "";
+                        (string vozac, string brLK, string telefon) = DobaviVozaca(kamionID);
+
+
+                        htmlBuilder.AppendLine("<table border='1' cellpadding='4' cellspacing='0' style='border-collapse: collapse;font-family: Arial; font-size: 14px;'>");
+                        htmlBuilder.AppendLine($"<tr><td><b>Kontejner:</b></td><td><b>{kontejnerString}</b></td></tr>");
+                        if((Uvoz == 0 || Uvoz == 3 || Uvoz == 5) && tipTransporta != 2)
+                            htmlBuilder.AppendLine($"<tr><td><b>Datum preuzimanja:</b></td><td>{datumPreuzimanjaPraznog}</td></tr>");
+                        //htmlBuilder.AppendLine($"<tr><td><b>Broj posiljke:</b></td><td>{brojPosiljke}</td></tr>");
+                        htmlBuilder.AppendLine($"<tr><td><b>Kamion - vrsta:</b></td><td>{tipVozila}</td></tr>");
+                        htmlBuilder.AppendLine($"<tr><td><b>Kamion - tablice:</b></td><td>{tablice}</td></tr>");
+                        htmlBuilder.AppendLine($"<tr><td><b>Vozač:</b></td><td>{vozac}</td></tr>");
+                        htmlBuilder.AppendLine($"<tr><td><b>BR. L.K:</b></td><td>{brLK}</td></tr>");
+                        htmlBuilder.AppendLine($"<tr><td><b>MOB VOZAČA:</b></td><td>{telefon}</td></tr>");
+                        htmlBuilder.AppendLine("</table>");
+
+                        htmlBuilder.AppendLine("<div style='height:15px; line-height:15px;'>&nbsp;</div>");
+
+
+                        // Ovde pozovi tvoju Update/Insert logiku
+                        int ID = GetInt(row, "ID");
+                        if (ID > 0)
+                        {
+                            InsertRadniNalogDrumski ins = new InsertRadniNalogDrumski();
+                            ins.UpdateRadniNalogDrumskiPoslataNajava(ID, NajavuPoslaoKorisnik);
+
+                            InsertFakture insf = new InsertFakture();
+                            int? vecPostojiFaktura = ProveriPostojanjeRadnogNaloga(ID);
+
+                            if (vecPostojiFaktura == 0)
+                                insf.InsFaktura(ID);
+                        }
+                    }     
+                }
+
+                htmlBuilder.AppendLine("</body></html>");
+
+                // Kopiraj kao HTML u clipboard
+                SetClipboardHtml(htmlBuilder.ToString());
+                System.Threading.Thread.Sleep(100);
+
+                MessageBox.Show("Podaci su kopirani u clipboard.");
+                RefreshDataGrid3();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Najava vozila", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private int GetInt(DataRow row, string colName)
@@ -3345,27 +3353,29 @@ namespace Saobracaj.Drumski
 
         private int PostaviVrednostZaposleni()
         {
-
             var s_connection = Saobracaj.Sifarnici.frmLogovanje.connectionString;
-            SqlConnection con = new SqlConnection(s_connection);
             int ulogovaniZaposleniID = 0;
 
-            con.Open();
-
-            SqlCommand cmd = new SqlCommand("Select  k.DeSifra as ID, (RTrim(DeIme) + ' ' + Rtrim(DePriimek)) as Zaposleni " +
-                                            " FROM Korisnici k " +
-                                            "INNER JOIN Delavci d ON k.DeSifra = d.DeSifra " +
-                                            "where Trim(Korisnik) like '" + Saobracaj.Sifarnici.frmLogovanje.user.Trim() + "'", con);
-
-            SqlDataReader dr = cmd.ExecuteReader();
-
-            while (dr.Read())
+            // Korisnik ide kao parametar (apostrof u imenu ne obara upit); konekcija i reader se zatvaraju
+            using (SqlConnection con = new SqlConnection(s_connection))
+            using (SqlCommand cmd = new SqlCommand("Select  k.DeSifra as ID, (RTrim(DeIme) + ' ' + Rtrim(DePriimek)) as Zaposleni " +
+                                                   " FROM Korisnici k " +
+                                                   " INNER JOIN Delavci d ON k.DeSifra = d.DeSifra " +
+                                                   " where Trim(Korisnik) = @Korisnik", con))
             {
-                if (dr["ID"] != DBNull.Value)
-                    ulogovaniZaposleniID = Convert.ToInt32(dr["ID"].ToString());
+                cmd.Parameters.AddWithValue("@Korisnik", (Saobracaj.Sifarnici.frmLogovanje.user ?? "").Trim());
+                con.Open();
+
+                using (SqlDataReader dr = cmd.ExecuteReader())
+                {
+                    while (dr.Read())
+                    {
+                        if (dr["ID"] != DBNull.Value)
+                            ulogovaniZaposleniID = Convert.ToInt32(dr["ID"].ToString());
+                    }
+                }
             }
             return ulogovaniZaposleniID;
-
         }
 
         private int ProveriDaLiJeNajavaPoslata(int? radniNalogDrumskiID)

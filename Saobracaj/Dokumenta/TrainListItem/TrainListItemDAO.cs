@@ -278,8 +278,7 @@ namespace Saobracaj.Dokumenta.TrainListItem
                 }
                 catch (SqlException ex)
                 {
-                    MessageBox.Show(ex.ToString());
-                    throw new Exception("Can not get TrainListItems");
+                    throw new Exception("Can not get TrainListItems: " + ex.Message, ex);
                 }
             }
             return returnThese;
@@ -309,8 +308,7 @@ namespace Saobracaj.Dokumenta.TrainListItem
                 }
                 catch (SqlException ex)
                 {
-                    MessageBox.Show(ex.ToString());
-                    throw new Exception("Can not get NHM");
+                    throw new Exception("Can not get NHM: " + ex.Message, ex);
                 }
             }
             return returnThese;
@@ -340,8 +338,7 @@ namespace Saobracaj.Dokumenta.TrainListItem
                 }
                 catch (SqlException ex)
                 {
-                    MessageBox.Show(ex.ToString());
-                    throw new Exception("Can not get UN");
+                    throw new Exception("Can not get UN: " + ex.Message, ex);
                 }
             }
             return returnThese;
@@ -371,8 +368,7 @@ namespace Saobracaj.Dokumenta.TrainListItem
                 }
                 catch (SqlException ex)
                 {
-                    MessageBox.Show(ex.ToString());
-                    throw new Exception("Can not get MRN");
+                    throw new Exception("Can not get MRN: " + ex.Message, ex);
                 }
             }
             return returnThese;
@@ -402,8 +398,7 @@ namespace Saobracaj.Dokumenta.TrainListItem
                 }
                 catch (SqlException ex)
                 {
-                    MessageBox.Show(ex.ToString());
-                    throw new Exception("Can not get Seals");
+                    throw new Exception("Can not get Seals: " + ex.Message, ex);
                 }
             }
             return returnThese;
@@ -620,8 +615,7 @@ namespace Saobracaj.Dokumenta.TrainListItem
                 }
                 catch (SqlException ex)
                 {
-                    MessageBox.Show(ex.ToString());
-                    throw new Exception("TrainListItem NOT inserted!");
+                    throw new Exception("TrainListItem NOT inserted!: " + ex.Message, ex);
                 }
             }
             return success;
@@ -649,8 +643,7 @@ namespace Saobracaj.Dokumenta.TrainListItem
                 }
                 catch (SqlException ex)
                 {
-                    MessageBox.Show(ex.ToString());
-                    throw new Exception("Can not get TrainListItems");
+                    throw new Exception("Can not get TrainListItems: " + ex.Message, ex);
                 }
             }
             return returnThese;
@@ -679,8 +672,7 @@ namespace Saobracaj.Dokumenta.TrainListItem
                 }
                 catch (SqlException ex)
                 {
-                    MessageBox.Show(ex.ToString());
-                    throw new Exception("NHM NOT inserted!");
+                    throw new Exception("NHM NOT inserted!: " + ex.Message, ex);
                 }
             }
             return success;
@@ -709,8 +701,7 @@ namespace Saobracaj.Dokumenta.TrainListItem
                 }
                 catch (SqlException ex)
                 {
-                    MessageBox.Show(ex.ToString());
-                    throw new Exception("UN NOT inserted!");
+                    throw new Exception("UN NOT inserted!: " + ex.Message, ex);
                 }
             }
             return success;
@@ -739,8 +730,7 @@ namespace Saobracaj.Dokumenta.TrainListItem
                 }
                 catch (SqlException ex)
                 {
-                    MessageBox.Show(ex.ToString());
-                    throw new Exception("MRN NOT inserted!");
+                    throw new Exception("MRN NOT inserted!: " + ex.Message, ex);
                 }
             }
             return success;
@@ -769,8 +759,7 @@ namespace Saobracaj.Dokumenta.TrainListItem
                 }
                 catch (SqlException ex)
                 {
-                    MessageBox.Show(ex.ToString());
-                    throw new Exception("Seals NOT inserted!");
+                    throw new Exception("Seals NOT inserted!: " + ex.Message, ex);
                 }
             }
             return success;

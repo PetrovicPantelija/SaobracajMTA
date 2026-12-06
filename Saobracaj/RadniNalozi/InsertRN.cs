@@ -34,7 +34,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -43,24 +42,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                { }
             }
         }
 
@@ -89,7 +79,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -98,24 +87,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                { }
             }
         }
         public void ZatvoriSkladisninuKontejnera(int NalogID, string Korisnik)
@@ -143,7 +123,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -152,24 +131,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                { }
             }
         }
 
@@ -207,7 +177,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -216,24 +185,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                { }
             }
         }
 
@@ -261,7 +221,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -270,24 +229,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešna promena podataka: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                { }
             }
         }
 
@@ -315,7 +265,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -324,24 +273,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešna promena podataka: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                { }
             }
         }
 
@@ -372,7 +312,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -381,24 +320,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešna promena podataka: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                { }
             }
         }
 
@@ -429,7 +359,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -438,24 +367,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešna promena podataka: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                { }
             }
         }
         public void UpdateRN4UradjeneVizuelni(int NalogID, string Korisnik)
@@ -485,7 +405,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -494,24 +413,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešna promena podataka: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                { }
             }
         }
 
@@ -542,7 +452,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -551,24 +460,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešna promena podataka: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                { }
             }
         }
 
@@ -596,7 +496,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -605,24 +504,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešna promena podataka: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                { }
             }
         }
 
@@ -650,7 +540,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -659,24 +548,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešna promena podataka: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                { }
             }
         }
 
@@ -705,7 +585,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -714,24 +593,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešna promena podataka: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                { }
             }
         }
 
@@ -759,7 +629,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -768,24 +637,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešna promena podataka: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                { }
             }
         }
 
@@ -814,7 +674,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -823,24 +682,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                { }
             }
         }
 
@@ -869,7 +719,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -878,24 +727,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                { }
             }
         }
 
@@ -925,7 +765,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -934,24 +773,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                { }
             }
         }
 
@@ -972,7 +802,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -981,24 +810,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                { }
             }
         }
 
@@ -1027,7 +847,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1036,24 +855,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                { }
             }
         }
 
@@ -1082,7 +892,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1091,24 +900,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                { }
             }
         }
         public void ArhivirajKontejner(string BrojKontejnera)
@@ -1129,7 +929,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1138,24 +937,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                { }
             }
         }
 
@@ -1184,7 +974,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1193,24 +982,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                { }
             }
         }
 
@@ -1263,7 +1043,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1272,24 +1051,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                { }
             }
         }
 
@@ -1318,7 +1088,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1327,24 +1096,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                { }
             }
         }
 
@@ -1373,7 +1133,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1382,24 +1141,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                { }
             }
         }
 
@@ -1428,7 +1178,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1437,24 +1186,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                { }
             }
         }
 
@@ -1475,7 +1215,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1484,24 +1223,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                { }
             }
         }
 
@@ -1531,7 +1261,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1540,24 +1269,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                { }
             }
         }
 
@@ -1586,7 +1306,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1595,24 +1314,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                { }
             }
         }
 
@@ -1641,7 +1351,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1650,24 +1359,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                { }
             }
         }
 
@@ -1697,7 +1397,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1706,24 +1405,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                { }
             }
         }
        
@@ -1754,7 +1444,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1763,24 +1452,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                { }
             }
         }
 
@@ -1833,7 +1513,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1842,24 +1521,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešna promena podataka: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                { }
             }
         }
 
@@ -1984,7 +1654,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -1993,26 +1662,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -2119,7 +1777,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -2128,26 +1785,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis  u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -2272,7 +1918,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -2281,26 +1926,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -2329,7 +1963,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -2338,26 +1971,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešna promena podataka: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -2477,7 +2099,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -2486,26 +2107,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -2614,7 +2224,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -2623,26 +2232,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -2758,7 +2356,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -2767,26 +2364,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
         public void InsRN10PregledCeoVoz(DateTime DatumRasporeda, string NalogIzdao, DateTime DatumRealizacije, int SaSkladiste, int SaPozicijuSklad, int NaSkladiste, int NaPozicijuSklad, int IdUsluge, string NalogRealizovao, string Napomena, int PrijemID, string Kamion)
@@ -2893,7 +2479,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -2902,26 +2487,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -3054,7 +2628,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -3063,26 +2636,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -3181,7 +2743,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -3190,26 +2751,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -3318,7 +2868,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -3327,26 +2876,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -3463,7 +3001,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -3472,26 +3009,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -3608,7 +3134,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -3617,26 +3142,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -3782,7 +3296,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -3791,26 +3304,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -3903,7 +3405,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -3912,26 +3413,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -4032,7 +3522,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -4041,26 +3530,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 
@@ -4192,7 +3670,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -4201,26 +3678,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Neuspešna promena podataka: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
         public void DelRNPPrijemVoza(int ID)
@@ -4240,7 +3706,6 @@ namespace Saobracaj.RadniNalozi
             conn.Open();
             SqlTransaction myTransaction = conn.BeginTransaction();
             cmd.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -4249,24 +3714,15 @@ namespace Saobracaj.RadniNalozi
                 cmd.Transaction = myTransaction;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis cena u bazu");
+                throw new Exception("Brisanje neuspešno: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Nije uspeo upis cena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                { }
             }
         }
         public void InsRnMedjuskladisni(DateTime DatumRasporeda, string BrojKontejnera, int VrstaKontejnera, string NalogIzdao, DateTime DatumRealizacije,
@@ -4306,10 +3762,10 @@ namespace Saobracaj.RadniNalozi
 
                         transaction.Commit();
                     }
-                    catch (SqlException)
+                    catch (SqlException ex)
                     {
                         transaction.Rollback();
-                        MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
                     }
                 }
                 conn.Close();
@@ -4353,10 +3809,10 @@ namespace Saobracaj.RadniNalozi
 
                         transaction.Commit();
                     }
-                    catch (SqlException)
+                    catch (SqlException ex)
                     {
                         transaction.Rollback();
-                        MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        throw new Exception("Neuspešna promena podataka: " + ex.Message, ex);
                     }
                 }
                 conn.Close();
@@ -4384,10 +3840,10 @@ namespace Saobracaj.RadniNalozi
 
                         transaction.Commit();
                     }
-                    catch (SqlException)
+                    catch (SqlException ex)
                     {
                         transaction.Rollback();
-                        MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        throw new Exception("Brisanje neuspešno: " + ex.Message, ex);
                     }
                 }
             }
@@ -4430,8 +3886,7 @@ namespace Saobracaj.RadniNalozi
                     catch (SqlException ex)
                     {
                         tran.Rollback();
-                        MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        MessageBox.Show(ex.ToString());
+                        throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
                     }
                 }
                 conn.Close();
@@ -4476,8 +3931,7 @@ namespace Saobracaj.RadniNalozi
                     catch (SqlException ex)
                     {
                         tran.Rollback();
-                        MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        MessageBox.Show(ex.ToString());
+                        throw new Exception("Neuspešna promena podataka: " + ex.Message, ex);
                     }
                 }
                 conn.Close();
@@ -4505,7 +3959,10 @@ namespace Saobracaj.RadniNalozi
 
                         tran.Commit();
                     }
-                    catch (SqlException ex) { tran.Rollback(); MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information); MessageBox.Show(ex.ToString()); }
+                    catch (SqlException ex) {
+                tran.Rollback();
+                throw new Exception("Brisanje neuspešno: " + ex.Message, ex);
+ }
                 }
                 conn.Close();
             }
@@ -4550,9 +4007,7 @@ namespace Saobracaj.RadniNalozi
                     catch (SqlException ex)
                     {
                         tran.Rollback();
-                        MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        MessageBox.Show(ex.ToString());
-
+                        throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
                     }
                 }
                 conn.Close();
@@ -4596,7 +4051,10 @@ namespace Saobracaj.RadniNalozi
 
                         tran.Commit();
                     }
-                    catch (SqlException ex) { tran.Rollback(); MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information); MessageBox.Show(ex.ToString()); }
+                    catch (SqlException ex) {
+                tran.Rollback();
+                throw new Exception("Neuspešna promena podataka: " + ex.Message, ex);
+ }
                 }
                 conn.Close();
             }
@@ -4623,7 +4081,10 @@ namespace Saobracaj.RadniNalozi
 
                         tran.Commit();
                     }
-                    catch (SqlException ex) { tran.Rollback(); MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information); MessageBox.Show(ex.ToString()); }
+                    catch (SqlException ex) {
+                tran.Rollback();
+                throw new Exception("Brisanje neuspešno: " + ex.Message, ex);
+ }
                 }
                 conn.Close();
             }
@@ -4663,7 +4124,10 @@ namespace Saobracaj.RadniNalozi
 
                         tran.Commit();
                     }
-                    catch (SqlException ex) { tran.Rollback(); MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information); MessageBox.Show(ex.ToString()); }
+                    catch (SqlException ex) {
+                tran.Rollback();
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
+ }
                 }
                 conn.Close();
             }
@@ -4704,7 +4168,10 @@ namespace Saobracaj.RadniNalozi
 
                         tran.Commit();
                     }
-                    catch (SqlException ex) { tran.Rollback(); MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information); MessageBox.Show(ex.ToString()); }
+                    catch (SqlException ex) {
+                tran.Rollback();
+                throw new Exception("Neuspešna promena podataka: " + ex.Message, ex);
+ }
                 }
                 conn.Close();
             }
@@ -4731,7 +4198,10 @@ namespace Saobracaj.RadniNalozi
 
                         tran.Commit();
                     }
-                    catch (SqlException ex) { tran.Rollback(); MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information); MessageBox.Show(ex.ToString()); }
+                    catch (SqlException ex) {
+                tran.Rollback();
+                throw new Exception("Brisanje neuspešno: " + ex.Message, ex);
+ }
                 }
                 conn.Close();
             }
@@ -4774,7 +4244,10 @@ namespace Saobracaj.RadniNalozi
 
                         tran.Commit();
                     }
-                    catch (SqlException ex) { tran.Rollback(); MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information); MessageBox.Show(ex.ToString()); }
+                    catch (SqlException ex) {
+                tran.Rollback();
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
+ }
                 }
                 conn.Close();
             }
@@ -4818,7 +4291,10 @@ namespace Saobracaj.RadniNalozi
 
                         tran.Commit();
                     }
-                    catch (SqlException ex) { tran.Rollback(); MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information); MessageBox.Show(ex.ToString()); }
+                    catch (SqlException ex) {
+                tran.Rollback();
+                throw new Exception("Neuspešna promena podataka: " + ex.Message, ex);
+ }
                 }
                 conn.Close();
             }
@@ -4845,7 +4321,10 @@ namespace Saobracaj.RadniNalozi
 
                         tran.Commit();
                     }
-                    catch (SqlException ex) { tran.Rollback(); MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information); MessageBox.Show(ex.ToString()); }
+                    catch (SqlException ex) {
+                tran.Rollback();
+                throw new Exception("Brisanje neuspešno: " + ex.Message, ex);
+ }
                 }
                 conn.Close();
             }
@@ -4886,7 +4365,10 @@ namespace Saobracaj.RadniNalozi
 
                         tran.Commit();
                     }
-                    catch (SqlException ex) { tran.Rollback(); MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information); MessageBox.Show(ex.ToString()); }
+                    catch (SqlException ex) {
+                tran.Rollback();
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
+ }
                 }
                 conn.Close();
             }
@@ -4928,7 +4410,10 @@ namespace Saobracaj.RadniNalozi
 
                         tran.Commit();
                     }
-                    catch (SqlException ex) { tran.Rollback(); MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information); MessageBox.Show(ex.ToString()); }
+                    catch (SqlException ex) {
+                tran.Rollback();
+                throw new Exception("Neuspešna promena podataka: " + ex.Message, ex);
+ }
                 }
                 conn.Close();
             }
@@ -4955,7 +4440,10 @@ namespace Saobracaj.RadniNalozi
 
                         tran.Commit();
                     }
-                    catch (SqlException ex) { tran.Rollback(); MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information); MessageBox.Show(ex.ToString()); }
+                    catch (SqlException ex) {
+                tran.Rollback();
+                throw new Exception("Brisanje neuspešno: " + ex.Message, ex);
+ }
                 }
                 conn.Close();
             }
@@ -4996,7 +4484,10 @@ namespace Saobracaj.RadniNalozi
 
                         tran.Commit();
                     }
-                    catch (SqlException ex) { tran.Rollback(); MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information); MessageBox.Show(ex.ToString()); }
+                    catch (SqlException ex) {
+                tran.Rollback();
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
+ }
                 }
                 conn.Close();
             }
@@ -5038,7 +4529,10 @@ namespace Saobracaj.RadniNalozi
 
                         tran.Commit();
                     }
-                    catch (SqlException ex) { tran.Rollback(); MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information); MessageBox.Show(ex.ToString()); }
+                    catch (SqlException ex) {
+                tran.Rollback();
+                throw new Exception("Neuspešna promena podataka: " + ex.Message, ex);
+ }
                 }
                 conn.Close();
             }
@@ -5065,7 +4559,10 @@ namespace Saobracaj.RadniNalozi
 
                         tran.Commit();
                     }
-                    catch (SqlException ex) { tran.Rollback(); MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information); MessageBox.Show(ex.ToString()); }
+                    catch (SqlException ex) {
+                tran.Rollback();
+                throw new Exception("Brisanje neuspešno: " + ex.Message, ex);
+ }
                 }
                 conn.Close();
             }
@@ -5110,7 +4607,10 @@ namespace Saobracaj.RadniNalozi
 
                         tran.Commit();
                     }
-                    catch (SqlException ex) { tran.Rollback(); MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information); MessageBox.Show(ex.ToString()); }
+                    catch (SqlException ex) {
+                tran.Rollback();
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
+ }
                 }
                 conn.Close();
             }
@@ -5156,7 +4656,10 @@ namespace Saobracaj.RadniNalozi
 
                         tran.Commit();
                     }
-                    catch (SqlException ex) { tran.Rollback(); MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information); MessageBox.Show(ex.ToString()); }
+                    catch (SqlException ex) {
+                tran.Rollback();
+                throw new Exception("Neuspešna promena podataka: " + ex.Message, ex);
+ }
                 }
                 conn.Close();
             }
@@ -5183,7 +4686,10 @@ namespace Saobracaj.RadniNalozi
 
                         tran.Commit();
                     }
-                    catch (SqlException ex) { tran.Rollback(); MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information); MessageBox.Show(ex.ToString()); }
+                    catch (SqlException ex) {
+                tran.Rollback();
+                throw new Exception("Brisanje neuspešno: " + ex.Message, ex);
+ }
                 }
                 conn.Close();
             }
@@ -5228,7 +4734,10 @@ namespace Saobracaj.RadniNalozi
 
                         tran.Commit();
                     }
-                    catch (SqlException ex) { tran.Rollback(); MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information); MessageBox.Show(ex.ToString()); }
+                    catch (SqlException ex) {
+                tran.Rollback();
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
+ }
                 }
                 conn.Close();
             }
@@ -5306,7 +4815,10 @@ namespace Saobracaj.RadniNalozi
 
                         tran.Commit();
                     }
-                    catch (SqlException ex) { tran.Rollback(); MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information); MessageBox.Show(ex.ToString()); }
+                    catch (SqlException ex) {
+                tran.Rollback();
+                throw new Exception("Neuspešna promena podataka: " + ex.Message, ex);
+ }
                 }
                 conn.Close();
             }
@@ -5333,7 +4845,10 @@ namespace Saobracaj.RadniNalozi
 
                         tran.Commit();
                     }
-                    catch (SqlException ex) { tran.Rollback(); MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information); MessageBox.Show(ex.ToString()); }
+                    catch (SqlException ex) {
+                tran.Rollback();
+                throw new Exception("Brisanje neuspešno: " + ex.Message, ex);
+ }
                 }
                 conn.Close();
             }
@@ -5373,7 +4888,10 @@ namespace Saobracaj.RadniNalozi
 
                         tran.Commit();
                     }
-                    catch (SqlException ex) { tran.Rollback(); MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information); MessageBox.Show(ex.ToString()); }
+                    catch (SqlException ex) {
+                tran.Rollback();
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
+ }
                 }
                 conn.Close();
             }
@@ -5414,7 +4932,10 @@ namespace Saobracaj.RadniNalozi
 
                         tran.Commit();
                     }
-                    catch (SqlException ex) { tran.Rollback(); MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information); MessageBox.Show(ex.ToString()); }
+                    catch (SqlException ex) {
+                tran.Rollback();
+                throw new Exception("Neuspešna promena podataka: " + ex.Message, ex);
+ }
                 }
                 conn.Close();
             }
@@ -5441,7 +4962,10 @@ namespace Saobracaj.RadniNalozi
 
                         tran.Commit();
                     }
-                    catch (SqlException ex) { tran.Rollback(); MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information); MessageBox.Show(ex.ToString()); }
+                    catch (SqlException ex) {
+                tran.Rollback();
+                throw new Exception("Brisanje neuspešno: " + ex.Message, ex);
+ }
                 }
                 conn.Close();
             }
@@ -5484,7 +5008,10 @@ namespace Saobracaj.RadniNalozi
 
                         tran.Commit();
                     }
-                    catch (SqlException ex) { tran.Rollback(); MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information); MessageBox.Show(ex.ToString()); }
+                    catch (SqlException ex) {
+                tran.Rollback();
+                throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
+ }
                 }
                 conn.Close();
             }
@@ -5529,7 +5056,10 @@ namespace Saobracaj.RadniNalozi
 
                         tran.Commit();
                     }
-                    catch (SqlException ex) { tran.Rollback(); MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information); MessageBox.Show(ex.ToString()); }
+                    catch (SqlException ex) {
+                tran.Rollback();
+                throw new Exception("Neuspešna promena podataka: " + ex.Message, ex);
+ }
                 }
                 conn.Close();
             }
@@ -5556,7 +5086,10 @@ namespace Saobracaj.RadniNalozi
 
                         tran.Commit();
                     }
-                    catch (SqlException ex) { tran.Rollback(); MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information); MessageBox.Show(ex.ToString()); }
+                    catch (SqlException ex) {
+                tran.Rollback();
+                throw new Exception("Brisanje neuspešno: " + ex.Message, ex);
+ }
                 }
                 conn.Close();
             }

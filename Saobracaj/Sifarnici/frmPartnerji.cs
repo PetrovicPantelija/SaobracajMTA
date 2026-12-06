@@ -376,9 +376,9 @@ namespace Saobracaj.Sifarnici
                         txtTelefon.Text = row.Cells[7].Value.ToString().Trim();
                         txtTR.Text = row.Cells[8].Value.ToString().Trim();
                         txtNapomena.Text = row.Cells[9].Value.ToString().Trim();
-                        txtMaticniBroj.Text = row.Cells[12].Value.ToString().Trim();
+                        txtMaticniBroj.Text = row.Cells[10].Value.ToString().Trim();
                         txtEmail.Text = row.Cells[11].Value.ToString().Trim();
-                        txtPIB.Text = row.Cells[10].Value.ToString().Trim();
+                        txtPIB.Text = row.Cells[12].Value.ToString().Trim();
                         txtUIC.Text = row.Cells[13].Value.ToString().Trim();
                         chkPrevoznik.Checked = Convert.ToBoolean(row.Cells[14].Value.ToString());
                         chkPosiljalac.Checked = Convert.ToBoolean(row.Cells[15].Value.ToString());
@@ -749,7 +749,7 @@ namespace Saobracaj.Sifarnici
 
         private void RefreshDataGrid1(string SifraPartnera)
         {
-            var select = " SELECT [PartnerID],[SifraApp],[Firma]   FROM [TESTIRANJE].[dbo].[PartnerjiFirma] WHERE PartnerID = "  + SifraPartnera;
+            var select = " SELECT [PartnerID],[SifraApp],[Firma]   FROM [PartnerjiFirma] WHERE PartnerID = "  + SifraPartnera;
             SqlConnection myConnection = new SqlConnection(connect);
             var c = new SqlConnection(connect);
             var dataAdapter = new SqlDataAdapter(select, c);
@@ -863,161 +863,236 @@ namespace Saobracaj.Sifarnici
         int referent;
         private void tsSave_Click_1(object sender, EventArgs e)
         {
-            var query = "Select DeSifra From Korisnici Where Korisnik='" + Kor.ToString().TrimEnd() + "'";
-            SqlConnection conn = new SqlConnection(connect);
-            conn.Open();
-            SqlCommand cmd = new SqlCommand(query, conn);
-            SqlDataReader dr = cmd.ExecuteReader();
-            while (dr.Read())
+            try
             {
-                referent = Convert.ToInt32(dr[0].ToString());
-            }
-            conn.Close();
+                var query = "Select DeSifra From Korisnici Where Korisnik='" + Kor.ToString().TrimEnd() + "'";
+                SqlConnection conn = new SqlConnection(connect);
+                conn.Open();
+                SqlCommand cmd = new SqlCommand(query, conn);
+                SqlDataReader dr = cmd.ExecuteReader();
+                while (dr.Read())
+                {
+                    referent = Convert.ToInt32(dr[0].ToString());
+                }
+                conn.Close();
 
-            string firma = Sifarnici.frmLogovanje.Firma;
-            switch (firma)
-            {
-                case "TA":
-                    txtDrzava.Text = SifDrzave.ToString();
-                    break;
-            }
+                string firma = Sifarnici.frmLogovanje.Firma;
+                switch (firma)
+                {
+                    case "TA":
+                        txtDrzava.Text = SifDrzave.ToString();
+                        break;
+                }
 
-            if (chkBrodar.Checked)
-            {
-                PomBrodar = 1;
-            }
-            else
-            {
-                PomBrodar = 0;
-            }
-
-
-
-            if (chkPlatilac.Checked)
-            {
-                PomPlatilac = 1;
-            }
-            else
-            {
-                PomPlatilac = 0;
-            }
-            if (chkOrganizator.Checked)
-            {
-                PomOrganizator = 1;
-            }
-            else
-            {
-                PomOrganizator = 0;
-            }
-            if (chkVlasnik.Checked)
-            {
-                PomVlasnik = 1;
-            }
-            else
-            {
-                PomVlasnik = 0;
-            }
-            if (chkOrganizator.Checked)
-            {
-                PomOrganizator = 1;
-            }
-            else
-            {
-                PomOrganizator = 0;
-            }
-
-            if (chkSpediter.Checked)
-            {
-                PomSpediter = 1;
-            }
-            else
-            {
-                PomSpediter = 0;
-            }
-
-            if (chkNalogodavac.Checked)
-            {
-                PomNalogodavac = 1;
-            }
-            else
-            {
-                PomNalogodavac = 0;
-            }
-
-            if (chkUvoznik.Checked)
-            {
-                PomUvoznik = 1;
-            }
-            else
-            {
-                PomUvoznik = 0;
-            }
-
-            if (chkIzvoznik.Checked)
-            {
-                PomIzvoznik = 1;
-            }
-            else
-            {
-                PomIzvoznik = 0;
-            }
-
-            if (chkDrumskiPrevoz.Checked)
-            {
-                PomDrumskiPrevoz = 1;
-            }
-            else
-            {
-                PomDrumskiPrevoz = 0;
-            }
-
-            if (chkLogisitcar.Checked)
-            {
-                PomLogisticar = 1;
-            }
-            else { PomLogisticar = 0; }
-            if (chkKamioner.Checked) { PomKamioner = 1; } else { PomKamioner = 0; }
-            if (chkAgentBrodara.Checked) { PomAgentBrodara = 1; } else { PomAgentBrodara = 0; }
-
-            if (cbDobavljac.Checked) { Dobavljac = "T"; } else{ Dobavljac = "F"; }
-            if (cboKupac.Checked) { Kupac = "T"; }else{ Kupac = "F"; }
-            if (cbObveznik.Checked) { Obveznik = "Z"; } else { Obveznik = "I"; }
-            if (cboValuta.SelectedValue == null)
-            {
-                cboValuta.SelectedValue = "RSD";
-            }
-            if (txtSifra.Text == "")
-            {
-                status = true;
-            }
+                if (chkBrodar.Checked)
+                {
+                    PomBrodar = 1;
+                }
+                else
+                {
+                    PomBrodar = 0;
+                }
 
 
-            if (status == true)
-            {
-                //  txtNaziv.Text,  txtUlica.Text,  txtMesto.Text,  txtOblast.Text, txtPosta.Text ,txtDrzava.Text, txtTelefon.Text, txtTR.Text ,  txtNapomena.Text,txtMaticniBroj.Text,  txtEmail.Text,  txtPIB.Text
-                InsertPartnerji ins = new InsertPartnerji();
-                ins.InsPartneri(txtNaziv.Text, txtUlica.Text, txtMesto.Text, txtPosta.Text, txtDrzava.Text, txtTelefon.Text, txtTR.Text, txtNapomena.Text, txtPIB.Text, txtEmail.Text, txtMaticniBroj.Text, txtUIC.Text, chkPrevoznik.Checked, chkPosiljalac.Checked, chkPrimalac.Checked, PomBrodar, PomVlasnik, PomSpediter, PomPlatilac, PomOrganizator, PomNalogodavac, PomUvoznik, txtMUAdresa.Text, txtMUKontakt.Text, txtUICDrzava.Text, txtTR2.Text, txtFaks.Text, PomIzvoznik, PomLogisticar, PomKamioner, PomAgentBrodara, Kupac, Obveznik, cboValuta.SelectedValue.ToString(), Dobavljac, referent, Convert.ToInt32(numFREC.Value),PomDrumskiPrevoz , txtERPID.Text);
-            }
-            else
-            {
+
+                if (chkPlatilac.Checked)
+                {
+                    PomPlatilac = 1;
+                }
+                else
+                {
+                    PomPlatilac = 0;
+                }
+                if (chkOrganizator.Checked)
+                {
+                    PomOrganizator = 1;
+                }
+                else
+                {
+                    PomOrganizator = 0;
+                }
+                if (chkVlasnik.Checked)
+                {
+                    PomVlasnik = 1;
+                }
+                else
+                {
+                    PomVlasnik = 0;
+                }
+                if (chkOrganizator.Checked)
+                {
+                    PomOrganizator = 1;
+                }
+                else
+                {
+                    PomOrganizator = 0;
+                }
+
+                if (chkSpediter.Checked)
+                {
+                    PomSpediter = 1;
+                }
+                else
+                {
+                    PomSpediter = 0;
+                }
+
+                if (chkNalogodavac.Checked)
+                {
+                    PomNalogodavac = 1;
+                }
+                else
+                {
+                    PomNalogodavac = 0;
+                }
+
+                if (chkUvoznik.Checked)
+                {
+                    PomUvoznik = 1;
+                }
+                else
+                {
+                    PomUvoznik = 0;
+                }
+
+                if (chkIzvoznik.Checked)
+                {
+                    PomIzvoznik = 1;
+                }
+                else
+                {
+                    PomIzvoznik = 0;
+                }
+
+                if (chkDrumskiPrevoz.Checked)
+                {
+                    PomDrumskiPrevoz = 1;
+                }
+                else
+                {
+                    PomDrumskiPrevoz = 0;
+                }
+
+                if (chkLogisitcar.Checked)
+                {
+                    PomLogisticar = 1;
+                }
+                else { PomLogisticar = 0; }
+                if (chkKamioner.Checked) { PomKamioner = 1; } else { PomKamioner = 0; }
+                if (chkAgentBrodara.Checked) { PomAgentBrodara = 1; } else { PomAgentBrodara = 0; }
+
+                if (cbDobavljac.Checked) { Dobavljac = "T"; } else{ Dobavljac = "F"; }
+                if (cboKupac.Checked) { Kupac = "T"; }else{ Kupac = "F"; }
+                if (cbObveznik.Checked) { Obveznik = "Z"; } else { Obveznik = "I"; }
+                if (cboValuta.SelectedValue == null)
+                {
+                    cboValuta.SelectedValue = "RSD";
+                }
+                if (txtSifra.Text == "")
+                {
+                    status = true;
+                }
+
+
+                if (status == true)
+                {
+                    //  txtNaziv.Text,  txtUlica.Text,  txtMesto.Text,  txtOblast.Text, txtPosta.Text ,txtDrzava.Text, txtTelefon.Text, txtTR.Text ,  txtNapomena.Text,txtMaticniBroj.Text,  txtEmail.Text,  txtPIB.Text
+                    InsertPartnerji ins = new InsertPartnerji();
+                    ins.InsPartneri(txtNaziv.Text, txtUlica.Text, txtMesto.Text, txtPosta.Text, txtDrzava.Text, txtTelefon.Text, txtTR.Text, txtNapomena.Text, txtMaticniBroj.Text, txtEmail.Text, txtPIB.Text, txtUIC.Text, chkPrevoznik.Checked, chkPosiljalac.Checked, chkPrimalac.Checked, PomBrodar, PomVlasnik, PomSpediter, PomPlatilac, PomOrganizator, PomNalogodavac, PomUvoznik, txtMUAdresa.Text, txtMUKontakt.Text, txtUICDrzava.Text, txtTR2.Text, txtFaks.Text, PomIzvoznik, PomLogisticar, PomKamioner, PomAgentBrodara, Kupac, Obveznik, cboValuta.SelectedValue.ToString(), Dobavljac, referent, Convert.ToInt32(numFREC.Value),PomDrumskiPrevoz , txtERPID.Text);
+                }
+                else
+                {
                 
-                InsertPartnerji upd = new InsertPartnerji();
-                upd.UpdPartneri(Convert.ToInt32(txtSifra.Text), txtNaziv.Text, txtUlica.Text, txtMesto.Text, txtOblast.Text, txtPosta.Text, txtDrzava.Text, txtTelefon.Text, txtTR.Text, txtNapomena.Text, txtPIB.Text, txtEmail.Text, txtMaticniBroj.Text, txtUIC.Text, chkPrevoznik.Checked, chkPosiljalac.Checked, chkPrimalac.Checked, PomBrodar, PomVlasnik, PomSpediter, PomPlatilac, PomOrganizator, PomNalogodavac, PomUvoznik, txtMUAdresa.Text, txtMUKontakt.Text, txtUICDrzava.Text, txtTR2.Text, txtFaks.Text, PomIzvoznik, PomLogisticar, PomKamioner, PomAgentBrodara, Kupac, Obveznik, Dobavljac, cboValuta.SelectedValue.ToString(), Convert.ToInt32(numFREC.Value),PomDrumskiPrevoz, txtERPID.Text);
+                    InsertPartnerji upd = new InsertPartnerji();
+                    upd.UpdPartneri(Convert.ToInt32(txtSifra.Text), txtNaziv.Text, txtUlica.Text, txtMesto.Text, txtOblast.Text, txtPosta.Text, txtDrzava.Text, txtTelefon.Text, txtTR.Text, txtNapomena.Text, txtMaticniBroj.Text, txtEmail.Text, txtPIB.Text, txtUIC.Text, chkPrevoznik.Checked, chkPosiljalac.Checked, chkPrimalac.Checked, PomBrodar, PomVlasnik, PomSpediter, PomPlatilac, PomOrganizator, PomNalogodavac, PomUvoznik, txtMUAdresa.Text, txtMUKontakt.Text, txtUICDrzava.Text, txtTR2.Text, txtFaks.Text, PomIzvoznik, PomLogisticar, PomKamioner, PomAgentBrodara, Kupac, Obveznik, Dobavljac, cboValuta.SelectedValue.ToString(), Convert.ToInt32(numFREC.Value),PomDrumskiPrevoz, txtERPID.Text);
+                }
+                status = false;
+                RefreshDataGrid();
+                RefreshGridControl();
+                SnimanjeZavrseno?.Invoke(this, EventArgs.Empty);
             }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+        }
+
+        private void tsDelete_Click(object sender, EventArgs e)
+        {
+            int sifraPartnera;
+            if (string.IsNullOrWhiteSpace(txtSifra.Text) || !int.TryParse(txtSifra.Text.Trim(), out sifraPartnera))
+            {
+                MessageBox.Show("Izaberite partnera u tabeli koji se briše.", "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            if (MessageBox.Show("Da li ste sigurni da želite da obrišete partnera " + sifraPartnera + " (" + txtNaziv.Text.Trim() + ")?\nBriše se 1 zapis.", "Obriši",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+                return;
+
+            try
+            {
+                string upotreba = UpotrebaPartnera(sifraPartnera);
+                if (upotreba != "")
+                {
+                    MessageBox.Show("Partner " + sifraPartnera + " ne može da se obriše jer se koristi u: " + upotreba + ".", "Obriši",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                InsertPartnerji del = new InsertPartnerji();
+                del.DelPartneri(sifraPartnera);
+            }
+            catch (Exception ex)
+            {
+                SqlException sqlEx = ex as SqlException ?? ex.InnerException as SqlException;
+                string poruka = (sqlEx != null && sqlEx.Number == 547)
+                    ? "Partner " + sifraPartnera + " ne može da se obriše jer se koristi u drugim zapisima (nalozi, vozila, fakture i sl.)."
+                    : ex.Message;
+                MessageBox.Show(poruka, "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            MessageBox.Show("Partner " + sifraPartnera + " je obrisan.", "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Information);
             status = false;
             RefreshDataGrid();
             RefreshGridControl();
             SnimanjeZavrseno?.Invoke(this, EventArgs.Empty);
         }
 
-        private void tsDelete_Click(object sender, EventArgs e)
+        // Provera upotrebe partnera pre brisanja. Proveravaju se samo tabele i kolone potvrđene postojećim kodom
+        // (RadniNalogDrumski.Klijent/PolaznaSpedicija/OdredisnaSpedicija, Automobili.PartnerID). Ako tabela ne postoji u bazi firme, ta provera se preskače;
+        // ostale veze hvata baza (greška 547 u tsDelete_Click).
+        private string UpotrebaPartnera(int sifraPartnera)
         {
-            InsertPartnerji del = new InsertPartnerji();
-            del.DelPartneri(Convert.ToInt32(txtSifra.Text));
-            status = false;
-            RefreshDataGrid();
-            RefreshGridControl();
-            SnimanjeZavrseno?.Invoke(this, EventArgs.Empty);
+            string[,] provere =
+            {
+                { "SELECT COUNT(*) FROM RadniNalogDrumski WHERE Klijent = @PaSifra OR PolaznaSpedicija = @PaSifra OR OdredisnaSpedicija = @PaSifra", "drumskim nalozima" },
+                { "SELECT COUNT(*) FROM Automobili WHERE PartnerID = @PaSifra", "vozilima prevoznika" }
+            };
+
+            List<string> nadjeno = new List<string>();
+            for (int i = 0; i < provere.GetLength(0); i++)
+            {
+                try
+                {
+                    using (SqlConnection conn = new SqlConnection(connect))
+                    using (SqlCommand cmd = new SqlCommand(provere[i, 0], conn))
+                    {
+                        cmd.Parameters.AddWithValue("@PaSifra", sifraPartnera);
+                        conn.Open();
+                        int broj = Convert.ToInt32(cmd.ExecuteScalar());
+                        if (broj > 0)
+                            nadjeno.Add(provere[i, 1] + " (" + broj + ")");
+                    }
+                }
+                catch (SqlException)
+                {
+                    // tabela ne postoji u bazi ove firme - provera se preskače
+                }
+            }
+            return string.Join(", ", nadjeno);
         }
 
         private void toolStripButton1_Click(object sender, EventArgs e)
@@ -1122,102 +1197,126 @@ namespace Saobracaj.Sifarnici
 
         private void toolStripButton2_Click(object sender, EventArgs e)
         {
-            InsertPatheonExport ins = new InsertPatheonExport();
-            string PaSifra = "";
-            var query = "Select RTRim(PaNaziv) as Subject,RTrim(PaNaziv) as Name2,RTrim(PaUlicaHisnaSt) as Address,RTrim(PaPostnaSt) as Post,RTrim(DrNaziv) as Country,(SUBSTRING(paPostnaSt,0,CHARINDEX('-',PaPostnaSt,0)))as CountryPIB,RTrim(PaDMatSt) as Code," +
-                     "RTrim(PaEMatSt1) as RegNo,'Papirno i elektronski' as WayOfTransaction,Buyer,WayOfSale,Currency,Supplier,'' as SuppSaleMet,'' as SuppCurr,'30' as Clerk,Referent as SuppClerk,PaSifra " +
-                     "From Partnerji " +
-                     "inner join Drzave on Partnerji.PaSifDrzave = Drzave.DrSifra " +
-                     "Where Status = 0";
-
-
-            List<object> combinedData = new List<object>();
-            using (SqlConnection conn = new SqlConnection(connect))
+            try
             {
-                SqlCommand cmd1 = new SqlCommand(query, conn);
+                InsertPatheonExport ins = new InsertPatheonExport();
+                string PaSifra = "";
+                var query = "Select RTRim(PaNaziv) as Subject,RTrim(PaNaziv) as Name2,RTrim(PaUlicaHisnaSt) as Address,RTrim(PaPostnaSt) as Post,RTrim(DrNaziv) as Country,(SUBSTRING(paPostnaSt,0,CHARINDEX('-',PaPostnaSt,0)))as CountryPIB,RTrim(PaDMatSt) as Code," +
+                         "RTrim(PaEMatSt1) as RegNo,'Papirno i elektronski' as WayOfTransaction,Buyer,WayOfSale,Currency,Supplier,'' as SuppSaleMet,'' as SuppCurr,'30' as Clerk,Referent as SuppClerk,PaSifra " +
+                         "From Partnerji " +
+                         "inner join Drzave on Partnerji.PaSifDrzave = Drzave.DrSifra " +
+                         "Where Status = 0";
 
-                conn.Open();
 
-                SqlDataReader dr1 = cmd1.ExecuteReader();
-                DataTable table1 = new DataTable();
-                table1.Load(dr1);
-
-                foreach (DataRow row1 in table1.Rows)
+                List<object> combinedData = new List<object>();
+                using (SqlConnection conn = new SqlConnection(connect))
                 {
-                    Dictionary<string, object> obj = new Dictionary<string, object>();
-                    foreach (DataColumn column in table1.Columns)
-                    {
-                        PaSifra = row1["PaSifra"].ToString();
+                    SqlCommand cmd1 = new SqlCommand(query, conn);
 
-                        if (column.ColumnName != "PaSifra") // Exclude the field FaStFak from the JSON object
+                    conn.Open();
+
+                    SqlDataReader dr1 = cmd1.ExecuteReader();
+                    DataTable table1 = new DataTable();
+                    table1.Load(dr1);
+
+                    foreach (DataRow row1 in table1.Rows)
+                    {
+                        Dictionary<string, object> obj = new Dictionary<string, object>();
+                        foreach (DataColumn column in table1.Columns)
                         {
-                            obj.Add(column.ColumnName, row1[column]);
-                        }
-                    }
-                    combinedData.Add(obj);
-                }
+                            PaSifra = row1["PaSifra"].ToString();
 
-                conn.Close();
-            }
-            foreach (var item in combinedData)
-            {
-                string jsonOutput = JsonConvert.SerializeObject(item, Formatting.Indented);
-                var httpWebRequest = (HttpWebRequest)WebRequest.Create("http://192.168.129.2:3333/api/Subjekt/SubjektPost");
-                httpWebRequest.ContentType = "application/json";
-                httpWebRequest.Method = "POST";
-                using (var streamWriter = new StreamWriter(httpWebRequest.GetRequestStream()))
-                {
-                    streamWriter.Write(jsonOutput);
-                }
-                string response = "";
-                var httpResponse = (HttpWebResponse)httpWebRequest.GetResponse();
-                using (var streamReader = new StreamReader(httpResponse.GetResponseStream()))
-                {
-                    var result = streamReader.ReadToEnd();
-                    response = result.ToString();
-                    if (response.Contains("Error") == true || response.Contains("Greška") == true)
-                    {
-                        MessageBox.Show("Slanje nije uspelo");
-                        ins.InsApiLog("Partner-" + PaSifra.ToString(), jsonOutput, response);
-                        return;
-                    }
-                    else
-                    {
-                        using (SqlConnection conn = new SqlConnection(connect))
-                        {
-                            using (SqlCommand cmd = conn.CreateCommand())
+                            if (column.ColumnName != "PaSifra") // Exclude the field FaStFak from the JSON object
                             {
-                                cmd.CommandText = "UPDATE Partnerji SET Status = 1  WHERE PaSifra = " + PaSifra;
-                                conn.Open();
-                                cmd.ExecuteNonQuery();
-                                conn.Close();
+                                obj.Add(column.ColumnName, row1[column]);
                             }
                         }
+                        combinedData.Add(obj);
                     }
-                    ins.InsApiLog("Partner-" + PaSifra.ToString(), jsonOutput, response);
+
+                    conn.Close();
                 }
+                foreach (var item in combinedData)
+                {
+                    string jsonOutput = JsonConvert.SerializeObject(item, Formatting.Indented);
+                    var httpWebRequest = (HttpWebRequest)WebRequest.Create(Saobracaj.Administracija.Podesavanja.PantheonApi("api/Subjekt/SubjektPost"));
+                    httpWebRequest.ContentType = "application/json";
+                    httpWebRequest.Method = "POST";
+                    using (var streamWriter = new StreamWriter(httpWebRequest.GetRequestStream()))
+                    {
+                        streamWriter.Write(jsonOutput);
+                    }
+                    string response = "";
+                    var httpResponse = (HttpWebResponse)httpWebRequest.GetResponse();
+                    using (var streamReader = new StreamReader(httpResponse.GetResponseStream()))
+                    {
+                        var result = streamReader.ReadToEnd();
+                        response = result.ToString();
+                        if (response.Contains("Error") == true || response.Contains("Greška") == true)
+                        {
+                            MessageBox.Show("Slanje nije uspelo");
+                            ins.InsApiLog("Partner-" + PaSifra.ToString(), jsonOutput, response);
+                            return;
+                        }
+                        else
+                        {
+                            using (SqlConnection conn = new SqlConnection(connect))
+                            {
+                                using (SqlCommand cmd = conn.CreateCommand())
+                                {
+                                    cmd.CommandText = "UPDATE Partnerji SET Status = 1  WHERE PaSifra = " + PaSifra;
+                                    conn.Open();
+                                    cmd.ExecuteNonQuery();
+                                    conn.Close();
+                                }
+                            }
+                        }
+                        ins.InsApiLog("Partner-" + PaSifra.ToString(), jsonOutput, response);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Export Pantheon", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
         }
 
         private void button2_Click(object sender, EventArgs e)
         {
-            InsertPartnerji ins = new InsertPartnerji();
-            if (txtUnesiDrzavu.Text != "")
+            try
             {
-                ins.InsDrzave(Kor, txtUnesiDrzavu.Text.ToString().TrimEnd(), txtUnesiOznaku.ToString().TrimEnd().ToUpper(), txtUnesiValutu.Text.ToString().TrimEnd().ToUpper());
-                FillDrzavePoste();
-                panel4.Visible = false;
-            }
+                InsertPartnerji ins = new InsertPartnerji();
+                if (txtUnesiDrzavu.Text != "")
+                {
+                    ins.InsDrzave(Kor, txtUnesiDrzavu.Text.ToString().TrimEnd(), txtUnesiOznaku.ToString().TrimEnd().ToUpper(), txtUnesiValutu.Text.ToString().TrimEnd().ToUpper());
+                    FillDrzavePoste();
+                    panel4.Visible = false;
+                }
             
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Unesi državu", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
         private void button5_Click(object sender, EventArgs e)
         {
-            InsertPartnerji ins = new InsertPartnerji();
-            if (textBox3.Text != "")
+            try
             {
-                ins.InsPoste(Kor, textBox1.Text.ToString().TrimEnd(), textBox3.Text.ToString().TrimEnd(), textBox2.Text.ToString().TrimEnd());
-                FillDrzavePoste();
-                panel5.Visible = false;
+                InsertPartnerji ins = new InsertPartnerji();
+                if (textBox3.Text != "")
+                {
+                    ins.InsPoste(Kor, textBox1.Text.ToString().TrimEnd(), textBox3.Text.ToString().TrimEnd(), textBox2.Text.ToString().TrimEnd());
+                    FillDrzavePoste();
+                    panel5.Visible = false;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Unesi poštu", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
         }
 

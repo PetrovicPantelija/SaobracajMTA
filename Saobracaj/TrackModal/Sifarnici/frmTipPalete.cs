@@ -30,6 +30,7 @@ namespace Saobracaj.TrackModal.Sifarnici
         {
             InitializeComponent();
             ChangeTextBox();
+            PrimeniSava();   // redizajn Sava (frmTipPalete.Sava.cs)
         }
         public frmTipPalete(string Korisnik)
         {
@@ -37,6 +38,7 @@ namespace Saobracaj.TrackModal.Sifarnici
             KorisnikCene = Korisnik;
             ChangeTextBox();
 
+            PrimeniSava();   // redizajn Sava (frmTipPalete.Sava.cs)
         }
 
         private void ChangeTextBox()
@@ -170,41 +172,66 @@ namespace Saobracaj.TrackModal.Sifarnici
 
         private void tsSave_Click(object sender, EventArgs e)
         {
-            if (txtSifra.Text == "")
+            try
             {
-                status = true;
-            }
+                if (txtSifra.Text == "")
+                {
+                    status = true;
+                }
 
-            if (status == true)
-            {
-                InsertTipPalete ins = new InsertTipPalete();
-                ins.InsTipPalete(txtNaziv.Text, Convert.ToDateTime(DateTime.Now), Kor);
-                status = false;
-            }
-            else
-            {
-                //int TipCenovnika ,int Komitent, double Cena , int VrstaManipulacije ,DateTime  Datum , string Korisnik
-                InsertTipPalete upd = new InsertTipPalete();
-                upd.UpdTipPalete(Convert.ToInt32(txtSifra.Text), txtNaziv.Text, Convert.ToDateTime(DateTime.Now), Kor);
-                status = false;
-            }
+                if (status == true)
+                {
+                    InsertTipPalete ins = new InsertTipPalete();
+                    ins.InsTipPalete(txtNaziv.Text, Convert.ToDateTime(DateTime.Now), Kor);
+                    status = false;
+                }
+                else
+                {
+                    //int TipCenovnika ,int Komitent, double Cena , int VrstaManipulacije ,DateTime  Datum , string Korisnik
+                    InsertTipPalete upd = new InsertTipPalete();
+                    upd.UpdTipPalete(Convert.ToInt32(txtSifra.Text), txtNaziv.Text, Convert.ToDateTime(DateTime.Now), Kor);
+                    status = false;
+                }
 
-            RefreshDataGrid();
+                RefreshDataGrid();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
         }
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            DialogResult dialogResult = MessageBox.Show("Da li ste sigurni da želite da brišete?", "Izbor", MessageBoxButtons.YesNo);
+            try
+            {
+                // OS-04: provera izbora, potvrda sa nazivom, poruka posle brisanja
+                if (!int.TryParse(txtSifra.Text.Trim(), out int idTipa) || idTipa <= 0)
+                {
+                    MessageBox.Show("Izaberite tip palete u tabeli.", "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+                string naziv = txtNaziv.Text.Trim();
+                DialogResult dialogResult = MessageBox.Show("Obrisati tip palete „" + naziv + "“ (ID " + idTipa + ")?\n\nBrisanje ne može da se poništi.",
+                    "Obriši", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
 
-            if (dialogResult == DialogResult.Yes)
-            {
-                InsertTipPalete upd = new InsertTipPalete();
-                upd.DeleteTipPalete(Convert.ToInt32(txtSifra.Text));
-                RefreshDataGrid();
+                if (dialogResult == DialogResult.Yes)
+                {
+                    InsertTipPalete upd = new InsertTipPalete();
+                    upd.DeleteTipPalete(idTipa);
+                    RefreshDataGrid();
+                    MessageBox.Show("Tip palete „" + naziv + "“ je obrisan.", "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                else if (dialogResult == DialogResult.No)
+                {
+                    //do something else
+                }
             }
-            else if (dialogResult == DialogResult.No)
+            catch (Exception ex)
             {
-                //do something else
+                MessageBox.Show(ex.Message, "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
         }
 
@@ -222,24 +249,7 @@ namespace Saobracaj.TrackModal.Sifarnici
             dataGridView1.ReadOnly = true;
             dataGridView1.DataSource = ds.Tables[0];
 
-            if (Saobracaj.Sifarnici.frmLogovanje.Firma == "Leget")
-            {
-                PodesiDatagridView(dataGridView1);
-            }
-            else
-            {
-                dataGridView1.BorderStyle = BorderStyle.None;
-                dataGridView1.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(238, 239, 249);
-                dataGridView1.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-                dataGridView1.DefaultCellStyle.SelectionBackColor = Color.DarkTurquoise;
-                dataGridView1.DefaultCellStyle.SelectionForeColor = Color.WhiteSmoke;
-                dataGridView1.BackgroundColor = Color.White;
-
-                dataGridView1.EnableHeadersVisualStyles = false;
-                dataGridView1.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-                dataGridView1.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(20, 25, 72);
-                dataGridView1.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-            }
+            Saobracaj.Theme.ThemeHelper.StyleGrid(dataGridView1);   // redizajn Sava (sve firme)
 
             //string value = dataGridView3.Rows[0].Cells[0].Value.ToString();
             DataGridViewColumn column = dataGridView1.Columns[0];

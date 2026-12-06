@@ -40,8 +40,9 @@ namespace Saobracaj.Skladista_main.Dokumenta
             panel5.Visible = false;
             if (Vrsta == "Carinsko")
             {
-                textBox1.Text = "1008";
+                textBox1.Text = Saobracaj.Administracija.Podesavanja.CarinskoSkladiste(); // OSK-34: Leget 1008
             }
+            PrimeniSava();   // redizajn Sava (InterniPrenos.Sava.cs)
         }
 
         private void InterniPrenos_Load(object sender, EventArgs e)
@@ -285,7 +286,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
 
             if (Vrsta == "Carinsko")
             {
-                var partner5 = "Select ID, Naziv from MagacinskiBrojCarinski order by ID Desc";
+                var partner5 = "Select ID, " + MagacinskiBrojOznaka.IzrazSaNazivom(connection, "ID", "Naziv") + " as Naziv from MagacinskiBrojCarinski order by ID Desc";
                 var partAD5 = new SqlDataAdapter(partner5, conn);
                 var partDS5 = new System.Data.DataSet();
                 partAD5.Fill(partDS5);
@@ -343,49 +344,57 @@ namespace Saobracaj.Skladista_main.Dokumenta
 
         private void btnMbSave_Click(object sender, EventArgs e)
         {
-            InsertSkladista ins = new InsertSkladista();
-
-            if (Vrsta == "Carinsko")
+            try
             {
-                if (string.IsNullOrWhiteSpace(txtMbID.Text))
+                InsertSkladista ins = new InsertSkladista();
+
+                if (Vrsta == "Carinsko")
                 {
-                    using (SqlConnection conn = new SqlConnection(connection))
+                    if (string.IsNullOrWhiteSpace(txtMbID.Text))
                     {
-                        conn.Open();
-                        using (SqlCommand cmd = new SqlCommand("select Max(ID)+1 from MagacinskiBrojCarinski", conn))
+                        using (SqlConnection conn = new SqlConnection(connection))
                         {
-                            SqlDataReader dr = cmd.ExecuteReader();
-                            while (dr.Read())
+                            conn.Open();
+                            using (SqlCommand cmd = new SqlCommand("select Max(ID)+1 from MagacinskiBrojCarinski", conn))
                             {
-                                MagacinskiBroj = Convert.ToInt32(dr[0].ToString());
-                                if (MagacinskiBroj != 0)
+                                SqlDataReader dr = cmd.ExecuteReader();
+                                while (dr.Read())
                                 {
-                                    Aktivan = 1;
+                                    MagacinskiBroj = Convert.ToInt32(dr[0].ToString());
+                                    if (MagacinskiBroj != 0)
+                                    {
+                                        Aktivan = 1;
+                                    }
                                 }
                             }
                         }
+
+                        ins.InsertMagacinskiBrojCarinski(MagacinskiBroj, txtMbNaziv.Text.Trim());
+                        FillMagacinskiBroj();
+                        cboMagacinskiBroj.SelectedValue = MagacinskiBroj;
+
                     }
-
-                    ins.InsertMagacinskiBrojCarinski(MagacinskiBroj, txtMbNaziv.Text.Trim());
-                    FillMagacinskiBroj();
-                    cboMagacinskiBroj.SelectedValue = MagacinskiBroj;
-
-                }
-                else
-                {
-                    int mbId = Convert.ToInt32(txtMbID.Text.Trim());
-
-                    ins.UpdateMagacinskiBrojCarinski(mbId, txtMbNaziv.Text.Trim());
-                    FillMagacinskiBroj();
-                    MagacinskiBroj = mbId;
-                    cboMagacinskiBroj.SelectedValue = MagacinskiBroj;
-                    if (MagacinskiBroj != 0)
+                    else
                     {
-                        Aktivan = 1;
-                    }
-                }
+                        int mbId = Convert.ToInt32(txtMbID.Text.Trim());
 
-                panel5.Visible = false;
+                        ins.UpdateMagacinskiBrojCarinski(mbId, txtMbNaziv.Text.Trim());
+                        FillMagacinskiBroj();
+                        MagacinskiBroj = mbId;
+                        cboMagacinskiBroj.SelectedValue = MagacinskiBroj;
+                        if (MagacinskiBroj != 0)
+                        {
+                            Aktivan = 1;
+                        }
+                    }
+
+                    panel5.Visible = false;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
         }
 
@@ -438,6 +447,75 @@ namespace Saobracaj.Skladista_main.Dokumenta
         int Formiran = 0;
         int? NULL;
 
+        // OS-03: dodatne usluge naloga se brišu i ponovo upisuju u jednoj transakciji (iste procedure kao
+        // InsertSkladista.DeleteDodatneUsluge i InsertDodatneUsluge); greška u sredini vraća usluge kakve su bile pre snimanja.
+        // OSK-31: vraća ID grupe usluga. Nalog koji do sada nije imao usluge (ID 0) dobija nov ID iz baze,
+        // da se usluge ne upisuju sa ID = 0 kao kod svih takvih naloga.
+        private int SnimiDodatneUslugeTransakcijom(int idUsluge, int rn)
+        {
+            using (SqlConnection conn = new SqlConnection(connection))
+            {
+                conn.Open();
+                using (SqlTransaction tran = conn.BeginTransaction())
+                {
+                    if (idUsluge == 0 && dtUsluge.Rows.Count > 0)
+                    {
+                        using (SqlCommand cmd = new SqlCommand("SELECT ISNULL(MAX(ID),0)+1 FROM RNCarinskoSkladisteDodatneUsluge WITH (UPDLOCK, HOLDLOCK)", conn, tran))
+                        {
+                            idUsluge = Convert.ToInt32(cmd.ExecuteScalar());
+                        }
+                    }
+                    using (SqlCommand cmd = new SqlCommand("DeleteRnCarinskoSkladisteDodatneUsluge", conn, tran))
+                    {
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.Add("@RN", SqlDbType.Int).Value = rn;
+                        cmd.ExecuteNonQuery();
+                    }
+                    foreach (DataRow row in dtUsluge.Rows)
+                    {
+                        using (SqlCommand cmd = new SqlCommand("InsertRnCarinskoSkladisteDodatneUsluge", conn, tran))
+                        {
+                            cmd.CommandType = CommandType.StoredProcedure;
+                            cmd.Parameters.Add("@ID", SqlDbType.Int).Value = idUsluge;
+                            cmd.Parameters.Add("@RN", SqlDbType.Int).Value = rn;
+                            cmd.Parameters.Add("@Usluga", SqlDbType.Int).Value = Convert.ToInt32(row["UslugaID"]);
+                            cmd.ExecuteNonQuery();
+                        }
+                    }
+                    tran.Commit();
+                }
+            }
+            return idUsluge;
+        }
+
+        // OSK-31: status, datum i korisnik koje nalog ima u bazi (pri kreiranju); ako ih nema, kao pri kreiranju
+        private void ProcitajZaglavljeNaloga(int rn, out string status, out DateTime datum, out string korisnik)
+        {
+            status = "Kreiran";
+            datum = DateTime.Now;
+            korisnik = Korisnik;
+            using (SqlConnection conn = new SqlConnection(connection))
+            {
+                conn.Open();
+                using (SqlCommand cmd = new SqlCommand("SELECT Status, Datum, Korisnik FROM RadniNalogSkladista WHERE ID = @ID", conn))
+                {
+                    cmd.Parameters.Add("@ID", SqlDbType.Int).Value = rn;
+                    using (SqlDataReader dr = cmd.ExecuteReader())
+                    {
+                        if (dr.Read())
+                        {
+                            if (dr["Status"] != DBNull.Value && dr["Status"].ToString().Trim() != "")
+                                status = dr["Status"].ToString().TrimEnd();
+                            if (dr["Datum"] != DBNull.Value)
+                                datum = Convert.ToDateTime(dr["Datum"]);
+                            if (dr["Korisnik"] != DBNull.Value && dr["Korisnik"].ToString().Trim() != "")
+                                korisnik = dr["Korisnik"].ToString().TrimEnd();
+                        }
+                    }
+                }
+            }
+        }
+
         private void btnSnimi_Click(object sender, EventArgs e)
         {
             InsertSkladista ins = new InsertSkladista();
@@ -458,15 +536,16 @@ namespace Saobracaj.Skladista_main.Dokumenta
                             }
                         }
                     }
-                    ins.DeleteDodatneUsluge(Convert.ToInt32(txtID.Text));
+                    // OS-03: brisanje i ponovni upis dodatnih usluga u jednoj transakciji
+                    idUsluge = SnimiDodatneUslugeTransakcijom(idUsluge, Convert.ToInt32(txtID.Text));
 
-                    foreach (DataRow row in dtUsluge.Rows)
-                    {
-                        int valueMember = Convert.ToInt32(row["UslugaID"]);
-                        ins.InsertDodatneUsluge(idUsluge, Convert.ToInt32(txtID.Text), valueMember);
-                    }
+                    // OSK-31: izmena ne menja status, datum i autora naloga
+                    string stariStatus;
+                    DateTime stariDatum;
+                    string stariKorisnik;
+                    ProcitajZaglavljeNaloga(Convert.ToInt32(txtID.Text), out stariStatus, out stariDatum, out stariKorisnik);
 
-                    ins.UpdateRadniNalog(Convert.ToInt32(txtID.Text), "Kreiran", DateTime.Now, Korisnik, Vrsta, Tip, textBox1.Text.ToString().TrimEnd(), MagacinskiBroj, Convert.ToInt32(cboNalogodavac.SelectedValue),
+                    ins.UpdateRadniNalog(Convert.ToInt32(txtID.Text), stariStatus, stariDatum, stariKorisnik, Vrsta, Tip, textBox1.Text.ToString().TrimEnd(), MagacinskiBroj, Convert.ToInt32(cboNalogodavac.SelectedValue),
                         Convert.ToInt32(cboCarinskiPostupak.SelectedValue), txtOpisPosla.Text.ToString().TrimEnd(), Convert.ToInt32(cboVlasnikRobe.SelectedValue), txtVrstaRobe.Text.ToString().TrimEnd(),
                         txtNacinPakovanja.Text.ToString().TrimEnd(), Convert.ToInt32(cboADR.SelectedValue), Convert.ToInt32(txtPIB.Text), Convert.ToInt32(cboTipTransportaOtprema.SelectedValue),
                         Convert.ToInt32(cboVrstaKamionaOtprema.SelectedValue), txtVoziloOtprema.Text.ToString().TrimEnd(), txtVozacOtprema.Text.ToString().TrimEnd(), txtLKOtprema.Text.ToString().TrimEnd(),
@@ -475,7 +554,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
                         Convert.ToDateTime(novoVremeOtprema.Value), txtKontejnerOtprema.Text.ToString().TrimEnd(), Convert.ToInt32(NULL), Convert.ToInt32(NULL),
                         "", "", "", "", Convert.ToInt32(NULL),
                         Convert.ToInt32(NULL), "", Convert.ToInt32(NULL), "", "",
-                        Convert.ToDateTime("01.01.1900"), Convert.ToDateTime("01.01.1900"), "", txtPosebniUslovi.Text.ToString().TrimEnd(), idUsluge,
+                        new DateTime(1900, 1, 1), new DateTime(1900, 1, 1), "", txtPosebniUslovi.Text.ToString().TrimEnd(), idUsluge,
                         txtNapomena.Text.ToString().TrimEnd(), Aktivan, Formiran);
 
                     // Isključeno kao u Otpremi: InsertRNInterni šalje korisničko ime u Int parametar i uvek
@@ -543,7 +622,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
                         Convert.ToDateTime(novoVremeOtprema.Value), txtKontejnerOtprema.Text.ToString().TrimEnd(), Convert.ToInt32(NULL), Convert.ToInt32(NULL),
                         "", "", "", "", Convert.ToInt32(NULL),
                         Convert.ToInt32(NULL), "", Convert.ToInt32(NULL), "", "",
-                        Convert.ToDateTime("01.01.1900"), Convert.ToDateTime("01.01.1900"), "", txtPosebniUslovi.Text.ToString().TrimEnd(), IdUsluge,
+                        new DateTime(1900, 1, 1), new DateTime(1900, 1, 1), "", txtPosebniUslovi.Text.ToString().TrimEnd(), IdUsluge,
                         txtNapomena.Text.ToString().TrimEnd(), Aktivan, Formiran);
 
                     // Isključeno kao u Otpremi: InsertRNInterni šalje korisničko ime u Int parametar i uvek
@@ -609,15 +688,16 @@ namespace Saobracaj.Skladista_main.Dokumenta
                             }
                         }
                     }
-                    ins.DeleteDodatneUsluge(Convert.ToInt32(txtID.Text));
+                    // OS-03: brisanje i ponovni upis dodatnih usluga u jednoj transakciji
+                    idUsluge = SnimiDodatneUslugeTransakcijom(idUsluge, Convert.ToInt32(txtID.Text));
 
-                    foreach (DataRow row in dtUsluge.Rows)
-                    {
-                        int valueMember = Convert.ToInt32(row["UslugaID"]);
-                        ins.InsertDodatneUsluge(idUsluge, Convert.ToInt32(txtID.Text), valueMember);
-                    }
+                    // OSK-31: izmena ne menja status, datum i autora naloga
+                    string stariStatus;
+                    DateTime stariDatum;
+                    string stariKorisnik;
+                    ProcitajZaglavljeNaloga(Convert.ToInt32(txtID.Text), out stariStatus, out stariDatum, out stariKorisnik);
 
-                    ins.UpdateRadniNalog(Convert.ToInt32(txtID.Text), "Kreiran", DateTime.Now, Korisnik, Vrsta, Tip, textBox1.Text.ToString().TrimEnd(), MagacinskiBroj, Convert.ToInt32(cboNalogodavac.SelectedValue),
+                    ins.UpdateRadniNalog(Convert.ToInt32(txtID.Text), stariStatus, stariDatum, stariKorisnik, Vrsta, Tip, textBox1.Text.ToString().TrimEnd(), MagacinskiBroj, Convert.ToInt32(cboNalogodavac.SelectedValue),
                         Convert.ToInt32(cboCarinskiPostupak.SelectedValue), txtOpisPosla.Text.ToString().TrimEnd(), Convert.ToInt32(cboVlasnikRobe.SelectedValue), txtVrstaRobe.Text.ToString().TrimEnd(),
                         txtNacinPakovanja.Text.ToString().TrimEnd(), Convert.ToInt32(cboADR.SelectedValue), Convert.ToInt32(txtPIB.Text), Convert.ToInt32(cboTipTransportaOtprema.SelectedValue),
                         Convert.ToInt32(cboVrstaKamionaOtprema.SelectedValue), txtVoziloOtprema.Text.ToString().TrimEnd(), txtVozacOtprema.Text.ToString().TrimEnd(), txtLKOtprema.Text.ToString().TrimEnd(),
@@ -626,13 +706,14 @@ namespace Saobracaj.Skladista_main.Dokumenta
                         Convert.ToDateTime(novoVremeOtprema.Value), txtKontejnerOtprema.Text.ToString().TrimEnd(), Convert.ToInt32(NULL), Convert.ToInt32(NULL),
                         "", "", "", "", Convert.ToInt32(NULL),
                         Convert.ToInt32(NULL), "", Convert.ToInt32(NULL), "", "",
-                        Convert.ToDateTime("01.01.1900"), Convert.ToDateTime("01.01.1900"), "", txtPosebniUslovi.Text.ToString().TrimEnd(), idUsluge,
+                        new DateTime(1900, 1, 1), new DateTime(1900, 1, 1), "", txtPosebniUslovi.Text.ToString().TrimEnd(), idUsluge,
                         txtNapomena.Text.ToString().TrimEnd(), Aktivan, Formiran);
 
                     MessageBox.Show("RADNI NALOG SAČUVAN");
                 }
                 catch (Exception ex)
                 {
+                    Formiran = 0;   // OSK-12: nalog nije formiran dok snimanje ne uspe
                     MessageBox.Show("ERROR Update \n:" + ex.ToString());
                     return;
                 }

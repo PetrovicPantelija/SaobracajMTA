@@ -41,7 +41,7 @@
             // btnFakturisanje
             // 
             this.btnFakturisanje.AccessibleName = "Button";
-            this.btnFakturisanje.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnFakturisanje.BackColor = System.Drawing.Color.Orange;
             this.btnFakturisanje.Font = new System.Drawing.Font("Segoe UI Semibold", 18F);
             this.btnFakturisanje.ForeColor = System.Drawing.Color.White;
             this.btnFakturisanje.ImageMargin = new System.Windows.Forms.Padding(20, 20, 20, 10);
@@ -49,7 +49,7 @@
             this.btnFakturisanje.Location = new System.Drawing.Point(32, 315);
             this.btnFakturisanje.Name = "btnFakturisanje";
             this.btnFakturisanje.Size = new System.Drawing.Size(288, 225);
-            this.btnFakturisanje.Style.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnFakturisanje.Style.BackColor = System.Drawing.Color.Orange;
             this.btnFakturisanje.Style.DisabledBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
             this.btnFakturisanje.Style.FocusedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
             this.btnFakturisanje.Style.FocusedForeColor = System.Drawing.Color.White;
@@ -87,7 +87,7 @@
             // 
             this.btnPozicija.AccessibleName = "Button";
             this.btnPozicija.AllowWrapText = true;
-            this.btnPozicija.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnPozicija.BackColor = System.Drawing.Color.Orange;
             this.btnPozicija.Font = new System.Drawing.Font("Segoe UI Semibold", 18F);
             this.btnPozicija.ForeColor = System.Drawing.Color.White;
             this.btnPozicija.ImageMargin = new System.Windows.Forms.Padding(20, 20, 20, 10);
@@ -95,7 +95,7 @@
             this.btnPozicija.Location = new System.Drawing.Point(681, 315);
             this.btnPozicija.Name = "btnPozicija";
             this.btnPozicija.Size = new System.Drawing.Size(288, 225);
-            this.btnPozicija.Style.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnPozicija.Style.BackColor = System.Drawing.Color.Orange;
             this.btnPozicija.Style.ForeColor = System.Drawing.Color.White;
             this.btnPozicija.Style.Image = ((System.Drawing.Image)(resources.GetObject("resource.Image2")));
             this.btnPozicija.TabIndex = 505;
@@ -107,7 +107,7 @@
             // 
             this.btnOstalaSkladista.AccessibleName = "Button";
             this.btnOstalaSkladista.AllowWrapText = true;
-            this.btnOstalaSkladista.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnOstalaSkladista.BackColor = System.Drawing.Color.Orange;
             this.btnOstalaSkladista.Font = new System.Drawing.Font("Segoe UI Semibold", 18F);
             this.btnOstalaSkladista.ForeColor = System.Drawing.Color.White;
             this.btnOstalaSkladista.ImageMargin = new System.Windows.Forms.Padding(20, 20, 20, 10);
@@ -115,7 +115,7 @@
             this.btnOstalaSkladista.Location = new System.Drawing.Point(357, 315);
             this.btnOstalaSkladista.Name = "btnOstalaSkladista";
             this.btnOstalaSkladista.Size = new System.Drawing.Size(288, 225);
-            this.btnOstalaSkladista.Style.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btnOstalaSkladista.Style.BackColor = System.Drawing.Color.Orange;
             this.btnOstalaSkladista.Style.ForeColor = System.Drawing.Color.White;
             this.btnOstalaSkladista.Style.Image = ((System.Drawing.Image)(resources.GetObject("resource.Image3")));
             this.btnOstalaSkladista.TabIndex = 506;

@@ -692,143 +692,142 @@ namespace Saobracaj.Izvoz
 
         private void button21_Click(object sender, EventArgs e)
         {
-            //if (!ValidacijaSaIkonama())
-            //{
-            //    MessageBox.Show("Molimo popunite označena polja.", "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            //    return; // Prekida se izvršavanje ako nije validno
-            //}
-            InsertIzvoz ins = new InsertIzvoz();
-            int? odlaznaMorskaLuka = null;
-            int? mestoSpustanjaPunogKontejnera = null;
-            int? mestoPreuzimanjaPunogPraznog = null;
-            int? mestoUtovaraKontejnera = null;
-            int? mestoUtovaraCerade = null;
-            int? mestoIstovaraCerade = null;
-            int? adresaUtovaraKontejnera = null;
-            int? kontaktOUtovaraKontejnera = null;
-            int? kontaktOUtovaraCerade = null;
-            int? kontaktOIstovaraCerade = null;
-            DateTime? planiranDatSpustanjaKontejnera = null;
-            DateTime? planiranDatPreuzimanjaKontejnera = null;
-            DateTime? planiranDatUtovaraKontejnera = null;
-            DateTime? realizacijaDatUtovaraKontejnera = null;
-            DateTime? planiraniDatumUtovaraCerade = null;
-            DateTime? planiraniDatumIstovaraCerade = null;
-            string dodatnaNapomenaDrumski = null;
-            int? vrstaKamiona = 0;
-
-            if (panel1.Visible)
+            try
             {
-                odlaznaMorskaLuka = GetVisibleComboValue(panel1, cboOdlaznaMorskaLuka1);
-                mestoSpustanjaPunogKontejnera = GetVisibleComboValue(panel1, cboMestoSpustanjaPunogKontejnera);
-                mestoPreuzimanjaPunogPraznog = GetVisibleComboValue(panel1, cboMestoPreuzimanjaPunog);
-                planiranDatSpustanjaKontejnera = (dptPlaniranDatumSpustanja.Tag?.ToString() == "IZMENJEN") ? dptPlaniranDatumSpustanja.Value : (DateTime?)null;
-
-                if (cboVrstaKamiona.SelectedValue != null && int.TryParse(cboVrstaKamiona.SelectedValue.ToString(), out int rezultat))
+                if (!ValidacijaSaIkonama())
                 {
-                    vrstaKamiona = rezultat;
+                    MessageBox.Show("Molimo popunite označena polja.", "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return; // Prekida se izvršavanje ako nije validno
                 }
-                dodatnaNapomenaDrumski = string.IsNullOrWhiteSpace(txtDodatneNapomeneDrumski1.Text) ? null : txtDodatneNapomeneDrumski1.Text.Trim();
+                InsertIzvoz ins = new InsertIzvoz();
+                int? odlaznaMorskaLuka = null;
+                int? mestoSpustanjaPunogKontejnera = null;
+                int? mestoPreuzimanjaPunogPraznog = null;
+                int? mestoUtovaraKontejnera = null;
+                int? mestoUtovaraCerade = null;
+                int? mestoIstovaraCerade = null;
+                int? adresaUtovaraKontejnera = null;
+                int? kontaktOUtovaraKontejnera = null;
+                int? kontaktOUtovaraCerade = null;
+                int? kontaktOIstovaraCerade = null;
+                DateTime? planiranDatSpustanjaKontejnera = null;
+                DateTime? planiranDatPreuzimanjaKontejnera = null;
+                DateTime? planiranDatUtovaraKontejnera = null;
+                DateTime? realizacijaDatUtovaraKontejnera = null;
+                DateTime? planiraniDatumUtovaraCerade = null;
+                DateTime? planiraniDatumIstovaraCerade = null;
+                string dodatnaNapomenaDrumski = null;
+                int? vrstaKamiona = 0;
 
-            }
-            else if (panel2.Visible)
-            {
-                odlaznaMorskaLuka = GetVisibleComboValue(panel2, cboOdlaznaMorskaLuka2);
-                mestoSpustanjaPunogKontejnera = GetVisibleComboValue(panel2, cboMestoSpustanjaPunogKontejnera2);
-                mestoPreuzimanjaPunogPraznog = GetVisibleComboValue(panel2, cboMestoPreuzimanjaPraznog2);
-                mestoUtovaraKontejnera = GetVisibleComboValue(panel2, cboMestoUtovaraKontejnera2);
-                if (mestoUtovaraKontejnera != null)
+                if (panel1.Visible)
                 {
-                    adresaUtovaraKontejnera = GetVisibleComboValue(panel2, cboAdresaUtovaraKontejnera2);
-                    kontaktOUtovaraKontejnera = GetVisibleComboValue(panel2, cboKontaktUtovaraKontejnera2);
-                }
-                planiranDatSpustanjaKontejnera = (dptPlaniranDatumSpustanja2.Tag?.ToString() == "IZMENJEN") ? dptPlaniranDatumSpustanja2.Value : (DateTime?)null;
-                planiranDatPreuzimanjaKontejnera = (dtpPlaniraniDatumVremePreuzimanja2.Tag?.ToString() == "IZMENJEN") ? dtpPlaniraniDatumVremePreuzimanja2.Value : (DateTime?)null;
-                planiranDatUtovaraKontejnera = (dptPlaniraniDatumUtovaraKontejnera2.Tag?.ToString() == "IZMENJEN") ? dptPlaniraniDatumUtovaraKontejnera2.Value : (DateTime?)null;
-                realizacijaDatUtovaraKontejnera = (dtpDatumRealizacijeUtovaraKontejnera2.Tag?.ToString() == "IZMENJEN") ? dtpDatumRealizacijeUtovaraKontejnera2.Value : (DateTime?)null;
+                    odlaznaMorskaLuka = GetVisibleComboValue(panel1, cboOdlaznaMorskaLuka1);
+                    mestoSpustanjaPunogKontejnera = GetVisibleComboValue(panel1, cboMestoSpustanjaPunogKontejnera);
+                    mestoPreuzimanjaPunogPraznog = GetVisibleComboValue(panel1, cboMestoPreuzimanjaPunog);
+                    planiranDatSpustanjaKontejnera = (dptPlaniranDatumSpustanja.Tag?.ToString() == "IZMENJEN") ? dptPlaniranDatumSpustanja.Value : (DateTime?)null;
 
-                if (cboVrstaKamiona2.SelectedValue != null && int.TryParse(cboVrstaKamiona2.SelectedValue.ToString(), out int rezultat))
+                    if (cboVrstaKamiona.SelectedValue != null && int.TryParse(cboVrstaKamiona.SelectedValue.ToString(), out int rezultat))
+                    {
+                        vrstaKamiona = rezultat;
+                    }
+                    dodatnaNapomenaDrumski = string.IsNullOrWhiteSpace(txtDodatneNapomeneDrumski1.Text) ? null : txtDodatneNapomeneDrumski1.Text.Trim();
+
+                }
+                else if (panel2.Visible)
                 {
-                    vrstaKamiona = rezultat;
-                }
-                dodatnaNapomenaDrumski = string.IsNullOrWhiteSpace(txtDodatneNapomeneDrumski2.Text) ? null : txtDodatneNapomeneDrumski2.Text.Trim();
-            }
-            else if (panel3.Visible)
-            {
-                odlaznaMorskaLuka = GetVisibleComboValue(panel3, cboOdlaznaMorskaLuka3);
-                mestoSpustanjaPunogKontejnera = GetVisibleComboValue(panel3, cboMestoSpustanjaPunogKontejnera3);
-                mestoPreuzimanjaPunogPraznog = GetVisibleComboValue(panel3, cboMestoPreuzimanjaPraznog3);
-                mestoUtovaraKontejnera = GetVisibleComboValue(panel3, cboMestoUtovaraKontejnera3);
+                    odlaznaMorskaLuka = GetVisibleComboValue(panel2, cboOdlaznaMorskaLuka2);
+                    mestoSpustanjaPunogKontejnera = GetVisibleComboValue(panel2, cboMestoSpustanjaPunogKontejnera2);
+                    mestoPreuzimanjaPunogPraznog = GetVisibleComboValue(panel2, cboMestoPreuzimanjaPraznog2);
+                    mestoUtovaraKontejnera = GetVisibleComboValue(panel2, cboMestoUtovaraKontejnera2);
+                    if (mestoUtovaraKontejnera != null)
+                    {
+                        adresaUtovaraKontejnera = GetVisibleComboValue(panel2, cboAdresaUtovaraKontejnera2);
+                        kontaktOUtovaraKontejnera = GetVisibleComboValue(panel2, cboKontaktUtovaraKontejnera2);
+                    }
+                    planiranDatSpustanjaKontejnera = (dptPlaniranDatumSpustanja2.Tag?.ToString() == "IZMENJEN") ? dptPlaniranDatumSpustanja2.Value : (DateTime?)null;
+                    planiranDatPreuzimanjaKontejnera = (dtpPlaniraniDatumVremePreuzimanja2.Tag?.ToString() == "IZMENJEN") ? dtpPlaniraniDatumVremePreuzimanja2.Value : (DateTime?)null;
+                    planiranDatUtovaraKontejnera = (dptPlaniraniDatumUtovaraKontejnera2.Tag?.ToString() == "IZMENJEN") ? dptPlaniraniDatumUtovaraKontejnera2.Value : (DateTime?)null;
+                    realizacijaDatUtovaraKontejnera = (dtpDatumRealizacijeUtovaraKontejnera2.Tag?.ToString() == "IZMENJEN") ? dtpDatumRealizacijeUtovaraKontejnera2.Value : (DateTime?)null;
 
-                if (mestoUtovaraKontejnera != null)
+                    if (cboVrstaKamiona2.SelectedValue != null && int.TryParse(cboVrstaKamiona2.SelectedValue.ToString(), out int rezultat))
+                    {
+                        vrstaKamiona = rezultat;
+                    }
+                    dodatnaNapomenaDrumski = string.IsNullOrWhiteSpace(txtDodatneNapomeneDrumski2.Text) ? null : txtDodatneNapomeneDrumski2.Text.Trim();
+                }
+                else if (panel3.Visible)
                 {
-                    adresaUtovaraKontejnera = GetVisibleComboValue(panel3, cboAdresaUtovaraKontejnera3);
-                    kontaktOUtovaraKontejnera = GetVisibleComboValue(panel3, cboKontaktUtovaraKontejnera3);
-                }
-                mestoUtovaraCerade = GetVisibleComboValue(panel3, cboMestoUtovaraCerade3);
+                    odlaznaMorskaLuka = GetVisibleComboValue(panel3, cboOdlaznaMorskaLuka3);
+                    mestoSpustanjaPunogKontejnera = GetVisibleComboValue(panel3, cboMestoSpustanjaPunogKontejnera3);
+                    mestoPreuzimanjaPunogPraznog = GetVisibleComboValue(panel3, cboMestoPreuzimanjaPraznog3);
+                    mestoUtovaraKontejnera = GetVisibleComboValue(panel3, cboMestoUtovaraKontejnera3);
 
-                if (mestoUtovaraCerade != null)
+                    if (mestoUtovaraKontejnera != null)
+                    {
+                        adresaUtovaraKontejnera = GetVisibleComboValue(panel3, cboAdresaUtovaraKontejnera3);
+                        kontaktOUtovaraKontejnera = GetVisibleComboValue(panel3, cboKontaktUtovaraKontejnera3);
+                    }
+                    mestoUtovaraCerade = GetVisibleComboValue(panel3, cboMestoUtovaraCerade3);
+
+                    if (mestoUtovaraCerade != null)
+                    {
+                        kontaktOUtovaraCerade = GetVisibleComboValue(panel3, cboKontaktUtovaraCerade3);
+                    }
+
+                    mestoIstovaraCerade = GetVisibleComboValue(panel3, cboMestoIstovaraCerada3);
+
+                    if (mestoIstovaraCerade != null)
+                    {
+                        kontaktOIstovaraCerade = GetVisibleComboValue(panel3, cboKontaktOIstovarCerade3);
+                    }
+                    planiranDatSpustanjaKontejnera = (dptPlaniranDatumSpustanja3.Tag?.ToString() == "IZMENJEN") ? dptPlaniranDatumSpustanja3.Value : (DateTime?)null;
+                    planiranDatPreuzimanjaKontejnera = (dtpPlaniraniDatumVremePreuzimanja3.Tag?.ToString() == "IZMENJEN") ? dtpPlaniraniDatumVremePreuzimanja3.Value : (DateTime?)null;
+                    planiranDatUtovaraKontejnera = (dptPlaniraniDatumUtovaraKontejnera3.Tag?.ToString() == "IZMENJEN") ? dptPlaniraniDatumUtovaraKontejnera3.Value : (DateTime?)null;
+                    planiraniDatumUtovaraCerade = (dptDatumUtovaraCerade3.Tag?.ToString() == "IZMENJEN") ? dptDatumUtovaraCerade3.Value : (DateTime?)null;
+                    planiraniDatumIstovaraCerade = (dptDatumIstovaraCerade3.Tag?.ToString() == "IZMENJEN") ? dptDatumIstovaraCerade3.Value : (DateTime?)null;
+
+                    dodatnaNapomenaDrumski = string.IsNullOrWhiteSpace(txtDodatneNapomeneDrumski.Text) ? null : txtDodatneNapomeneDrumski.Text.Trim();
+
+                    if (cboVrstaKamiona3.SelectedValue != null && int.TryParse(cboVrstaKamiona3.SelectedValue.ToString(), out int rezultat))
+                    {
+                        vrstaKamiona = rezultat;
+                    }
+
+                }
+
+                else if (panel4.Visible)
                 {
-                    kontaktOUtovaraCerade = GetVisibleComboValue(panel3, cboKontaktUtovaraCerade3);
+                    mestoUtovaraCerade = GetVisibleComboValue(panel4, cboMestoUtovaraCerade4);
+
+                    if (mestoUtovaraCerade != null)
+                    {
+                        kontaktOUtovaraCerade = GetVisibleComboValue(panel4, cboKontaktUtovaraCerade4);
+                    }
+
+                    mestoIstovaraCerade = GetVisibleComboValue(panel4, cboMestoIstovaraCerada4);
+
+                    if (mestoIstovaraCerade != null)
+                    {
+                        kontaktOIstovaraCerade = GetVisibleComboValue(panel4, cboKontaktOIstovarCerade4);
+                    }
+
+                    planiraniDatumUtovaraCerade = (dptDatumUtovaraCerade4.Tag?.ToString() == "IZMENJEN") ? dptDatumUtovaraCerade4.Value : (DateTime?)null;
+                    planiraniDatumIstovaraCerade = (dptDatumIstovaraCerade4.Tag?.ToString() == "IZMENJEN") ? dptDatumIstovaraCerade4.Value : (DateTime?)null;
+
+                    dodatnaNapomenaDrumski = string.IsNullOrWhiteSpace(txtDodatneNapomeneDrumski4.Text) ? null : txtDodatneNapomeneDrumski4.Text.Trim();
+
+                    if (cboVrstaKamiona4.SelectedValue != null && int.TryParse(cboVrstaKamiona4.SelectedValue.ToString(), out int rezultat))
+                    {
+                        vrstaKamiona = rezultat;
+                    }
+
                 }
 
-                mestoIstovaraCerade = GetVisibleComboValue(panel3, cboMestoIstovaraCerada3);
 
-                if (mestoIstovaraCerade != null)
-                {
-                    kontaktOIstovaraCerade = GetVisibleComboValue(panel3, cboKontaktOIstovarCerade3);
-                }
-                planiranDatSpustanjaKontejnera = (dptPlaniranDatumSpustanja3.Tag?.ToString() == "IZMENJEN") ? dptPlaniranDatumSpustanja3.Value : (DateTime?)null;
-                planiranDatPreuzimanjaKontejnera = (dtpPlaniraniDatumVremePreuzimanja3.Tag?.ToString() == "IZMENJEN") ? dtpPlaniraniDatumVremePreuzimanja3.Value : (DateTime?)null;
-                planiranDatUtovaraKontejnera = (dptPlaniraniDatumUtovaraKontejnera3.Tag?.ToString() == "IZMENJEN") ? dptPlaniraniDatumUtovaraKontejnera3.Value : (DateTime?)null;
-                planiraniDatumUtovaraCerade = (dptDatumUtovaraCerade3.Tag?.ToString() == "IZMENJEN") ? dptDatumUtovaraCerade3.Value : (DateTime?)null;
-                planiraniDatumIstovaraCerade = (dptDatumIstovaraCerade3.Tag?.ToString() == "IZMENJEN") ? dptDatumIstovaraCerade3.Value : (DateTime?)null;
-
-                dodatnaNapomenaDrumski = string.IsNullOrWhiteSpace(txtDodatneNapomeneDrumski.Text) ? null : txtDodatneNapomeneDrumski.Text.Trim();
-
-                if (cboVrstaKamiona3.SelectedValue != null && int.TryParse(cboVrstaKamiona3.SelectedValue.ToString(), out int rezultat))
-                {
-                    vrstaKamiona = rezultat;
-                }
-
-            }
-
-            else if (panel4.Visible)
-            {
-                mestoUtovaraCerade = GetVisibleComboValue(panel4, cboMestoUtovaraCerade4);
-
-                if (mestoUtovaraCerade != null)
-                {
-                    kontaktOUtovaraCerade = GetVisibleComboValue(panel4, cboKontaktUtovaraCerade4);
-                }
-
-                mestoIstovaraCerade = GetVisibleComboValue(panel4, cboMestoIstovaraCerada4);
-
-                if (mestoIstovaraCerade != null)
-                {
-                    kontaktOIstovaraCerade = GetVisibleComboValue(panel4, cboKontaktOIstovarCerade4);
-                }
-
-                planiraniDatumUtovaraCerade = (dptDatumUtovaraCerade4.Tag?.ToString() == "IZMENJEN") ? dptDatumUtovaraCerade4.Value : (DateTime?)null;
-                planiraniDatumIstovaraCerade = (dptDatumIstovaraCerade4.Tag?.ToString() == "IZMENJEN") ? dptDatumIstovaraCerade4.Value : (DateTime?)null;
-
-                dodatnaNapomenaDrumski = string.IsNullOrWhiteSpace(txtDodatneNapomeneDrumski4.Text) ? null : txtDodatneNapomeneDrumski4.Text.Trim();
-
-                if (cboVrstaKamiona4.SelectedValue != null && int.TryParse(cboVrstaKamiona4.SelectedValue.ToString(), out int rezultat))
-                {
-                    vrstaKamiona = rezultat;
-                }
-
-            }
-
-
-            ins.UpdateIzvozPorudzbenicaRelacija(noviIDs, odlaznaMorskaLuka, mestoSpustanjaPunogKontejnera, mestoPreuzimanjaPunogPraznog, mestoUtovaraKontejnera,
-            adresaUtovaraKontejnera, kontaktOUtovaraKontejnera, planiranDatSpustanjaKontejnera, planiranDatPreuzimanjaKontejnera, planiranDatUtovaraKontejnera,
-            realizacijaDatUtovaraKontejnera, mestoIstovaraCerade, kontaktOIstovaraCerade, planiraniDatumIstovaraCerade, mestoUtovaraCerade, kontaktOUtovaraCerade, planiraniDatumUtovaraCerade, dodatnaNapomenaDrumski, vrstaKamiona);
-            MessageBox.Show("Uspešno snimljeno!");
-
-            if (prikaziValidaciju == 1)
-                ValidacijaSaIkonama();
+                ins.UpdateIzvozPorudzbenicaRelacija(noviIDs, odlaznaMorskaLuka, mestoSpustanjaPunogKontejnera, mestoPreuzimanjaPunogPraznog, mestoUtovaraKontejnera,
+                adresaUtovaraKontejnera, kontaktOUtovaraKontejnera, planiranDatSpustanjaKontejnera, planiranDatPreuzimanjaKontejnera, planiranDatUtovaraKontejnera,
+                realizacijaDatUtovaraKontejnera, mestoIstovaraCerade, kontaktOIstovaraCerade, planiraniDatumIstovaraCerade, mestoUtovaraCerade, kontaktOUtovaraCerade, planiraniDatumUtovaraCerade, dodatnaNapomenaDrumski, vrstaKamiona);
+                MessageBox.Show("Uspešno snimljeno!");
 
         }
 
@@ -931,8 +930,10 @@ namespace Saobracaj.Izvoz
                         PopuniKontaktOsobu(cboMestoUtovaraKontejnera2, cboKontaktUtovaraKontejnera2);
                     });
                     SetVisibleComboValue(panel2, cboKontaktUtovaraKontejnera2, dr["KontaktOUtovaraKontejnera"]);
+                    // Adresa je PaKOOpomba istog zapisa partnerjiKontOsebaMU kao kontakt
+                    SetVisibleComboValue(panel2, cboAdresaUtovaraKontejnera2, dr["KontaktOUtovaraKontejnera"]);
                     SetVisibleDateValue(panel2, dptPlaniraniDatumUtovaraKontejnera2, dr["PlaniranDatUtovaraKontejnera"]);
-                    SetVisibleDateValue(panel2, dtpDatumRealizacijeUtovaraKontejnera2, dr["MestoIstovaraCerade"]);
+                    SetVisibleDateValue(panel2, dtpDatumRealizacijeUtovaraKontejnera2, dr["RealizacijaDatUtovaraKontejnera"]);
                     txtDodatneNapomeneDrumski2.Text = dr["DodatnaNapomenaDrumski"].ToString();
 
                     if (vrstaKamiona == 2)
@@ -943,7 +944,7 @@ namespace Saobracaj.Izvoz
                     PostaviTag(dr["PlaniranDatSpustanjaKontejnera"], dptPlaniranDatumSpustanja2);
                     PostaviTag(dr["PlaniraniDtPreuzimanja"], dtpPlaniraniDatumVremePreuzimanja2);
                     PostaviTag(dr["PlaniranDatUtovaraKontejnera"], dptPlaniraniDatumUtovaraKontejnera2);
-                    PostaviTag(dr["MestoIstovaraCerade"], dtpDatumRealizacijeUtovaraKontejnera2);
+                    PostaviTag(dr["RealizacijaDatUtovaraKontejnera"], dtpDatumRealizacijeUtovaraKontejnera2);
                     //dptPlaniranDatumSpustanja2.Tag = null;
                     //dtpPlaniraniDatumVremePreuzimanja2.Tag = null;
                     //dptPlaniraniDatumUtovaraKontejnera2.Tag = null;
@@ -959,20 +960,23 @@ namespace Saobracaj.Izvoz
                         PopuniAdresu(cboMestoIstovaraCerada3, cboAdresaIstovaraCerade3);
                         PopuniKontaktOsobu(cboMestoIstovaraCerada3, cboKontaktOIstovarCerade3);
                     });
-                    SetVisibleComboValue(panel3, cboKontaktUtovaraCerade3, dr["KontaktOUtovaraCerade"]);
+                    SetVisibleComboValue(panel3, cboKontaktOIstovarCerade3, dr["KontaktOIstovaraCerade"]);
+                    SetVisibleComboValue(panel3, cboAdresaIstovaraCerade3, dr["KontaktOIstovaraCerade"]);
                     SetVisibleDateValue(panel3, dptDatumUtovaraCerade3, dr["PlaniraniDatumUtovaraCerade"]);
-                    SetVisibleComboValue(panel3, cboMestoUtovaraCerade3, dr["KontaktOUtovaraCerade"]);
+                    // Prvo mesto (puni adresu i kontakt), pa tek onda kontakt iz baze
                     SetVisibleComboValue(panel3, cboMestoUtovaraCerade3, dr["MestoUtovaraCerade"], () => {
                         PopuniAdresu(cboMestoUtovaraCerade3, cboAdresaUtovaraCerade3);
                         PopuniKontaktOsobu(cboMestoUtovaraCerade3, cboKontaktUtovaraCerade3);
                     });
-                    SetVisibleComboValue(panel3, cboKontaktOIstovarCerade3, dr["KontaktOIstovaraCerade"]);
+                    SetVisibleComboValue(panel3, cboKontaktUtovaraCerade3, dr["KontaktOUtovaraCerade"]);
+                    SetVisibleComboValue(panel3, cboAdresaUtovaraCerade3, dr["KontaktOUtovaraCerade"]);
                     SetVisibleDateValue(panel3, dptDatumIstovaraCerade3, dr["PlaniraniDatumIstovaraCerade"]); 
                     SetVisibleComboValue(panel3, cboMestoUtovaraKontejnera3, dr["MestoUtovaraKontejnera"],() => {
                         PopuniAdresu(cboMestoUtovaraKontejnera3, cboAdresaUtovaraKontejnera3);
                         PopuniKontaktOsobu(cboMestoUtovaraKontejnera3, cboKontaktUtovaraKontejnera3);
                     });
                     SetVisibleComboValue(panel3, cboKontaktUtovaraKontejnera3, dr["KontaktOUtovaraKontejnera"]);
+                    SetVisibleComboValue(panel3, cboAdresaUtovaraKontejnera3, dr["KontaktOUtovaraKontejnera"]);
                     SetVisibleDateValue(panel3, dptPlaniraniDatumUtovaraKontejnera3, dr["PlaniranDatUtovaraKontejnera"]);
                     SetVisibleComboValue(panel3, cboMestoSpustanjaPunogKontejnera3, dr["MestoSpustanjaPunogKontejnera"]);
                     SetVisibleDateValue(panel3, dptPlaniranDatumSpustanja3, dr["PlaniranDatSpustanjaKontejnera"]);
@@ -1005,14 +1009,16 @@ namespace Saobracaj.Izvoz
                         PopuniAdresu(cboMestoIstovaraCerada4, cboAdresaIstovaraCerade4);
                         PopuniKontaktOsobu(cboMestoIstovaraCerada4, cboKontaktOIstovarCerade4);
                     });
-                    SetVisibleComboValue(panel6, cboKontaktUtovaraCerade4, dr["KontaktOUtovaraCerade"]);
+                    SetVisibleComboValue(panel6, cboKontaktOIstovarCerade4, dr["KontaktOIstovaraCerade"]);
+                    SetVisibleComboValue(panel6, cboAdresaIstovaraCerade4, dr["KontaktOIstovaraCerade"]);
                     SetVisibleDateValue(panel6, dptDatumUtovaraCerade4, dr["PlaniraniDatumUtovaraCerade"]);
-                    SetVisibleComboValue(panel6, cboMestoUtovaraCerade4, dr["KontaktOUtovaraCerade"]);
+                    // Prvo mesto (puni adresu i kontakt), pa tek onda kontakt iz baze
                     SetVisibleComboValue(panel6, cboMestoUtovaraCerade4, dr["MestoUtovaraCerade"], () => {
                         PopuniAdresu(cboMestoUtovaraCerade4, cboAdresaUtovaraCerade4);
                         PopuniKontaktOsobu(cboMestoUtovaraCerade4, cboKontaktUtovaraCerade4);
                     });
-                    SetVisibleComboValue(panel6, cboKontaktOIstovarCerade4, dr["KontaktOIstovaraCerade"]);
+                    SetVisibleComboValue(panel6, cboKontaktUtovaraCerade4, dr["KontaktOUtovaraCerade"]);
+                    SetVisibleComboValue(panel6, cboAdresaUtovaraCerade4, dr["KontaktOUtovaraCerade"]);
                     SetVisibleDateValue(panel6, dptDatumIstovaraCerade4, dr["PlaniraniDatumIstovaraCerade"]);
 
                     txtDodatneNapomeneDrumski4.Text = dr["DodatnaNapomenaDrumski"].ToString();

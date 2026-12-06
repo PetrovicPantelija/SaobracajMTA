@@ -237,16 +237,25 @@ namespace Saobracaj.DrumskiApp
         }
 
         private void button2_Click(object sender, EventArgs e)
-        {   if (korakPotvrde <= 5)
+        {
+            try
             {
-                InsertRadniNalogDrumski ins = new InsertRadniNalogDrumski();
-                korakPotvrde = korakPotvrde + 1;
-                ucitajVrednostiPoKoracima(korakPotvrde);
-                ins.UpdKorakPotvrdeVozaca(ID);
+                if (korakPotvrde <= 5)
+                {
+                    InsertRadniNalogDrumski ins = new InsertRadniNalogDrumski();
+                    korakPotvrde = korakPotvrde + 1;
+                    ucitajVrednostiPoKoracima(korakPotvrde);
+                    ins.UpdKorakPotvrdeVozaca(ID);
+                }
+                else
+                {
+                    btnPotvrda.Enabled = false;
+                }
             }
-            else 
+            catch (Exception ex)
             {
-                btnPotvrda.Enabled = false;
+                MessageBox.Show(ex.Message, "Potvrda", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
         }
 

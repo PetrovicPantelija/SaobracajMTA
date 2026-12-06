@@ -85,6 +85,8 @@ namespace Saobracaj.Sifarnici
         }
         private void tsDelete_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertVagoniSerije lok = new InsertVagoniSerije();
             lok.DelVagoniSerije(Convert.ToInt32(txtID.Text));
             RefreshGV();

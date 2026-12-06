@@ -61,7 +61,7 @@ namespace Saobracaj.Izvoz
                 {
                     if (control is System.Windows.Forms.Button buttons)
                     {
-                        buttons.BackColor = Color.FromArgb(90, 199, 249); // Example: Change background color  -- Svetlo plava
+                        if (buttons.BackColor != Saobracaj.Theme.SavaTheme.BezFunkcije) buttons.BackColor = Color.FromArgb(90, 199, 249); // Example: Change background color  -- Svetlo plava
                         buttons.ForeColor = Color.White;  //51; 51; 54  - Pozadina Bela
                         buttons.Font = new System.Drawing.Font("Helvetica", 9);  // Example: Change font
                         buttons.FlatStyle = FlatStyle.Flat;
@@ -299,126 +299,133 @@ namespace Saobracaj.Izvoz
 
         private void button21_Click(object sender, EventArgs e)
         {
-            if (editabilno == "Ne")
+            try
             {
-
-                MessageBox.Show("Ovu pordžbenicu nije moguće menjati jer su za nju već formirani kontejneri!");
-                VratiPodatkeSelect();
-                RefreshDataGrid();
-                return;
-            }
-
-            bool imaRedova = dataGridView1.Rows
-                 .Cast<DataGridViewRow>()
-                 .Any(r => !r.IsNewRow);
-
-
-
-            if (!ValidacijaSaIkonama())
-            {
-
-                if (imaRedova == false)
+                if (editabilno == "Ne")
                 {
-                    dataGridView1.ClearSelection();
 
-                    foreach (DataGridViewRow row in dataGridView1.Rows)
-                    {
-
-
-                        row.ErrorText = ""; // očisti stare greške
-
-                        // Primer: validacija kolone index 4
-                        if (row.Cells[4].Value == null
-                           )
-                        {
-                            row.Cells[4].ErrorText = "Tip kontejnera je obavezno polje!";
-
-                        }
-                        if (row.Cells[2].Value == null)
-                        {
-                            row.Cells[2].ErrorText = "Kolicina mora biti uneta!";
-                        }
-                    }
-
-
-
-                }
-
-                MessageBox.Show("Molimo popunite označena polja.", "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
-
-                return;
-               
-
-               
-
-                 // Prekida se izvršavanje ako nije validno
-            }
-
-
-            if (ValidacijaSaIkonama())
-            {
-                int errpostoji = 0;
-                if (imaRedova == false)
-                {
-                    dataGridView1.ClearSelection();
-
-                    foreach (DataGridViewRow row in dataGridView1.Rows)
-                    {
-
-
-                        row.ErrorText = ""; // očisti stare greške
-
-                        // Primer: validacija kolone index 4
-                        if (row.Cells[4].Value == null)
-                        {
-                            row.Cells[4].ErrorText = "Tip kontejnera je obavezno polje!";
-                            errpostoji = 1;
-
-                        }
-                        if (row.Cells[2].Value == null)
-                        {
-                            row.Cells[2].ErrorText = "Kolicina mora biti uneta!";
-                            errpostoji = 1;
-                        }
-                    }
-
-
-
-                }
-
-                if  (errpostoji == 1)
-                {
-                    MessageBox.Show("Molimo popunite označena polja.", "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Ovu pordžbenicu nije moguće menjati jer su za nju već formirani kontejneri!");
+                    VratiPodatkeSelect();
+                    RefreshDataGrid();
                     return;
                 }
+
+                bool imaRedova = dataGridView1.Rows
+                     .Cast<DataGridViewRow>()
+                     .Any(r => !r.IsNewRow);
+
+
+
+                if (!ValidacijaSaIkonama())
+                {
+
+                    if (imaRedova == false)
+                    {
+                        dataGridView1.ClearSelection();
+
+                        foreach (DataGridViewRow row in dataGridView1.Rows)
+                        {
+
+
+                            row.ErrorText = ""; // očisti stare greške
+
+                            // Primer: validacija kolone index 4
+                            if (row.Cells[4].Value == null
+                               )
+                            {
+                                row.Cells[4].ErrorText = "Tip kontejnera je obavezno polje!";
+
+                            }
+                            if (row.Cells[2].Value == null)
+                            {
+                                row.Cells[2].ErrorText = "Kolicina mora biti uneta!";
+                            }
+                        }
+
+
+
+                    }
+
+                    MessageBox.Show("Molimo popunite označena polja.", "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+                    return;
+               
+
+               
+
+                     // Prekida se izvršavanje ako nije validno
+                }
+
+
+                if (ValidacijaSaIkonama())
+                {
+                    int errpostoji = 0;
+                    if (imaRedova == false)
+                    {
+                        dataGridView1.ClearSelection();
+
+                        foreach (DataGridViewRow row in dataGridView1.Rows)
+                        {
+
+
+                            row.ErrorText = ""; // očisti stare greške
+
+                            // Primer: validacija kolone index 4
+                            if (row.Cells[4].Value == null)
+                            {
+                                row.Cells[4].ErrorText = "Tip kontejnera je obavezno polje!";
+                                errpostoji = 1;
+
+                            }
+                            if (row.Cells[2].Value == null)
+                            {
+                                row.Cells[2].ErrorText = "Kolicina mora biti uneta!";
+                                errpostoji = 1;
+                            }
+                        }
+
+
+
+                    }
+
+                    if  (errpostoji == 1)
+                    {
+                        MessageBox.Show("Molimo popunite označena polja.", "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        return;
+                    }
               
 
 
 
 
-                // Prekida se izvršavanje ako nije validno
+                    // Prekida se izvršavanje ako nije validno
+                }
+
+
+
+
+
+                if (imaRedova && !ValidacijaGrida2())
+                    return;
+
+                if (id == 0)
+
+                {
+                    InsertProdajniNalogIzvoz ins = new InsertProdajniNalogIzvoz();
+                    id = ins.InsProdajniNalogIzvoz(tKorisnik, Convert.ToInt32(cboNalogodavac.SelectedValue), txtOpisPosla.Text, Convert.ToInt32(cboBrodar.SelectedValue), Convert.ToInt32(cboIzvoznik.SelectedValue), txtLink.Text, Convert.ToDateTime(dtpCutOffPort.Value), txtBoking.Text);
+                    txtBrojDokumenta.Text = id.ToString();
+                    UnesiStavke();
+                }
+                else // update
+                {
+                    InsertProdajniNalogIzvoz ins = new InsertProdajniNalogIzvoz();
+                    ins.UpdProdajniNalogIzvoz(id, tKorisnik, Convert.ToInt32(cboNalogodavac.SelectedValue), txtOpisPosla.Text, Convert.ToInt32(cboBrodar.SelectedValue), Convert.ToInt32(cboIzvoznik.SelectedValue), txtLink.Text, Convert.ToDateTime(dtpCutOffPort.Value), txtBoking.Text);
+                    UnesiStavke();
+                }
             }
-
-
-
-
-
-            if (imaRedova && !ValidacijaGrida2())
-                return;
-
-            if (id == 0)
-
+            catch (Exception ex)
             {
-                InsertProdajniNalogIzvoz ins = new InsertProdajniNalogIzvoz();
-                id = ins.InsProdajniNalogIzvoz(tKorisnik, Convert.ToInt32(cboNalogodavac.SelectedValue), txtOpisPosla.Text, Convert.ToInt32(cboBrodar.SelectedValue), Convert.ToInt32(cboIzvoznik.SelectedValue), txtLink.Text, Convert.ToDateTime(dtpCutOffPort.Value), txtBoking.Text);
-                txtBrojDokumenta.Text = id.ToString();
-                UnesiStavke();
-            }
-            else // update
-            {
-                InsertProdajniNalogIzvoz ins = new InsertProdajniNalogIzvoz();
-                ins.UpdProdajniNalogIzvoz(id, tKorisnik, Convert.ToInt32(cboNalogodavac.SelectedValue), txtOpisPosla.Text, Convert.ToInt32(cboBrodar.SelectedValue), Convert.ToInt32(cboIzvoznik.SelectedValue), txtLink.Text, Convert.ToDateTime(dtpCutOffPort.Value), txtBoking.Text);
-                UnesiStavke();
+                MessageBox.Show("Prodajni nalog nije sačuvan: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -658,91 +665,51 @@ namespace Saobracaj.Izvoz
 
         }
 
+        // LI-03: sve stavke i kontejneri se upisuju u jednoj transakciji; jedna poruka posle upisa
         private void UnesiStavke()
         {
             InsertProdajniNalogIzvoz ins = new InsertProdajniNalogIzvoz();
             InsertKontejnerTekuce ikt = new InsertKontejnerTekuce();
+            int upisano = 0;
 
-            foreach (DataGridViewRow row in dataGridView1.Rows)
+            using (SqlConnection conn = new SqlConnection(Saobracaj.Sifarnici.frmLogovanje.connectionString))
             {
-                string postojeciID = "0";
-                if (row != null)
+                conn.Open();
+                using (SqlTransaction tr = conn.BeginTransaction())
                 {
-                    if (row.Cells[0].Value == null)
+                    foreach (DataGridViewRow row in dataGridView1.Rows)
                     {
-                        postojeciID = "0";
+                        if (row.Cells[2].Value == null)
+                            continue;
 
+                        string postojeciID = row.Cells[0].Value == null ? "0" : row.Cells[0].Value.ToString();
+                        string refer = row.Cells[7].Value == null ? " " : row.Cells[7].Value.ToString();
+
+                        int.TryParse(txtBrojDokumenta.Text, out int brojDokumenta);
+                        double.TryParse(row.Cells[2].Value?.ToString(), out double kolicina);
+                        int.TryParse(row.Cells[6].Value?.ToString(), out int cell6);
+                        int.TryParse(row.Cells[4].Value?.ToString(), out int cell4);
+
+                        if (Convert.ToInt32(postojeciID) == 0)
+                        {
+                            // KON je postavljena kao defoultna vrednost inace je jedinica mere
+                            ins.InsProdajniNalogIzvozStavke(tr, brojDokumenta, kolicina, "KON", cell4, cell6, refer, "OTVOREN");
+                            ikt.InsKontejnerTerkuce(tr, "IDPI" + txtBrojDokumenta.Text, 1, 1, cell6, cell4, kolicina);
+                        }
+                        else
+                        {
+                            ins.UpdProdajniNalogIzvozStavke(tr, Convert.ToInt32(postojeciID), kolicina, "KON", Convert.ToInt32(row.Cells[4].Value), cell6, refer, "OTVOREN");
+                            ikt.UpdKontejnerTerkuce(tr, "IDPI" + txtBrojDokumenta.Text, 1, 1, cell6, cell4, kolicina);
+                        }
+                        upisano++;
                     }
-                    else
-                    {
-                        postojeciID = row.Cells[0].Value.ToString();
-                    }
-
-
-
+                    tr.Commit();
                 }
-                string brk = "";
-                string paleta = "";
-                string vrstp = "";
-                string dim = "";
-                if (row != null)
-                {
-
-
-
-
-
-
-
-                }
-                // Convert.ToInt32(postojeciID),
-                string refer = "";
-                if (row.Cells[2].Value != null)
-                {
-                    if (row.Cells[7].Value== null)
-                    {
-                        refer = " ";
-                    }
-                    else { refer = row.Cells[7].Value.ToString(); };
-
-                   
-                    int.TryParse(txtBrojDokumenta.Text, out int brojDokumenta);
-                    double.TryParse(row.Cells[2].Value?.ToString(), out double kolicina);
-                    int.TryParse(row.Cells[6].Value?.ToString(), out int cell6);
-                    int.TryParse(row.Cells[4].Value?.ToString(), out int cell4);
-                   
-
-                    if (Convert.ToInt32(postojeciID) == 0)
-                    {
-                        // KON je postavljena kao defoultna vrednost inace je jedinica mere
-                        ins.InsProdajniNalogIzvozStavke(brojDokumenta, kolicina,
-                            "KON", cell4, cell6,
-                           refer, "OTVOREN")
-                           ;
-
-                        ikt.InsKontejnerTerkuce("IDPI" + txtBrojDokumenta.Text, 1, 1, cell6, cell4, kolicina);
-                    }
-                    else
-                    {
-                        // row.Cells[3].Value.ToString(),
-                        ins.UpdProdajniNalogIzvozStavke(Convert.ToInt32(postojeciID), kolicina,
-                            "KON", Convert.ToInt32(row.Cells[4].Value), cell6,
-                           refer, "OTVOREN")
-                           ;
-                        ikt.UpdKontejnerTerkuce("IDPI" + txtBrojDokumenta.Text, 1, 1, cell6, cell4, kolicina);
-                       
-
-                    }
-                    MessageBox.Show("Kontejneri su uspešno uneti i stavljeni na Komercijalnu zonu");
-                }
-
-
-
-
             }
 
+            if (upisano > 0)
+                MessageBox.Show("Kontejneri su uspešno uneti i stavljeni na Komercijalnu zonu");
             RefreshDataGrid();
-
         }
 
 

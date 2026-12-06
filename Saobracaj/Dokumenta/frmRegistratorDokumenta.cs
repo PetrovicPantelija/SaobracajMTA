@@ -53,7 +53,7 @@ namespace Saobracaj.Dokumenta
             string result = Path.GetFileName(fileName);
             string targetPath = "";
 
-            targetPath = @"\\192.168.129.7\TA\Registrator\" + FolderDestinacije;
+            targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaTA") + @"Registrator\" + FolderDestinacije;
             string sourceFile = putanja;
             string destFile = System.IO.Path.Combine(targetPath, result);
 

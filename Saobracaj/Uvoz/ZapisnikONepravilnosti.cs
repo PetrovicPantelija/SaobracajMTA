@@ -152,43 +152,126 @@ namespace Saobracaj.Uvoz
 
         private void button21_Click(object sender, EventArgs e)
         {
-            InsertZapisnikONepravilnosti ins = new InsertZapisnikONepravilnosti();
-            
-                ins.InsZapisnikONepravilnosti(Convert.ToInt32(txtNalogID.Text.ToString().TrimEnd()), txtNapomena.Text, txtBrojKontejnera.Text, Convert.ToInt32(cboVrstaKontejnera.SelectedValue), txtBrojPlombe.Text, txtOstalePlombe.Text);
-           
-        
+            int nalogID;
+            if (!int.TryParse(txtNalogID.Text.Trim(), out nalogID) || nalogID <= 0)
+            {
+                MessageBox.Show("Nije izabran nalog za koji se čuva zapisnik.", "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            bool izmena;
+            try
+            {
+                izmena = BrojZapisnika(nalogID) > 0;
+                InsertZapisnikONepravilnosti ins = new InsertZapisnikONepravilnosti();
+                int vrsta = Convert.ToInt32(cboVrstaKontejnera.SelectedValue);
+
+                // Nalog već ima zapisnik: menja se postojeći, ne dodaje se nov
+                if (izmena)
+                    ins.UpdZapisnikONepravilnosti(nalogID, txtNapomena.Text, txtBrojKontejnera.Text, vrsta, txtBrojPlombe.Text, txtOstalePlombe.Text);
+                else
+                    ins.InsZapisnikONepravilnosti(nalogID, txtNapomena.Text, txtBrojKontejnera.Text, vrsta, txtBrojPlombe.Text, txtOstalePlombe.Text);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            MessageBox.Show(izmena ? "Zapisnik o nepravilnosti je izmenjen." : "Zapisnik o nepravilnosti je sačuvan.", "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        private int BrojZapisnika(int nalogID)
+        {
+            using (SqlConnection con = new SqlConnection(connection))
+            using (SqlCommand cmd = new SqlCommand("SELECT COUNT(*) FROM ZapisnikONepravilnosti WHERE NalogID = @ID", con))
+            {
+                cmd.Parameters.AddWithValue("@ID", nalogID);
+                con.Open();
+                return Convert.ToInt32(cmd.ExecuteScalar());
+            }
         }
 
         private void button20_Click(object sender, EventArgs e)
         {
-            InsertZapisnikONepravilnosti ins = new InsertZapisnikONepravilnosti();
-            ins.DelZapisnikONepravilnosti(Convert.ToInt32(txtNalogID.Text.ToString()));
-       
+            int nalogID;
+            if (!int.TryParse(txtNalogID.Text.Trim(), out nalogID) || nalogID <= 0)
+            {
+                MessageBox.Show("Nije izabran nalog čiji se zapisnik briše.", "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            int brojZapisnika;
+            try
+            {
+                using (SqlConnection con = new SqlConnection(connection))
+                using (SqlCommand cmd = new SqlCommand("SELECT COUNT(*) FROM ZapisnikONepravilnosti WHERE NalogID = @ID", con))
+                {
+                    cmd.Parameters.AddWithValue("@ID", nalogID);
+                    con.Open();
+                    brojZapisnika = Convert.ToInt32(cmd.ExecuteScalar());
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            if (brojZapisnika == 0)
+            {
+                MessageBox.Show("Za nalog " + nalogID + " nema zapisnika o nepravilnosti.", "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            if (MessageBox.Show("Da li ste sigurni da želite da obrišete sve zapisnike o nepravilnosti za nalog " + nalogID + "? Broj zapisnika: " + brojZapisnika + ".", "Obriši",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+                return;
+
+            try
+            {
+                InsertZapisnikONepravilnosti ins = new InsertZapisnikONepravilnosti();
+                ins.DelZapisnikONepravilnosti(nalogID);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            txtNapomena.Text = "";
+            txtBrojKontejnera.Text = "";
+            txtBrojPlombe.Text = "";
+            txtOstalePlombe.Text = "";
+            MessageBox.Show("Obrisano zapisnika: " + brojZapisnika + ".", "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void VratiNapomenu()
         {
-           // int PlanID = 0;
-            var s_connection = Saobracaj.Sifarnici.frmLogovanje.connectionString;
-            SqlConnection con = new SqlConnection(s_connection);
+            int nalogID;
+            if (!int.TryParse(txtNalogID.Text.Trim(), out nalogID) || nalogID <= 0)
+                return;
 
-            con.Open();
-
-            SqlCommand cmd = new SqlCommand("select ZapisnikONepravilnosti.BrojKontejnera, ZapisnikONepravilnosti.VrstaKontejnera, ZapisnikONepravilnosti.BrojPlombe, ZapisnikONepravilnosti.OstalePlombe, Napomena from ZapisnikONepravilnosti where NalogID = " + txtNalogID.Text, con);
-            SqlDataReader dr = cmd.ExecuteReader();
-
-            while (dr.Read())
+            using (SqlConnection con = new SqlConnection(connection))
+            using (SqlCommand cmd = new SqlCommand("select ZapisnikONepravilnosti.BrojKontejnera, ZapisnikONepravilnosti.VrstaKontejnera, ZapisnikONepravilnosti.BrojPlombe, ZapisnikONepravilnosti.OstalePlombe, Napomena from ZapisnikONepravilnosti where NalogID = @ID", con))
             {
-                txtNapomena.Text = dr["Napomena"].ToString();
-                txtBrojKontejnera.Text = dr["BrojKontejnera"].ToString();
-                cboVrstaKontejnera.SelectedValue = Convert.ToInt32(dr["VrstaKontejnera"].ToString());
-                txtBrojPlombe.Text = dr["BrojPlombe"].ToString();
-                txtOstalePlombe.Text = dr["OstalePlombe"].ToString();
+                cmd.Parameters.AddWithValue("@ID", nalogID);
+                con.Open();
+                using (SqlDataReader dr = cmd.ExecuteReader())
+                {
+                    while (dr.Read())
+                    {
+                        txtNapomena.Text = dr["Napomena"].ToString();
+                        txtBrojKontejnera.Text = dr["BrojKontejnera"].ToString();
+                        if (dr["VrstaKontejnera"] == DBNull.Value)
+                            cboVrstaKontejnera.SelectedIndex = -1;
+                        else
+                            cboVrstaKontejnera.SelectedValue = Convert.ToInt32(dr["VrstaKontejnera"]);
+                        txtBrojPlombe.Text = dr["BrojPlombe"].ToString();
+                        txtOstalePlombe.Text = dr["OstalePlombe"].ToString();
+                    }
+                }
             }
-            con.Close();
-           
-
-
         }
 
         private void ZapisnikONepravilnosti_Load(object sender, EventArgs e)

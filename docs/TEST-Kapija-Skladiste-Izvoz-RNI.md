@@ -446,3 +446,85 @@ Ispravke su urađene na zahtev, a build prolazi. Nisu proverene u aplikaciji: pr
 - SKC-05, drugi deo: `sp_Prijem_Kontrola` spaja NHM naimenovanja sa `NHM.ID`, a Prijemnica u NHM stavke upisuje `NHM.ID` pri izboru iz liste, a broj iz naimenovanja pri uparivanju. Ovo se rešava zajedno sa izmenom „tarifni broj kao tekst do 10 cifara“ (Magacinski predmet, čeka rezultat `NalogPrijem_MP_Provera_2026_11.sql`).
 - SKC-18: dugme Sačuvaj na panelu magacinskog broja (`btnMbSave_Click`) upisuje samo carinski broj; komercijalni nalog može da izabere postojeći broj, ali ne i da napravi nov.
 - SKC-01: dva prozora sa istim statusom (oba OD) i dalje mogu da prepišu stavke jedan drugom; snima se ono što je poslednje sačuvano.
+
+### 10.2 Paket A (26.11.2026)
+
+| Oznaka | Šta je promenjeno | Provera |
+|---|---|---|
+| IZV-17 (još 11 formi) | Uklonjen poziv `ChangeTextBox()` iz same sebe u granama za firme koje nisu Leget: frmPregledOtpreme, frmPrijemKontejneraKamionPregled, frmPrijemVozomPregled, frmDodelaSkladista, RN1PrijemVoza, RN5PrijemPlatforme2, RN6OtpremaPlatforme, RN7OtpremaPlatforme2, RN8OtpremaCirade, RN9PrijemCirade, frmFormiranjeRobnihDokumenata. Ponovna pretraga celog koda ne nalazi više nijednu | Prijava kao TA, otvoriti svaku formu |
+| KAP-06 (+ KAP-07) | `Uvoz\frmPrijemVozaIzPlana.cs`: „GATE IN KAMION UVOZ“ zove konstruktor `(šifra, korisnik, vozom)`; sva četiri dugmeta OTVORI bez formirane prijemnice daju poruku | 8.1 koraci 12 i 13 |
+| RNI-08 | `RNI\frmScenarioSCI.cs`: Vozač (scenariji 9 i 25) iz kolone Vozac | 8.5 korak 18 |
+| SKC-16 | `frmNalogPrijem.cs`: LOPotvrdjen se upisuje u polje forme | Komercijalni nalog sa LO = 1 ne nudi LO potvrdu i Obriši |
+| SKC-02 | `frmNalogPrijem.cs`, `frmNalogPrijem.Ispravke.cs` (`NaimenovanjeKoristePrijemnice`): ID naimenovanja se briše sa poljima; Izmeni bez izabranog naimenovanja daje poruku; Obriši pita za potvrdu i odbija naimenovanje koje koriste stavke prijemnice | 8.2 korak 5 |
+| SKC-03 | `Dokumenta\Prijemnica.cs` (`btnNHMDodaj_Click`): uzima izabrani red ili red sa kursorom; bez izbora poruka, panel ostaje otvoren i stavka se ne menja | 8.2 korak 15 |
+| SKC-07 | `Dokumenta\Prijemnica.cs` (`NHMKod`, `NHMNaziv`): tekst pretrage je parametar; `%`, `_` i `[` se traže kao obični znaci | 8.2 korak 16 |
+| IZV-16 | `Izvoz\frmIzvozDokumenta.cs`: Izbriši na svakom tabu briše dokument izabran u svojoj tabeli, uz potvrdu; izbor bukinga upisuje putanju bukinga | 8.4 korak 17 |
+| IZV-04 | `Izvoz\frmGrupniUnosPoljaIzvoz.cs` (`VratiPodatkeGrupeSelect`): porudžbenica se nalazi preko stavke (`ProdajniNalogIzvozStavke`), LEFT JOIN, pa se podaci kontejnera učitavaju i kad stavke nema | 8.4 korak 7 |
+| SKK-06 | `Skladista main\PregledKomercijalnihNaloga.cs`: za listu Uvoz Otvori, Potvrdi i Pregledaj podatke daju poruku „radi samo za izvoz“; dugme Potvrdi se ne prikazuje za uvoz. Ove radnje su napravljene samo nad `IzvozKonacna`; uvozna verzija je nova funkcija | 8.3 korak 5 |
+
+### 10.3 Paket B, Kapija i Izvoz (26.11.2026)
+
+| Oznaka | Šta je promenjeno | Provera |
+|---|---|---|
+| KAP-08 | `Izvoz\frmOtpremaKontejneraKamionomIzKontejnera.cs`: bez zaglavlja otpreme (izvoz/terminal) poruka „Kliknite Novi“; drugi klik na Sačuvaj ne prenosi isti kontejner ponovo | 8.1 korak 14 |
+| KAP-11 | `Uvoz\frmPrijemVozaIzPlana.cs`: Sačuvaj bez prijemnice daje poruku; drugi klik ne prenosi isti nalog ponovo; provera postojećeg RN4 važi i kad ih ima više | 8.1 korak 13 |
+| KAP-04 (+ KAP-13) | `Kapija\frmKapijaOtvoreniNalozi.cs`: Prijavi neslaganje uzima nalog iz izabranog reda i osvežava listu; Potvrdi dolazak bez DOLAZAK reda daje poruku | 8.1 koraci 7 i 9 |
+| KAP-02 | `Kapija\frmKamionDetalji.cs`: datumi imaju štiklir; prazan datum iz baze ostaje prazan; nov dolazak nema datum odlaska | 8.1 korak 3 |
+| IZV-12 | `Izvoz\frmFormiranjePlanaIzvoz.cs`: ID novog kontejnera iz `SCOPE_IDENTITY()`; neuspeo upis prekida prenos; nalog iz uvoza se prenosi jednom; korisnik i datum kao parametri | 8.4 korak 14 |
+| IZV-14 | `Izvoz\frmIzvozPregledKontejneraDrumskeUsluge.cs`: osvežavanje posle formiranja naloga koristi `IzvozKonacna.ID`; postojeća provera NalogID tada sprečava drugi nalog | 8.4 korak 13 |
+| IZV-11 | `Izvoz\frmIzvozKonacnaTable.cs`: svaka opcija ima kolonu i vrednost kao parametar; ispravljene kolone (KontaktSpeditera, Spedicija, VrstaBrodskePlombe, Inspekcija); Adresa utovara daje poruku; više označenih redova; poruka sa brojem izmenjenih | 8.4 korak 16 |
+| IZV-07 | `Izvoz\frmGrupniUnosPoljaIzvoz.cs`, `frmIzvozKonacna.cs`: tip kontejnera u upitima za železninu i repoziciju je parametar (radi i za 20DV, 45G1); Dodaj usluge pre snimanja daje poruku | 8.4 koraci 6 i 11 |
+| IZV-13 | `Izvoz\frmIzvozUnosManipulacije.cs`: postojeća železnina se traži u izvoznim tabelama (ne ubacuje se ponovo); cena kao parametar; prazna ili neispravna cena daje poruku. `frmIzvozKopiranjeUslugaKontejnera1.cs`: tabela Izvoz umesto nepostojeće „Izvoza“ | 8.4 koraci 11 i 12 |
+| IZV-05 | `Izvoz\frmGrupniUnosPoljaIzvoz.cs` (Formiraj KN I Faza): provera po svakom kontejneru (ne TOP 1 grupe), svi se proveravaju pre ijednog prenosa, poruka navodi kontejner, zastavice se vraćaju na svakom kliku, pitanje o bescarinskom postupku jednom, bez kontejnera nema radnih naloga | 8.4 korak 10 |
+
+**Ostaje otvoreno iz paketa B:**
+- Kopiranje usluga (`frmIzvozKopiranjeUslugaKontejnera1`): tabela ciljnih kontejnera se nigde ne puni. Treba odluka koje kontejnere ponuditi (isti plan, ista porudžbenica).
+- Skladište (SKK-01, SKK-03, SKC-06, SKC-10, SKC-11, SKC-12, SKC-17) čeka da druga sesija završi izmene tarifnog broja u istim fajlovima.
+- Zaštita od drugog klika (KAP-08, KAP-11, IZV-12) važi dok je forma otvorena; provera u bazi traži procedure kojih nema u repozitorijumu.
+
+### 10.4 Paket B, Skladište (26.11.2026)
+
+| Oznaka | Šta je promenjeno | Provera |
+|---|---|---|
+| SKK-01 | `Skladista main\OtpremaLager.cs`, `Dokumenta\Otprema.cs`: koleta veća od raspoloživih se odbija i kad je raspoloživo 0. Za bruto, neto i vrednost uslov „> 0“ ostaje, jer 0 tamo znači i da vrednost u prijemnici nije uneta | 8.3 korak 13 |
+| SKK-03 | `Dokumenta\Otprema.cs`, `Dokumenta\Otpremnica.cs` (VratiPodatke): sačuvana otprema i otpremnica zadržavaju svoje podatke i usluge; iz naloga prijema uzima se samo veza sa prijemnicom | 8.3 korak 11 |
+| SKC-06 | `Skladista main\ViljuskaristiPregled.cs`: usluge se prikazuju za nalog skladišta za koji je forma otvorena; klik na zaglavlje i „Skladištar potvrdio“ bez izbora ne obaraju formu | 8.2 korak 25 |
+| SKC-10 | `Dokumenta\Prijemnica.UvozPL.cs` (SnimiStavkeBezBrisanja): posle greške pri snimanju stavke se ne čitaju iz baze; vraćaju se samo ID-jevi iz neuspelog pokušaja, a izmene ostaju u tabeli | 8.2 korak 19 |
+| SKC-11 | `Carina_PrijemnicaPL_2026_11.sql` (sp_PL_Analiziraj): neispravan koeficijent iz fajla je Greška samo za nov artikal; postojeći artikal dobija Upozorenje i prenosi se. **Skriptu treba ponovo pustiti** | 8.2 korak 12 |
+| SKC-12 | `Dokumenta\Prijemnica.UvozPL.cs` (UcitajKlasifikacije): lista klasifikacija se puni iznova posle Pregleda klasifikacije i posle dvoklika na nivo | 8.2 korak 11 |
+| SKC-17 | `Skladista main\frmNalogPrijem.cs` (cboMagacinskiBroj_Leave): magacinski broj se upisuje i kad je grupa „Magacinski predmet“ zatvorena | 8.2 korak 7 |
+
+### 10.5 Statička provera celog koda (01.12.2026)
+
+| Oznaka | Šta je promenjeno | Provera |
+|---|---|---|
+| SP-1 Putanje | 123 mrežne adrese iz koda (45 fajlova) čitaju se iz `Podesavanja` preko `Podesavanja.Putanja(ključ)`. Novi ključevi: `Putanje.Dokumenta` (podrazumevano `Dokumenta` firme iz `Config.cs`), `Putanje.DokumentaTA`, `Putanje.DokumentaKontejneri`, `Putanje.SlikeUsluga`, `Putanje.Uputstva`, `Putanje.UputstvaTrackModal`, `Putanje.Pregledac`. Dok ključ nije unet, važi dosadašnja adresa. Izuzetak: `Drumski\frmPakovanjeKamiona.cs` je pisao na stari `\192.168.99.10\Leget\Drumski`, a sada piše u `Putanje.Dokumenta`, kao ostale forme Drumskog. **Pustiti `Administracija\Podesavanja_Putanje_2026_12.sql`** | Administracija > Podešavanja, grupa Putanje: ključevi postoje i popunjeni su posle prve prijave; Drumski: Zakači dokument |
+| SP-2 Brisanje | 194 radnje brisanja (164 fajla) pitaju „Obrisati izabrani zapis?“ pre brisanja. Brisanje koje program radi sam pri snimanju (`DeleteDodatneUsluge` u Snimi, Formiran RN, Ispravka) ostaje bez pitanja | Bilo koji šifarnik: Obriši pa Ne, zapis ostaje |
+| SP-3 Insert | 1161 `catch` u Insert klasama prosleđuje pravu SQL grešku (`poruka: ex.Message`, `InnerException`). „Neuspešan upis cena u bazu“ ostaje samo u metodama za cene; ostale dobijaju poruku po radnji (upis, promena, brisanje). Mrtve grane `if (!error)` sa porukom „Nije uspeo upis …“ uklonjene su u 1229 metoda | Upis sa nedozvoljenom vrednošću: poruka sadrži tekst SQL greške |
+| SP-3 Tihi catch | 86 `catch` u Insert klasama koji su prikazivali poruku i nastavljali sada vraćaju transakciju i bacaju grešku, pa forma ne javlja „Snimljeno“ posle neuspeha. `Program.cs`: `Application.ThreadException` prikazuje neuhvaćenu grešku porukom „Greška“, a program radi dalje. Ostaju `InsertAutomobili` i `InsertIsporuka`, koje grešku javljaju vrednošću -1 | Isto kao SP-3 |
+| SP-4 Prazan catch | Poruka umesto tihe greške: `Servis\frmPrijavaKvaraAuto.cs` (promena statusa više prijava), `TerminalMap\frmRN12InterniPrenos.cs` (formiranje prenosa), `Uvoz\frmPregledRadnihNalogaInterni.cs` (završavanje naloga), `Pantheon Export\Predvidjanje.cs` (slanje u Pantheon), `Izvoz\frmLogTokaProcesa.cs` i `Izvoz\frmPregledGrupaKontejneraIzvoz.cs` (učitavanje). Ostali prazni catch blokovi su u izboru reda u tabeli, rollback-u ili rasporedu ekrana i ostaju | — |
+
+Otvoreno posle 10.5:
+- `EDokumenta\` (EFaktura, EAvansni, EOdobrenje, EZaduzenje): 17 praznih catch blokova krije greške pri čitanju podataka za e-fakturu. U `EFaktura.cs` upit za broj narudžbenice vraća `DoStKupNar`, a kod čita `FaPStDokRef`/`FaStDokRef`, pa broj narudžbenice uvek ostaje prazan. Ispraviti upit pre nego što catch počne da prijavljuje grešku.
+- Zamene adrese servera u putanjama iz baze (`Replace(..., "WSS")`, `configvalue2 = "192.168.100.2"`) i adresa Pantheon API-ja (`http://192.168.129.2:3333`) još su u kodu.
+
+### 10.6 LI-01 do LI-03 (01.12.2026)
+
+| Oznaka | Šta je promenjeno | Provera |
+|---|---|---|
+| LI-01 | `Izvoz\frmGrupniUnosPoljaIzvoz.cs` (Formiraj KN II faza): potvrda pre formiranja, poruka o uspehu ili grešci, dugme se isključuje posle uspeha. **Provera da li nalog već postoji u bazi nije urađena** (vidi ispod) | Formiraj KN II faza pa Ne: nalog se ne pravi; Da: poruka i dugme isključeno |
+| LI-02 | Isti fajl (Formiraj KN I faza): prenos svih kontejnera u plan i oba interna naloga u jednoj transakciji (novi overload-i `PrenesiUPlanUtovaraIzvoz(tr, …)`, `InsRadniNalogInterniIzvoz(tr, …)`, `…Dodatne(tr, …)`, `…Izvoz2(tr, …)`); log kontejnera tek posle uspešnog upisa. **Provera duplikata u bazi nije urađena** | Greška na trećem kontejneru: ni jedan kontejner nije u planu, nema naloga |
+| LI-03 | `Izvoz\frmProdajniNalogIzvoz.cs` (UnesiStavke): stavke i kontejneri u jednoj transakciji (overload-i sa `SqlTransaction` u `InsertProdajniNalogIzvoz` i `InsertKontejnerTekuce`), jedna poruka posle upisa | Nalog sa tri stavke: jedna poruka |
+
+Otvoreno posle 10.6: forma za grupu uvek prenosi u plan `40` i pravi naloge sa `BrojOsnov = 40` (fiksno od prve verzije forme). Dok se ne zna šta je plan 40 i šta procedure `PrenesiUPlanUtovaraSelektovanoIzvoz` i `InsertRadniNalogInterniIzvoz2` rade sa postojećim nalogom, provera „nalog već postoji“ se ne može napisati pouzdano.
+
+### 10.7 LI-06 do LI-10 (01.12.2026)
+
+| Oznaka | Šta je promenjeno | Provera |
+|---|---|---|
+| LI-06 | `Izvoz\frmCarinskiPostupak.cs` (Sačuvaj): izbor iz pet lista se čita sa `Convert.ToString(SelectedValue)` i `int.TryParse`; prazna lista daje NULL umesto pada. Zatvara i IZV-08 | Snimanje sa praznom listom carinarnica |
+| LI-07 | `new DateTime(1900, 1, 1)` umesto `Convert.ToDateTime("1.1.1900…")`: 49 mesta u 14 fajlova (Izvoz, Uvoz, Skladište, TrackModal, Dokumenta) | Formiranje KN na računaru sa engleskim formatom datuma |
+| LI-08 | `Izvoz\frmIzvozPregledKontejneraDrumskeUsluge.cs` (Formiranje naloga): bez izabranih stavki poruka „Izaberite stavke.“; greška pri formiranju se prikazuje | Klik bez izbora |
+| LI-09 | `Izvoz\frmIzvozUslugeNaloga.cs` (Obriši selektovane): usluga za koju postoji drumski radni nalog (`RadniNalogDrumski.UKID`) se ne briše; posle brisanja poruka „Obrisano usluga: N.“. Interni nalozi izvoza se vezuju za `IzvozKonacnaVrstaManipulacije`, ne za usluge ove forme | Brisanje usluge sa drumskim nalogom: poruka, usluga ostaje |
+| LI-10 | `Dokumenta\frmKontaktOsobe.cs` (Obriši): bez izabrane osobe poruka, potvrda sa imenom, poruka o rezultatu ili grešci; posle brisanja polja se prazne, a Sačuvaj bez izabrane osobe daje poruku umesto pada | Brisanje iz Drumskog i Intermodalnog |
+| LI-11 | Po tabeli uz nalaz, try sa porukom „… nije završeno/sačuvano: greška“: `frmGrupniUnosPoljaIzvoz` (Formiraj KN I faza, Dodaj usluge; KN II već u LI-01), `frmProdajniNalogIzvoz` (Sačuvaj), `frmPreglegPorudzbenica` (otkazivanje stavke klikom u tabeli), `frmProdajniNalogIzvozTabela` (storniranje i izbor drumski/ADR klikom u tabeli), `frmPregledGrupaKontejneraIzvoz` (brisanje kontejnera klikom u tabeli), `frmCarinskiPostupak` (Sačuvaj), `frmRelacija` (Sačuvaj), `frmIzvozPregledKontejneraDrumskeUsluge` (Dopuna naloga). Pored toga, try je dobilo 12 handlera sa više upisa u Izvozu i Skladištu (Prenesi selektovano, POSTAVI U PLAN, SC116, Izdavanje naloga, Prenesi uvozne usluge, Vaganje, Sačuvaj otpreme, Potvrdi: LO nalog ×2, Potvrdi komercijalni nalog, Potvrdi skladištar). Try ne vraća već upisane korake; za to je potrebna transakcija po radnji, kao u LI-02 | Prekid mreže tokom radnje: poruka sa nazivom radnje |

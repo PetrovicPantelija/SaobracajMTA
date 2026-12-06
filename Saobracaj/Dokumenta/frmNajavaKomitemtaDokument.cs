@@ -92,23 +92,23 @@ namespace Saobracaj.Dokumenta
             /*
             if (Tip == 1)
             {
-                targetPath = @"\\192.168.1.6\Saobracaj\" + FolderDestinacije + @"\TovarniList";
+                targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaKontejneri") + FolderDestinacije + @"\TovarniList";
             }
             else if (Tip == 2)
             {
-                targetPath = @"\\192.168.1.6\Saobracaj\" + FolderDestinacije + @"\CIM";
+                targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaKontejneri") + FolderDestinacije + @"\CIM";
             }
             else if (Tip == 3)
             {
-                targetPath = @"\\192.168.1.6\Saobracaj\" + FolderDestinacije + @"\CIT23";
+                targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaKontejneri") + FolderDestinacije + @"\CIT23";
             }
             else if (Tip == 4)
             {
-                targetPath = @"\\192.168.1.6\Saobracaj\" + FolderDestinacije + @"\Racuni";
+                targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaKontejneri") + FolderDestinacije + @"\Racuni";
             }
             else if (Tip == 5)
             {
-                targetPath = @"\\192.168.1.6\Saobracaj\" + FolderDestinacije + @"\PrijemnaTeretnica";
+                targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaKontejneri") + FolderDestinacije + @"\PrijemnaTeretnica";
             }
             else
             {
@@ -149,17 +149,25 @@ namespace Saobracaj.Dokumenta
 
         private void button4_Click(object sender, EventArgs e)
         {
-            if (status == true)
+            try
             {
-                InsertDokumentaNajava ins = new InsertDokumentaNajava();
-                KopirajFajlPoTipu(txtPutanja.Text, txtSifraVozila.Text, 6);
-                ins.InsNajavaDokumenta(Convert.ToInt32(txtSifraVozila.Text), txtPutanja.Text);
-                RefreshDataGrid();
-                status = true;
-            }
-            else
-            {
+                if (status == true)
+                {
+                    InsertDokumentaNajava ins = new InsertDokumentaNajava();
+                    KopirajFajlPoTipu(txtPutanja.Text, txtSifraVozila.Text, 6);
+                    ins.InsNajavaDokumenta(Convert.ToInt32(txtSifraVozila.Text), txtPutanja.Text);
+                    RefreshDataGrid();
+                    status = true;
+                }
+                else
+                {
 
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
         }
 

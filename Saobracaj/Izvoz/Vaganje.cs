@@ -284,6 +284,8 @@ namespace Saobracaj.Izvoz
                 {
                     ID = Convert.ToInt32(row.Cells["ID"].Value.ToString());
                     txtID.Text = row.Cells["ID"].Value.ToString();
+                    // Izabran postojeći red: Sačuvaj menja to vaganje
+                    status = false;
                     VratiPodatke(txtID.Text);
 
                 }
@@ -292,73 +294,117 @@ namespace Saobracaj.Izvoz
 
         private void button21_Click(object sender, EventArgs e)
         {
+            try
+            {
            
-            if (zavrsenoVaganje == true || PoveriDaLiJeUradjena() == 1)
-            {
-                MessageBox.Show("Nije dozvoljeno snimanje kada je usluga vaganja završena!");
-                return;
-            }
+                if (zavrsenoVaganje == true || PoveriDaLiJeUradjena() == 1)
+                {
+                    MessageBox.Show("Nije dozvoljeno snimanje kada je usluga vaganja završena!");
+                    return;
+                }
 
-            if (txtTara.Value > txtBruto.Value)
-            {
-                MessageBox.Show("Tara ne može biti veća od bruto težine.");
-                return;
-            }
-            PreracunajNeto();
+                if (txtTara.Value > txtBruto.Value)
+                {
+                    MessageBox.Show("Tara ne može biti veća od bruto težine.");
+                    return;
+                }
+                PreracunajNeto();
 
-            if (status == true)
-            {
-                InsertIzvoz ins = new InsertIzvoz();
-                ins.InsVaganje(Convert.ToInt32(txtKontID.Text), txtVozilo.Text, txtKontejner.Text.ToString().TrimEnd(), txtVagarskaPotvrda.Text.ToString().TrimEnd(), Convert.ToDecimal(txtBruto.Text),
-                    Convert.ToDecimal(txtTara.Text), Convert.ToDecimal(txtNeto.Text), Convert.ToDateTime(dtpDatumMerenja.Value), Sifarnici.frmLogovanje.user, txtRoba.Text);
-                status = false;
+                int kontIDProvera;
+                if (!int.TryParse(txtKontID.Text, out kontIDProvera) || kontIDProvera <= 0)
+                {
+                    MessageBox.Show("Kontejner nije izabran.");
+                    return;
+                }
+
+                // Prazan ID (Sačuvaj bez Novi, kontejner još nije vagan) znači novo vaganje
+                if (status == true || txtID.Text.Trim() == "")
+                {
+                    // Jedan kontejner se vaga samo jednom: postojeće vaganje se menja, ne dodaje se novo
+                    if (VratiPostojeceVaganje(Convert.ToInt32(txtKontID.Text)) > 0)
+                    {
+                        MessageBox.Show("Kontejner je već vagan! Izaberite postojeće vaganje i izmenite ga.");
+                        return;
+                    }
+
+                    InsertIzvoz ins = new InsertIzvoz();
+                    ins.InsVaganje(Convert.ToInt32(txtKontID.Text), txtVozilo.Text, txtKontejner.Text.ToString().TrimEnd(), txtVagarskaPotvrda.Text.ToString().TrimEnd(), Convert.ToDecimal(txtBruto.Text),
+                        Convert.ToDecimal(txtTara.Text), Convert.ToDecimal(txtNeto.Text), Convert.ToDateTime(dtpDatumMerenja.Value), Sifarnici.frmLogovanje.user, txtRoba.Text);
+                    status = false;
+
+                    // Posle prvog upisa forma prelazi u režim izmene upravo upisanog vaganja
+                    int noviID = VratiPostojeceVaganje(Convert.ToInt32(txtKontID.Text));
+                    if (noviID > 0)
+                    {
+                        ID = noviID;
+                        txtID.Text = noviID.ToString();
+                    }
+                }
+                else
+                {
+                    //int TipCenovnika ,int Komitent, double Cena , int VrstaManipulacije ,DateTime  Datum , string Korisnik
+                    InsertIzvoz upd = new InsertIzvoz();
+                    upd.UpdVaganje(Convert.ToInt32(txtID.Text), Convert.ToInt32(txtKontID.Text), txtVozilo.Text, txtKontejner.Text.ToString().TrimEnd(), txtVagarskaPotvrda.Text.ToString().TrimEnd(), Convert.ToDecimal(txtBruto.Text),
+                        Convert.ToDecimal(txtTara.Text), Convert.ToDecimal(txtNeto.Text), Convert.ToDateTime(dtpDatumMerenja.Value), Sifarnici.frmLogovanje.user, txtRoba.Text);
+                }
+                if (chkCirada.Checked == true)
+                {
+                    InsertIzvoz upd = new InsertIzvoz();
+                    upd.UpdateIzvozKonacnaCirada(Convert.ToInt32(txtKontID.Text), Convert.ToDecimal(txtNeto.Text));
+                }
+                else
+                {
+                    InsertIzvoz upd = new InsertIzvoz();
+                    upd.UpdateIzvozKonacnaPlatforma(Convert.ToInt32(txtKontID.Text), Convert.ToDecimal(txtNeto.Text));
+                }
+
+
+                UpisiLog(Convert.ToInt32(txtKontID.Text));
+                FillGV();
+
+
+                /*
+                var s_connection = Saobracaj.Sifarnici.frmLogovanje.connectionString;
+                SqlConnection con = new SqlConnection(s_connection);
+
+                con.Open();
+
+                SqlCommand cmd = new SqlCommand("Select ID From Vaganje Where IzvozKonacnaID='" + txtKontID.Text + "'", con);
+
+                SqlDataReader dr = cmd.ExecuteReader();
+                if (dr.HasRows)
+                {
+                    MessageBox.Show("Kontejner je već vagan!");
+                    return;
+                }
+                else
+                {
                
+                }
+                con.Close();
+               */
             }
-            else
+            catch (Exception ex)
             {
-                //int TipCenovnika ,int Komitent, double Cena , int VrstaManipulacije ,DateTime  Datum , string Korisnik
-                InsertIzvoz upd = new InsertIzvoz();
-                upd.UpdVaganje(Convert.ToInt32(txtID.Text), Convert.ToInt32(txtKontID.Text), txtVozilo.Text, txtKontejner.Text.ToString().TrimEnd(), txtVagarskaPotvrda.Text.ToString().TrimEnd(), Convert.ToDecimal(txtBruto.Text),
-                    Convert.ToDecimal(txtTara.Text), Convert.ToDecimal(txtNeto.Text), Convert.ToDateTime(dtpDatumMerenja.Value), Sifarnici.frmLogovanje.user, txtRoba.Text);
+                MessageBox.Show("Vaganje nije sačuvano: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-            if (chkCirada.Checked == true)
-            {
-                InsertIzvoz upd = new InsertIzvoz();
-                upd.UpdateIzvozKonacnaCirada(Convert.ToInt32(txtKontID.Text), Convert.ToDecimal(txtNeto.Text));
-            }
-            else
-            {
-                InsertIzvoz upd = new InsertIzvoz();
-                upd.UpdateIzvozKonacnaPlatforma(Convert.ToInt32(txtKontID.Text), Convert.ToDecimal(txtNeto.Text));
-            }
-
-
-            UpisiLog(Convert.ToInt32(txtKontID.Text));
-            FillGV();
-
-
-            /*
-            var s_connection = Saobracaj.Sifarnici.frmLogovanje.connectionString;
-            SqlConnection con = new SqlConnection(s_connection);
-
-            con.Open();
-
-            SqlCommand cmd = new SqlCommand("Select ID From Vaganje Where IzvozKonacnaID='" + txtKontID.Text + "'", con);
-
-            SqlDataReader dr = cmd.ExecuteReader();
-            if (dr.HasRows)
-            {
-                MessageBox.Show("Kontejner je već vagan!");
-                return;
-            }
-            else
-            {
-               
-            }
-            con.Close();
-           */
         }
 
+
+        // Vraća ID poslednjeg vaganja za kontejner (IzvozKonacna.ID), 0 ako vaganja nema
+        private int VratiPostojeceVaganje(int izvozKonacnaID)
+        {
+            using (SqlConnection con = new SqlConnection(connection))
+            using (SqlCommand cmd = new SqlCommand("SELECT TOP 1 ID FROM Vaganje WHERE IzvozKonacnaID = @KontID ORDER BY ID DESC", con))
+            {
+                cmd.Parameters.AddWithValue("@KontID", izvozKonacnaID);
+                con.Open();
+                object result = cmd.ExecuteScalar();
+                if (result == null || result == DBNull.Value)
+                    return 0;
+                return Convert.ToInt32(result);
+            }
+        }
 
         private void UpisiLog(int uslugaidID)
         {
@@ -375,7 +421,8 @@ namespace Saobracaj.Izvoz
                 return;
             }
 
-            int scenario = Convert.ToInt32(dtPodaci.Rows[0]["Scenario"].ToString());
+            int scenario;
+            int.TryParse(dtPodaci.Rows[0]["Scenario"].ToString(), out scenario);
             switch (scenario)
             {
                 // GRUPA I
@@ -420,32 +467,30 @@ namespace Saobracaj.Izvoz
             using (SqlConnection con = new SqlConnection(s_connection))
             {
 
-                string query = @"SELECT i.ID, Scenario,
+                // Jedan red: poslednje vaganje kontejnera (spoj sa RadniNalogInterni je davao više redova
+                // pa je Rows[0] bio proizvoljan, a nijedna njegova kolona se ne koristi)
+                string query = @"SELECT TOP 1 i.ID, i.Scenario,
                         LTRIM(RTRIM(mu.Naziv)) AS MestoSpustanjaPunogKontejnera, vg.DatumMerenja
                         FROM IzvozKonacna i
                              LEFT JOIN MestaUtovara mu ON i.MestoPreuzimanja2 = mu.ID
-                             LEFT JOIN RadniNalogInterni rni on rni.BrojOsnov =  i.ID
-							 LEFT JOIN Vaganje vg on vg.IzvozKonacnaID =  i.ID
-                        WHERE i.ID = " + kontejnerID;
+                             LEFT JOIN Vaganje vg on vg.IzvozKonacnaID =  i.ID
+                        WHERE i.ID = @KontID
+                        ORDER BY vg.ID DESC";
 
                 SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@KontID", (object)kontejnerID ?? DBNull.Value);
 
                 try
                 {
                     con.Open();
-                    SqlDataReader dr = cmd.ExecuteReader();
-
-                    dt.Load(dr);
-
-                    foreach (DataColumn col in dt.Columns)
+                    using (SqlDataReader dr = cmd.ExecuteReader())
                     {
-                        Console.WriteLine("Kolona: " + col.ColumnName + " | Tip: " + col.DataType);
+                        dt.Load(dr);
                     }
-                    dr.Close();
                 }
                 catch (Exception ex)
                 {
-
+                    MessageBox.Show("Vaganje je sačuvano, ali upis u istoriju kontejnera nije uspeo: " + ex.Message, "Upozorenje", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
             }
 
@@ -553,6 +598,19 @@ namespace Saobracaj.Izvoz
         }
 
 
+        // Vrednost iz baze za NumericUpDown: NULL daje 0, a broj se drži u granicama polja
+        private decimal DecimalIliNula(object vrednost, System.Windows.Forms.NumericUpDown polje)
+        {
+            decimal broj = 0;
+            if (vrednost != null && vrednost != DBNull.Value)
+                broj = Convert.ToDecimal(vrednost);
+            if (broj < polje.Minimum)
+                broj = polje.Minimum;
+            if (broj > polje.Maximum)
+                broj = polje.Maximum;
+            return broj;
+        }
+
         private void VratiPodatke(string ID)
         {
          
@@ -569,16 +627,19 @@ namespace Saobracaj.Izvoz
                 while (dr.Read())
                 {
 
-                    cbovrstakontejnera.SelectedValue = Convert.ToInt32(dr["VrstaKontejnera"].ToString());
+                    // NULL vrednosti (npr. prazan IzvozKonacna.Taraz) ne obaraju izbor reda
+                    if (dr["VrstaKontejnera"] != DBNull.Value)
+                        cbovrstakontejnera.SelectedValue = Convert.ToInt32(dr["VrstaKontejnera"].ToString());
                     txtKontID.Text = dr["IzvozKonacnaID"].ToString();
                     txtKontejner.Text = dr["BrojKontejnera"].ToString();
                     txtVagarskaPotvrda.Text = dr["VagarskaPotvrdaBroj"].ToString();
                     txtVozilo.Text = dr["Kamion"].ToString();
-                    txtBruto.Value = Convert.ToDecimal(dr["Bruto"].ToString());
-                    txtNeto.Value = Convert.ToDecimal(dr["Neto"].ToString());
-                    txtTara.Value = Convert.ToDecimal(dr["Tara"].ToString());
-                    dtpDatumMerenja.Value = Convert.ToDateTime(dr["DatumMerenja"].ToString());
-                    txtTaraZ.Value = Convert.ToDecimal(dr["TaraZ"].ToString());
+                    txtBruto.Value = DecimalIliNula(dr["Bruto"], txtBruto);
+                    txtNeto.Value = DecimalIliNula(dr["Neto"], txtNeto);
+                    txtTara.Value = DecimalIliNula(dr["Tara"], txtTara);
+                    if (dr["DatumMerenja"] != DBNull.Value)
+                        dtpDatumMerenja.Value = Convert.ToDateTime(dr["DatumMerenja"]);
+                    txtTaraZ.Value = DecimalIliNula(dr["TaraZ"], txtTaraZ);
                     txtRoba.Text = dr["Roba"].ToString();
                 if (dr["Cirada"].ToString() == "2")
                 {

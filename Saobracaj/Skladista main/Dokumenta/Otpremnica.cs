@@ -41,6 +41,8 @@ namespace Saobracaj.Skladista_main.Dokumenta
             }
 
             panel7.Visible = false;
+            PodesiIzlaz();   // RAZ-11, RAZ-13, RAZ-14 (Otpremnica.Izlaz.cs)
+            PrimeniSava();   // redizajn Sava (Otpremnica.Sava.cs)
         }
         private void FillMagacinskiBroj()
         {
@@ -48,7 +50,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
 
             if (Vrsta == "Carinsko")
             {
-                var partner5 = @"Select MagacinskiBroj as ID, MagacinskiBrojCarinski.Naziv as Naziv
+                var partner5 = @"Select MagacinskiBroj as ID, " + MagacinskiBrojOznaka.IzrazSaNazivom(connection, "MagacinskiBroj", "MagacinskiBrojCarinski.Naziv") + @" as Naziv
 	From RadniNalogSkladista 
 	inner join RNCarinskoSkladistePrijemnica on RadniNalogSkladista.ID=RNCarinskoSkladistePrijemnica.RN 
 	inner join MagacinskiBrojCarinski on RadniNalogSkladista.MagacinskiBroj=MagacinskiBrojCarinski.ID
@@ -83,13 +85,14 @@ namespace Saobracaj.Skladista_main.Dokumenta
             cboNalogodavac.DisplayMember = "PaNaziv";
             cboNalogodavac.ValueMember = "PaSifra";
 
-            var partner = "Select PaSifra,PaNaziv From Partnerji order by PaNaziv";
+            // RAZ-06: vlasnik robe je iz VlasniciRobe, kao na magacinskom predmetu (RadniNalogSkladista.VlasnikRobe = VlasniciRobe.id)
+            var partner = "Select id, Naziv From VlasniciRobe order by Naziv";
             var partAD = new SqlDataAdapter(partner, conn);
             var partDS = new System.Data.DataSet();
             partAD.Fill(partDS);
             cboVlasnikRobe.DataSource = partDS.Tables[0];
-            cboVlasnikRobe.DisplayMember = "PaNaziv";
-            cboVlasnikRobe.ValueMember = "PaSifra";
+            cboVlasnikRobe.DisplayMember = "Naziv";
+            cboVlasnikRobe.ValueMember = "id";
 
             var carinskiPostupak = "Select id,Naziv from VrstaCarinskogPostupka order by id asc";
             var carinskiPostupakDa = new SqlDataAdapter(carinskiPostupak, conn);
@@ -190,6 +193,32 @@ namespace Saobracaj.Skladista_main.Dokumenta
         int Aktivan;
         int Formiran;
         int MagacinskiBroj;
+        // Prazno polje iz baze (NULL ili tekst koji nije broj) je 0, kao i do sada upisana nula (vidi Otprema.CeoBroj)
+        private static int CeoBroj(object v)
+        {
+            int n;
+            return v != null && v != DBNull.Value && int.TryParse(v.ToString().Trim(), out n) ? n : 0;
+        }
+
+        // PIB je PIB vlasnika robe iz VlasniciRobe (vidi Otprema.PopuniPIBVlasnika); na nalogu otpreme je mogao da ostane
+        // PIB nekog drugog subjekta (test 26.11.2026: otpremnica 105563241, vlasnik 123456789). Bez vlasnika ostaje PIB sa naloga.
+        private void PopuniPIBVlasnika()
+        {
+            int vlasnik = CeoBroj(cboVlasnikRobe.SelectedValue);
+            if (vlasnik == 0)
+                return;
+            using (var conn = new SqlConnection(connection))
+            using (var cmd = new SqlCommand("SELECT PIB FROM VlasniciRobe WHERE id = @id", conn))
+            {
+                cmd.Parameters.AddWithValue("@id", vlasnik);
+                conn.Open();
+                object o = cmd.ExecuteScalar();
+                string pib = o == null || o == DBNull.Value ? "" : o.ToString().Trim();
+                if (pib != "")
+                    txtPIB.Text = pib;
+            }
+        }
+
         private void VratiPodatke(int id)
         {
             using (SqlConnection conn2 = new SqlConnection(connection))
@@ -270,38 +299,41 @@ namespace Saobracaj.Skladista_main.Dokumenta
                 Vrsta = dr["VrstaRN"].ToString();
                 Tip = dr["TipRN"].ToString();
                 textBox1.Text = dr["CarinskoSkladiste"].ToString();
-                cboNalogodavac.SelectedValue = Convert.ToInt32(dr["Nalogodavac"].ToString());
-                cboCarinskiPostupak.SelectedValue = Convert.ToInt32(dr["CarinskiPostupak"].ToString());
+                cboNalogodavac.SelectedValue = CeoBroj(dr["Nalogodavac"]);
+                cboCarinskiPostupak.SelectedValue = CeoBroj(dr["CarinskiPostupak"]);
                 txtOpisPosla.Text = dr["OpisPosla"].ToString();
-                cboVlasnikRobe.SelectedValue = Convert.ToInt32(dr["VlasnikRobe"].ToString());
+                cboVlasnikRobe.SelectedValue = CeoBroj(dr["VlasnikRobe"]);
                 txtNacinPakovanja.Text = dr["NacinPakovanja"].ToString();
                 txtVrstaRobe.Text = dr["VrstaRobe"].ToString();
-                cboADR.SelectedValue = Convert.ToInt32(dr["OstalaSkladista"].ToString());
+                cboADR.SelectedValue = CeoBroj(dr["OstalaSkladista"]);
                 txtPIB.Text = dr["PIB"].ToString();
-                cboTipTransportaOtprema.SelectedValue = Convert.ToInt32(dr["VrstaPrevoznogSredstvaOtprema"].ToString());
-                cboVrstaKamionaOtprema.SelectedValue = Convert.ToInt32(dr["VrstaKamionaOtprema"].ToString());
+                cboTipTransportaOtprema.SelectedValue = CeoBroj(dr["VrstaPrevoznogSredstvaOtprema"]);
+                cboVrstaKamionaOtprema.SelectedValue = CeoBroj(dr["VrstaKamionaOtprema"]);
                 txtVoziloOtprema.Text = dr["VoziloOtprema"].ToString();
                 txtVozacOtprema.Text = dr["VozacOtprema"].ToString();
                 txtLKOtprema.Text = dr["BrojLKOtprema"].ToString();
                 txtTelefonOtprema.Text = dr["BrojTelefonaOtprema"].ToString();
-                cboCarinarnicaOtprema.SelectedValue = Convert.ToInt32(dr["OdredisnaCarinarnicaOtpremaOtprema"].ToString());
-                cboSpediterOtprema.SelectedValue = Convert.ToInt32(dr["SpediterOtprema"].ToString());
+                cboCarinarnicaOtprema.SelectedValue = CeoBroj(dr["OdredisnaCarinarnicaOtpremaOtprema"]);
+                cboSpediterOtprema.SelectedValue = CeoBroj(dr["SpediterOtprema"]);
                 txtKontakOsobaSpediterOtprema.Text = dr["KontakOsobaSpediteraOtprema"].ToString();
-                cboMestoIstovaraOtprema.SelectedValue = Convert.ToInt32(dr["MestoIstovaraOtprema"].ToString());
+                cboMestoIstovaraOtprema.SelectedValue = CeoBroj(dr["MestoIstovaraOtprema"]);
                 txtAdresaOtprema.Text = dr["AdresaOtprema"].ToString();
                 txtKontaktOsobaOtprema.Text = dr["KontaktOsobaIstovarOtprema"].ToString();
-                planiranoVremeOtprema.Value = Convert.ToDateTime(dr["PlaniraniDatumOtpema"].ToString());
-                novoVremeOtprema.Value = Convert.ToDateTime(dr["PlaniraniDatum2Otprema"].ToString());
+                if (dr["PlaniraniDatumOtpema"] != DBNull.Value)
+                    planiranoVremeOtprema.Value = Convert.ToDateTime(dr["PlaniraniDatumOtpema"]);
+                if (dr["PlaniraniDatum2Otprema"] != DBNull.Value)
+                    novoVremeOtprema.Value = Convert.ToDateTime(dr["PlaniraniDatum2Otprema"]);
                 txtKontejnerOtprema.Text = dr["BrojKontejneraOtprema"].ToString();
 
                 txtPosebniUslovi.Text = dr["PosebniUslovi"].ToString();
                 txtNapomena.Text = dr["Napomena"].ToString();
-                Aktivan = Convert.ToInt32(dr["Aktivan"].ToString());
-                Formiran = Convert.ToInt32(dr["Formiran"].ToString());
+                Aktivan = CeoBroj(dr["Aktivan"]);
+                Formiran = CeoBroj(dr["Formiran"]);
 
-                MagacinskiBroj = Convert.ToInt32(dr["MagacinskiBroj"].ToString());
+                MagacinskiBroj = CeoBroj(dr["MagacinskiBroj"]);
             }
             conn.Close();
+            PopuniPIBVlasnika();
             if (MagacinskiBroj != 0)
             {
                 cboMagacinskiBroj.SelectedValue = MagacinskiBroj;
@@ -317,21 +349,10 @@ Where MagacinskiBroj=" + MagacinskiBroj, conn2))
                         SqlDataReader dr2 = cmd2.ExecuteReader();
                         while (dr2.Read())
                         {
-                            cboNalogodavac.SelectedValue = Convert.ToInt32(dr2["Nalogodavac"].ToString());
-                            cboVlasnikRobe.SelectedValue = Convert.ToInt32(dr2["VlasnikRobe"].ToString());
-                            txtVrstaRobe.Text = dr2["VrstaRobe"].ToString();
-                            txtNacinPakovanja.Text = dr2["NacinPakovanja"].ToString();
-                            cboADR.SelectedValue = Convert.ToInt32(dr2["OstalaSkladista"].ToString());
-                            txtPIB.Text = dr2["PIB"].ToString();
-                            txtPosebniUslovi.Text = dr2["PosebniUslovi"].ToString();
-                            txtNapomena.Text = dr2["Napomena"].ToString();
-
-
-                            int PrijemnicaID = Convert.ToInt32(dr2["prijemID"].ToString());
+                            // SKK-03: podaci i usluge su otpremnice (učitani gore i u konstruktoru po RN);
+                            // iz naloga prijema uzima se samo veza sa prijemnicom
+                            int PrijemnicaID = CeoBroj(dr2["prijemID"]);
                             textBox2.Text = PrijemnicaID.ToString();
-
-                            int dodatneUslugeID = Convert.ToInt32(dr2["DodatneUslugeID"].ToString());
-                            FillDodatneUsluge(dodatneUslugeID.ToString());
                         }
                     }
                     conn2.Close();
@@ -349,7 +370,8 @@ Where MagacinskiBroj=" + MagacinskiBroj, conn2))
                     while (dr2.Read())
                     {
                         txtDokumentRazduzenja.Text = dr2["DokumentRazduzenja"].ToString();
-                        dtDatumRazduzenja.Value = Convert.ToDateTime(dr2["DatumRazduzenja"].ToString());
+                        if (dr2["DatumRazduzenja"] != DBNull.Value)   // otpremnica još nije razdužena
+                            dtDatumRazduzenja.Value = Convert.ToDateTime(dr2["DatumRazduzenja"]);
                         txtDestinacija.Text = dr2["Destinacija"].ToString().TrimEnd();
                     }
                 }
@@ -359,7 +381,7 @@ Where MagacinskiBroj=" + MagacinskiBroj, conn2))
         public class OtpremnicaStavke
         {
             public int RB { get; set; }
-            public int NHM { get; set; }
+            public string NHM { get; set; } = "";   // RAZ-02: tarifni broj kao tekst
             public string Naziv { get; set; }
             public string Naimenovanje { get; set; }
             public string JM { get; set; }
@@ -424,7 +446,7 @@ Where MagacinskiBroj=" + MagacinskiBroj, conn2))
                             var stavka = new OtpremnicaStavke
                             {
                                 RB = Convert.ToInt32(dr["RB"]),
-                                NHM = dr["NHM"] == DBNull.Value ? 0 : Convert.ToInt32(dr["NHM"]),
+                                NHM = TarifniBroj.Normalizuj(dr["NHM"]),
                                 Naziv = dr["Naziv"] == DBNull.Value ? "" : dr["Naziv"].ToString(),
                                 Naimenovanje = dr["Naimenovanje"] == DBNull.Value ? "" : dr["Naimenovanje"].ToString(),
                                 JM = dr["JM"] == DBNull.Value ? "" : dr["JM"].ToString(),
@@ -661,26 +683,10 @@ Where MagacinskiBroj=" + MagacinskiBroj, conn2))
 
         private void btnIzbaciStavku_Click(object sender, EventArgs e)
         {
-            OtpremnicaStavke stavka = VratiSelektovanuStavkuIzGrida();
-
-            if (stavka == null)
-            {
-                MessageBox.Show("Izaberite stavku koju želite da izbacite.");
-                return;
-            }
-
-            DialogResult odgovor = MessageBox.Show(
-                "Da li želite da izbacite selektovanu stavku iz liste?",
-                "Izbaci stavku",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Question);
-
-            if (odgovor != DialogResult.Yes)
-                return;
-
-            list.Remove(stavka);
-            ReorderRB();
-            OsveziGrid();
+            // OSK-15: Snimi upisuje samo zaglavlje otpremnice; stavke dolaze sa naloga otpreme, pa izbacivanje
+            // samo iz liste na ekranu ne menja otpremnicu. Stavka se izbacuje na nalogu otpreme (forma Otprema).
+            MessageBox.Show("Stavka se izbacuje na nalogu otpreme (forma Otprema), pa se otpremnica ponovo pravi.\n"
+                + "Izbacivanje ovde bi promenilo samo prikaz, a stavka bi ostala na otpremnici.", "Izbaci stavku");
         }
 
         private void btnNalog_Click(object sender, EventArgs e)
@@ -699,10 +705,11 @@ Where MagacinskiBroj=" + MagacinskiBroj, conn2))
         private void NalogZaViljuskaristu()
         {
             SqlConnection conn = new SqlConnection(connection);
-            var query = @"   SELECT IDNadredjena as Prijemnica,Pozicija,VrstaPaleta,TipPalete.Naziv as Paleta,SUM(Koleta) AS Koleta,SUM(Paleta) AS Paleta,SUM(BRuto) as Bruto,Sum(Neto) as Neto 
-                FROM RNCarinskoSkladisteOtpremnicaStavke 
-                left join TipPalete on RNCarinskoSkladisteOtpremnicaStavke.VrstaPaleta=TipPalete.ID 
-                Where IDNadredjena=" + Convert.ToInt32(txtOtpremnica.Text) + " Group by IDNadredjena,Pozicija,VrstaPaleta,TipPalete.Naziv,Koleta,Paleta,Bruto,Neto";
+            // OSK-33: jedan red po poziciji i vrsti palete, sa zbirom količina (kao nalog u Prijemnici)
+            var query = @"   SELECT IDNadredjena as Prijemnica,Pozicija,VrstaPaleta,TipPalete.Naziv as Paleta,SUM(Koleta) AS Koleta,SUM(Paleta) AS Paleta,SUM(BRuto) as Bruto,Sum(Neto) as Neto
+                FROM RNCarinskoSkladisteOtpremnicaStavke
+                left join TipPalete on RNCarinskoSkladisteOtpremnicaStavke.VrstaPaleta=TipPalete.ID
+                Where IDNadredjena=" + Convert.ToInt32(txtOtpremnica.Text) + " GROUP BY IDNadredjena,Pozicija,VrstaPaleta,TipPalete.Naziv ORDER BY IDNadredjena,Pozicija,VrstaPaleta";
             var da = new SqlDataAdapter(query, conn);
             var ds = new System.Data.DataSet();
 
@@ -727,6 +734,8 @@ Where MagacinskiBroj=" + MagacinskiBroj, conn2))
             cboRukovalac.DataSource = dsViljuskarista.Tables[0];
             cboRukovalac.DisplayMember = "Zaposleni";
             cboRukovalac.ValueMember = "DeSifra";
+
+            DopuniNalogPaletama();   // RAZ-13: brojevi paleta po polju (Otpremnica.Izlaz.cs)
         }
 
         private void btnSnimi_Click(object sender, EventArgs e)

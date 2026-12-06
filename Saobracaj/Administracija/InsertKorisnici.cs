@@ -50,7 +50,6 @@ namespace Saobracaj.Administracija
             myConnection.Open();
             SqlTransaction myTransaction = myConnection.BeginTransaction();
             myCommand.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 myCommand.ExecuteNonQuery();
@@ -58,23 +57,41 @@ namespace Saobracaj.Administracija
                 myTransaction = myConnection.BeginTransaction();
                 myCommand.Transaction = myTransaction;
             }
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešan upis NHM brojeva");
+                throw new Exception("Neuspešan upis NHM brojeva: " + ex.Message, ex);
             }
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Unos NHM broja je uspešno završena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
                 myConnection.Close();
 
-                if (error)
+            }
+        }
+
+        // Izmena postojećeg korisnika (nema procedure za izmenu). Prazna lozinka se ne menja.
+        // Vraća broj izmenjenih redova: 0 znači da korisnik ne postoji.
+        public int UpdateKorisnici(string Korisnik, string Password, int DeSifra)
+        {
+            bool menjaLozinku = !string.IsNullOrEmpty(Password);
+            string sql = menjaLozinku
+                ? "UPDATE Korisnici SET Password = @Password, DeSifra = @DeSifra WHERE Korisnik = @Korisnik"
+                : "UPDATE Korisnici SET DeSifra = @DeSifra WHERE Korisnik = @Korisnik";
+
+            using (SqlConnection myConnection = new SqlConnection(Saobracaj.Sifarnici.frmLogovanje.connectionString))
+            using (SqlCommand myCommand = new SqlCommand(sql, myConnection))
+            {
+                myCommand.Parameters.Add("@Korisnik", SqlDbType.NChar, 50).Value = Korisnik;
+                myCommand.Parameters.Add("@DeSifra", SqlDbType.Int).Value = DeSifra;
+                if (menjaLozinku)
+                    myCommand.Parameters.Add("@Password", SqlDbType.NChar, 20).Value = Password;
+                try
                 {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
+                    myConnection.Open();
+                    return myCommand.ExecuteNonQuery();
+                }
+                catch (SqlException ex)
+                {
+                    throw new Exception("Izmena korisnika neuspešna: " + ex.Message, ex);
                 }
             }
         }
@@ -98,7 +115,6 @@ namespace Saobracaj.Administracija
             myConnection.Open();
             SqlTransaction myTransaction = myConnection.BeginTransaction();
             myCommand.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 myCommand.ExecuteNonQuery();
@@ -106,24 +122,14 @@ namespace Saobracaj.Administracija
                 myTransaction = myConnection.BeginTransaction();
                 myCommand.Transaction = myTransaction;
             }
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Brisanje neuspešno");
+                throw new Exception("Brisanje neuspešno: " + ex.Message, ex);
             }
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Brisanje nije uspešno", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
                 myConnection.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
         public void InsertPravo(string Korisnik, int Main, int Kartica, int Forma)
@@ -167,7 +173,6 @@ namespace Saobracaj.Administracija
             myConnection.Open();
             SqlTransaction myTransaction = myConnection.BeginTransaction();
             myCommand.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 myCommand.ExecuteNonQuery();
@@ -175,24 +180,14 @@ namespace Saobracaj.Administracija
                 myTransaction = myConnection.BeginTransaction();
                 myCommand.Transaction = myTransaction;
             }
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Brisanje neuspešno");
+                throw new Exception("Brisanje neuspešno: " + ex.Message, ex);
             }
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Brisanje nije uspešno", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
                 myConnection.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
         public void DeletePravo(string Korisnik)
@@ -214,7 +209,6 @@ namespace Saobracaj.Administracija
             myConnection.Open();
             SqlTransaction myTransaction = myConnection.BeginTransaction();
             myCommand.Transaction = myTransaction;
-            bool error = true;
             try
             {
                 myCommand.ExecuteNonQuery();
@@ -222,24 +216,14 @@ namespace Saobracaj.Administracija
                 myTransaction = myConnection.BeginTransaction();
                 myCommand.Transaction = myTransaction;
             }
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Brisanje neuspešno");
+                throw new Exception("Brisanje neuspešno: " + ex.Message, ex);
             }
             finally
             {
-                if (!error)
-                {
-                    myTransaction.Commit();
-                    MessageBox.Show("Brisanje nije uspešno", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
                 myConnection.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
     }

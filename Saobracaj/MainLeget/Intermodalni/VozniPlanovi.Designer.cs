@@ -54,7 +54,7 @@
             // btmVozniPlanovi6
             // 
             this.btmVozniPlanovi6.AccessibleName = "Button";
-            this.btmVozniPlanovi6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btmVozniPlanovi6.BackColor = System.Drawing.Color.Orange;
             this.btmVozniPlanovi6.Font = new System.Drawing.Font("Segoe UI Semibold", 18F);
             this.btmVozniPlanovi6.ForeColor = System.Drawing.Color.White;
             this.btmVozniPlanovi6.ImageMargin = new System.Windows.Forms.Padding(20, 20, 20, 10);
@@ -62,7 +62,7 @@
             this.btmVozniPlanovi6.Location = new System.Drawing.Point(656, 350);
             this.btmVozniPlanovi6.Name = "btmVozniPlanovi6";
             this.btmVozniPlanovi6.Size = new System.Drawing.Size(288, 225);
-            this.btmVozniPlanovi6.Style.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btmVozniPlanovi6.Style.BackColor = System.Drawing.Color.Orange;
             this.btmVozniPlanovi6.Style.DisabledBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
             this.btmVozniPlanovi6.Style.FocusedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
             this.btmVozniPlanovi6.Style.FocusedForeColor = System.Drawing.Color.White;
@@ -77,7 +77,7 @@
             // btmVozniPlanovi5
             // 
             this.btmVozniPlanovi5.AccessibleName = "Button";
-            this.btmVozniPlanovi5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btmVozniPlanovi5.BackColor = System.Drawing.Color.Orange;
             this.btmVozniPlanovi5.Font = new System.Drawing.Font("Segoe UI Semibold", 18F);
             this.btmVozniPlanovi5.ForeColor = System.Drawing.Color.White;
             this.btmVozniPlanovi5.ImageMargin = new System.Windows.Forms.Padding(20, 20, 20, 10);
@@ -85,7 +85,7 @@
             this.btmVozniPlanovi5.Location = new System.Drawing.Point(338, 350);
             this.btmVozniPlanovi5.Name = "btmVozniPlanovi5";
             this.btmVozniPlanovi5.Size = new System.Drawing.Size(288, 225);
-            this.btmVozniPlanovi5.Style.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btmVozniPlanovi5.Style.BackColor = System.Drawing.Color.Orange;
             this.btmVozniPlanovi5.Style.DisabledBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
             this.btmVozniPlanovi5.Style.FocusedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
             this.btmVozniPlanovi5.Style.FocusedForeColor = System.Drawing.Color.White;
@@ -100,7 +100,7 @@
             // btmVozniPlanovi4
             // 
             this.btmVozniPlanovi4.AccessibleName = "Button";
-            this.btmVozniPlanovi4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btmVozniPlanovi4.BackColor = System.Drawing.Color.Orange;
             this.btmVozniPlanovi4.Font = new System.Drawing.Font("Segoe UI Semibold", 18F);
             this.btmVozniPlanovi4.ForeColor = System.Drawing.Color.White;
             this.btmVozniPlanovi4.ImageMargin = new System.Windows.Forms.Padding(20, 20, 20, 10);
@@ -108,7 +108,7 @@
             this.btmVozniPlanovi4.Location = new System.Drawing.Point(27, 350);
             this.btmVozniPlanovi4.Name = "btmVozniPlanovi4";
             this.btmVozniPlanovi4.Size = new System.Drawing.Size(288, 225);
-            this.btmVozniPlanovi4.Style.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btmVozniPlanovi4.Style.BackColor = System.Drawing.Color.Orange;
             this.btmVozniPlanovi4.Style.DisabledBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
             this.btmVozniPlanovi4.Style.FocusedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
             this.btmVozniPlanovi4.Style.FocusedForeColor = System.Drawing.Color.White;
@@ -123,7 +123,7 @@
             // btmVozniPlanovi3
             // 
             this.btmVozniPlanovi3.AccessibleName = "Button";
-            this.btmVozniPlanovi3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btmVozniPlanovi3.BackColor = System.Drawing.Color.Orange;
             this.btmVozniPlanovi3.Font = new System.Drawing.Font("Segoe UI Semibold", 18F);
             this.btmVozniPlanovi3.ForeColor = System.Drawing.Color.White;
             this.btmVozniPlanovi3.ImageMargin = new System.Windows.Forms.Padding(20, 20, 20, 10);
@@ -131,7 +131,7 @@
             this.btmVozniPlanovi3.Location = new System.Drawing.Point(656, 106);
             this.btmVozniPlanovi3.Name = "btmVozniPlanovi3";
             this.btmVozniPlanovi3.Size = new System.Drawing.Size(288, 225);
-            this.btmVozniPlanovi3.Style.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btmVozniPlanovi3.Style.BackColor = System.Drawing.Color.Orange;
             this.btmVozniPlanovi3.Style.DisabledBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
             this.btmVozniPlanovi3.Style.FocusedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
             this.btmVozniPlanovi3.Style.FocusedForeColor = System.Drawing.Color.White;
@@ -146,7 +146,7 @@
             // btmVozniPlanovi2
             // 
             this.btmVozniPlanovi2.AccessibleName = "Button";
-            this.btmVozniPlanovi2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btmVozniPlanovi2.BackColor = System.Drawing.Color.Orange;
             this.btmVozniPlanovi2.Font = new System.Drawing.Font("Segoe UI Semibold", 18F);
             this.btmVozniPlanovi2.ForeColor = System.Drawing.Color.White;
             this.btmVozniPlanovi2.ImageMargin = new System.Windows.Forms.Padding(20, 20, 20, 10);
@@ -154,7 +154,7 @@
             this.btmVozniPlanovi2.Location = new System.Drawing.Point(338, 106);
             this.btmVozniPlanovi2.Name = "btmVozniPlanovi2";
             this.btmVozniPlanovi2.Size = new System.Drawing.Size(288, 225);
-            this.btmVozniPlanovi2.Style.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btmVozniPlanovi2.Style.BackColor = System.Drawing.Color.Orange;
             this.btmVozniPlanovi2.Style.DisabledBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
             this.btmVozniPlanovi2.Style.FocusedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
             this.btmVozniPlanovi2.Style.FocusedForeColor = System.Drawing.Color.White;
@@ -169,7 +169,7 @@
             // btmVozniPlanovi1
             // 
             this.btmVozniPlanovi1.AccessibleName = "Button";
-            this.btmVozniPlanovi1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btmVozniPlanovi1.BackColor = System.Drawing.Color.Orange;
             this.btmVozniPlanovi1.Font = new System.Drawing.Font("Segoe UI Semibold", 18F);
             this.btmVozniPlanovi1.ForeColor = System.Drawing.Color.White;
             this.btmVozniPlanovi1.ImageMargin = new System.Windows.Forms.Padding(20, 20, 20, 10);
@@ -177,7 +177,7 @@
             this.btmVozniPlanovi1.Location = new System.Drawing.Point(27, 106);
             this.btmVozniPlanovi1.Name = "btmVozniPlanovi1";
             this.btmVozniPlanovi1.Size = new System.Drawing.Size(288, 225);
-            this.btmVozniPlanovi1.Style.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
+            this.btmVozniPlanovi1.Style.BackColor = System.Drawing.Color.Orange;
             this.btmVozniPlanovi1.Style.DisabledBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
             this.btmVozniPlanovi1.Style.FocusedBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(32)))), ((int)(((byte)(61)))), ((int)(((byte)(85)))));
             this.btmVozniPlanovi1.Style.FocusedForeColor = System.Drawing.Color.White;

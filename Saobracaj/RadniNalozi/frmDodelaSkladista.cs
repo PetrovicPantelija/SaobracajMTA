@@ -113,7 +113,6 @@ namespace Saobracaj.RadniNalozi
             {
             
                 // this.FormBorderStyle = FormBorderStyle.FixedSingle;
-                ChangeTextBox();
                 //  this.BackColor = Color.White;
                 // toolStripHeader.Visible = true;
             }
@@ -557,252 +556,260 @@ namespace Saobracaj.RadniNalozi
 
         private void btnUnesi_Click(object sender, EventArgs e)
         {
-            if (TipRadnogNaloga == 1)
+            try
             {
-                //Prijem voza
-                foreach(DataGridViewRow row in dataGridView1.Rows)
-            {
-                    InsertRN ins = new InsertRN();
-
-                    if (row.Selected == true)
-                        foreach (DataGridViewRow row2 in dataGridView2.Rows)
-                        {
-                            if (row2.Selected == true)
-                            {
-                                ins.UpdateRN1Skladiste(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row2.Cells[0].Value.ToString()));
-                            }
-
-
-                        }
-
-                    // ins.UpdateOstaleStavke(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row.Cells[1].Value.ToString()), row.Cells[5].Value.ToString(), row.Cells[6].Value.ToString(), Convert.ToDouble(row.Cells[7].Value.ToString()), Convert.ToDouble(row.Cells[8].Value.ToString()), Convert.ToDouble(row.Cells[9].Value.ToString()), Convert.ToDouble(row.Cells[10].Value.ToString()), Convert.ToDouble(row.Cells[11].Value.ToString()), Convert.ToDouble(row.Cells[12].Value.ToString()), Convert.ToDouble(row.Cells[13].Value.ToString()), Convert.ToDouble(row.Cells[14].Value.ToString()), row.Cells[15].Value.ToString(), row.Cells[18].Value.ToString(), row.Cells[19].Value.ToString(), Convert.ToDouble(row.Cells[20].Value.ToString()), row.Cells[23].Value.ToString(), row.Cells[24].Value.ToString());
-                }
-
-                foreach (DataGridViewRow row in dataGridView1.Rows)
+                if (TipRadnogNaloga == 1)
                 {
-                    InsertRN ins = new InsertRN();
+                    //Prijem voza
+                    foreach(DataGridViewRow row in dataGridView1.Rows)
+                {
+                        InsertRN ins = new InsertRN();
 
-                    if (row.Selected == true)
-                        if (this.gridGroupingControl1.Table.SelectedRecords.Count > 0)
-                        {
-                            foreach (SelectedRecord selectedRecord in this.gridGroupingControl1.Table.SelectedRecords)
+                        if (row.Selected == true)
+                            foreach (DataGridViewRow row2 in dataGridView2.Rows)
                             {
-                               
-                                ins.UpdateRN1Skladiste(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(selectedRecord.Record.GetValue("ID").ToString()));
-                                //To get the cell value of particular column of selected records   
-                                //  string cellValue = selectedRecord.Record.GetValue("ID").ToString();
-                                // MessageBox.Show(cellValue);
-                            }
-                        }
+                                if (row2.Selected == true)
+                                {
+                                    ins.UpdateRN1Skladiste(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row2.Cells[0].Value.ToString()));
+                                }
 
-                    // ins.UpdateOstaleStavke(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row.Cells[1].Value.ToString()), row.Cells[5].Value.ToString(), row.Cells[6].Value.ToString(), Convert.ToDouble(row.Cells[7].Value.ToString()), Convert.ToDouble(row.Cells[8].Value.ToString()), Convert.ToDouble(row.Cells[9].Value.ToString()), Convert.ToDouble(row.Cells[10].Value.ToString()), Convert.ToDouble(row.Cells[11].Value.ToString()), Convert.ToDouble(row.Cells[12].Value.ToString()), Convert.ToDouble(row.Cells[13].Value.ToString()), Convert.ToDouble(row.Cells[14].Value.ToString()), row.Cells[15].Value.ToString(), row.Cells[18].Value.ToString(), row.Cells[19].Value.ToString(), Convert.ToDouble(row.Cells[20].Value.ToString()), row.Cells[23].Value.ToString(), row.Cells[24].Value.ToString());
-                }
+
+                            }
+
+                        // ins.UpdateOstaleStavke(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row.Cells[1].Value.ToString()), row.Cells[5].Value.ToString(), row.Cells[6].Value.ToString(), Convert.ToDouble(row.Cells[7].Value.ToString()), Convert.ToDouble(row.Cells[8].Value.ToString()), Convert.ToDouble(row.Cells[9].Value.ToString()), Convert.ToDouble(row.Cells[10].Value.ToString()), Convert.ToDouble(row.Cells[11].Value.ToString()), Convert.ToDouble(row.Cells[12].Value.ToString()), Convert.ToDouble(row.Cells[13].Value.ToString()), Convert.ToDouble(row.Cells[14].Value.ToString()), row.Cells[15].Value.ToString(), row.Cells[18].Value.ToString(), row.Cells[19].Value.ToString(), Convert.ToDouble(row.Cells[20].Value.ToString()), row.Cells[23].Value.ToString(), row.Cells[24].Value.ToString());
+                    }
+
+                    foreach (DataGridViewRow row in dataGridView1.Rows)
+                    {
+                        InsertRN ins = new InsertRN();
+
+                        if (row.Selected == true)
+                            if (this.gridGroupingControl1.Table.SelectedRecords.Count > 0)
+                            {
+                                foreach (SelectedRecord selectedRecord in this.gridGroupingControl1.Table.SelectedRecords)
+                                {
+                               
+                                    ins.UpdateRN1Skladiste(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(selectedRecord.Record.GetValue("ID").ToString()));
+                                    //To get the cell value of particular column of selected records   
+                                    //  string cellValue = selectedRecord.Record.GetValue("ID").ToString();
+                                    // MessageBox.Show(cellValue);
+                                }
+                            }
+
+                        // ins.UpdateOstaleStavke(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row.Cells[1].Value.ToString()), row.Cells[5].Value.ToString(), row.Cells[6].Value.ToString(), Convert.ToDouble(row.Cells[7].Value.ToString()), Convert.ToDouble(row.Cells[8].Value.ToString()), Convert.ToDouble(row.Cells[9].Value.ToString()), Convert.ToDouble(row.Cells[10].Value.ToString()), Convert.ToDouble(row.Cells[11].Value.ToString()), Convert.ToDouble(row.Cells[12].Value.ToString()), Convert.ToDouble(row.Cells[13].Value.ToString()), Convert.ToDouble(row.Cells[14].Value.ToString()), row.Cells[15].Value.ToString(), row.Cells[18].Value.ToString(), row.Cells[19].Value.ToString(), Convert.ToDouble(row.Cells[20].Value.ToString()), row.Cells[23].Value.ToString(), row.Cells[24].Value.ToString());
+                    }
 
 
                
 
-               // FillDGRN1();
-               dataGridView2.Visible = false;
+                   // FillDGRN1();
+                   dataGridView2.Visible = false;
 
-                FillDGRN1SF();
+                    FillDGRN1SF();
 
-            }
-            // Dodeljujemo privremeno skladiste na koje Kalmarista spusta
-            if (TipRadnogNaloga == 2 )
-            {
-                //Prijem voza
-                foreach (DataGridViewRow row in dataGridView1.Rows)
+                }
+                // Dodeljujemo privremeno skladiste na koje Kalmarista spusta
+                if (TipRadnogNaloga == 2 )
                 {
-                    InsertRN ins = new InsertRN();
+                    //Prijem voza
+                    foreach (DataGridViewRow row in dataGridView1.Rows)
+                    {
+                        InsertRN ins = new InsertRN();
 
-                    if (row.Selected == true)
-                        foreach (DataGridViewRow row2 in dataGridView2.Rows)
-                        {
-                            if (row2.Selected == true)
+                        if (row.Selected == true)
+                            foreach (DataGridViewRow row2 in dataGridView2.Rows)
                             {
-                                ins.UpdateRN4PrivremenoSkladiste(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row2.Cells[0].Value.ToString()));
+                                if (row2.Selected == true)
+                                {
+                                    ins.UpdateRN4PrivremenoSkladiste(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row2.Cells[0].Value.ToString()));
+                                }
+
+
                             }
 
+                        // ins.UpdateOstaleStavke(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row.Cells[1].Value.ToString()), row.Cells[5].Value.ToString(), row.Cells[6].Value.ToString(), Convert.ToDouble(row.Cells[7].Value.ToString()), Convert.ToDouble(row.Cells[8].Value.ToString()), Convert.ToDouble(row.Cells[9].Value.ToString()), Convert.ToDouble(row.Cells[10].Value.ToString()), Convert.ToDouble(row.Cells[11].Value.ToString()), Convert.ToDouble(row.Cells[12].Value.ToString()), Convert.ToDouble(row.Cells[13].Value.ToString()), Convert.ToDouble(row.Cells[14].Value.ToString()), row.Cells[15].Value.ToString(), row.Cells[18].Value.ToString(), row.Cells[19].Value.ToString(), Convert.ToDouble(row.Cells[20].Value.ToString()), row.Cells[23].Value.ToString(), row.Cells[24].Value.ToString());
+                    }
+                    FillDGRN2(); //
 
-                        }
-
-                    // ins.UpdateOstaleStavke(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row.Cells[1].Value.ToString()), row.Cells[5].Value.ToString(), row.Cells[6].Value.ToString(), Convert.ToDouble(row.Cells[7].Value.ToString()), Convert.ToDouble(row.Cells[8].Value.ToString()), Convert.ToDouble(row.Cells[9].Value.ToString()), Convert.ToDouble(row.Cells[10].Value.ToString()), Convert.ToDouble(row.Cells[11].Value.ToString()), Convert.ToDouble(row.Cells[12].Value.ToString()), Convert.ToDouble(row.Cells[13].Value.ToString()), Convert.ToDouble(row.Cells[14].Value.ToString()), row.Cells[15].Value.ToString(), row.Cells[18].Value.ToString(), row.Cells[19].Value.ToString(), Convert.ToDouble(row.Cells[20].Value.ToString()), row.Cells[23].Value.ToString(), row.Cells[24].Value.ToString());
                 }
-                FillDGRN2(); //
 
-            }
-
-            if (TipRadnogNaloga == 22)
-            {
-                //Prijem voza
-                foreach (DataGridViewRow row in dataGridView1.Rows)
+                if (TipRadnogNaloga == 22)
                 {
-                    InsertRN ins = new InsertRN();
+                    //Prijem voza
+                    foreach (DataGridViewRow row in dataGridView1.Rows)
+                    {
+                        InsertRN ins = new InsertRN();
 
-                    if (row.Selected == true)
-                        foreach (DataGridViewRow row2 in dataGridView2.Rows)
-                        {
-                            if (row2.Selected == true)
+                        if (row.Selected == true)
+                            foreach (DataGridViewRow row2 in dataGridView2.Rows)
                             {
-                                ins.UpdateRN4PrivremenoSkladiste(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row2.Cells[0].Value.ToString()));
+                                if (row2.Selected == true)
+                                {
+                                    ins.UpdateRN4PrivremenoSkladiste(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row2.Cells[0].Value.ToString()));
+                                }
+
+
                             }
 
+                        // ins.UpdateOstaleStavke(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row.Cells[1].Value.ToString()), row.Cells[5].Value.ToString(), row.Cells[6].Value.ToString(), Convert.ToDouble(row.Cells[7].Value.ToString()), Convert.ToDouble(row.Cells[8].Value.ToString()), Convert.ToDouble(row.Cells[9].Value.ToString()), Convert.ToDouble(row.Cells[10].Value.ToString()), Convert.ToDouble(row.Cells[11].Value.ToString()), Convert.ToDouble(row.Cells[12].Value.ToString()), Convert.ToDouble(row.Cells[13].Value.ToString()), Convert.ToDouble(row.Cells[14].Value.ToString()), row.Cells[15].Value.ToString(), row.Cells[18].Value.ToString(), row.Cells[19].Value.ToString(), Convert.ToDouble(row.Cells[20].Value.ToString()), row.Cells[23].Value.ToString(), row.Cells[24].Value.ToString());
+                    }
+                    FillDGRN4(); //
 
-                        }
-
-                    // ins.UpdateOstaleStavke(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row.Cells[1].Value.ToString()), row.Cells[5].Value.ToString(), row.Cells[6].Value.ToString(), Convert.ToDouble(row.Cells[7].Value.ToString()), Convert.ToDouble(row.Cells[8].Value.ToString()), Convert.ToDouble(row.Cells[9].Value.ToString()), Convert.ToDouble(row.Cells[10].Value.ToString()), Convert.ToDouble(row.Cells[11].Value.ToString()), Convert.ToDouble(row.Cells[12].Value.ToString()), Convert.ToDouble(row.Cells[13].Value.ToString()), Convert.ToDouble(row.Cells[14].Value.ToString()), row.Cells[15].Value.ToString(), row.Cells[18].Value.ToString(), row.Cells[19].Value.ToString(), Convert.ToDouble(row.Cells[20].Value.ToString()), row.Cells[23].Value.ToString(), row.Cells[24].Value.ToString());
                 }
-                FillDGRN4(); //
-
-            }
 
 
-            if (TipRadnogNaloga == 21)
-            {
-                //Prijem voza
-                foreach (DataGridViewRow row in dataGridView1.Rows)
+                if (TipRadnogNaloga == 21)
                 {
-                    InsertRN ins = new InsertRN();
+                    //Prijem voza
+                    foreach (DataGridViewRow row in dataGridView1.Rows)
+                    {
+                        InsertRN ins = new InsertRN();
 
-                    if (row.Selected == true)
-                        foreach (DataGridViewRow row2 in dataGridView2.Rows)
-                        {
-                            if (row2.Selected == true)
+                        if (row.Selected == true)
+                            foreach (DataGridViewRow row2 in dataGridView2.Rows)
                             {
-                                ins.UpdateRN4PrivremenoSkladiste(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row2.Cells[0].Value.ToString()));
+                                if (row2.Selected == true)
+                                {
+                                    ins.UpdateRN4PrivremenoSkladiste(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row2.Cells[0].Value.ToString()));
+                                }
+
+
                             }
 
+                        // ins.UpdateOstaleStavke(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row.Cells[1].Value.ToString()), row.Cells[5].Value.ToString(), row.Cells[6].Value.ToString(), Convert.ToDouble(row.Cells[7].Value.ToString()), Convert.ToDouble(row.Cells[8].Value.ToString()), Convert.ToDouble(row.Cells[9].Value.ToString()), Convert.ToDouble(row.Cells[10].Value.ToString()), Convert.ToDouble(row.Cells[11].Value.ToString()), Convert.ToDouble(row.Cells[12].Value.ToString()), Convert.ToDouble(row.Cells[13].Value.ToString()), Convert.ToDouble(row.Cells[14].Value.ToString()), row.Cells[15].Value.ToString(), row.Cells[18].Value.ToString(), row.Cells[19].Value.ToString(), Convert.ToDouble(row.Cells[20].Value.ToString()), row.Cells[23].Value.ToString(), row.Cells[24].Value.ToString());
+                    }
+                    FillDGRN21(); //
 
-                        }
-
-                    // ins.UpdateOstaleStavke(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row.Cells[1].Value.ToString()), row.Cells[5].Value.ToString(), row.Cells[6].Value.ToString(), Convert.ToDouble(row.Cells[7].Value.ToString()), Convert.ToDouble(row.Cells[8].Value.ToString()), Convert.ToDouble(row.Cells[9].Value.ToString()), Convert.ToDouble(row.Cells[10].Value.ToString()), Convert.ToDouble(row.Cells[11].Value.ToString()), Convert.ToDouble(row.Cells[12].Value.ToString()), Convert.ToDouble(row.Cells[13].Value.ToString()), Convert.ToDouble(row.Cells[14].Value.ToString()), row.Cells[15].Value.ToString(), row.Cells[18].Value.ToString(), row.Cells[19].Value.ToString(), Convert.ToDouble(row.Cells[20].Value.ToString()), row.Cells[23].Value.ToString(), row.Cells[24].Value.ToString());
                 }
-                FillDGRN21(); //
 
-            }
-
-            if (TipRadnogNaloga == 3)
-            {
-                //Prijem voza
-                foreach (DataGridViewRow row in dataGridView1.Rows)
+                if (TipRadnogNaloga == 3)
                 {
-                    InsertRN ins = new InsertRN();
+                    //Prijem voza
+                    foreach (DataGridViewRow row in dataGridView1.Rows)
+                    {
+                        InsertRN ins = new InsertRN();
 
-                    if (row.Selected == true)
-                        foreach (DataGridViewRow row2 in dataGridView2.Rows)
-                        {
-                            if (row2.Selected == true)
+                        if (row.Selected == true)
+                            foreach (DataGridViewRow row2 in dataGridView2.Rows)
                             {
-                                ins.UpdateRN4SkladisteIzCIRA(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row2.Cells[0].Value.ToString()));
+                                if (row2.Selected == true)
+                                {
+                                    ins.UpdateRN4SkladisteIzCIRA(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row2.Cells[0].Value.ToString()));
+                                }
+
+
                             }
 
+                        // ins.UpdateOstaleStavke(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row.Cells[1].Value.ToString()), row.Cells[5].Value.ToString(), row.Cells[6].Value.ToString(), Convert.ToDouble(row.Cells[7].Value.ToString()), Convert.ToDouble(row.Cells[8].Value.ToString()), Convert.ToDouble(row.Cells[9].Value.ToString()), Convert.ToDouble(row.Cells[10].Value.ToString()), Convert.ToDouble(row.Cells[11].Value.ToString()), Convert.ToDouble(row.Cells[12].Value.ToString()), Convert.ToDouble(row.Cells[13].Value.ToString()), Convert.ToDouble(row.Cells[14].Value.ToString()), row.Cells[15].Value.ToString(), row.Cells[18].Value.ToString(), row.Cells[19].Value.ToString(), Convert.ToDouble(row.Cells[20].Value.ToString()), row.Cells[23].Value.ToString(), row.Cells[24].Value.ToString());
+                    }
+                    FillDGRN2(); //
 
-                        }
-
-                    // ins.UpdateOstaleStavke(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row.Cells[1].Value.ToString()), row.Cells[5].Value.ToString(), row.Cells[6].Value.ToString(), Convert.ToDouble(row.Cells[7].Value.ToString()), Convert.ToDouble(row.Cells[8].Value.ToString()), Convert.ToDouble(row.Cells[9].Value.ToString()), Convert.ToDouble(row.Cells[10].Value.ToString()), Convert.ToDouble(row.Cells[11].Value.ToString()), Convert.ToDouble(row.Cells[12].Value.ToString()), Convert.ToDouble(row.Cells[13].Value.ToString()), Convert.ToDouble(row.Cells[14].Value.ToString()), row.Cells[15].Value.ToString(), row.Cells[18].Value.ToString(), row.Cells[19].Value.ToString(), Convert.ToDouble(row.Cells[20].Value.ToString()), row.Cells[23].Value.ToString(), row.Cells[24].Value.ToString());
                 }
-                FillDGRN2(); //
-
-            }
 
 
-            if (TipRadnogNaloga == 4)
-            {
-                //Napisano za PrijemPlatvorme Uvoz
+                if (TipRadnogNaloga == 4)
+                {
+                    //Napisano za PrijemPlatvorme Uvoz
               
-            foreach (DataGridViewRow row in dataGridView1.Rows)
-                {
-                    InsertRN ins = new InsertRN();
-
-                    if (row.Selected == true)
-                        foreach (DataGridViewRow row2 in dataGridView2.Rows)
-                        {
-                            if (row2.Selected == true)
-                            {
-                                ins.UpdateRN6Skladiste(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row2.Cells[0].Value.ToString()));
-                            }
-
-
-                        }
-
-                    // ins.UpdateOstaleStavke(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row.Cells[1].Value.ToString()), row.Cells[5].Value.ToString(), row.Cells[6].Value.ToString(), Convert.ToDouble(row.Cells[7].Value.ToString()), Convert.ToDouble(row.Cells[8].Value.ToString()), Convert.ToDouble(row.Cells[9].Value.ToString()), Convert.ToDouble(row.Cells[10].Value.ToString()), Convert.ToDouble(row.Cells[11].Value.ToString()), Convert.ToDouble(row.Cells[12].Value.ToString()), Convert.ToDouble(row.Cells[13].Value.ToString()), Convert.ToDouble(row.Cells[14].Value.ToString()), row.Cells[15].Value.ToString(), row.Cells[18].Value.ToString(), row.Cells[19].Value.ToString(), Convert.ToDouble(row.Cells[20].Value.ToString()), row.Cells[23].Value.ToString(), row.Cells[24].Value.ToString());
-                }
-                FillDGRN6();
-
-            }
-
-
-            if (TipRadnogNaloga == 5)
-            {
-                //Napisano za PrijemPlatvorme BRODAR - PRIJEM TERMINALA
-
                 foreach (DataGridViewRow row in dataGridView1.Rows)
-                {
-                    InsertRN ins = new InsertRN();
+                    {
+                        InsertRN ins = new InsertRN();
 
-                    if (row.Selected == true)
-                        foreach (DataGridViewRow row2 in dataGridView2.Rows)
-                        {
-                            if (row2.Selected == true)
+                        if (row.Selected == true)
+                            foreach (DataGridViewRow row2 in dataGridView2.Rows)
                             {
-                                ins.UpdateRN5Skladiste(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row2.Cells[0].Value.ToString()));
+                                if (row2.Selected == true)
+                                {
+                                    ins.UpdateRN6Skladiste(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row2.Cells[0].Value.ToString()));
+                                }
+
+
                             }
 
+                        // ins.UpdateOstaleStavke(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row.Cells[1].Value.ToString()), row.Cells[5].Value.ToString(), row.Cells[6].Value.ToString(), Convert.ToDouble(row.Cells[7].Value.ToString()), Convert.ToDouble(row.Cells[8].Value.ToString()), Convert.ToDouble(row.Cells[9].Value.ToString()), Convert.ToDouble(row.Cells[10].Value.ToString()), Convert.ToDouble(row.Cells[11].Value.ToString()), Convert.ToDouble(row.Cells[12].Value.ToString()), Convert.ToDouble(row.Cells[13].Value.ToString()), Convert.ToDouble(row.Cells[14].Value.ToString()), row.Cells[15].Value.ToString(), row.Cells[18].Value.ToString(), row.Cells[19].Value.ToString(), Convert.ToDouble(row.Cells[20].Value.ToString()), row.Cells[23].Value.ToString(), row.Cells[24].Value.ToString());
+                    }
+                    FillDGRN6();
 
-                        }
-
-                    // ins.UpdateOstaleStavke(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row.Cells[1].Value.ToString()), row.Cells[5].Value.ToString(), row.Cells[6].Value.ToString(), Convert.ToDouble(row.Cells[7].Value.ToString()), Convert.ToDouble(row.Cells[8].Value.ToString()), Convert.ToDouble(row.Cells[9].Value.ToString()), Convert.ToDouble(row.Cells[10].Value.ToString()), Convert.ToDouble(row.Cells[11].Value.ToString()), Convert.ToDouble(row.Cells[12].Value.ToString()), Convert.ToDouble(row.Cells[13].Value.ToString()), Convert.ToDouble(row.Cells[14].Value.ToString()), row.Cells[15].Value.ToString(), row.Cells[18].Value.ToString(), row.Cells[19].Value.ToString(), Convert.ToDouble(row.Cells[20].Value.ToString()), row.Cells[23].Value.ToString(), row.Cells[24].Value.ToString());
                 }
-                FillDGRN6();
 
+
+                if (TipRadnogNaloga == 5)
+                {
+                    //Napisano za PrijemPlatvorme BRODAR - PRIJEM TERMINALA
+
+                    foreach (DataGridViewRow row in dataGridView1.Rows)
+                    {
+                        InsertRN ins = new InsertRN();
+
+                        if (row.Selected == true)
+                            foreach (DataGridViewRow row2 in dataGridView2.Rows)
+                            {
+                                if (row2.Selected == true)
+                                {
+                                    ins.UpdateRN5Skladiste(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row2.Cells[0].Value.ToString()));
+                                }
+
+
+                            }
+
+                        // ins.UpdateOstaleStavke(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row.Cells[1].Value.ToString()), row.Cells[5].Value.ToString(), row.Cells[6].Value.ToString(), Convert.ToDouble(row.Cells[7].Value.ToString()), Convert.ToDouble(row.Cells[8].Value.ToString()), Convert.ToDouble(row.Cells[9].Value.ToString()), Convert.ToDouble(row.Cells[10].Value.ToString()), Convert.ToDouble(row.Cells[11].Value.ToString()), Convert.ToDouble(row.Cells[12].Value.ToString()), Convert.ToDouble(row.Cells[13].Value.ToString()), Convert.ToDouble(row.Cells[14].Value.ToString()), row.Cells[15].Value.ToString(), row.Cells[18].Value.ToString(), row.Cells[19].Value.ToString(), Convert.ToDouble(row.Cells[20].Value.ToString()), row.Cells[23].Value.ToString(), row.Cells[24].Value.ToString());
+                    }
+                    FillDGRN6();
+
+                }
+
+
+
+
+                if (TipRadnogNaloga == 6)
+                {
+                    foreach (DataGridViewRow row in dataGridView1.Rows)
+                    {
+                        InsertRN ins = new InsertRN();
+
+                        if (row.Selected == true)
+                            foreach (DataGridViewRow row2 in dataGridView2.Rows)
+                            {
+                                if (row2.Selected == true)
+                                {
+                                    ins.UpdateRN6Skladiste(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row2.Cells[0].Value.ToString()));
+                                }
+
+
+                            }
+
+                        // ins.UpdateOstaleStavke(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row.Cells[1].Value.ToString()), row.Cells[5].Value.ToString(), row.Cells[6].Value.ToString(), Convert.ToDouble(row.Cells[7].Value.ToString()), Convert.ToDouble(row.Cells[8].Value.ToString()), Convert.ToDouble(row.Cells[9].Value.ToString()), Convert.ToDouble(row.Cells[10].Value.ToString()), Convert.ToDouble(row.Cells[11].Value.ToString()), Convert.ToDouble(row.Cells[12].Value.ToString()), Convert.ToDouble(row.Cells[13].Value.ToString()), Convert.ToDouble(row.Cells[14].Value.ToString()), row.Cells[15].Value.ToString(), row.Cells[18].Value.ToString(), row.Cells[19].Value.ToString(), Convert.ToDouble(row.Cells[20].Value.ToString()), row.Cells[23].Value.ToString(), row.Cells[24].Value.ToString());
+                    }
+                    FillDGRN6();
+                }
+
+
+                if (TipRadnogNaloga == 12)
+                {
+                    foreach (DataGridViewRow row in dataGridView1.Rows)
+                    {
+                        InsertRN ins = new InsertRN();
+
+                        if (row.Selected == true)
+                            foreach (DataGridViewRow row2 in dataGridView2.Rows)
+                            {
+                                if (row2.Selected == true)
+                                {
+                                    ins.UpdateRN12Skladiste(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row2.Cells[0].Value.ToString()));
+                                }
+
+
+                            }
+
+                        // ins.UpdateOstaleStavke(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row.Cells[1].Value.ToString()), row.Cells[5].Value.ToString(), row.Cells[6].Value.ToString(), Convert.ToDouble(row.Cells[7].Value.ToString()), Convert.ToDouble(row.Cells[8].Value.ToString()), Convert.ToDouble(row.Cells[9].Value.ToString()), Convert.ToDouble(row.Cells[10].Value.ToString()), Convert.ToDouble(row.Cells[11].Value.ToString()), Convert.ToDouble(row.Cells[12].Value.ToString()), Convert.ToDouble(row.Cells[13].Value.ToString()), Convert.ToDouble(row.Cells[14].Value.ToString()), row.Cells[15].Value.ToString(), row.Cells[18].Value.ToString(), row.Cells[19].Value.ToString(), Convert.ToDouble(row.Cells[20].Value.ToString()), row.Cells[23].Value.ToString(), row.Cells[24].Value.ToString());
+                    }
+                    FillDGRN12();
+                }
             }
-
-
-
-
-            if (TipRadnogNaloga == 6)
+            catch (Exception ex)
             {
-                foreach (DataGridViewRow row in dataGridView1.Rows)
-                {
-                    InsertRN ins = new InsertRN();
-
-                    if (row.Selected == true)
-                        foreach (DataGridViewRow row2 in dataGridView2.Rows)
-                        {
-                            if (row2.Selected == true)
-                            {
-                                ins.UpdateRN6Skladiste(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row2.Cells[0].Value.ToString()));
-                            }
-
-
-                        }
-
-                    // ins.UpdateOstaleStavke(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row.Cells[1].Value.ToString()), row.Cells[5].Value.ToString(), row.Cells[6].Value.ToString(), Convert.ToDouble(row.Cells[7].Value.ToString()), Convert.ToDouble(row.Cells[8].Value.ToString()), Convert.ToDouble(row.Cells[9].Value.ToString()), Convert.ToDouble(row.Cells[10].Value.ToString()), Convert.ToDouble(row.Cells[11].Value.ToString()), Convert.ToDouble(row.Cells[12].Value.ToString()), Convert.ToDouble(row.Cells[13].Value.ToString()), Convert.ToDouble(row.Cells[14].Value.ToString()), row.Cells[15].Value.ToString(), row.Cells[18].Value.ToString(), row.Cells[19].Value.ToString(), Convert.ToDouble(row.Cells[20].Value.ToString()), row.Cells[23].Value.ToString(), row.Cells[24].Value.ToString());
-                }
-                FillDGRN6();
-            }
-
-
-            if (TipRadnogNaloga == 12)
-            {
-                foreach (DataGridViewRow row in dataGridView1.Rows)
-                {
-                    InsertRN ins = new InsertRN();
-
-                    if (row.Selected == true)
-                        foreach (DataGridViewRow row2 in dataGridView2.Rows)
-                        {
-                            if (row2.Selected == true)
-                            {
-                                ins.UpdateRN12Skladiste(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row2.Cells[0].Value.ToString()));
-                            }
-
-
-                        }
-
-                    // ins.UpdateOstaleStavke(Convert.ToInt32(row.Cells[0].Value.ToString()), Convert.ToInt32(row.Cells[1].Value.ToString()), row.Cells[5].Value.ToString(), row.Cells[6].Value.ToString(), Convert.ToDouble(row.Cells[7].Value.ToString()), Convert.ToDouble(row.Cells[8].Value.ToString()), Convert.ToDouble(row.Cells[9].Value.ToString()), Convert.ToDouble(row.Cells[10].Value.ToString()), Convert.ToDouble(row.Cells[11].Value.ToString()), Convert.ToDouble(row.Cells[12].Value.ToString()), Convert.ToDouble(row.Cells[13].Value.ToString()), Convert.ToDouble(row.Cells[14].Value.ToString()), row.Cells[15].Value.ToString(), row.Cells[18].Value.ToString(), row.Cells[19].Value.ToString(), Convert.ToDouble(row.Cells[20].Value.ToString()), row.Cells[23].Value.ToString(), row.Cells[24].Value.ToString());
-                }
-                FillDGRN12();
+                MessageBox.Show(ex.Message, "Seleckovano polje >> Selectovan zapis", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
 
         }

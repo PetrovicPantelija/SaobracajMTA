@@ -321,6 +321,8 @@ namespace Testiranje.Dokumeta
 
         private void button4_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             Dokumeta.InsertAutoprevozniList ins = new InsertAutoprevozniList();
             ins.DelAutoprevozniListGeneralni(Convert.ToInt32(txtStavkaKameni.Text));
         }

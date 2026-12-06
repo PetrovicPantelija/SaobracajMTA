@@ -188,6 +188,16 @@ namespace Saobracaj.Administracija
             }
             vrednosti["Putanje.TerminalSlike"] = RNI.frmTerminalPrivremeniSlike.OsnovniFolder;
             vrednosti["Putanje.TerminalDokumenta"] = RNI.frmTerminalPrivremeniDokumenta.OsnovniFolder;
+            vrednosti["Putanje.Dokumenta"] = KorenFirme();
+            foreach (var kv in PodrazumevanePutanje)
+                vrednosti[kv.Key] = kv.Value;
+            vrednosti["Integracije.PantheonApi"] = PodrazumevaniPantheonApi;
+            if (JeLeget())
+            {
+                // šifra carinskog skladišta i link za vozače važe samo za Leget; ostale firme ih unose same
+                vrednosti["Skladiste.CarinskoSkladiste"] = PodrazumevanoCarinskoSkladisteLeget;
+                vrednosti["Integracije.VozaciLink"] = PodrazumevaniVozaciLinkLeget;
+            }
 
             using (var con = new SqlConnection(Konekcija))
             {
@@ -208,6 +218,38 @@ namespace Saobracaj.Administracija
             }
         }
 
+        // ------------------------------------------------------------------ firma i integracije
+        // Dok ključ nije unet (ili tabela ne postoji) važi dosadašnja vrednost iz koda, ali samo za Leget.
+        private const string PodrazumevanoCarinskoSkladisteLeget = "1008";
+        private const string PodrazumevaniVozaciLinkLeget = "http://legetvozaci.hibint.rs/upload/";
+        private const string PodrazumevaniPantheonApi = "http://192.168.129.2:3333";
+
+        private static bool JeLeget()
+        {
+            return string.Equals(Sifarnici.frmLogovanje.Firma, "Leget", StringComparison.OrdinalIgnoreCase);
+        }
+
+        // Šifra carinskog skladišta firme (Leget: 1008); prazno kad nije uneta
+        public static string CarinskoSkladiste()
+        {
+            return Get("Skladiste.CarinskoSkladiste", JeLeget() ? PodrazumevanoCarinskoSkladisteLeget : "");
+        }
+
+        // Link za upload vozača sa tokenom; null kad link za firmu nije unet
+        public static string VozaciLink(string token)
+        {
+            string osnova = Get("Integracije.VozaciLink", JeLeget() ? PodrazumevaniVozaciLinkLeget : null);
+            if (string.IsNullOrWhiteSpace(osnova))
+                return null;
+            return osnova.TrimEnd('/') + "/" + token;
+        }
+
+        // Puna adresa Pantheon API-ja, npr. PantheonApi("api/Subjekt/SubjektPost")
+        public static string PantheonApi(string putanja)
+        {
+            return Get("Integracije.PantheonApi", PodrazumevaniPantheonApi).TrimEnd('/') + "/" + putanja.TrimStart('/');
+        }
+
         // Putanje Terminala privremenog se čitaju iz tabele
         public static void Primeni()
         {
@@ -220,6 +262,49 @@ namespace Saobracaj.Administracija
         private static string SaKosomCrtom(string putanja)
         {
             return putanja.EndsWith("\\") ? putanja : putanja + "\\";
+        }
+
+        // ------------------------------------------------------------------ mrežni folderi
+        // Koreni foldera za dokumenta i slike. Dok ključ nije unet (ili tabela ne postoji) važi
+        // dosadašnja adresa iz koda; Putanje.Dokumenta podrazumevano uzima Dokumenta iz Config.cs.
+        private static readonly Dictionary<string, string> PodrazumevanePutanje = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            { "Putanje.DokumentaTA",         @"\\192.168.129.7\TA\" },
+            { "Putanje.DokumentaKontejneri", @"\\192.168.1.6\Saobracaj\" },
+            { "Putanje.SlikeUsluga",         @"\\192.168.99.10\Leget\" },
+            { "Putanje.Uputstva",            @"\\192.168.99.10\Leget\Upustva\" },
+            { "Putanje.UputstvaTrackModal",  @"\\192.168.100.2\mta\HELP\" },
+            { "Putanje.Pregledac",           @"\\192.168.150.110\Pregledac\" },
+        };
+
+        // Koren foldera iz podešavanja, uvek sa kosom crtom na kraju
+        public static string Putanja(string kljuc)
+        {
+            return SaKosomCrtom(Get(kljuc, PodrazumevanaPutanja(kljuc)));
+        }
+
+        private static string PodrazumevanaPutanja(string kljuc)
+        {
+            if (string.Equals(kljuc, "Putanje.Dokumenta", StringComparison.OrdinalIgnoreCase))
+                return KorenFirme();
+            if (PodrazumevanePutanje.TryGetValue(kljuc, out string p))
+                return p;
+            throw new ArgumentException("Nepoznat ključ putanje: " + kljuc);
+        }
+
+        private static string KorenFirme()
+        {
+            try
+            {
+                CompanyConfiguration c = ConfigManager.GetCompanyConfiguration(Sifarnici.frmLogovanje.company);
+                if (c != null && !string.IsNullOrWhiteSpace(c.Dokumenta))
+                    return c.Dokumenta;
+            }
+            catch (ArgumentException)
+            {
+                // nepoznata firma
+            }
+            return @"\\192.168.150.110\Leget\";
         }
 
         // ------------------------------------------------------------------ lozinke

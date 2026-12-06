@@ -333,6 +333,8 @@ namespace Saobracaj.Sifarnici
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertTrase del = new InsertTrase();
             del.DeleteTrase(Convert.ToInt32(txtSifra.Text));
             status = false;
@@ -551,27 +553,27 @@ namespace Saobracaj.Sifarnici
 
             if (Tip == 1)
             {
-                targetPath = @"\\192.168.129.7\TA\Saobracaj\Listice\" + FolderDestinacije;
+                targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaTA") + @"Saobracaj\Listice\" + FolderDestinacije;
             }
             else if (Tip == 2)
             {
-                targetPath = @"\\192.168.129.7\TA\Saobracaj\" + FolderDestinacije + @"\CIM";
+                targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaTA") + @"Saobracaj\" + FolderDestinacije + @"\CIM";
             }
             else if (Tip == 3)
             {
-                targetPath = @"\\192.168.129.7\TA\Saobracaj\" + FolderDestinacije + @"\CIT23";
+                targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaTA") + @"Saobracaj\" + FolderDestinacije + @"\CIT23";
             }
             else if (Tip == 4)
             {
-                targetPath = @"\\192.168.129.7\TA\Saobracaj\" + FolderDestinacije + @"\Racuni";
+                targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaTA") + @"Saobracaj\" + FolderDestinacije + @"\Racuni";
             }
             else if (Tip == 5)
             {
-                targetPath = @"\\192.168.129.7\TA\Saobracaj\" + FolderDestinacije + @"\PrijemnaTeretnica";
+                targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaTA") + @"Saobracaj\" + FolderDestinacije + @"\PrijemnaTeretnica";
             }
             else
             {
-                targetPath = @"\\192.168.129.7\TA\Saobracaj\" + FolderDestinacije;
+                targetPath = Saobracaj.Administracija.Podesavanja.Putanja("Putanje.DokumentaTA") + @"Saobracaj\" + FolderDestinacije;
             }
 
             string sourceFile = putanja;

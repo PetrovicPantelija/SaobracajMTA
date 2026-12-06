@@ -48,10 +48,10 @@ namespace Saobracaj.Pantheon_Export
                         }
                         transaction.Commit();
                     }
-                    catch
+                    catch (Exception ex)
                     {
                         transaction.Rollback();
-                        MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
                     }
                 }
                 conn.Close();
@@ -93,10 +93,10 @@ namespace Saobracaj.Pantheon_Export
                         }
                         transaction.Commit();
                     }
-                    catch
+                    catch (Exception ex)
                     {
                         transaction.Rollback();
-                        MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        throw new Exception("Neuspešna promena podataka: " + ex.Message, ex);
                     }
                 }
                 conn.Close();
@@ -128,8 +128,7 @@ namespace Saobracaj.Pantheon_Export
                     catch (SqlException ex)
                     {
                         transaction.Rollback();
-                        MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        MessageBox.Show(ex.ToString());
+                        throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
                     }
                 }
                 conn.Close();
@@ -168,8 +167,7 @@ namespace Saobracaj.Pantheon_Export
                     catch (SqlException ex)
                     {
                         transaction.Rollback();
-                        MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        MessageBox.Show(ex.ToString());
+                        throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
                     }
                 }
                 conn.Close();
@@ -203,10 +201,10 @@ namespace Saobracaj.Pantheon_Export
                         }
                         transaction.Commit();
                     }
-                    catch (SqlException)
+                    catch (SqlException ex)
                     {
                         transaction.Rollback();
-                        MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
                     }
                 }
                 conn.Close();
@@ -244,7 +242,7 @@ namespace Saobracaj.Pantheon_Export
                     catch (SqlException ex)
                     {
                         transaction.Rollback();
-                        MessageBox.Show("Neuspešan upis cena u bazu\n" + ex.ToString(), "", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        throw new Exception("Neuspešna promena podataka: " + ex.Message, ex);
                     }
                 }
                 conn.Close();
@@ -271,10 +269,10 @@ namespace Saobracaj.Pantheon_Export
                         }
                         transaction.Commit();
                     }
-                    catch (SqlException)
+                    catch (SqlException ex)
                     {
                         transaction.Rollback();
-                        MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        throw new Exception("Brisanje neuspešno: " + ex.Message, ex);
                     }
                 }
                 conn.Close();
@@ -319,10 +317,10 @@ namespace Saobracaj.Pantheon_Export
                         }
                         transaction.Commit();
                     }
-                    catch (SqlException)
+                    catch (SqlException ex)
                     {
                         transaction.Rollback();
-                        MessageBox.Show("Neuspesan upis predvidjanja", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        throw new Exception("Neuspesan upis predvidjanja: " + ex.Message, ex);
                     }
                 }
                 conn.Close();
@@ -370,7 +368,7 @@ namespace Saobracaj.Pantheon_Export
                     catch (SqlException ex)
                     {
                         transaction.Rollback();
-                        MessageBox.Show("Neuspesan upis predvidjanja\n" + ex.ToString(), "", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        throw new Exception("Neuspesan upis predvidjanja: " + ex.Message, ex);
                     }
                 }
                 conn.Close();
@@ -397,10 +395,10 @@ namespace Saobracaj.Pantheon_Export
                         }
                         transaction.Commit();
                     }
-                    catch (SqlException)
+                    catch (SqlException ex)
                     {
                         transaction.Rollback();
-                        MessageBox.Show("Neuspesan upis predvidjanja", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        throw new Exception("Neuspesan upis predvidjanja: " + ex.Message, ex);
                     }
                 }
                 conn.Close();
@@ -429,10 +427,10 @@ namespace Saobracaj.Pantheon_Export
                         }
                         transaction.Commit();
                     }
-                    catch (SqlException)
+                    catch (SqlException ex)
                     {
                         transaction.Rollback();
-                        MessageBox.Show("Neuspesan upis predvidjanja", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        throw new Exception("Neuspesan upis predvidjanja: " + ex.Message, ex);
                     }
                 }
                 conn.Close();
@@ -483,8 +481,7 @@ namespace Saobracaj.Pantheon_Export
                     catch (Exception ex)
                     {
                         tran.Rollback();
-                        MessageBox.Show("Neuspesan upis\n" + ex.ToString(), "", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
+                        throw new Exception("Neuspesan upis: " + ex.Message, ex);
                     }
                 }
                 conn.Close();
@@ -535,8 +532,7 @@ namespace Saobracaj.Pantheon_Export
                     catch (Exception ex)
                     {
                         tran.Rollback();
-                        MessageBox.Show("Neuspesan upis\n" + ex.ToString(), "", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
+                        throw new Exception("Neuspesan upis: " + ex.Message, ex);
                     }
                 }
                 conn.Close();
@@ -574,8 +570,7 @@ namespace Saobracaj.Pantheon_Export
                     catch (Exception ex)
                     {
                         transaction.Rollback();
-                        MessageBox.Show("Neuspesan upis", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        MessageBox.Show(ex.ToString());
+                        throw new Exception("Neuspesan upis: " + ex.Message, ex);
                     }
                 }
                 conn.Close();
@@ -602,10 +597,10 @@ namespace Saobracaj.Pantheon_Export
                         }
                         transaction.Commit();
                     }
-                    catch (Exception)
+                    catch (Exception ex)
                     {
                         transaction.Rollback();
-                        MessageBox.Show("Neuspesan upis", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        throw new Exception("Neuspesan upis: " + ex.Message, ex);
                     }
                 }
                 conn.Close();
@@ -632,10 +627,10 @@ namespace Saobracaj.Pantheon_Export
                         }
                         transaction.Commit();
                     }
-                    catch (Exception)
+                    catch (Exception ex)
                     {
                         transaction.Rollback();
-                        MessageBox.Show("Neuspesan upis", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        throw new Exception("Neuspesan upis: " + ex.Message, ex);
                     }
                 }
                 conn.Close();
@@ -681,8 +676,7 @@ namespace Saobracaj.Pantheon_Export
                     catch (SqlException ex)
                     {
                         transaction.Rollback();
-                        MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        MessageBox.Show(ex.ToString());
+                        throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
                     }
                 }
                 conn.Close();
@@ -728,8 +722,7 @@ namespace Saobracaj.Pantheon_Export
                     catch (SqlException ex)
                     {
                         transaction.Rollback();
-                        MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        MessageBox.Show(ex.ToString());
+                        throw new Exception("Neuspešna promena podataka: " + ex.Message, ex);
                     }
                 }
                 conn.Close();
@@ -759,8 +752,7 @@ namespace Saobracaj.Pantheon_Export
                     catch (SqlException ex)
                     {
                         transaction.Rollback();
-                        MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        MessageBox.Show(ex.ToString());
+                        throw new Exception("Brisanje neuspešno: " + ex.Message, ex);
                     }
                 }
                 conn.Close();
@@ -793,8 +785,7 @@ namespace Saobracaj.Pantheon_Export
                     catch (SqlException ex)
                     {
                         transaction.Rollback();
-                        MessageBox.Show("Neuspešan upis cena u bazu", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        MessageBox.Show(ex.ToString());
+                        throw new Exception("Neuspešan upis u bazu: " + ex.Message, ex);
                     }
                 }
                 conn.Close();
@@ -824,8 +815,7 @@ namespace Saobracaj.Pantheon_Export
                     catch (SqlException ex)
                     {
                         transaction.Rollback();
-                        MessageBox.Show("Neuspešano vraćanje statusa!", "", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                        MessageBox.Show(ex.ToString());
+                        throw new Exception("Neuspešano vraćanje statusa: " + ex.Message, ex);
                     }
                 }
             }
@@ -850,11 +840,10 @@ namespace Saobracaj.Pantheon_Export
                         }
                         transaction.Commit();
                     }
-                    catch(SqlException ex)
+                    catch (SqlException ex)
                     {
                         transaction.Rollback();
-                        MessageBox.Show("Neuspešno brisanje!", "", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        MessageBox.Show(ex.ToString());
+                        throw new Exception("Neuspešno brisanje: " + ex.Message, ex);
                     }
                 }
             }
@@ -882,8 +871,7 @@ namespace Saobracaj.Pantheon_Export
                     catch (SqlException ex)
                     {
                         transaction.Rollback();
-                        MessageBox.Show("Neuspešno brisanje!", "", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        MessageBox.Show(ex.ToString());
+                        throw new Exception("Neuspešno brisanje: " + ex.Message, ex);
                     }
                 }
             }

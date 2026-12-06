@@ -1153,29 +1153,45 @@ namespace Saobracaj.Uvoz
 
         private void toolStripButton3_Click(object sender, EventArgs e)
         {
-            if (this.gridGroupingControl1.Table.SelectedRecords.Count > 0)
+            try
             {
-                foreach (SelectedRecord selectedRecord in this.gridGroupingControl1.Table.SelectedRecords)
+                if (this.gridGroupingControl1.Table.SelectedRecords.Count > 0)
                 {
-                    InsertRadniNalogInterni ins = new InsertRadniNalogInterni();
-                    ins.PromeniStatusStorno(Convert.ToInt32(selectedRecord.Record.GetValue("ID").ToString()));
+                    foreach (SelectedRecord selectedRecord in this.gridGroupingControl1.Table.SelectedRecords)
+                    {
+                        InsertRadniNalogInterni ins = new InsertRadniNalogInterni();
+                        ins.PromeniStatusStorno(Convert.ToInt32(selectedRecord.Record.GetValue("ID").ToString()));
 
+                    }
                 }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Storniraj", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
         }
 
         private void toolStripButton4_Click(object sender, EventArgs e)
         {
-            if (this.gridGroupingControl1.Table.SelectedRecords.Count > 0)
+            try
             {
-                foreach (SelectedRecord selectedRecord in this.gridGroupingControl1.Table.SelectedRecords)
+                if (this.gridGroupingControl1.Table.SelectedRecords.Count > 0)
                 {
-                    Saobracaj.Uvoz.InsertRadniNalogInterni ins = new Saobracaj.Uvoz.InsertRadniNalogInterni();
-                    ins.UpdRadniNalogInterniZavrsen(Convert.ToInt32(selectedRecord.Record.GetValue("ID").ToString()), Korisnik);
-                    //To get the cell value of particular column of selected records   
-                    //  string cellValue = selectedRecord.Record.GetValue("ID").ToString();
-                    // MessageBox.Show(cellValue);
+                    foreach (SelectedRecord selectedRecord in this.gridGroupingControl1.Table.SelectedRecords)
+                    {
+                        Saobracaj.Uvoz.InsertRadniNalogInterni ins = new Saobracaj.Uvoz.InsertRadniNalogInterni();
+                        ins.UpdRadniNalogInterniZavrsen(Convert.ToInt32(selectedRecord.Record.GetValue("ID").ToString()), Korisnik);
+                        //To get the cell value of particular column of selected records   
+                        //  string cellValue = selectedRecord.Record.GetValue("ID").ToString();
+                        // MessageBox.Show(cellValue);
+                    }
                 }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Završi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
         }
 
@@ -1503,7 +1519,7 @@ namespace Saobracaj.Uvoz
 
             con.Open();
 
-            SqlCommand cmd = new SqlCommand("select Max([ID]) as ID from PrijemKontejneraVoz", con);
+            SqlCommand cmd = new SqlCommand("select ISNULL(Max([ID]), 0) as ID from PrijemKontejneraVoz", con);
             SqlDataReader dr = cmd.ExecuteReader();
 
             while (dr.Read())
@@ -1517,211 +1533,212 @@ namespace Saobracaj.Uvoz
 
         private void toolStripButton8_Click(object sender, EventArgs e)
         {
-            if (txtNALOGID.Text == "")
+            try
             {
-                MessageBox.Show("Obelezite uslugu");
-                return;
-            }
-
-
-
-            int i = 0;
-            int j = 0;
-            j = ProveriDaLijeVecGenerisanaOperacija(txtNALOGID.Text);
-            if (j > 0)
-            {
-            MessageBox.Show("Za ovu uslugu već je generisan RN, " + TipRN + " broj :" + BrojRN);
-            return;
-            }
-            i = ProveriDaLiJeUradjenaPredhodnaOperacija(txtNALOGID.Text);
-            if (i == 0)
-            {
-                MessageBox.Show("Nije zavrsena predhodna usluga ne mozete generisati novu!!!");
-            return;
-            }
-            int scenarioIzGrida = 0;
-            if (gridGroupingControl1.Table.CurrentRecord != null)
-            {
-                object val = gridGroupingControl1.Table.CurrentRecord.GetValue("Scenario");
-                if (val != null && val != DBNull.Value)
+                if (txtNALOGID.Text == "")
                 {
-                    scenarioIzGrida = Convert.ToInt32(val);
+                    MessageBox.Show("Obelezite uslugu");
+                    return;
                 }
-            }
-            else
-            {
-                MessageBox.Show("Nije selektovan red u gridu!");
+
+
+
+                int i = 0;
+                int j = 0;
+                j = ProveriDaLijeVecGenerisanaOperacija(txtNALOGID.Text);
+                if (j > 0)
+                {
+                MessageBox.Show("Za ovu uslugu već je generisan RN, " + TipRN + " broj :" + BrojRN);
                 return;
-            }
-
-            int manipulacijaid = 0;
-            object val1 = gridGroupingControl1.Table.CurrentRecord.GetValue("IDManipulacijaJed");
-            if (val1 != null && val1 != DBNull.Value)
-            {
-                manipulacijaid = Convert.ToInt32(val1);
-            }
-            
-            // 2. Mapiranje vrednosti iz grida (26 -> Scenario 1, 23 -> Scenario 2)
-            int scenarioZaBazu = 1; // Podrazumevana vrednost
-
-            if (scenarioIzGrida == 26)
-            {
-                scenarioZaBazu = 1;
-            }
-            else if (scenarioIzGrida == 23 || scenarioIzGrida == 7)
-            {
-                scenarioZaBazu = 2;
-            }
-            else if (scenarioIzGrida == 24 || scenarioIzGrida == 8)
-            {
-                scenarioZaBazu = 3;
-            }
-
-            Saobracaj.Uvoz.InsertRadniNalogInterni ins = new Saobracaj.Uvoz.InsertRadniNalogInterni();
-            ins.InsRadniNalogInterniIzvozPotvrda(Convert.ToInt32(txtNALOGID.Text), scenarioZaBazu, 1);
-            // ako je scenario 2 pored inserta manipulacije praznim kontejnerom treba automatski odraditi insert manipulacije punim kontejnerom gde se fazaUsluge postavlja na 0
-            // dakle ne obradjuje se dok se ne zavrsi prethodna usluga
-            if (scenarioZaBazu == 2 || scenarioZaBazu == 3)
-            {
-              int rnBrojPunog =   vratiNalogIDManipulacijePunogKontejnera(Convert.ToInt32(txtNALOGID.Text));
-              if(rnBrojPunog > 0)
-                    ins.InsRadniNalogInterniIzvozPotvrda(rnBrojPunog, scenarioZaBazu, 0);
-                if (scenarioZaBazu == 3)
-                { 
-                int rnBrojPretovara = vratiNalogIDManipulacijePretovara(Convert.ToInt32(txtNALOGID.Text));
-                if (rnBrojPretovara > 0)
-                    ins.InsRadniNalogInterniIzvozPotvrda(rnBrojPretovara, scenarioZaBazu, 0);
-                
                 }
+                i = ProveriDaLiJeUradjenaPredhodnaOperacija(txtNALOGID.Text);
+                if (i == 0)
+                {
+                    MessageBox.Show("Nije zavrsena predhodna usluga ne mozete generisati novu!!!");
+                return;
+                }
+                int scenarioIzGrida = 0;
+                if (gridGroupingControl1.Table.CurrentRecord != null)
+                {
+                    object val = gridGroupingControl1.Table.CurrentRecord.GetValue("Scenario");
+                    if (val != null && val != DBNull.Value)
+                    {
+                        scenarioIzGrida = Convert.ToInt32(val);
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("Nije selektovan red u gridu!");
+                    return;
+                }
+
+                int manipulacijaid = 0;
+                object val1 = gridGroupingControl1.Table.CurrentRecord.GetValue("IDManipulacijaJed");
+                if (val1 != null && val1 != DBNull.Value)
+                {
+                    manipulacijaid = Convert.ToInt32(val1);
+                }
+            
+                // 2. Mapiranje vrednosti iz grida (26 -> Scenario 1, 23 -> Scenario 2)
+                int scenarioZaBazu = 1; // Podrazumevana vrednost
+
+                if (scenarioIzGrida == 26)
+                {
+                    scenarioZaBazu = 1;
+                }
+                else if (scenarioIzGrida == 23 || scenarioIzGrida == 7)
+                {
+                    scenarioZaBazu = 2;
+                }
+                else if (scenarioIzGrida == 24 || scenarioIzGrida == 8)
+                {
+                    scenarioZaBazu = 3;
+                }
+
+                Saobracaj.Uvoz.InsertRadniNalogInterni ins = new Saobracaj.Uvoz.InsertRadniNalogInterni();
+                ins.InsRadniNalogInterniIzvozPotvrda(Convert.ToInt32(txtNALOGID.Text), scenarioZaBazu, 1);
+                // ako je scenario 2 pored inserta manipulacije praznim kontejnerom treba automatski odraditi insert manipulacije punim kontejnerom gde se fazaUsluge postavlja na 0
+                // dakle ne obradjuje se dok se ne zavrsi prethodna usluga
+                if (scenarioZaBazu == 2 || scenarioZaBazu == 3)
+                {
+                  int rnBrojPunog =   vratiNalogIDManipulacijePunogKontejnera(Convert.ToInt32(txtNALOGID.Text));
+                  if(rnBrojPunog > 0)
+                        ins.InsRadniNalogInterniIzvozPotvrda(rnBrojPunog, scenarioZaBazu, 0);
+                    if (scenarioZaBazu == 3)
+                    { 
+                    int rnBrojPretovara = vratiNalogIDManipulacijePretovara(Convert.ToInt32(txtNALOGID.Text));
+                    if (rnBrojPretovara > 0)
+                        ins.InsRadniNalogInterniIzvozPotvrda(rnBrojPretovara, scenarioZaBazu, 0);
+                
+                    }
                 
 
-            }
+                }
        
-            int rnBrojVaganja = vratiUsluguValanje(Convert.ToInt32(txtNALOGID.Text));
-            if (rnBrojVaganja > 0)
-                ins.InsRadniNalogInterniIzvozPotvrda(rnBrojVaganja, scenarioZaBazu, 0);
-            MessageBox.Show("Potvrdjen je Komercijalni nalog!!!");
+                int rnBrojVaganja = vratiUsluguValanje(Convert.ToInt32(txtNALOGID.Text));
+                if (rnBrojVaganja > 0)
+                    ins.InsRadniNalogInterniIzvozPotvrda(rnBrojVaganja, scenarioZaBazu, 0);
+                MessageBox.Show("Potvrdjen je Komercijalni nalog!!!");
 
-            //Scenario 1 test - Napravi PRI i RN4
+                //Scenario 1 test - Napravi PRI i RN4
 
            
 
 
 
-            string Forma = VratiFormu();
-            int KISUsl = 0;
-            int OJ = VratiOJIzdavanja();
-            if (Forma == "GATE IN VOZ")
-            {
-                MessageBox.Show("Formirate GATE IN VOZ");
-                frmPrijemVozaIzPlana rd1 = new frmPrijemVozaIzPlana(Convert.ToInt32(txtNALOGID.Text),0,OJ);
-                rd1.Show();
-            }
-            if (Forma == "GATE OUT KAMION" || Forma ==  "GATE OUT KAMION TERMINAL" || Forma == "GATE OUT KAMION IZVOZ")
-            {
-
-                if (OJ == 2)
+                string Forma = VratiFormu();
+                int KISUsl = 0;
+                int OJ = VratiOJIzdavanja();
+                if (Forma == "GATE IN VOZ")
                 {
+                    MessageBox.Show("Formirate GATE IN VOZ");
+                    frmPrijemVozaIzPlana rd1 = new frmPrijemVozaIzPlana(Convert.ToInt32(txtNALOGID.Text),0,OJ);
+                    rd1.Show();
+                }
+                if (Forma == "GATE OUT KAMION" || Forma ==  "GATE OUT KAMION TERMINAL" || Forma == "GATE OUT KAMION IZVOZ")
+                {
+
+                    if (OJ == 2)
+                    {
                    
-                    MessageBox.Show("Formirate GATE OUT KAMION Platforma");
-                     KISUsl = VratiKonkretanIDUsluge();
-                    //Saobracaj.Izvoz.frmOtpremaKontejneraKamionomIzKontejnera okk = new Izvoz.frmOtpremaKontejneraKamionomIzKontejnera(textBox1.Text, txtNALOGID.Text, Korisnik, 0 ,OJ,  txtBrojKontejnera.Text);
-                    //okk.Show();
+                        MessageBox.Show("Formirate GATE OUT KAMION Platforma");
+                         KISUsl = VratiKonkretanIDUsluge();
+                        //Saobracaj.Izvoz.frmOtpremaKontejneraKamionomIzKontejnera okk = new Izvoz.frmOtpremaKontejneraKamionomIzKontejnera(textBox1.Text, txtNALOGID.Text, Korisnik, 0 ,OJ,  txtBrojKontejnera.Text);
+                        //okk.Show();
 
-                    Dokumenta.InsertOtprema ins1 = new Dokumenta.InsertOtprema();
-                    ins1.InsertOtp(Convert.ToDateTime(DateTime.Now), Convert.ToInt32(0), Convert.ToInt32(null), "", "", Convert.ToDateTime(DateTime.Now), 0, Convert.ToDateTime(DateTime.Now), Korisnik, "", 0, 0, 0, 2);
+                        // ITR-08: ID otpreme sa iste konekcije, ne MAX(ID)
+                        DateTime sadaOtp = DateTime.Now;
+                        int txtSifraOtpreme = UpisiOtpremuVratiID(sadaOtp, 0, 0, "", "", sadaOtp, 0, sadaOtp, Korisnik, "", 0, 0, 0, 2);
+                        InsertIzvozKonacna ins2 = new InsertIzvozKonacna();
+                        //Prakticno napravi stavku
+                        ins2.PrenesiKontejnerUOtpremuKamionomIzvoz(txtSifraOtpreme, Convert.ToInt32(textBox1.Text), Convert.ToInt32(txtNALOGID.Text));
+                        // RefreshDataGrid();
+                        MessageBox.Show("Uspešno ste formirali Otpremu kamionom");
+                        DialogResult dialogResult = MessageBox.Show("Da li želite da formirate RN 6 OTPREMA PLATFORME", "Radni nalozi?", MessageBoxButtons.YesNo);
+                        if (dialogResult == DialogResult.Yes)
+                        {
+                            // string OtpremaID, string Korisnik, string Usluga, string Kamion, int Uvoz
+                            //RadniNalozi.RN6OtpremaPlatforme ppl = new RadniNalozi.RN6OtpremaPlatforme(txtSifraOtpreme.ToString(), Korisnik, manipulacijaid.ToString(), "", 1, txtNALOGID.Text, txtBrojKontejnera.Text);
+                            //ppl.Show();
+                            RadniNalozi.InsertRN ir = new InsertRN();
+                            ir.InsRN6OtpremaPlatformeKam(Convert.ToDateTime(DateTime.Now), Korisnik, Convert.ToDateTime(DateTime.Now), Convert.ToInt32(0), Convert.ToInt32(1), Convert.ToInt32(1), Convert.ToInt32(0), "", "", Convert.ToInt32(txtSifraOtpreme), "", Convert.ToInt32(txtNALOGID.Text), 1, 0);
+                        }
+                        else if (dialogResult == DialogResult.No)
+                        {
+                            return;
+                        }
+                    }
 
-                    int txtSifraOtpreme = VratiMaxOtpremaKontejneraID();
-                    InsertIzvozKonacna ins2 = new InsertIzvozKonacna();
-                    //Prakticno napravi stavku
-                    ins2.PrenesiKontejnerUOtpremuKamionomIzvoz(txtSifraOtpreme, Convert.ToInt32(textBox1.Text), Convert.ToInt32(txtNALOGID.Text));
-                    // RefreshDataGrid();
-                    MessageBox.Show("Uspešno ste formirali Otpremu kamionom");
-                    DialogResult dialogResult = MessageBox.Show("Da li želite da formirate RN 6 OTPREMA PLATFORME", "Radni nalozi?", MessageBoxButtons.YesNo);
-                    if (dialogResult == DialogResult.Yes)
-                    {
-                        // string OtpremaID, string Korisnik, string Usluga, string Kamion, int Uvoz
-                        //RadniNalozi.RN6OtpremaPlatforme ppl = new RadniNalozi.RN6OtpremaPlatforme(txtSifraOtpreme.ToString(), Korisnik, manipulacijaid.ToString(), "", 1, txtNALOGID.Text, txtBrojKontejnera.Text);
-                        //ppl.Show();
-                        RadniNalozi.InsertRN ir = new InsertRN();
-                        ir.InsRN6OtpremaPlatformeKam(Convert.ToDateTime(DateTime.Now), Korisnik, Convert.ToDateTime(DateTime.Now), Convert.ToInt32(0), Convert.ToInt32(1), Convert.ToInt32(1), Convert.ToInt32(0), "", "", Convert.ToInt32(txtSifraOtpreme), "", Convert.ToInt32(txtNALOGID.Text), 1, 0);
-                    }
-                    else if (dialogResult == DialogResult.No)
-                    {
-                        return;
-                    }
                 }
 
-            }
-
-            if (Forma == "GATE IN KAMION" || Forma ==  "GATE IN KAMION IZVOZ" || Forma == "GATE IN KAMION TERMINAL")
-            {
-                if (txtRNBroj.Text == "" || txtRNBroj.Text == "0")
+                if (Forma == "GATE IN KAMION" || Forma ==  "GATE IN KAMION IZVOZ" || Forma == "GATE IN KAMION TERMINAL")
                 {
-                    //ZAdnja nula je Uvoz
-                    if (OJ == 4)
+                    if (txtRNBroj.Text == "" || txtRNBroj.Text == "0")
                     {
-                        //
-                        MessageBox.Show("Formirate GATE IN Platforma TERMINAL");
-                        //OVDE TREBA DA URADIM TERMINALSKI GATE IN KAMION
-                        frmPrijemVozaIzPlana rd1 = new frmPrijemVozaIzPlana(Convert.ToInt32(txtNALOGID.Text), 1, OJ);
-                        rd1.Show();
-                        // Saobracaj.Dokumenta.frmPrijemKontejneraKamionLegetUvoz prijemplat = new Saobracaj.Dokumenta.frmPrijemKontejneraKamionLegetUvoz(Korisnik, 0, txtNALOGID.Text, 0,4);
-                        //  prijemplat.Show();
-                    }
-                    else if (OJ == 2)
-                    {
-
-                        // MessageBox.Show("Formirate Prijem kamionom Platforma Izvoz");
-                        DialogResult result = MessageBox.Show(
-                                "Formirate GATE IN Platforma Izvoz, da li želite da sistem sam pripremi podatke?", // Message
-                                "Potvrdite automatiku", // Title
-                                MessageBoxButtons.YesNo, // Buttons
-                                MessageBoxIcon.Question // Icon
-                                );
-
-                        // Handle the user's response
-                        if (result == DialogResult.Yes)
+                        //ZAdnja nula je Uvoz
+                        if (OJ == 4)
                         {
-                        
-
-                            string scenarioTekst = "Scenario I";
-
-                            switch (scenarioZaBazu)
-                            {
-                                case 1:
-                                    scenarioTekst = "Scenario I";
-                                    break;
-                                case 2:
-                                    scenarioTekst = "Scenario II";
-                                    break;
-                                case 3:
-                                    scenarioTekst = "Scenario III";
-                                    break;
-                                case 4:
-                                    scenarioTekst = "Scenario IV";
-                                    break;
-                            }
-                            //Scenario 13 
-                            Dokumeta.InsertPrijemKontejneraVoz insV = new Dokumeta.InsertPrijemKontejneraVoz();
-                            insV.InsertPrijemKontVoz(Convert.ToDateTime(DateTime.Now), Convert.ToInt32(1), Convert.ToInt32(0), Convert.ToDateTime(DateTime.Now), Convert.ToDateTime(DateTime.Now), Korisnik, "", "", 0, scenarioTekst, Convert.ToInt32(0), Convert.ToInt32(0), 0, 0, Convert.ToInt32(0), 2);
-                            InsertUvozKonacna insk = new InsertUvozKonacna();
-                            int pr = VratiPodatkeMaxPrijemnica();
-                            insk.PrenesiPlanUtovaraUPrijemVozIzvoz(Convert.ToInt32(pr), Convert.ToInt32(txtNALOGID.Text));
-
-                            RadniNalozi.InsertRN ir = new InsertRN();
-                            int manipulacijaPlatformeKamIzvoz = 70;
-                            if (manipulacijaid == 70 || manipulacijaid == 71)
-                                manipulacijaPlatformeKamIzvoz = manipulacijaid;
-                            ir.InsRNPrijemPlatformeKamIzvoz(Convert.ToDateTime(DateTime.Now), Korisnik, Convert.ToDateTime(DateTime.Now), Convert.ToInt32(0), Convert.ToInt32(1), Convert.ToInt32(1), manipulacijaPlatformeKamIzvoz, "", "Automatska napomena", Convert.ToInt32(pr), "Kamion", Convert.ToInt32(txtNALOGID.Text), 1, 0);
-
-                        }
-                        else if (result == DialogResult.No)
-                        {
-                            // Action for 'No'
+                            //
+                            MessageBox.Show("Formirate GATE IN Platforma TERMINAL");
+                            //OVDE TREBA DA URADIM TERMINALSKI GATE IN KAMION
                             frmPrijemVozaIzPlana rd1 = new frmPrijemVozaIzPlana(Convert.ToInt32(txtNALOGID.Text), 1, OJ);
                             rd1.Show();
+                            // Saobracaj.Dokumenta.frmPrijemKontejneraKamionLegetUvoz prijemplat = new Saobracaj.Dokumenta.frmPrijemKontejneraKamionLegetUvoz(Korisnik, 0, txtNALOGID.Text, 0,4);
+                            //  prijemplat.Show();
                         }
+                        else if (OJ == 2)
+                        {
+
+                            // MessageBox.Show("Formirate Prijem kamionom Platforma Izvoz");
+                            DialogResult result = MessageBox.Show(
+                                    "Formirate GATE IN Platforma Izvoz, da li želite da sistem sam pripremi podatke?", // Message
+                                    "Potvrdite automatiku", // Title
+                                    MessageBoxButtons.YesNo, // Buttons
+                                    MessageBoxIcon.Question // Icon
+                                    );
+
+                            // Handle the user's response
+                            if (result == DialogResult.Yes)
+                            {
+                        
+
+                                string scenarioTekst = "Scenario I";
+
+                                switch (scenarioZaBazu)
+                                {
+                                    case 1:
+                                        scenarioTekst = "Scenario I";
+                                        break;
+                                    case 2:
+                                        scenarioTekst = "Scenario II";
+                                        break;
+                                    case 3:
+                                        scenarioTekst = "Scenario III";
+                                        break;
+                                    case 4:
+                                        scenarioTekst = "Scenario IV";
+                                        break;
+                                }
+                                //Scenario 13 
+                                // ITR-08: ID prijema sa iste konekcije, ne MAX(ID)
+                                DateTime sadaPr = DateTime.Now;
+                                int pr = UpisiPrijemVratiID(sadaPr, 1, 0, sadaPr, sadaPr, Korisnik, "", "", 0, scenarioTekst, 0, 0, 0, 0, 0, 2);
+                                InsertUvozKonacna insk = new InsertUvozKonacna();
+                                insk.PrenesiPlanUtovaraUPrijemVozIzvoz(Convert.ToInt32(pr), Convert.ToInt32(txtNALOGID.Text));
+
+                                RadniNalozi.InsertRN ir = new InsertRN();
+                                int manipulacijaPlatformeKamIzvoz = 70;
+                                if (manipulacijaid == 70 || manipulacijaid == 71)
+                                    manipulacijaPlatformeKamIzvoz = manipulacijaid;
+                                ir.InsRNPrijemPlatformeKamIzvoz(Convert.ToDateTime(DateTime.Now), Korisnik, Convert.ToDateTime(DateTime.Now), Convert.ToInt32(0), Convert.ToInt32(1), Convert.ToInt32(1), manipulacijaPlatformeKamIzvoz, "", "Automatska napomena", Convert.ToInt32(pr), "Kamion", Convert.ToInt32(txtNALOGID.Text), 1, 0);
+
+                            }
+                            else if (result == DialogResult.No)
+                            {
+                                // Action for 'No'
+                                frmPrijemVozaIzPlana rd1 = new frmPrijemVozaIzPlana(Convert.ToInt32(txtNALOGID.Text), 1, OJ);
+                                rd1.Show();
+                            }
 
 
 
@@ -1731,115 +1748,121 @@ namespace Saobracaj.Uvoz
                        
 
 
-                        // Saobracaj.Dokumenta.frmPrijemKontejneraKamionLegetIzvoz prijemplat = new Saobracaj.Dokumenta.frmPrijemKontejneraKamionLegetIzvoz(Korisnik, 0, txtNALOGID.Text,0, 2);
-                        // prijemplat.Show();
+                            // Saobracaj.Dokumenta.frmPrijemKontejneraKamionLegetIzvoz prijemplat = new Saobracaj.Dokumenta.frmPrijemKontejneraKamionLegetIzvoz(Korisnik, 0, txtNALOGID.Text,0, 2);
+                            // prijemplat.Show();
+                        }
+                        else if (OJ == 1)
+                        {
+                            //Prijem platforme //Uvoz SC1
+                            MessageBox.Show("Formirate GATE IN Platforma Uvoz");
+                            frmPrijemVozaIzPlana rd1 = new frmPrijemVozaIzPlana(Convert.ToInt32(txtNALOGID.Text), 1, OJ);
+                            rd1.Show();
+                            //   Saobracaj.Dokumenta.frmPrijemKontejneraKamionLegetUvoz prijemplat = new Saobracaj.Dokumenta.frmPrijemKontejneraKamionLegetUvoz(Korisnik, 0, txtNALOGID.Text, 0, 1);
+                            // prijemplat.Show();
+
+                        }
+
                     }
-                    else if (OJ == 1)
+                    else
                     {
-                        //Prijem platforme //Uvoz SC1
-                        MessageBox.Show("Formirate GATE IN Platforma Uvoz");
-                        frmPrijemVozaIzPlana rd1 = new frmPrijemVozaIzPlana(Convert.ToInt32(txtNALOGID.Text), 1, OJ);
-                        rd1.Show();
-                        //   Saobracaj.Dokumenta.frmPrijemKontejneraKamionLegetUvoz prijemplat = new Saobracaj.Dokumenta.frmPrijemKontejneraKamionLegetUvoz(Korisnik, 0, txtNALOGID.Text, 0, 1);
-                        // prijemplat.Show();
-
+                        MessageBox.Show("Radni nalog je veće formiran");
                     }
-
-                }
-                else
-                {
-                    MessageBox.Show("Radni nalog je veće formiran");
-                }
 
                
               
 
-            }
-
-            if (Forma == "GATE OUT PRETOVAR")
-            {
-                //
-                MessageBox.Show("Formirate GATE OUT kamion Cirada");
-                Saobracaj.Izvoz.frmOtpremaKontejneraKamionomIzKontejnera okk = new Izvoz.frmOtpremaKontejneraKamionomIzKontejnera(textBox1.Text, txtNALOGID.Text, Korisnik, 1, OJ, txtBrojKontejnera.Text);
-                okk.Show();
-
-            }
-
-            if (Forma == "GATE IN PRETOVAR")
-            {
-                MessageBox.Show("Formirate GATE IN kamion Cirada");
-                Saobracaj.Dokumenta.frmPrijemKontejneraKamionLegetUvoz prijemplat = new Saobracaj.Dokumenta.frmPrijemKontejneraKamionLegetUvoz(Korisnik, 0, txtNALOGID.Text, 1, 2);
-                prijemplat.ShowDialog();
-
-                if (prijemplat.noviPrijemKontejneraVozID > 0)
-                {
-                    int nalogId = Convert.ToInt32(txtNALOGID.Text);
-                    int kontejnerId = Convert.ToInt32(textBox1.Text);
-
-                    InsertUvozKonacna ins3 = new InsertUvozKonacna();
-
-                    ins3.PrenesiKontejnerIzPlanaNaPrijemnicuIzvozIDNadredjenog( kontejnerId, nalogId, prijemplat.noviPrijemKontejneraVozID, 2, 1);
-                  //  ins3.PrenesiKontejnerIzPlanaNaPrijemnicuIzvoz(kontejnerId,nalogId );
                 }
-                else
+
+                if (Forma == "GATE OUT PRETOVAR")
                 {
-                    // Korisnik je odustao ili snimanje na formi nije uspelo
-                    MessageBox.Show("Prijem nije snimljen, prenos kontejnera je otkazan.");
+                    //
+                    MessageBox.Show("Formirate GATE OUT kamion Cirada");
+                    Saobracaj.Izvoz.frmOtpremaKontejneraKamionomIzKontejnera okk = new Izvoz.frmOtpremaKontejneraKamionomIzKontejnera(textBox1.Text, txtNALOGID.Text, Korisnik, 1, OJ, txtBrojKontejnera.Text);
+                    okk.Show();
+
                 }
+
+                if (Forma == "GATE IN PRETOVAR")
+                {
+                    MessageBox.Show("Formirate GATE IN kamion Cirada");
+                    Saobracaj.Dokumenta.frmPrijemKontejneraKamionLegetUvoz prijemplat = new Saobracaj.Dokumenta.frmPrijemKontejneraKamionLegetUvoz(Korisnik, 0, txtNALOGID.Text, 1, 2);
+                    prijemplat.ShowDialog();
+
+                    if (prijemplat.noviPrijemKontejneraVozID > 0)
+                    {
+                        int nalogId = Convert.ToInt32(txtNALOGID.Text);
+                        int kontejnerId = Convert.ToInt32(textBox1.Text);
+
+                        InsertUvozKonacna ins3 = new InsertUvozKonacna();
+
+                        ins3.PrenesiKontejnerIzPlanaNaPrijemnicuIzvozIDNadredjenog( kontejnerId, nalogId, prijemplat.noviPrijemKontejneraVozID, 2, 1);
+                      //  ins3.PrenesiKontejnerIzPlanaNaPrijemnicuIzvoz(kontejnerId,nalogId );
+                    }
+                    else
+                    {
+                        // Korisnik je odustao ili snimanje na formi nije uspelo
+                        MessageBox.Show("Prijem nije snimljen, prenos kontejnera je otkazan.");
+                    }
 
           
 
-                //VratiIzvozKonacna();
-                //Dokumeta.InsertPrijemKontejneraVoz ins2 = new Dokumeta.InsertPrijemKontejneraVoz();
-                //ins2.InsertPrijemKontVoz(Convert.ToDateTime(dateTimePicker1.Value.ToString()), 0, 0, Convert.ToDateTime(dateTimePicker1.MinDate.ToString()), DateTime.Now, korisnik, txtReg.Text.ToString(), txtVozac.Text.ToString(),
-                //    0, txtNapomena.Text.ToString(), 0, 0, 1, 1, 0, 2);
-                //  InsertUvozKonacna ins3 = new InsertUvozKonacna();
+                    //VratiIzvozKonacna();
+                    //Dokumeta.InsertPrijemKontejneraVoz ins2 = new Dokumeta.InsertPrijemKontejneraVoz();
+                    //ins2.InsertPrijemKontVoz(Convert.ToDateTime(dateTimePicker1.Value.ToString()), 0, 0, Convert.ToDateTime(dateTimePicker1.MinDate.ToString()), DateTime.Now, korisnik, txtReg.Text.ToString(), txtVozac.Text.ToString(),
+                    //    0, txtNapomena.Text.ToString(), 0, 0, 1, 1, 0, 2);
+                    //  InsertUvozKonacna ins3 = new InsertUvozKonacna();
 
-                // ins3.PrenesiKontejnerIzPlanaNaPrijemnicuIzvoz(Convert.ToInt32(txtNALOGID.Text), Convert.ToInt32(textBox1.Text));
-                //   VratiPrijemID();
+                    // ins3.PrenesiKontejnerIzPlanaNaPrijemnicuIzvoz(Convert.ToInt32(txtNALOGID.Text), Convert.ToInt32(textBox1.Text));
+                    //   VratiPrijemID();
 
-            }
+                }
 
-            if (Forma == "GATE OUT VOZ")
-            {
-                MessageBox.Show("GATE OUT VOZ");
-                frmOtpremaVozaIzPlana ovizpl = new frmOtpremaVozaIzPlana(txtNALOGID.Text);
-                ovizpl.Show();
+                if (Forma == "GATE OUT VOZ")
+                {
+                    MessageBox.Show("GATE OUT VOZ");
+                    frmOtpremaVozaIzPlana ovizpl = new frmOtpremaVozaIzPlana(txtNALOGID.Text);
+                    ovizpl.Show();
 
-                /*
+                    /*
                 Saobracaj.Izvoz.frmOtpremaKontejneraKamionomIzKontejnera okk = new Izvoz.frmOtpremaKontejneraKamionomIzKontejnera(textBox1.Text, txtNALOGID.Text, Korisnik, 1);
                 okk.Show();
                 */
-            }
+                }
 
-            if (Forma == "INTERNI NALOG PRENOS")
-            {
-                MessageBox.Show("Formirate nalog za prenos");
-                string Napomena = "";
-                string Kontejner = "";
-                string Usluga = "";
-                try
+                if (Forma == "INTERNI NALOG PRENOS")
                 {
-                    if (gridGroupingControl1.Table.CurrentRecord != null)
+                    MessageBox.Show("Formirate nalog za prenos");
+                    string Napomena = "";
+                    string Kontejner = "";
+                    string Usluga = "";
+                    try
                     {
-                        Napomena = gridGroupingControl1.Table.CurrentRecord.GetValue("Napomena").ToString();
-                       Kontejner = gridGroupingControl1.Table.CurrentRecord.GetValue("BrojKontejnera").ToString();
-                        Usluga = gridGroupingControl1.Table.CurrentRecord.GetValue("Naziv").ToString();
+                        if (gridGroupingControl1.Table.CurrentRecord != null)
+                        {
+                            Napomena = gridGroupingControl1.Table.CurrentRecord.GetValue("Napomena").ToString();
+                           Kontejner = gridGroupingControl1.Table.CurrentRecord.GetValue("BrojKontejnera").ToString();
+                            Usluga = gridGroupingControl1.Table.CurrentRecord.GetValue("Naziv").ToString();
 
+                        }
                     }
-                }
-                catch (Exception ex)
-                {
+                    catch (Exception ex)
+                    {
 
-                    throw ex;
-                }
-                RadniNalozi.RN12MedjuskladisniKontejnera rnpv = new RadniNalozi.RN12MedjuskladisniKontejnera(Convert.ToInt32(txtNALOGID.Text), Kontejner, Usluga + ' ' + Napomena);
-                rnpv.Show();
+                        throw ex;
+                    }
+                    RadniNalozi.RN12MedjuskladisniKontejnera rnpv = new RadniNalozi.RN12MedjuskladisniKontejnera(Convert.ToInt32(txtNALOGID.Text), Kontejner, Usluga + ' ' + Napomena);
+                    rnpv.Show();
 
-                /*
+                    /*
                 Saobracaj.Izvoz.frmOtpremaKontejneraKamionomIzKontejnera okk = new Izvoz.frmOtpremaKontejneraKamionomIzKontejnera(textBox1.Text, txtNALOGID.Text, Korisnik, 1);
                 okk.Show();
                 */
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Potvrdi", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
             if (cboIzdatOd.Text == "Izvoz")
             { 
@@ -1904,26 +1927,107 @@ namespace Saobracaj.Uvoz
 
         private void toolStripButton9_Click(object sender, EventArgs e)
         {
-            DialogResult result = MessageBox.Show("Funkcija će obrisati sve selektovane redove i njihove pripadajuće RN i prevoze ukoliko su napravljeni?", "Potvrda", MessageBoxButtons.YesNo);
-            if (result == DialogResult.Yes)
+            System.Collections.Generic.List<int> izabrani = new System.Collections.Generic.List<int>();
+            try
             {
-                if (this.gridGroupingControl1.Table.SelectedRecords.Count > 0)
+                foreach (SelectedRecord selectedRecord in this.gridGroupingControl1.Table.SelectedRecords)
                 {
-                    foreach (SelectedRecord selectedRecord in this.gridGroupingControl1.Table.SelectedRecords)
+                    izabrani.Add(Convert.ToInt32(selectedRecord.Record.GetValue("ID").ToString()));
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Brisi naloge", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            if (izabrani.Count == 0)
+            {
+                MessageBox.Show("Izaberite naloge koji se brišu.", "Brisi naloge", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            // Urađeni (završeni) nalozi se ne brišu.
+            string uradjeni = "";
+            try
+            {
+                using (SqlConnection con = new SqlConnection(Sifarnici.frmLogovanje.connectionString))
+                {
+                    con.Open();
+                    foreach (int idNaloga in izabrani)
                     {
-                        Saobracaj.Uvoz.InsertRadniNalogInterni ins = new Saobracaj.Uvoz.InsertRadniNalogInterni();
-                        ins.DelRadniNalogInterniSaDokumentima(Convert.ToInt32(selectedRecord.Record.GetValue("ID").ToString()));
-                        //To get the cell value of particular column of selected records   
-                        //  string cellValue = selectedRecord.Record.GetValue("ID").ToString();
-                        // MessageBox.Show(cellValue);
+                        using (SqlCommand cmd = new SqlCommand("SELECT COUNT(*) FROM RadniNalogInterni WHERE ID = @ID AND Uradjen = 1", con))
+                        {
+                            cmd.Parameters.AddWithValue("@ID", idNaloga);
+                            if (Convert.ToInt32(cmd.ExecuteScalar()) > 0)
+                                uradjeni += (uradjeni == "" ? "" : ", ") + idNaloga;
+                        }
                     }
                 }
             }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Brisi naloge", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            if (uradjeni != "")
+            {
+                MessageBox.Show("Urađeni nalozi se ne mogu brisati: " + uradjeni + ". Izuzmite ih iz izbora.", "Brisi naloge", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            DialogResult result = MessageBox.Show("Funkcija će obrisati izabrane naloge (" + izabrani.Count + ") i njihove pripadajuće RN i prevoze ukoliko su napravljeni. Da li ste sigurni?", "Brisi naloge",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
+            if (result != DialogResult.Yes)
+                return;
+
+            System.Collections.Generic.List<int> obrisani = new System.Collections.Generic.List<int>();
+            try
+            {
+                Saobracaj.Uvoz.InsertRadniNalogInterni ins = new Saobracaj.Uvoz.InsertRadniNalogInterni();
+                foreach (int idNaloga in izabrani)
+                {
+                    ins.DelRadniNalogInterniSaDokumentima(idNaloga);
+                    obrisani.Add(idNaloga);
+                }
+            }
+            catch (Exception ex)
+            {
+                UkloniObrisaneIzListe(obrisani);
+                MessageBox.Show("Obrisano naloga: " + obrisani.Count + " od " + izabrani.Count + ". " + ex.Message, "Brisi naloge", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            UkloniObrisaneIzListe(obrisani);
+            MessageBox.Show("Obrisano naloga: " + obrisani.Count + ".", "Brisi naloge", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        // Obrisani nalozi se uklanjaju iz liste na ekranu, da se nad njima ne bi radilo dalje.
+        private void UkloniObrisaneIzListe(System.Collections.Generic.List<int> obrisani)
+        {
+            System.Data.DataTable tabela = gridGroupingControl1.DataSource as System.Data.DataTable;
+            if (tabela == null || !tabela.Columns.Contains("ID") || obrisani.Count == 0)
+                return;
+
+            for (int i = tabela.Rows.Count - 1; i >= 0; i--)
+            {
+                object vrednost = tabela.Rows[i]["ID"];
+                if (vrednost != DBNull.Value && obrisani.Contains(Convert.ToInt32(vrednost)))
+                    tabela.Rows.RemoveAt(i);
+            }
+            gridGroupingControl1.Table.SelectedRecords.Clear();
         }
 
         private void button4_Click_1(object sender, EventArgs e)
         {
-            ZapisnikONepravilnosti zon = new ZapisnikONepravilnosti(txtNALOGID.Text);
+            int nalogID;
+            if (!int.TryParse(txtNALOGID.Text.Trim(), out nalogID) || nalogID <= 0)
+            {
+                MessageBox.Show("Izaberite nalog za koji se pravi zapisnik o nepravilnosti.", "Zapisnik", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            ZapisnikONepravilnosti zon = new ZapisnikONepravilnosti(nalogID.ToString());
             zon.Show();
         }
 

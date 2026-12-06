@@ -388,6 +388,8 @@ namespace Saobracaj.Pantheon_Export
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             if (frmLogovanje.user.ToString().TrimEnd() == "mikic.d" || frmLogovanje.user.ToString().TrimEnd() == "cvetkovic.a" || frmLogovanje.user.ToString().TrimEnd() == "jovanovic.v")
             {
                 InsertPatheonExport ins = new InsertPatheonExport();
@@ -453,7 +455,7 @@ namespace Saobracaj.Pantheon_Export
                             }
                             Iznos = row.Cells["IznosRSD"].Value.ToString();
 
-                            var httpWebRequest = (HttpWebRequest)WebRequest.Create("http://192.168.129.2:3333/api/Predvidjanje/PredvidjanjePost");
+                            var httpWebRequest = (HttpWebRequest)WebRequest.Create(Saobracaj.Administracija.Podesavanja.PantheonApi("api/Predvidjanje/PredvidjanjePost"));
                             httpWebRequest.ContentType = "application/json";
                             httpWebRequest.Method = "POST";
                             using (var streamWriter = new StreamWriter(httpWebRequest.GetRequestStream()))
@@ -501,7 +503,10 @@ namespace Saobracaj.Pantheon_Export
                     }
                 }
             }
-            catch { }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Slanje u Pantheon nije uspelo: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
             FillGV();
         }
 

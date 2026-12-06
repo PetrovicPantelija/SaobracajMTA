@@ -117,7 +117,6 @@ namespace Saobracaj.Sifarnici
             conn.Open();
             SqlTransaction tran = conn.BeginTransaction();
             cmd.Transaction = tran;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -128,25 +127,13 @@ namespace Saobracaj.Sifarnici
 
             catch (SqlException ex)
             {
-                MessageBox.Show(ex.ToString());
-                throw new Exception("Neuspešan upis Telegrama brojeva");
+                throw new Exception("Neuspešan upis Telegrama brojeva: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    tran.Commit();
-                    MessageBox.Show("Unos NHM broja je uspešno završena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
 
         }
@@ -263,7 +250,6 @@ namespace Saobracaj.Sifarnici
             conn.Open();
             SqlTransaction tran = conn.BeginTransaction();
             cmd.Transaction = tran;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -272,26 +258,15 @@ namespace Saobracaj.Sifarnici
                 cmd.Transaction = tran;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Neuspešna promena Telegrama brojeva");
+                throw new Exception("Neuspešna promena Telegrama brojeva: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    tran.Commit();
-                    MessageBox.Show("Promena NHM broja je uspešno završena", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
 
 
@@ -314,7 +289,6 @@ namespace Saobracaj.Sifarnici
             conn.Open();
             SqlTransaction tran = conn.BeginTransaction();
             cmd.Transaction = tran;
-            bool error = true;
             try
             {
                 cmd.ExecuteNonQuery();
@@ -323,26 +297,15 @@ namespace Saobracaj.Sifarnici
                 cmd.Transaction = tran;
             }
 
-            catch (SqlException)
+            catch (SqlException ex)
             {
-                throw new Exception("Brisanje neuspešno");
+                throw new Exception("Brisanje neuspešno: " + ex.Message, ex);
             }
 
             finally
             {
-                if (!error)
-                {
-                    tran.Commit();
-                    MessageBox.Show("Brisanje nije uspešno", "",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                }
                 conn.Close();
 
-                if (error)
-                {
-                    // Nedra.DataSet1TableAdapters.QueriesTableAdapter adapter = new Nedra.DataSet1TableAdapters.QueriesTableAdapter();
-                }
             }
         }
 

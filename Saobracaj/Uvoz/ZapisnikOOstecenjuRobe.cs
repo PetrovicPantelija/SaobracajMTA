@@ -155,10 +155,27 @@ namespace Saobracaj.Uvoz
 
         private void button21_Click(object sender, EventArgs e)
         {
-            InsertZapisnikOOstecenju ins = new InsertZapisnikOOstecenju();
+            int nalogID;
+            if (!int.TryParse(txtNalogID.Text.Trim(), out nalogID) || nalogID <= 0)
+            {
+                MessageBox.Show("Polje ID naloga je prazno.", "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
 
-            ins.InsZapisnikOOStecenju(Convert.ToInt32(txtNalogID.Text.ToString().TrimEnd()), txtNapomena.Text);
-            
+            try
+            {
+                InsertZapisnikOOstecenju ins = new InsertZapisnikOOstecenju();
+                // OPR-23: za nalog postoji jedan zapisnik; ako vec postoji, menja se, inace se upisuje nov
+                if (ins.PostojiZapisnikOOstecenju(nalogID))
+                    ins.UpdZapisnikOOstecenju(nalogID, txtNapomena.Text);
+                else
+                    ins.InsZapisnikOOStecenju(nalogID, txtNapomena.Text);
+                MessageBox.Show("Zapisnik je sačuvan.", "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Sačuvaj", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void VratiNapomenu()
@@ -169,7 +186,11 @@ namespace Saobracaj.Uvoz
 
             con.Open();
 
-            SqlCommand cmd = new SqlCommand("select Napomena from ZapisnikOOStecenju where NalogID = " + txtNalogID.Text, con);
+            // OPR-23: parametar; izmena menja sve redove naloga, pa i stari duplikati imaju istu napomenu
+            SqlCommand cmd = new SqlCommand("select Napomena from ZapisnikOOStecenju where NalogID = @NalogID", con);
+            int nalogID;
+            int.TryParse(txtNalogID.Text.Trim(), out nalogID);
+            cmd.Parameters.Add("@NalogID", SqlDbType.Int).Value = nalogID;
             SqlDataReader dr = cmd.ExecuteReader();
 
             while (dr.Read())
@@ -222,6 +243,8 @@ namespace Saobracaj.Uvoz
 
         private void button20_Click(object sender, EventArgs e)
         {
+            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
             InsertZapisnikOOstecenju ins = new InsertZapisnikOOstecenju();
             ins.DelZapisnikOOstecenju(Convert.ToInt32(txtNalogID.Text.ToString()));
         }

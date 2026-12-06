@@ -30,6 +30,7 @@ namespace Saobracaj.RNI
             PovezOznakuFokusa();
             PovezIkonePriloga();
             tabSplitterPage2.Leave += tabSplitterPage2_Leave;
+            FormClosing += frmTerminalPrivremeni_FormClosing;
 
             cboIzvestaji.Items.AddRange(new object[] { "Izveštaji", "Izveštaj Maersk", "Izveštaj MSC", "Izveštaj CMA", "Izveštaj OOCL EDI", "Izveštaj OOCL MAIL", "Izveštaj HMM", "Izveštaj HAPAG", "Izveštaj FLEXBOX", "Izveštaj COSCO" });
             cboIzvestaji.SelectedIndex = 0;
@@ -110,7 +111,7 @@ namespace Saobracaj.RNI
             kontrole["POSLATE SLIKE"] = txtPoslateSlike;
             kontrole["Prevoznik"] = txtPrevoznik;
             kontrole["BELEŠKA"] = txtBeleska;
-            kontrole["VOZAČ"] = chkVozac;
+            kontrole["VOZAČ"] = txtVozac;
 
             foreach (TerminalPrivPolje polje in insertTerminalPriv.Polja)
             {
@@ -234,9 +235,6 @@ namespace Saobracaj.RNI
             if (polje is ComboBox cbo)
                 return !cbo.DroppedDown;
 
-            if (polje is CheckBox)
-                return true;
-
             if (polje is TextBox tb)
             {
                 if (tb.SelectionLength > 0 && tb.SelectionLength < tb.TextLength)
@@ -309,10 +307,6 @@ namespace Saobracaj.RNI
             if (dtp != null)
                 return dtp.Checked ? (object)dtp.Value : DBNull.Value;
 
-            CheckBox chk = kontrola as CheckBox;
-            if (chk != null)
-                return chk.Checked;
-
             string tekst = kontrola.Text.Trim();
             return tekst.Length == 0 ? (object)DBNull.Value : tekst;
         }
@@ -369,13 +363,6 @@ namespace Saobracaj.RNI
                         dtp.Value = Convert.ToDateTime(vrednost);
                         OznaciDatum(dtp);
                     }
-                    continue;
-                }
-
-                CheckBox chk = kontrola as CheckBox;
-                if (chk != null)
-                {
-                    chk.Checked = !prazno && Convert.ToBoolean(vrednost);
                     continue;
                 }
 
@@ -603,7 +590,7 @@ namespace Saobracaj.RNI
             }
 
             PorukaPokreti(brojMaersk, brojMSC, brojCMA, brojOOCL, brojHMM, brojHAPAG, brojFLEXBOX, brojCOSCO);
-            UcitajPodatke();
+            OsveziPodatke();
         }
 
         private void UpisiNovi()
@@ -619,10 +606,11 @@ namespace Saobracaj.RNI
                 return;
             }
 
+            int noviId;
             int brojMaersk, brojMSC, brojCMA, brojOOCL, brojHMM, brojHAPAG, brojFLEXBOX, brojCOSCO;
             try
             {
-                new insertTerminalPriv().InsTerminalPriv(red, true, out brojMaersk, out brojMSC, out brojCMA, out brojOOCL, out brojHMM, out brojHAPAG, out brojFLEXBOX, out brojCOSCO);
+                noviId = new insertTerminalPriv().InsTerminalPriv(red, true, out brojMaersk, out brojMSC, out brojCMA, out brojOOCL, out brojHMM, out brojHAPAG, out brojFLEXBOX, out brojCOSCO);
             }
             catch (Exception ex)
             {
@@ -632,7 +620,12 @@ namespace Saobracaj.RNI
 
             StatusZaUnosNovog = false;
             PorukaPokreti(brojMaersk, brojMSC, brojCMA, brojOOCL, brojHMM, brojHAPAG, brojFLEXBOX, brojCOSCO);
-            UcitajPodatke();
+
+            // filteri ostaju; novi zapis postaje izabran, ako ga filteri prikazuju
+            OsveziPodatke(noviId);
+            if (IzabraniId() != noviId)
+                MessageBox.Show("Zapis je sačuvan (ID " + noviId + "), ali ga trenutni filteri ne prikazuju. Prikazaće se posle 'Poništi filtere'.",
+                    "Novi", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         // Štampaj potvrdu: sadržaj potvrde još nije definisan
@@ -697,7 +690,7 @@ namespace Saobracaj.RNI
                 return;
             }
 
-            UcitajPodatke();
+            OsveziPodatke();
         }
 
         private void gridGroupingControl1_TableControlCellClick(object sender, GridTableControlCellClickEventArgs e)
@@ -764,6 +757,7 @@ namespace Saobracaj.RNI
 
             PodesiKolone();
             PovezFiltere();
+            SuziKolonePriloga();
             OsveziPolja();
             PrebrojPriloge();
         }
@@ -772,6 +766,8 @@ namespace Saobracaj.RNI
         // Osveži: podaci iz baze u istom gridu. Puni se postojeća tabela, a grid ostaje vezan za nju, pa
         // filteri, sortiranje i grupisanje ostaju (novi DataSource bi ih poništio, kao u UcitajPodatke).
         // Isti zapisi ostaju označeni, a polja na tabSplitterPage2 prikazuju osvežen izabrani zapis.
+        // Isto se radi posle svakog čuvanja (Promeni, Sačuvaj izmene, Obriši, Uvoz Excel, Arhiviraj):
+        // filteri se poništavaju samo dugmetom 'Poništi filtere'.
         // ---------------------------------------------------------------------------------
         private bool osvezavanjeUToku;   // grid za to vreme menja zapise; polja se popunjavaju na kraju
 
@@ -791,7 +787,8 @@ namespace Saobracaj.RNI
             OsveziPodatke();
         }
 
-        private void OsveziPodatke()
+        // izaberiId > 0: posle osvežavanja izabran je samo taj zapis (novi zapis), umesto dotad izabranih
+        private void OsveziPodatke(int izaberiId = 0)
         {
             DataTable nova;
             Cursor = Cursors.WaitCursor;
@@ -817,6 +814,12 @@ namespace Saobracaj.RNI
                 int id = IdZapisa(sr.Record);
                 if (id != 0)
                     oznaceniId.Add(id);
+            }
+            if (izaberiId > 0)
+            {
+                tekuciId = izaberiId;
+                oznaceniId.Clear();
+                oznaceniId.Add(izaberiId);
             }
 
             osvezavanjeUToku = true;
@@ -916,7 +919,9 @@ namespace Saobracaj.RNI
             if (dynamicFilter != null)
                 dynamicFilter.UnWireGrid(this.gridGroupingControl1);
 
+            // EnableDateFilter: za datumske kolone lista je drvo godina > mesec > dan, uz meni "Date Filters"
             gridExcelFilter = new Syncfusion.GridHelperClasses.GridExcelFilter();
+            gridExcelFilter.EnableDateFilter = true;
             gridExcelFilter.WireGrid(this.gridGroupingControl1);
 
             dynamicFilter = new Syncfusion.GridHelperClasses.GridDynamicFilter();
@@ -966,8 +971,8 @@ namespace Saobracaj.RNI
                 if (kolona == null)
                     continue;
 
-                // štiklir (VOZAČ) je samo u poljima ispod grida
-                if (polje.Tip == TerminalPrivTip.DaNe)
+                // VOZAČ je samo u poljima ispod grida
+                if (polje.Tip == TerminalPrivTip.TekstZaPotvrdu)
                 {
                     gridGroupingControl1.TableDescriptor.VisibleColumns.Remove(polje.Kolona);
                     continue;
@@ -1036,14 +1041,16 @@ namespace Saobracaj.RNI
 
             foreach (TerminalPrivPolje polje in insertTerminalPriv.Polja)
             {
-                if (polje.Tip != TerminalPrivTip.Tekst || red[polje.Kolona] == DBNull.Value)
+                if (polje.Tip == TerminalPrivTip.Datum || red[polje.Kolona] == DBNull.Value)
                     continue;
 
                 string vrednost = red[polje.Kolona].ToString().Trim();
                 if (vrednost.Length == 0)
                     continue;
 
-                if (vrednost.Length > polje.Velicina)
+                if (polje.TacnaDuzina && vrednost.Length != polje.Velicina)
+                    greske.Add(polje.Kolona + " mora imati tačno " + polje.Velicina + " karaktera");
+                else if (vrednost.Length > polje.Velicina)
                     greske.Add(polje.Kolona + " može imati najviše " + polje.Velicina + " karaktera");
 
                 if (polje.Dozvoljeno != null)
@@ -1069,6 +1076,36 @@ namespace Saobracaj.RNI
         // ---------------------------------------------------------------------------------
         // Sacuvaj izmene
         // ---------------------------------------------------------------------------------
+
+        // Izmene u tabeli (i posle Grupne promene) čekaju 'Sačuvaj izmene'; zatvaranje forme ih ne odbacuje bez pitanja
+        private void frmTerminalPrivremeni_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            if (dt == null)
+                return;
+
+            foreach (DataRow red in dt.Rows)
+            {
+                if (red.RowState != DataRowState.Deleted && red.HasVersion(DataRowVersion.Proposed))
+                    red.EndEdit();
+            }
+            if (dt.GetChanges() == null)
+                return;
+
+            DialogResult odgovor = MessageBox.Show("U tabeli postoje nesačuvane izmene. Da li želite da ih sačuvate pre zatvaranja?",
+                "Terminal privremeni", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
+            if (odgovor == DialogResult.Cancel)
+            {
+                e.Cancel = true;
+            }
+            else if (odgovor == DialogResult.Yes)
+            {
+                btnSacuvajIzmene_Click(this, EventArgs.Empty);
+                // čuvanje nije uspelo ili nije završeno (poruka je već prikazana): forma ostaje otvorena
+                if (dt.GetChanges() != null)
+                    e.Cancel = true;
+            }
+        }
+
         private void btnSacuvajIzmene_Click(object sender, EventArgs e)
         {
             if (dt == null)
@@ -1155,7 +1192,7 @@ namespace Saobracaj.RNI
 
             MessageBox.Show("Izmene su sačuvane (" + sacuvano + ").", "Terminal privremeni", MessageBoxButtons.OK, MessageBoxIcon.Information);
             PorukaPokreti(ukMaersk, ukMSC, ukCMA, ukOOCL, ukHMM, ukHAPAG, ukFLEXBOX, ukCOSCO);
-            UcitajPodatke();
+            OsveziPodatke();   // filteri i označeni redovi ostaju (npr. posle grupne promene se nastavlja red po red)
         }
 
         // ---------------------------------------------------------------------------------
@@ -1175,7 +1212,12 @@ namespace Saobracaj.RNI
             {
                 forma.ShowDialog(this);
                 if (forma.Uvezeno > 0)
-                    UcitajPodatke();
+                {
+                    if (dt == null)
+                        UcitajPodatke();   // prvo učitavanje nije uspelo
+                    else
+                        OsveziPodatke();
+                }
             }
         }
 
@@ -1268,7 +1310,7 @@ namespace Saobracaj.RNI
                 return;
             }
 
-            UcitajPodatke();
+            OsveziPodatke();
             MessageBox.Show("Arhivirano zapisa: " + arhivirano, "Arhiviraj", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
@@ -1452,8 +1494,8 @@ namespace Saobracaj.RNI
                 if (!redosled.Contains(kolona.Name))
                     redosled.Add(kolona.Name);
 
-            // štiklir (VOZAČ) nije kolona grida, a Slike i Dokumenta nisu polja zapisa (broj fajlova u folderu), pa se ne izvoze
-            var bezIzvoza = new HashSet<string>(insertTerminalPriv.Polja.Where(p => p.Tip == TerminalPrivTip.DaNe).Select(p => p.Kolona));
+            // VOZAČ nije kolona grida, a Slike i Dokumenta nisu polja zapisa (broj fajlova u folderu), pa se ne izvoze
+            var bezIzvoza = new HashSet<string>(insertTerminalPriv.Polja.Where(p => p.Tip == TerminalPrivTip.TekstZaPotvrdu).Select(p => p.Kolona));
             bezIzvoza.Add(KolonaSlike);
             bezIzvoza.Add(KolonaDokumenta);
 

@@ -31,6 +31,9 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
         public frmPlatforma()
         {
             InitializeComponent();
+            // Štampaj je bio vezan za button8_Click (samo osveži listu); izveštaj za platformu ne postoji, pa se dugme sakriva
+            button6.Click -= button8_Click;
+            button6.Visible = false;
             ChangeTextBox();
         }
 
@@ -160,7 +163,7 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
 "  REgBrKamiona, ImeVozaca, " +
 "  n1.VremeDolaska as VremeDol,  " +
 "  n1.[Datum] ,n1.[Korisnik] ,  RadniNalogInterniPotvrda.KapijaUlaz, RadniNalogInterniPotvrda.Pregledac," +
-"  RadniNalogInterniPotvrda.Vaganje, ik.Vaganje as PotrebnoVaganje, RadniNalogInterniPotvrda.FazaUsluge, " +
+"  RadniNalogInterniPotvrda.Vaganje, ISNULL(ik.Vaganje, 0) as PotrebnoVaganje, RadniNalogInterniPotvrda.FazaUsluge, RadniNalogInterni.OJIzdavanja, " +
 
  "  (SELECT  STUFF((SELECT distinct   '/ ' + Cast(ts.BrojKontejnera as nvarchar(20)) " +
  "  FROM PrijemKontejneraVozStavke ts where n1.ID = ts.IDNadredjenog " +
@@ -170,7 +173,7 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
 "  inner join organizacioneJedinice on OrganizacioneJedinice.ID = n1.Modul " +
 "  inner join PrijemKontejneraVozStavke on PrijemKontejneraVozStavke.IDNadredjenog = n1.ID " +
 "  inner join RadniNalogInterni on RadniNalogInterni.ID = PrijemKontejneraVozStavke.NajavaID " +
-"  left join IzvozKonacna ik on RadniNalogInterni.BrojOsnov = ik.ID " +
+"  left join IzvozKonacna ik on RadniNalogInterni.BrojOsnov = ik.ID and RadniNalogInterni.OJIzdavanja = 2 " +
 "  inner join RadniNalogInterniPotvrda on RadniNalogInterni.ID = RadniNalogInterniPotvrda.IDNaloga " +
 "  where Vozom = 0  and RadniNalogInterniPotvrda.Kamion = 0 and RadniNalogInterniPotvrda.FazaUsluge = 1  And KapijaUlaz < 2 and n1.Poreklo = 0 order by n1.ID desc";
 
@@ -190,6 +193,8 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
             this.gridGroupingControl2.TableDescriptor.VisibleColumns.Remove("Scenario");
             this.gridGroupingControl2.TableDescriptor.VisibleColumns.Remove("Vaganje");
             this.gridGroupingControl2.TableDescriptor.VisibleColumns.Remove("PotrebnoVaganje");
+            this.gridGroupingControl2.TableDescriptor.VisibleColumns.Remove("FazaUsluge");
+            this.gridGroupingControl2.TableDescriptor.VisibleColumns.Remove("OJIzdavanja");
             this.gridGroupingControl2.TableDescriptor.VisibleColumns.Remove("FazaUsluge");
             KoloneGrida.Primeni(gridGroupingControl2, KljucKolona);
             gridGroupingControl2.ShowGroupDropArea = true;
@@ -238,36 +243,56 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
             }
             catch (Exception ex) { }
         }
+        // RN4 je vezan za zaglavlje prijema (PrijemKontejneraVoz.ID), ne za stavku
         int VratiPrijemnicu(int KomNalID)
         {
             int PrijemID = 0;
             var s_connection = Sifarnici.frmLogovanje.connectionString;
-            SqlConnection myConnection = new SqlConnection(s_connection);
-            var c = new SqlConnection(s_connection);
-            var dataAdapter = new SqlDataAdapter("Select ID from PrijemKontejneraVozStavke where NajavaID=" + KomNalID, c);
-            var commandBuilder = new SqlCommandBuilder(dataAdapter);
-            var ds = new DataSet();
-            dataAdapter.Fill(ds);
-            if (ds.Tables[0].Rows.Count > 0)
+            using (SqlConnection con = new SqlConnection(s_connection))
+            using (SqlCommand cmd = new SqlCommand("Select top 1 IDNadredjenog from PrijemKontejneraVozStavke where NajavaID = @NajavaID order by ID desc", con))
             {
-                PrijemID = Convert.ToInt32(ds.Tables[0].Rows[0][0].ToString());
+                cmd.Parameters.AddWithValue("@NajavaID", KomNalID);
+                con.Open();
+                object o = cmd.ExecuteScalar();
+                if (o != null && o != DBNull.Value)
+                {
+                    PrijemID = Convert.ToInt32(o);
+                }
             }
             return PrijemID;
         }
 
         private void button4_Click(object sender, EventArgs e)
         {
-            int PrijemID = VratiPrijemnicu(Convert.ToInt32(this.gridGroupingControl2.Table.SelectedRecords[0].Record.GetValue("KomNalID").ToString()));
-            Saobracaj.RadniNalozi.frmDodelaSkladista ds = new frmDodelaSkladista(PrijemID.ToString(), 2);
-            ds.Show();
-
-            foreach (SelectedRecord selectedRecord in this.gridGroupingControl2.Table.SelectedRecords)
+            if (this.gridGroupingControl2.Table.SelectedRecords.Count == 0)
             {
-                RadniNalozi.InsertRN ir = new InsertRN();
-                ir.UpdRNPrijemPlatformeKamPusti(Convert.ToInt32(selectedRecord.Record.GetValue("KomNalID").ToString()));
-                int uslugaID = Convert.ToInt32(selectedRecord.Record.GetValue("KomNalID").ToString());
-                UpisiLog(uslugaID, "KALMARISTA");
+                MessageBox.Show("Izaberite nalog u tabeli.");
+                return;
             }
+
+            var rec = this.gridGroupingControl2.Table.SelectedRecords[0].Record;
+            int komNalID = Convert.ToInt32(rec.GetValue("KomNalID").ToString());
+            int PrijemID = VratiPrijemnicu(komNalID);
+            if (PrijemID == 0)
+            {
+                MessageBox.Show("Za nalog " + komNalID + " nije pronađen prijem kamionom.");
+                return;
+            }
+
+            // RN4 za uvoz (OJ 1) dodela prikazuje kao tip 22, za izvoz kao tip 2
+            int tipRN = Convert.ToString(rec.GetValue("OJIzdavanja")) == "1" ? 22 : 2;
+            Saobracaj.RadniNalozi.frmDodelaSkladista ds = new frmDodelaSkladista(PrijemID.ToString(), tipRN);
+            ds.ShowDialog();
+
+            if (MessageBox.Show("Da li je skladište dodeljeno? Posle potvrde kamion se pušta.", "Radni nalog kalmar", MessageBoxButtons.YesNo) != DialogResult.Yes)
+            {
+                return;
+            }
+
+            RadniNalozi.InsertRN ir = new InsertRN();
+            ir.UpdRNPrijemPlatformeKamPusti(komNalID);
+            UpisiLog(komNalID, "KALMARISTA");
+            VratiPodatke();
         }
 
         private void frmPlatforma_Load(object sender, EventArgs e)
@@ -279,6 +304,12 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
         {
             foreach (SelectedRecord selectedRecord in this.gridGroupingControl2.Table.SelectedRecords)
             {
+                // frmPrijemKamionaDetalji čita samo IzvozKonacna; za uvozni nalog bi prikazala tuđi kontejner
+                if (Convert.ToString(selectedRecord.Record.GetValue("OJIzdavanja")) != "2")
+                {
+                    MessageBox.Show("Pregled je dostupan samo za izvozne naloge. Nalog " + selectedRecord.Record.GetValue("KomNalID") + " nije izvozni.");
+                    continue;
+                }
                 frmPrijemKamionaDetalji frm = new frmPrijemKamionaDetalji(Convert.ToInt32(selectedRecord.Record.GetValue("KontID").ToString()));
                 frm.Show();
             }
@@ -297,25 +328,45 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
             //    var vag = new Vaganje(bkontejnera, kontId, vozilo, vozac);
             //    vag.Show();
             //}
+            if (this.gridGroupingControl2.Table.SelectedRecords.Count == 0)
+            {
+                MessageBox.Show("Izaberite nalog u tabeli.");
+                return;
+            }
+
+            int aktivirano = 0;
             foreach (SelectedRecord selectedRecord in this.gridGroupingControl2.Table.SelectedRecords)
             {
                 int uslugaPun = Convert.ToInt32(selectedRecord.Record.GetValue("KomNalID").ToString());
-                int vaganje = Convert.ToInt32(selectedRecord.Record.GetValue("Vaganje")?.ToString());
-                int potrebnoVaganje = Convert.ToInt32(selectedRecord.Record.GetValue("PotrebnoVaganje")?.ToString());
-                int fazaUsluge = Convert.ToInt32(selectedRecord.Record.GetValue("FazaUsluge")?.ToString());
+                // NULL (DBNull) ne obara klik: vrednost ostaje 0
+                int vaganje, potrebnoVaganje;
+                int.TryParse(Convert.ToString(selectedRecord.Record.GetValue("Vaganje")), out vaganje);
+                int.TryParse(Convert.ToString(selectedRecord.Record.GetValue("PotrebnoVaganje")), out potrebnoVaganje);
                 if (vaganje > 1)
                 {
-                    MessageBox.Show("Nalog za vaganje je već napravljen.");
-                    return;
+                    MessageBox.Show("Nalog za vaganje je već napravljen za nalog " + uslugaPun + ".");
+                    continue;
                 }
 
-
+                // Vaganje nije naručeno na nalogu (IzvozKonacna.Vaganje <> 1): aktivira se samo uz potvrdu
+                if (potrebnoVaganje != 1)
+                {
+                    if (MessageBox.Show("Za nalog " + uslugaPun + " vaganje nije naručeno. Da li ipak želite da aktivirate uslugu vaganja?",
+                        "Radni nalog Vaga", MessageBoxButtons.YesNo) != DialogResult.Yes)
+                    {
+                        continue;
+                    }
+                }
 
                 InsertPretovari ins = new InsertPretovari();
                 ins.UpdateStatusUslugeVaganje(uslugaPun);
+                aktivirano++;
+            }
 
+            if (aktivirano > 0)
+            {
                 MessageBox.Show("Usluga vaganja je uspešno aktivirana.");
-
+                VratiPodatke();
             }
         }
 
@@ -331,6 +382,8 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
                 UpisiLog(uslugaID, "POTVRDI");
             }
             MessageBox.Show("Uspešno potrdjena kapija!");
+            // Osvežavanje liste, da drugi klik ne promeni status i ne upiše log ponovo
+            VratiPodatke();
         }
 
         private void UpisiLog(int uslugaidID, string mestoPoziva)
@@ -348,7 +401,8 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
                 return;
             }
 
-            int scenario = Convert.ToInt32(dtPodaci.Rows[0]["Scenario"].ToString());
+            int scenario;
+            int.TryParse(dtPodaci.Rows[0]["Scenario"].ToString(), out scenario);
             switch (scenario)
             {
                 
@@ -413,34 +467,33 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
             using (SqlConnection con = new SqlConnection(s_connection))
             {
 
-                string query = @"SELECT i.ID, Scenario,
+                // Jedan red: poslednji ulaz na kapiju i poslednji RN prijema platforme za nalog
+                // (spoj sa Kapija i RNPrijemPlatforme može dati više redova, pa je Rows[0] bio proizvoljan)
+                string query = @"SELECT TOP 1 i.ID, i.Scenario,
                         LTRIM(RTRIM(mu.Naziv)) AS MestoSpustanjaPunogKontejnera,
                         ka.DatumDolaska, rnpf.VizuelniDatumReal, rnpf.DatumRealizacije
                         FROM IzvozKonacna i
                              LEFT JOIN MestaUtovara mu ON i.MestoPreuzimanja2 = mu.ID
                              LEFT JOIN RadniNalogInterni rni on rni.BrojOsnov =  i.ID
-							 LEFT JOIN Kapija ka on ka.NalogID =  rni.ID
-							 LEFT JOIN RNPrijemPlatforme rnpf on rnpf.NalogID = rni.ID
-                        WHERE rni.ID = " + kontejnerID;
+                             LEFT JOIN Kapija ka on ka.NalogID =  rni.ID
+                             LEFT JOIN RNPrijemPlatforme rnpf on rnpf.NalogID = rni.ID
+                        WHERE rni.OJIzdavanja = 2 AND rni.ID = @NalogID
+                        ORDER BY ka.ID DESC, rnpf.ID DESC";
 
                 SqlCommand cmd = new SqlCommand(query, con);
+                cmd.Parameters.AddWithValue("@NalogID", (object)kontejnerID ?? DBNull.Value);
 
                 try
                 {
                     con.Open();
-                    SqlDataReader dr = cmd.ExecuteReader();
-
-                    dt.Load(dr);
-
-                    foreach (DataColumn col in dt.Columns)
+                    using (SqlDataReader dr = cmd.ExecuteReader())
                     {
-                        Console.WriteLine("Kolona: " + col.ColumnName + " | Tip: " + col.DataType);
+                        dt.Load(dr);
                     }
-                    dr.Close();
                 }
                 catch (Exception ex)
                 {
-
+                    MessageBox.Show("Upis u istoriju kontejnera nije uspeo: " + ex.Message, "Upozorenje", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 }
             }
 
@@ -458,6 +511,7 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
                 ir.PromeniStatusPregledac(Convert.ToInt32(selectedRecord.Record.GetValue("KomNalID").ToString()));
 
             }
+            VratiPodatke();
         }
 
         private void button3_Click(object sender, EventArgs e)
