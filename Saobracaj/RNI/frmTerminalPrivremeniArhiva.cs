@@ -25,6 +25,7 @@ namespace Saobracaj.RNI
         public frmTerminalPrivremeniArhiva()
         {
             InitializeComponent();
+            PovezIzvozIFiltere();
         }
 
         private void frmTerminalPrivremeniArhiva_Load(object sender, EventArgs e)
@@ -60,7 +61,8 @@ namespace Saobracaj.RNI
             }
 
             PodesiKolone();
-            Text = "Arhivirani podaci (" + dt.Rows.Count + ")";
+            PovezFiltere();
+            Text ="Arhivirani podaci (" + dt.Rows.Count + ")";
         }
 
         private void PodesiKolone()

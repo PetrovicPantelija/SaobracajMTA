@@ -5,7 +5,7 @@ using System.Globalization;
 
 namespace Saobracaj.RNI
 {
-    // Opšti izvoz: zapisi iz grida (posle filtera) sa poljima koja je korisnik izabrao, u novi Excel fajl.
+    // Opšti izvoz: zapisi iz grida (svi posle filtera ili samo selektovani) sa poljima koja je korisnik izabrao, u novi Excel fajl.
     // Za razliku od izveštaja brodara, zapisi se ne označavaju kao izvezeni.
     public static class TerminalPrivOpstiIzvoz
     {

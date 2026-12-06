@@ -10,10 +10,17 @@ namespace Saobracaj.RNI
     public partial class frmTerminalPrivremeniExcel : Form
     {
         // Excel kolone koje se uvoze, redom kao insertTerminalPriv.KoloneIzExcela:
-        // KONTEJNER, VRSTA, BRODAR, NALOGODAVAC/UVOZ, POSTUPAK/UVOZ, UVOZNIK, BL/UVOZ, VOZ/kamion (AC = najava voza), L/R, PLOMBA_UVOZ
-        private static readonly string[] KoloneZaUvoz = { "C", "D", "K", "L", "T", "M", "H", "AC", "E", "AJ" };
+        // KONTEJNER, VRSTA, BRODAR, NALOGODAVAC/UVOZ, POSTUPAK/UVOZ, UVOZNIK, BL/UVOZ, VOZ/kamion (AC = najava voza), L/R, PLOMBA_UVOZ,
+        // BOOKING/IZVOZ (AL, samo kad je izabran Izvoz)
+        private static readonly string[] KoloneZaUvoz = { "C", "D", "K", "L", "T", "M", "H", "AC", "E", "AJ", "AL" };
         private static readonly string[] NaziviPolja = insertTerminalPriv.KoloneIzExcela;
-        private const int MinBrojKolona = 36;   // do kolone AJ
+        private const int MinBrojKolona = 39;   // do kolone AM
+
+        // Izvozni voz: AL ide u BOOKING/IZVOZ, a AM u PLOMBA_UVOZ umesto AJ. Prazna ćelija ništa ne menja.
+        private const string KolonaBooking = "AL";
+        private const string KolonaPlombaIzvoz = "AM";
+        private static readonly int MestoPlombe = Array.IndexOf(NaziviPolja, "PLOMBA_UVOZ");
+        private static readonly int MestoBookinga = Array.IndexOf(NaziviPolja, "BOOKING/IZVOZ");
 
         private DataTable tabela;
         private int prviRedPodataka;   // broj Excel reda prvog reda u tabeli
@@ -107,17 +114,42 @@ namespace Saobracaj.RNI
                     DataGridViewColumn kolona = dataGridView1.Columns[c - 1];
                     kolona.SortMode = DataGridViewColumnSortMode.NotSortable;
                     kolona.HeaderText = zaglavlja[c].Length > 0 ? NazivKolone(c) + " - " + zaglavlja[c] : NazivKolone(c);
-
-                    int mesto = Array.IndexOf(KoloneZaUvoz, NazivKolone(c));
-                    if (mesto >= 0)
-                        kolona.DefaultCellStyle.BackColor = System.Drawing.Color.FromArgb(220, 240, 255);   // kolone koje se uvoze
                 }
+                ObojKoloneZaUvoz();
             }
 
             if (tabela.Rows.Count == 0)
             {
                 MessageBox.Show("U fajlu nema redova sa podacima ispod zaglavlja.", "Uvoz Excel",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
+
+        private bool Izvoz
+        {
+            get { return rbIzvoz.Checked; }
+        }
+
+        private void rbVrstaUvoza_CheckedChanged(object sender, EventArgs e)
+        {
+            if (((RadioButton)sender).Checked)
+                ObojKoloneZaUvoz();
+        }
+
+        // Kolone koje se uvoze su obojene; AL i AM samo kad je izabran Izvoz
+        private void ObojKoloneZaUvoz()
+        {
+            if (tabela == null)
+                return;
+
+            foreach (DataGridViewColumn kolona in dataGridView1.Columns)
+            {
+                string naziv = kolona.DataPropertyName;
+                bool uvozi = Array.IndexOf(KoloneZaUvoz, naziv) >= 0;
+                if (naziv == KolonaBooking || naziv == KolonaPlombaIzvoz)
+                    uvozi = Izvoz;
+
+                kolona.DefaultCellStyle.BackColor = uvozi ? System.Drawing.Color.FromArgb(220, 240, 255) : System.Drawing.Color.Empty;
             }
         }
 
@@ -156,10 +188,22 @@ namespace Saobracaj.RNI
                 int excelRed = ExcelRed(i);
 
                 var vrednosti = new string[KoloneZaUvoz.Length];
+                var izvori = (string[])KoloneZaUvoz.Clone();   // Excel kolona iz koje je vrednost (za poruke)
                 for (int k = 0; k < KoloneZaUvoz.Length; k++)
+                    vrednosti[k] = Vrednost(red, KoloneZaUvoz[k]);
+
+                if (!Izvoz)
                 {
-                    object v = red[KoloneZaUvoz[k]];
-                    vrednosti[k] = v == null || v == DBNull.Value ? "" : v.ToString().Trim();
+                    vrednosti[MestoBookinga] = "";   // uvozni voz: BOOKING/IZVOZ se ne uvozi
+                }
+                else
+                {
+                    string plombaIzvoz = Vrednost(red, KolonaPlombaIzvoz);
+                    if (plombaIzvoz.Length > 0)
+                    {
+                        vrednosti[MestoPlombe] = plombaIzvoz;
+                        izvori[MestoPlombe] = KolonaPlombaIzvoz;
+                    }
                 }
 
                 var greskeReda = new List<string>();
@@ -177,7 +221,7 @@ namespace Saobracaj.RNI
                     if (vrednosti[k].Length > maxDuzina)
                     {
                         string skraceno = vrednosti[k].Substring(0, maxDuzina).TrimEnd();
-                        skracenja.Add("Red " + excelRed + ", " + NaziviPolja[k] + " (kolona " + KoloneZaUvoz[k] + "): "
+                        skracenja.Add("Red " + excelRed + ", " + NaziviPolja[k] + " (kolona " + izvori[k] + "): "
                             + vrednosti[k].Length + " -> " + skraceno.Length + " karaktera, upisano '" + skraceno + "'");
                         vrednosti[k] = skraceno;
                     }
@@ -193,7 +237,7 @@ namespace Saobracaj.RNI
 
                     string tacna = insertTerminalPriv.DozvoljenaVrednost(polje, vrednosti[k]);
                     if (tacna == null)
-                        greskeReda.Add(NaziviPolja[k] + " (kolona " + KoloneZaUvoz[k] + ") '" + vrednosti[k] + "' nije u šifarniku");
+                        greskeReda.Add(NaziviPolja[k] + " (kolona " + izvori[k] + ") '" + vrednosti[k] + "' nije u šifarniku");
                     else
                         vrednosti[k] = tacna;
                 }
@@ -262,6 +306,12 @@ namespace Saobracaj.RNI
             MessageBox.Show(izvestaj.ToString(), "Uvoz Excel", MessageBoxButtons.OK,
                 skracenja.Count > 0 || preskoceni.Count > 0 ? MessageBoxIcon.Warning : MessageBoxIcon.Information);
             Close();
+        }
+
+        private static string Vrednost(DataRow red, string kolona)
+        {
+            object v = red[kolona];
+            return v == null || v == DBNull.Value ? "" : v.ToString().Trim();
         }
 
         // Prvih 15 stavki spiska, pa „...“

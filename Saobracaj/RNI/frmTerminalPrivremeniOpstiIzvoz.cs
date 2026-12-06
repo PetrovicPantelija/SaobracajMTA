@@ -11,7 +11,7 @@ namespace Saobracaj.RNI
     {
         private readonly List<KeyValuePair<string, string>> polja;
 
-        public frmTerminalPrivremeniOpstiIzvoz(List<KeyValuePair<string, string>> polja, ICollection<string> oznacena, int brojZapisa)
+        public frmTerminalPrivremeniOpstiIzvoz(List<KeyValuePair<string, string>> polja, ICollection<string> oznacena, string opisZapisa)
         {
             InitializeComponent();
             this.polja = polja;
@@ -19,7 +19,7 @@ namespace Saobracaj.RNI
             foreach (KeyValuePair<string, string> p in polja)
                 clbPolja.Items.Add(p.Value, oznacena == null || oznacena.Contains(p.Key));
 
-            lblZapisa.Text = "Zapisa za izvoz (posle filtera): " + brojZapisa;
+            lblZapisa.Text = opisZapisa;   // npr. "Zapisa za izvoz (posle filtera): 120" ili "Selektovanih zapisa za izvoz: 4"
         }
 
         // Kolone u tabeli za štiklirana polja, redom kao u listi

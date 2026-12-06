@@ -29,6 +29,10 @@ namespace Saobracaj.RNI
             PovezKontrole();
             PovezOznakuFokusa();
             PovezIkonePriloga();
+            PovezBackup();
+            DodajDugmeKamion();
+            // klizači tabele: neutralno sivi (Sava), umesto crne šeme iz dizajnera
+            gridGroupingControl1.Office2016ScrollBarsColorScheme = Syncfusion.Windows.Forms.ScrollBarOffice2016ColorScheme.DarkGray;
             tabSplitterPage2.Leave += tabSplitterPage2_Leave;
             FormClosing += frmTerminalPrivremeni_FormClosing;
 
@@ -1475,11 +1479,42 @@ namespace Saobracaj.RNI
         }
 
         // ---------------------------------------------------------------------------------
-        // Opšti izvoz: zapisi koji su u gridu posle filtera, sa poljima koja korisnik štiklira
+        // Opšti izvoz: zapisi iz grida (svi posle filtera ili samo selektovani), sa poljima koja korisnik štiklira
         // ---------------------------------------------------------------------------------
         private static List<string> poljaOpstegIzvoza;   // poslednji izbor polja, pamti se dok je program otvoren
 
+        // Dugme otvara meni: 'Filtrirani zapisi' ili 'Selektovani zapisi', sa brojem zapisa u zagradi
         private void btnOpstiIzvoz_Click(object sender, EventArgs e)
+        {
+            if (dt == null)
+                return;
+
+            int filtrirano = gridGroupingControl1.Table.FilteredRecords.Count;
+            int selektovano = SelektovaniZaIzvoz().Count;
+
+            var meni = new ContextMenuStrip { Font = btnOpstiIzvoz.Font };
+            meni.Items.Add("Filtrirani zapisi (" + filtrirano + ")...", null, (s, a) => OpstiIzvoz(false));
+            ToolStripItem stavkaSelektovano = meni.Items.Add("Selektovani zapisi (" + selektovano + ")...", null, (s, a) => OpstiIzvoz(true));
+            stavkaSelektovano.Enabled = selektovano > 0;
+            meni.Closed += (s, a) => BeginInvoke(new Action(meni.Dispose));
+            meni.Show(btnOpstiIzvoz, new Point(0, btnOpstiIzvoz.Height));
+        }
+
+        // Selektovani zapisi koji su vidljivi posle filtera, redom kao u gridu
+        private List<Record> SelektovaniZaIzvoz()
+        {
+            var selektovani = new HashSet<Record>();
+            foreach (SelectedRecord sr in gridGroupingControl1.Table.SelectedRecords)
+                selektovani.Add(sr.Record);
+
+            var zapisi = new List<Record>();
+            foreach (Record rec in gridGroupingControl1.Table.FilteredRecords)
+                if (selektovani.Contains(rec))
+                    zapisi.Add(rec);
+            return zapisi;
+        }
+
+        private void OpstiIzvoz(bool samoSelektovani)
         {
             const string naslov = "Opšti izvoz";
             if (dt == null)
@@ -1507,18 +1542,25 @@ namespace Saobracaj.RNI
                     polja.Add(new KeyValuePair<string, string>(kolona.MappingName, string.IsNullOrEmpty(kolona.HeaderText) ? kolona.MappingName : kolona.HeaderText));
             }
 
-            var zapisi = new List<Record>();
-            foreach (Record rec in gridGroupingControl1.Table.FilteredRecords)
-                zapisi.Add(rec);
+            List<Record> zapisi;
+            if (samoSelektovani)
+                zapisi = SelektovaniZaIzvoz();
+            else
+            {
+                zapisi = new List<Record>();
+                foreach (Record rec in gridGroupingControl1.Table.FilteredRecords)
+                    zapisi.Add(rec);
+            }
 
             if (zapisi.Count == 0)
             {
-                MessageBox.Show("Posle filtera u gridu nema zapisa za izvoz.", naslov, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(samoSelektovani ? "U gridu nije selektovan nijedan zapis." : "Posle filtera u gridu nema zapisa za izvoz.", naslov, MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
             List<string> izabrana;
-            using (var forma = new frmTerminalPrivremeniOpstiIzvoz(polja, poljaOpstegIzvoza, zapisi.Count))
+            string opisZapisa = samoSelektovani ? "Selektovanih zapisa za izvoz: " : "Zapisa za izvoz (posle filtera): ";
+            using (var forma = new frmTerminalPrivremeniOpstiIzvoz(polja, poljaOpstegIzvoza, opisZapisa + zapisi.Count))
             {
                 if (forma.ShowDialog(this) != DialogResult.OK)
                     return;
@@ -1593,7 +1635,9 @@ namespace Saobracaj.RNI
             if (!IzaberiSacuvanZapis("Pregled loga", out id, out kontejner))
                 return;
 
-            using (var forma = new frmTerminalPrivremeniLog(id, kontejner))
+            // log zapisa u terminalu ima i dugme 'Poništi poslednju izmenu' (frmTerminalPrivremeni.Ponistavanje.cs)
+            frmTerminalPrivremeniLog forma = null;
+            using (forma = new frmTerminalPrivremeniLog(id, kontejner, () => PonistiPoslednjuIzmenu(id, kontejner, forma)))
             {
                 forma.ShowDialog(this);
             }

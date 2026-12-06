@@ -14,14 +14,55 @@ namespace Saobracaj.RNI
 
         private readonly int id;
 
-        public frmTerminalPrivremeniLog(int id, string kontejner)
+        // Poništavanje poslednje izmene radi forma Terminal privremeni (provera, pitanje, poništavanje, osvežavanje grida);
+        // vraća true ako je izmena poništena. null = zapis iz arhive, dugme se ne prikazuje.
+        private readonly Func<bool> ponisti;
+
+        public frmTerminalPrivremeniLog(int id, string kontejner) : this(id, kontejner, null)
+        {
+        }
+
+        public frmTerminalPrivremeniLog(int id, string kontejner, Func<bool> ponisti)
         {
             this.id = id;
+            this.ponisti = ponisti;
             InitializeComponent();
 
             Text = "Log - ID " + id + (string.IsNullOrEmpty(kontejner) ? "" : " (" + kontejner + ")");
             dtpOd.Value = DateTime.Today;
             dtpDo.Value = DateTime.Today.AddDays(1).AddSeconds(-1);
+
+            if (ponisti != null)
+                DodajDugmePonisti();
+        }
+
+        // Dugme na traci desno od 'Prikaži po datumu', kao ostala dugmad (Dock Left); tekst u boji za storniranje
+        private void DodajDugmePonisti()
+        {
+            var dugme = new Button
+            {
+                Name = "btnPonistiIzmenu",
+                Text = "Poništi poslednju izmenu",
+                AutoSize = true,
+                Dock = DockStyle.Left,
+                FlatStyle = FlatStyle.Flat,
+                Font = btnPoDatumu.Font,
+                ForeColor = System.Drawing.Color.FromArgb(0xB3, 0x26, 0x1E),
+                Size = btnPoDatumu.Size,
+                UseVisualStyleBackColor = true
+            };
+            dugme.FlatAppearance.BorderSize = 0;
+            dugme.FlatAppearance.MouseDownBackColor = System.Drawing.Color.White;
+            dugme.FlatAppearance.MouseOverBackColor = System.Drawing.Color.White;
+            dugme.Click += (s, e) =>
+            {
+                if (ponisti())
+                    PrikaziZaZapis();
+            };
+
+            // Dock Left: dugme sa manjim indeksom se slaže desnije
+            panel2.Controls.Add(dugme);
+            panel2.Controls.SetChildIndex(dugme, 0);
         }
 
         private void frmTerminalPrivremeniLog_Load(object sender, EventArgs e)

@@ -360,6 +360,90 @@ namespace Saobracaj.RNI
             }
         }
 
+        // Šta će poništavanje poslednje izmene zapisa u terminalu uraditi, bez izmena u bazi (procedura PonistiIzmenuTerminalPriv,
+        // @Proveri = 1): Tables[0] = Kontejner, LogID (NULL = nema izmene za poništavanje), DatumIzmene, Racunar, Neprocitano;
+        // Tables[1] = pokreti koji se brišu iz izveštaja brodaru (Izvestaj, Pokret, DatumPokreta, Poslat, DatumIzvoza, Polje);
+        // Tables[2] = polja koja se vraćaju (Polje, JeDatum, Sada, Postaje; datum kao tekst 2026-11-23 12:51:00, NULL = prazno)
+        public DataSet ProveriPonistavanjeIzmene(int ID)
+        {
+            var s_connection = Saobracaj.Sifarnici.frmLogovanje.connectionString;
+            using (var myConnection = new SqlConnection(s_connection))
+            using (var myCommand = new SqlCommand("PonistiIzmenuTerminalPriv", myConnection))
+            {
+                myCommand.CommandType = CommandType.StoredProcedure;
+                myCommand.Parameters.Add("@ID", SqlDbType.Int).Value = ID;
+                myCommand.Parameters.Add("@Proveri", SqlDbType.Bit).Value = true;
+
+                var rezultat = new DataSet();
+                try
+                {
+                    new SqlDataAdapter(myCommand).Fill(rezultat);
+                }
+                catch (SqlException ex)
+                {
+                    throw new Exception("Neuspešna provera poslednje izmene: " + ex.Message);
+                }
+                return rezultat;
+            }
+        }
+
+        // Poništava poslednju izmenu zapisa u terminalu (kao Undo): polja se vraćaju na vrednost pre nje, brišu se pokreti koje je
+        // upisala u izveštaj brodaru i ona iz loga; red loga PONIŠTENO beleži šta je vraćeno. Procedura ima svoju transakciju.
+        public void PonistiIzmenu(int ID)
+        {
+            var s_connection = Saobracaj.Sifarnici.frmLogovanje.connectionString;
+            using (var myConnection = new SqlConnection(s_connection))
+            using (var myCommand = new SqlCommand("PonistiIzmenuTerminalPriv", myConnection))
+            {
+                myCommand.CommandType = CommandType.StoredProcedure;
+                myCommand.Parameters.Add("@ID", SqlDbType.Int).Value = ID;
+                myCommand.Parameters.Add("@Proveri", SqlDbType.Bit).Value = false;
+
+                try
+                {
+                    myConnection.Open();
+                    myCommand.ExecuteNonQuery();
+                }
+                catch (SqlException ex)
+                {
+                    throw new Exception("Neuspešno poništavanje izmene: " + ex.Message);
+                }
+            }
+        }
+
+        // VOZILO i VOZAČ iz poslednjeg upisa drugog zapisa (unos ili izmena VOZILO/VOZAČ, po logu) u kome je bar jedno od njih
+        // popunjeno; zapis može biti i u arhivi. Za potvrdu kad isti kamion spušta jedan i preuzima drugi kontejner.
+        // null ako takvog upisa nema. Vraća KONTEJNER, VOZILO, VOZAČ i Datum upisa.
+        public DataRow PoslednjiKamionIVozac(int bezID)
+        {
+            const string sql =
+                "SELECT TOP (1) x.KONTEJNER, x.VOZILO, x.VOZAC, l.Datum " +
+                "FROM dbo.TerminalPrivremeniLog l " +
+                "CROSS APPLY (SELECT [KONTEJNER], [VOZILO/PREUZIMANJE] AS VOZILO, [VOZAČ] AS VOZAC FROM dbo.TerminalPriv WHERE ID = l.TerminalPrivID " +
+                "             UNION ALL " +
+                "             SELECT [KONTEJNER], [VOZILO/PREUZIMANJE], [VOZAČ] FROM dbo.TerminalPrivArhiv WHERE ID = l.TerminalPrivID) x " +
+                "WHERE l.TerminalPrivID <> @ID " +
+                "  AND (l.Akcija = N'INSERT' OR (l.Akcija = N'UPDATE' AND (l.Opis LIKE N'%VOZILO/PREUZIMANJE: %' OR l.Opis LIKE N'%VOZAČ: %'))) " +
+                "  AND (NULLIF(LTRIM(RTRIM(x.VOZILO)), N'') IS NOT NULL OR NULLIF(LTRIM(RTRIM(x.VOZAC)), N'') IS NOT NULL) " +
+                "ORDER BY l.LogID DESC";
+
+            var s_connection = Saobracaj.Sifarnici.frmLogovanje.connectionString;
+            using (var dataAdapter = new SqlDataAdapter(sql, s_connection))
+            {
+                dataAdapter.SelectCommand.Parameters.Add("@ID", SqlDbType.Int).Value = bezID;
+                var tabela = new DataTable();
+                try
+                {
+                    dataAdapter.Fill(tabela);
+                }
+                catch (SqlException ex)
+                {
+                    throw new Exception("Neuspešno čitanje poslednjeg kamiona i vozača: " + ex.Message);
+                }
+                return tabela.Rows.Count == 0 ? null : tabela.Rows[0];
+            }
+        }
+
         public void DelTerminalPriv(int ID)
         {
             var s_connection = Saobracaj.Sifarnici.frmLogovanje.connectionString;
@@ -398,7 +482,8 @@ namespace Saobracaj.RNI
         // Svi redovi se upisuju u jednoj transakciji. Vraca broj upisanih redova.
         public static readonly string[] KoloneIzExcela =
         {
-            "KONTEJNER", "VRSTA", "BRODAR", "NALOGODAVAC/UVOZ", "POSTUPAK/UVOZ", "UVOZNIK", "BL/UVOZ", "VOZ/kamion", "L/R", "PLOMBA_UVOZ"
+            "KONTEJNER", "VRSTA", "BRODAR", "NALOGODAVAC/UVOZ", "POSTUPAK/UVOZ", "UVOZNIK", "BL/UVOZ", "VOZ/kamion", "L/R", "PLOMBA_UVOZ",
+            "BOOKING/IZVOZ"
         };
 
         // Kolone za SELECT redosledom iz Polja (u migriranoj bazi nova kolona BL/UVOZ je fizički poslednja)

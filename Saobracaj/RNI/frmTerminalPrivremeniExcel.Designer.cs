@@ -33,6 +33,8 @@
             this.panel2 = new System.Windows.Forms.Panel();
             this.btnUcitaj = new System.Windows.Forms.Button();
             this.btnOtvoriFajl = new System.Windows.Forms.Button();
+            this.rbUvoz = new System.Windows.Forms.RadioButton();
+            this.rbIzvoz = new System.Windows.Forms.RadioButton();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.ofdDialog = new System.Windows.Forms.OpenFileDialog();
             this.panelHeader.SuspendLayout();
@@ -59,6 +61,8 @@
             this.panel2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.panel2.Controls.Add(this.btnUcitaj);
             this.panel2.Controls.Add(this.btnOtvoriFajl);
+            this.panel2.Controls.Add(this.rbIzvoz);
+            this.panel2.Controls.Add(this.rbUvoz);
             this.panel2.Location = new System.Drawing.Point(3, 1);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(1190, 31);
@@ -76,7 +80,7 @@
             this.btnUcitaj.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnUcitaj.Font = new System.Drawing.Font("Arial", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel, ((byte)(0)));
             this.btnUcitaj.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(54)))));
-            this.btnUcitaj.Location = new System.Drawing.Point(120, 0);
+            this.btnUcitaj.Location = new System.Drawing.Point(300, 0);
             this.btnUcitaj.Name = "btnUcitaj";
             this.btnUcitaj.Size = new System.Drawing.Size(100, 31);
             this.btnUcitaj.TabIndex = 2;
@@ -97,7 +101,7 @@
             this.btnOtvoriFajl.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnOtvoriFajl.Font = new System.Drawing.Font("Arial", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel, ((byte)(0)));
             this.btnOtvoriFajl.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(54)))));
-            this.btnOtvoriFajl.Location = new System.Drawing.Point(0, 0);
+            this.btnOtvoriFajl.Location = new System.Drawing.Point(180, 0);
             this.btnOtvoriFajl.Name = "btnOtvoriFajl";
             this.btnOtvoriFajl.Size = new System.Drawing.Size(120, 31);
             this.btnOtvoriFajl.TabIndex = 1;
@@ -105,6 +109,35 @@
             this.btnOtvoriFajl.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
             this.btnOtvoriFajl.UseVisualStyleBackColor = true;
             this.btnOtvoriFajl.Click += new System.EventHandler(this.btnOtvoriFajl_Click);
+            //
+            // rbUvoz
+            //
+            this.rbUvoz.Checked = true;
+            this.rbUvoz.Dock = System.Windows.Forms.DockStyle.Left;
+            this.rbUvoz.Font = new System.Drawing.Font("Arial", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel, ((byte)(0)));
+            this.rbUvoz.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(54)))));
+            this.rbUvoz.Location = new System.Drawing.Point(0, 0);
+            this.rbUvoz.Name = "rbUvoz";
+            this.rbUvoz.Padding = new System.Windows.Forms.Padding(8, 0, 0, 0);
+            this.rbUvoz.Size = new System.Drawing.Size(85, 31);
+            this.rbUvoz.TabIndex = 3;
+            this.rbUvoz.TabStop = true;
+            this.rbUvoz.Text = "Uvoz";
+            this.rbUvoz.UseVisualStyleBackColor = true;
+            this.rbUvoz.CheckedChanged += new System.EventHandler(this.rbVrstaUvoza_CheckedChanged);
+            //
+            // rbIzvoz
+            //
+            this.rbIzvoz.Dock = System.Windows.Forms.DockStyle.Left;
+            this.rbIzvoz.Font = new System.Drawing.Font("Arial", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Pixel, ((byte)(0)));
+            this.rbIzvoz.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(54)))));
+            this.rbIzvoz.Location = new System.Drawing.Point(85, 0);
+            this.rbIzvoz.Name = "rbIzvoz";
+            this.rbIzvoz.Size = new System.Drawing.Size(95, 31);
+            this.rbIzvoz.TabIndex = 4;
+            this.rbIzvoz.Text = "Izvoz";
+            this.rbIzvoz.UseVisualStyleBackColor = true;
+            this.rbIzvoz.CheckedChanged += new System.EventHandler(this.rbVrstaUvoza_CheckedChanged);
             //
             // dataGridView1
             //
@@ -148,6 +181,8 @@
         private System.Windows.Forms.Panel panel2;
         private System.Windows.Forms.Button btnUcitaj;
         private System.Windows.Forms.Button btnOtvoriFajl;
+        private System.Windows.Forms.RadioButton rbUvoz;
+        private System.Windows.Forms.RadioButton rbIzvoz;
         private System.Windows.Forms.DataGridView dataGridView1;
         private System.Windows.Forms.OpenFileDialog ofdDialog;
     }

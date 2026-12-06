@@ -9,13 +9,15 @@ using System.Windows.Forms;
 
 namespace Saobracaj.RNI
 {
-    // Dokumenta zapisa TerminalPriv: folder <OsnovniFolder>\<ID zapisa>. Dokumenta se dodaju drag & drop-om
-    // (ili dugmetom), a spisak dokumenata iz foldera se prikazuje u dataGridView2.
+    // Dokumenta zapisa TerminalPriv: folder <OsnovniFolder>\<ID zapisa> sa podfolderima, vidi TerminalPrivFolderi.
+    // Dokumenta se dodaju drag & drop-om (ili dugmetom) u folder izabran u 'Dodaj u folder', a spisak dokumenata iz foldera
+    // i svih podfoldera se prikazuje u dataGridView2 (kolona Folder).
     public partial class frmTerminalPrivremeniDokumenta : Form
     {
         public static string OsnovniFolder = @"\\192.168.150.110\Leget\TerminalDokumenta\";
 
         private readonly int id;
+        private readonly TerminalPrivIzborFoldera izborFoldera;
         private int verzijaUcitavanja;
 
         // Broj dokumenata dodatih u ovoj sesiji
@@ -27,6 +29,13 @@ namespace Saobracaj.RNI
             InitializeComponent();
 
             Text = "Dokumenta - ID " + id + (string.IsNullOrEmpty(kontejner) ? "" : " (" + kontejner + ")");
+
+            // posle dugmeta 'Otvori folder' (dugmad su Dock = Left, pa kontrola sa indeksom 0 stoji poslednja)
+            izborFoldera = new TerminalPrivIzborFoldera("Dokumenta") { Koren = FolderZapisa };
+            izborFoldera.FolderNapravljen += (s, e) => UcitajDokumenta();
+            panel2.Controls.Add(izborFoldera);
+            panel2.Controls.SetChildIndex(izborFoldera, 0);
+
             Load += (s, e) => UcitajDokumenta();
             FormClosed += (s, e) => verzijaUcitavanja++;
         }
@@ -47,12 +56,13 @@ namespace Saobracaj.RNI
             lblStatus.Text = "Učitavanje dokumenata...";
 
             DataTable tabela;
+            List<string> podfolderi;
             try
             {
-                tabela = await Task.Run(() =>
+                (tabela, podfolderi) = await Task.Run(() =>
                 {
                     Saobracaj.Administracija.MrezniFolder.Povezi(folder);   // prijava na server iz Podešavanja
-                    return NapraviSpisak(folder);
+                    return (NapraviSpisak(folder), TerminalPrivFolderi.Podfolderi(folder));
                 });
             }
             catch (Exception ex)
@@ -65,8 +75,11 @@ namespace Saobracaj.RNI
             if (IsDisposed || verzija != verzijaUcitavanja)
                 return;
 
+            izborFoldera.Popuni(podfolderi);
+
             dataGridView2.DataSource = tabela;
             dataGridView2.Columns["Putanja"].Visible = false;
+            dataGridView2.Columns["Folder"].Width = 160;
             dataGridView2.Columns["Naziv"].AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
             dataGridView2.Columns["Naziv"].FillWeight = 300;
             dataGridView2.Columns["Tip"].Width = 80;
@@ -77,26 +90,25 @@ namespace Saobracaj.RNI
             dataGridView2.Columns["Datum izmene"].DefaultCellStyle.Format = "dd.MM.yyyy HH:mm";
 
             lblStatus.Text = Directory.Exists(folder)
-                ? "Folder: " + folder + "   |   Dokumenata: " + tabela.Rows.Count
+                ? "Folder: " + folder + "   |   Dokumenata: " + tabela.Rows.Count + (podfolderi.Count > 0 ? "   |   Podfoldera: " + podfolderi.Count : "")
                 : "Folder " + folder + " ne postoji, kreira se pri dodavanju prvog dokumenta.";
         }
 
+        // Dokumenta foldera i svih podfoldera: prvo glavni folder, pa podfolderi po imenu
         private static DataTable NapraviSpisak(string folder)
         {
             var tabela = new DataTable();
+            tabela.Columns.Add("Folder", typeof(string));
             tabela.Columns.Add("Naziv", typeof(string));
             tabela.Columns.Add("Tip", typeof(string));
             tabela.Columns.Add("Veličina (KB)", typeof(double));
             tabela.Columns.Add("Datum izmene", typeof(DateTime));
             tabela.Columns.Add("Putanja", typeof(string));
 
-            if (!Directory.Exists(folder))
-                return tabela;
-
-            foreach (FileInfo fajl in new DirectoryInfo(folder).GetFiles().OrderBy(f => f.Name, StringComparer.OrdinalIgnoreCase))
+            foreach (FileInfo fajl in TerminalPrivFolderi.Fajlovi(folder))
             {
-                tabela.Rows.Add(fajl.Name, fajl.Extension.TrimStart('.').ToUpperInvariant(), Math.Ceiling(fajl.Length / 1024.0),
-                    fajl.LastWriteTime, fajl.FullName);
+                tabela.Rows.Add(TerminalPrivFolderi.Naziv(TerminalPrivFolderi.Podfolder(folder, fajl.FullName)), fajl.Name,
+                    fajl.Extension.TrimStart('.').ToUpperInvariant(), Math.Ceiling(fajl.Length / 1024.0), fajl.LastWriteTime, fajl.FullName);
             }
             return tabela;
         }
@@ -146,8 +158,10 @@ namespace Saobracaj.RNI
             UcitajDokumenta();
         }
 
+        // Otvara folder izabran u 'Dodaj u folder': glavni folder zapisa ili podfolder
         private void btnOtvoriFolder_Click(object sender, EventArgs e)
         {
+            string folder = Path.Combine(FolderZapisa, izborFoldera.Izabrani);
             try
             {
                 Saobracaj.Administracija.MrezniFolder.Povezi(FolderZapisa);
@@ -158,14 +172,16 @@ namespace Saobracaj.RNI
                 return;
             }
 
-            if (!Directory.Exists(FolderZapisa))
+            if (!Directory.Exists(folder))
             {
-                MessageBox.Show("Folder još ne postoji. Kreira se pri dodavanju prvog dokumenta.", "Dokumenta",
-                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show(izborFoldera.Izabrani.Length == 0
+                        ? "Folder još ne postoji. Kreira se pri dodavanju prvog dokumenta ili novog foldera."
+                        : "Folder " + izborFoldera.Izabrani + " više ne postoji. Kliknite Osveži.",
+                    "Dokumenta", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
-            Process.Start("explorer.exe", FolderZapisa);
+            Process.Start("explorer.exe", "\"" + folder + "\"");
         }
 
         // ---------------------------------------------------------------------------------
@@ -189,28 +205,10 @@ namespace Saobracaj.RNI
                 DodajFajlove(ofdDialog.FileNames);
         }
 
-        // Slobodna putanja u folderu: ako fajl postoji dodaje se " (2)", " (3)"...
-        private static string JedinstvenaPutanja(string folder, string imeFajla)
-        {
-            string putanja = Path.Combine(folder, imeFajla);
-            string ime = Path.GetFileNameWithoutExtension(imeFajla);
-            string ekstenzija = Path.GetExtension(imeFajla);
-            for (int i = 2; File.Exists(putanja); i++)
-                putanja = Path.Combine(folder, ime + " (" + i + ")" + ekstenzija);
-            return putanja;
-        }
-
         private async void DodajFajlove(IEnumerable<string> putanje)
         {
-            // Ispušteni folderi se razvijaju u fajlove koje sadrže (bez podfoldera)
-            var fajlovi = new List<string>();
-            foreach (string p in putanje)
-            {
-                if (Directory.Exists(p))
-                    fajlovi.AddRange(Directory.GetFiles(p));
-                else if (File.Exists(p))
-                    fajlovi.Add(p);
-            }
+            // Ispušteni folder postaje podfolder istog imena (sa svojim podfolderima) u folderu izabranom za dodavanje
+            List<KeyValuePair<string, string>> fajlovi = TerminalPrivFolderi.RazvijIzvore(putanje);
 
             if (fajlovi.Count == 0)
             {
@@ -219,6 +217,7 @@ namespace Saobracaj.RNI
             }
 
             string folder = FolderZapisa;
+            string cilj = Path.Combine(folder, izborFoldera.Izabrani);
             var greske = new List<string>();
             int kopirano = 0;
 
@@ -229,17 +228,18 @@ namespace Saobracaj.RNI
                 await Task.Run(() =>
                 {
                     Saobracaj.Administracija.MrezniFolder.Povezi(folder);
-                    Directory.CreateDirectory(folder);   // folder se zove po ID-u zapisa
-                    foreach (string izvor in fajlovi)
+                    foreach (KeyValuePair<string, string> izvor in fajlovi)
                     {
                         try
                         {
-                            File.Copy(izvor, JedinstvenaPutanja(folder, Path.GetFileName(izvor)));
+                            string ciljFolder = Path.Combine(cilj, izvor.Value);
+                            Directory.CreateDirectory(ciljFolder);   // folder zapisa se zove po ID-u zapisa
+                            File.Copy(izvor.Key, TerminalPrivFolderi.JedinstvenaPutanja(ciljFolder, Path.GetFileName(izvor.Key)));
                             kopirano++;
                         }
                         catch (Exception ex)
                         {
-                            greske.Add(Path.GetFileName(izvor) + ": " + ex.Message);
+                            greske.Add(Path.GetFileName(izvor.Key) + ": " + ex.Message);
                         }
                     }
                 });
