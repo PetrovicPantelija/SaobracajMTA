@@ -771,6 +771,21 @@ Where MagacinskiBroj=" + MagacinskiBroj, conn2))
             catch (Exception ex)
             {
                 MessageBox.Show("ERROR Insert otprmenica:" + ex.ToString());
+                return;
+            }
+
+            // OSK-05: stavke otpremnice dobijaju ID stavke prijemnice iz otpreme
+            int idOtpremnice;
+            if (int.TryParse(txtOtpremnica.Text, out idOtpremnice))
+            {
+                try
+                {
+                    StavkaPrijemnice.PoveziOtpremnicu(connection, idOtpremnice);
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Otpremnica je sačuvana, ali stavke nisu povezane sa stavkama prijemnice. Lager ih vezuje po nazivu, kao ranije." + Environment.NewLine + ex.Message);
+                }
             }
         }
     }

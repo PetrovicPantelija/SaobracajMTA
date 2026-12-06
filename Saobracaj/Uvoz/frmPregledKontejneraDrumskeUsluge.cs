@@ -241,8 +241,9 @@ namespace Saobracaj.Uvoz
                     int UKID = Convert.ToInt32(selectedRecord.Record.GetValue("UKID"));
                     int kontejnerID = Convert.ToInt32(selectedRecord.Record.GetValue("KontejnerID"));
                     int manipulacijaID = Convert.ToInt32(selectedRecord.Record.GetValue("ManipulacijaID"));
-                    int cirada = Convert.ToInt32(selectedRecord.Record.GetValue("Cirada"));
-                    int scenario = Convert.ToInt32(selectedRecord.Record.GetValue("Scenario"));
+                    // Upiti za uvoz nemaju kolone Cirada i Scenario; isto kao u button1
+                    int cirada = 0;
+                    int scenario = 0;
                     stavkeBezNaloga.Add((kontejnerID, manipulacijaID, UKID, cirada, scenario));
                 }
             }
@@ -254,17 +255,35 @@ namespace Saobracaj.Uvoz
                 return;
             }
 
-            if (nalogIds.Count == 1 && stavkeBezNaloga.Count > 0)
+            if (nalogIds.Count == 0)
             {
-                int nalogId = nalogIds.First();
+                MessageBox.Show("Nijedna izabrana stavka nema nalog. Izaberite i jednu stavku iz naloga u koji se dodaje.",
+                                "Dodavanje u nalog", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
 
-                DialogResult result = MessageBox.Show($"Da li želite da dodate stavke u postojeći nalog ID: {nalogId}?",
-                                                      "Potvrda", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (stavkeBezNaloga.Count == 0)
+            {
+                MessageBox.Show("Nema izabranih stavki bez naloga koje bi se dodale.",
+                                "Dodavanje u nalog", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
 
-                if (result == DialogResult.Yes)
+            int ciljniNalog = nalogIds.First();
+
+            DialogResult result = MessageBox.Show($"Da li želite da dodate stavke u postojeći nalog ID: {ciljniNalog}?",
+                                                  "Potvrda", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (result == DialogResult.Yes)
+            {
+                try
                 {
-                    isu.UpdateRadniNalogDrumski(stavkeBezNaloga, nalogId, uvoz);
+                    isu.UpdateRadniNalogDrumski(stavkeBezNaloga, ciljniNalog, uvoz);
                     RefreshGrid();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Dopuna naloga nije završena: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
 

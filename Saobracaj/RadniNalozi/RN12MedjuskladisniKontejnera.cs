@@ -15,6 +15,7 @@ namespace Saobracaj.RadniNalozi
     {
         private string connect = Sifarnici.frmLogovanje.connectionString;
         private bool status = false;
+        private bool ucitavanjeNeuspelo = false; // ITR-04
         string KorisnikTekuci = Saobracaj.Sifarnici.frmLogovanje.user.ToString();
         int BrojRN = 0;
         private void ChangeTextBox()
@@ -297,10 +298,13 @@ namespace Saobracaj.RadniNalozi
         private void tsNew_Click(object sender, EventArgs e)
         {
             status = true;
+            ucitavanjeNeuspelo = false;
         }
 
         private void tsSave_Click(object sender, EventArgs e)
         {
+            if (!RNUcitavanje.SmeDaSnimi(ucitavanjeNeuspelo))
+                return;
             try
             {
                 InsertRN rn = new InsertRN();
@@ -372,14 +376,14 @@ namespace Saobracaj.RadniNalozi
             while (dr.Read())
             {
                 txtID.Text = dr["ID"].ToString();
-                txtDatumRasporeda.Value = Convert.ToDateTime(dr["DatumRasporeda"].ToString());
-                cboVrstaKontejnera.SelectedValue = Convert.ToInt32(dr["VrstaKontejnera"].ToString());
+                RNUcitavanje.Datum(txtDatumRasporeda, dr["DatumRasporeda"]);
+                RNUcitavanje.Combo(cboVrstaKontejnera, dr["VrstaKontejnera"]);
                 txtBrojKontejnera.Text = dr["BrojKontejnera"].ToString();
                 txtNalogIzdao.Text = dr["NalogIzdao"].ToString();
-                cboSaSklad.SelectedValue = Convert.ToInt32(dr["SaSkladista"].ToString());
-                cboSaPoz.SelectedValue = Convert.ToInt32(dr["SaPozicijeSklad"].ToString());
-                cboNaSklad.SelectedValue = Convert.ToInt32(dr["NaSkladiste"].ToString());
-                cboNaPoz.SelectedValue = Convert.ToInt32(dr["NaPoziciju"].ToString());
+                RNUcitavanje.Combo(cboSaSklad, dr["SaSkladista"]);
+                RNUcitavanje.Combo(cboSaPoz, dr["SaPozicijeSklad"]);
+                RNUcitavanje.Combo(cboNaSklad, dr["NaSkladiste"]);
+                RNUcitavanje.Combo(cboNaPoz, dr["NaPoziciju"]);
                 txtNalogRealizovao.Text = dr["NalogRealizovao"].ToString();
               //  txtNalogRealizovao.Text = dr["NalogRealizovao"].ToString();
                 txtNalogID.Text = dr["NalogID"].ToString();
@@ -413,13 +417,7 @@ namespace Saobracaj.RadniNalozi
                 {
                     chkZavrsenCIR.Checked = false;
                 }
-                if (dr["DatumRealizacijeCIR"].ToString() == "")
-                {
-                }
-                else
-                {
-                    dtpNalogRealizovaoCIR.Value = Convert.ToDateTime(dr["DatumRealizacijeCIR"].ToString());
-                }
+                RNUcitavanje.Datum(dtpNalogRealizovaoCIR, dr["DatumRealizacijeCIR"]);
 
 
             }
@@ -430,6 +428,7 @@ namespace Saobracaj.RadniNalozi
 
         private void dataGridView1_SelectionChanged(object sender, EventArgs e)
         {
+            ucitavanjeNeuspelo = false;
             try
             {
                 foreach (DataGridViewRow row in dataGridView1.Rows)
@@ -442,7 +441,13 @@ namespace Saobracaj.RadniNalozi
                     }
                 }
             }
-            catch { }
+            catch (Exception ex)
+            {
+                // ITR-04: delimicno ucitan nalog se ne sme snimiti preko ovog ID-ja
+                txtID.Text = "";
+                ucitavanjeNeuspelo = true;
+                RNUcitavanje.PorukaGreske(ex);
+            }
         }
 
         private void toolStripButton3_Click(object sender, EventArgs e)

@@ -14,6 +14,7 @@ namespace Saobracaj.RadniNalozi
     {
         private string connect = Sifarnici.frmLogovanje.connectionString;
         private bool status = false;
+        private bool ucitavanjeNeuspelo = false; // ITR-04
         string kor = Sifarnici.frmLogovanje.user;
         int BrojRN = 0;
 
@@ -316,10 +317,13 @@ namespace Saobracaj.RadniNalozi
         private void tsNew_Click(object sender, EventArgs e)
         {
             status = true;
+            ucitavanjeNeuspelo = false;
             txtID.Text = "";
         }
         private void tsSave_Click(object sender, EventArgs e)
         {
+            if (!RNUcitavanje.SmeDaSnimi(ucitavanjeNeuspelo))
+                return;
             try
             {
                 if (txtID.Text == "")
@@ -380,6 +384,7 @@ namespace Saobracaj.RadniNalozi
         }
         private void dataGridView1_SelectionChanged(object sender, EventArgs e)
         {
+            ucitavanjeNeuspelo = false;
             try
             {
                 foreach (DataGridViewRow row in dataGridView1.Rows)
@@ -392,7 +397,13 @@ namespace Saobracaj.RadniNalozi
                     }
                 }
             }
-            catch { }
+            catch (Exception ex)
+            {
+                // ITR-04: delimicno ucitan nalog se ne sme snimiti preko ovog ID-ja
+                txtID.Text = "";
+                ucitavanjeNeuspelo = true;
+                RNUcitavanje.PorukaGreske(ex);
+            }
         }
         private void VratiPodatkeStavka()
         {
@@ -413,29 +424,29 @@ namespace Saobracaj.RadniNalozi
 
             while (dr.Read())
             {
-                txtDatumRasporeda.Value = Convert.ToDateTime(dr["DatumRasporeda"].ToString());
+                RNUcitavanje.Datum(txtDatumRasporeda, dr["DatumRasporeda"]);
                 // ITR-04: voz se učitava, inače Sačuvaj upiše voz izabran u combo-u
                 if (dr["SaVoznogSredstva"] == DBNull.Value)
                     cboSaSredstva.SelectedIndex = -1;
                 else
                     cboSaSredstva.SelectedValue = Convert.ToInt32(dr["SaVoznogSredstva"]);
                 txtbrojkontejnera.Text = dr["BrojKontejnera"].ToString();
-                cboVrstaKontejnera.SelectedValue = Convert.ToInt32(dr["VrstaKontejnera"].ToString());
-                cboUsluga.SelectedValue = Convert.ToInt32(dr["IdUsluge"].ToString());
+                RNUcitavanje.Combo(cboVrstaKontejnera, dr["VrstaKontejnera"]);
+                RNUcitavanje.Combo(cboUsluga, dr["IdUsluge"]);
                 txtNalogRealizovao.Text = dr["NalogRealizovao"].ToString();
                 txtNalogIzdao.Text = dr["NalogIzdao"].ToString();
-                txtDatumRealizacije.Value = Convert.ToDateTime(dr["DatumRealizacije"].ToString());
+                RNUcitavanje.Datum(txtDatumRealizacije, dr["DatumRealizacije"]);
                 txtPrijemID.Text = dr["PrijemID"].ToString();
                 txtNalogID.Text = dr["NalogID"].ToString();
-                cboBrodar.SelectedValue = Convert.ToInt32(dr["NazivBrodara"].ToString());
-                cboVrstaRobe.SelectedValue = Convert.ToInt32(dr["VrstaRobe"].ToString());
-                cboNaPoz.SelectedValue = Convert.ToInt32(dr["UPozicijaSklad"].ToString());
-                cboNaSklad.SelectedValue = Convert.ToInt32(dr["USkladiste"].ToString());
+                RNUcitavanje.Combo(cboBrodar, dr["NazivBrodara"]);
+                RNUcitavanje.Combo(cboVrstaRobe, dr["VrstaRobe"]);
+                RNUcitavanje.Combo(cboNaPoz, dr["UPozicijaSklad"]);
+                RNUcitavanje.Combo(cboNaSklad, dr["USkladiste"]);
                 txtKamion.Text = dr["Kamion"].ToString();
-                //NIJE DOBRO null   cboPostupak.SelectedValue = Convert.ToInt32(dr["CarinskiPostupak"].ToString());
+                //NIJE DOBRO null   RNUcitavanje.Combo(cboPostupak, dr["CarinskiPostupak"]);
                 txtNapomena.Text = dr["Napomena"].ToString();
                 txtNalogRealizovaoCIR.Text = dr["NalogRealizovaoCIR"].ToString();
-                dtpNalogRealizovaoCIR.Value = Convert.ToDateTime(dr["DatumRealizacijeCIR"].ToString());
+                RNUcitavanje.Datum(dtpNalogRealizovaoCIR, dr["DatumRealizacijeCIR"]);
 
                 if (dr["ZavrsenCIR"].ToString() == "1")
                 { chkZavrsenCIR.Checked = true; }

@@ -514,79 +514,40 @@ WITH Primljeno AS
         s.PDV,
         s.Carina
 ),
-Zavrseno AS
-(
-    SELECT
-        ot.Prijemnica,
-        st.NHM,
-        st.Naziv,
-        st.Naimenovanje,
-        st.JM,
-        st.Valuta,
-        st.Pozicija,
-        st.VrstaPaleta,
-        SUM(ISNULL(st.Koleta, 0)) AS ZavrsenoKoleta,
-        SUM(ISNULL(st.Bruto, 0)) AS ZavrsenoBruto,
-        SUM(ISNULL(st.Neto, 0)) AS ZavrsenoNeto,
-        SUM(ISNULL(st.Vrednost, 0)) AS ZavrsenaVrednost
-    FROM RNCarinskoSkladisteOtpremnicaStavke st
-    INNER JOIN RNCarinskoSkladisteOtpremnica ot
-        ON st.IDNadredjena = ot.ID
-    GROUP BY
-        ot.Prijemnica,
-        st.NHM,
-        st.Naziv,
-        st.Naimenovanje,
-        st.JM,
-        st.Valuta,
-        st.Pozicija,
-        st.VrstaPaleta
-),
+" + StavkaPrijemnice.Zavrseno(StavkaPrijemnice.ImaKolonu(connection)) + @",   -- OSK-05: po ID stavke prijemnice
 Rezervisano AS
 (
     SELECT
-        pom.Prijemnica,
-        pom.NHM,
-        pom.Naziv,
-        pom.Naimenovanje,
-        pom.JM,
-        pom.Valuta,
-        pom.Pozicija,
-        pom.VrstaPaleta,
-        SUM(ISNULL(pom.Koleta, 0)) AS RezervisanoKoleta,
-        SUM(ISNULL(pom.Bruto, 0)) AS RezervisanoBruto,
-        SUM(ISNULL(pom.Neto, 0)) AS RezervisanoNeto,
-        SUM(ISNULL(pom.Vrednost, 0)) AS RezervisanaVrednost,
+        p.IDSkladisneStavke,
+        a.RezervisanoKoleta,
+        a.RezervisanoBruto,
+        a.RezervisanoNeto,
+        a.RezervisanaVrednost,
         RezervisanoRN =
             STUFF
             (
                 (
                     SELECT DISTINCT ', ' + CAST(pom2.IDNadredjena AS varchar(20))
                     FROM RNCarinskoSkladisteOtpremaStavkePom pom2
-                    WHERE ISNULL(pom2.Prijemnica, 0) = ISNULL(pom.Prijemnica, 0)
-                      AND ISNULL(pom2.NHM, 0) = ISNULL(pom.NHM, 0)
-                      AND RTRIM(ISNULL(pom2.Naziv, '')) = RTRIM(ISNULL(pom.Naziv, ''))
-                      AND RTRIM(ISNULL(pom2.Naimenovanje, '')) = RTRIM(ISNULL(pom.Naimenovanje, ''))
-                      AND RTRIM(ISNULL(pom2.JM, '')) = RTRIM(ISNULL(pom.JM, ''))
-                      AND RTRIM(ISNULL(pom2.Valuta, '')) = RTRIM(ISNULL(pom.Valuta, ''))
-                      AND RTRIM(ISNULL(pom2.Pozicija, '')) = RTRIM(ISNULL(pom.Pozicija, ''))
-                      AND ISNULL(pom2.VrstaPaleta, 0) = ISNULL(pom.VrstaPaleta, 0)
+                    WHERE " + StavkaPrijemnice.Uslov(StavkaPrijemnice.ImaKolonu(connection), "pom2", "pom2.Prijemnica", "p") + @"
                     FOR XML PATH(''), TYPE
                 ).value('.', 'nvarchar(max)'),
                 1,
                 2,
                 ''
             )
-    FROM RNCarinskoSkladisteOtpremaStavkePom pom
-    GROUP BY
-        pom.Prijemnica,
-        pom.NHM,
-        pom.Naziv,
-        pom.Naimenovanje,
-        pom.JM,
-        pom.Valuta,
-        pom.Pozicija,
-        pom.VrstaPaleta
+    FROM Primljeno p
+    CROSS APPLY
+    (
+        SELECT
+            SUM(ISNULL(pom.Koleta, 0)) AS RezervisanoKoleta,
+            SUM(ISNULL(pom.Bruto, 0)) AS RezervisanoBruto,
+            SUM(ISNULL(pom.Neto, 0)) AS RezervisanoNeto,
+            SUM(ISNULL(pom.Vrednost, 0)) AS RezervisanaVrednost
+        FROM RNCarinskoSkladisteOtpremaStavkePom pom
+        WHERE " + StavkaPrijemnice.Uslov(StavkaPrijemnice.ImaKolonu(connection), "pom", "pom.Prijemnica", "p") + @"
+    ) a
+    WHERE a.RezervisanoKoleta IS NOT NULL
 ),
 Stock AS
 (
@@ -691,23 +652,9 @@ Stock AS
         p.TabelaPozicija
     FROM Primljeno p
     LEFT JOIN Zavrseno z
-        ON z.Prijemnica = p.Prijemnica
-       AND ISNULL(z.NHM, 0) = ISNULL(p.NHM, 0)
-       AND RTRIM(ISNULL(z.Naziv, '')) = RTRIM(ISNULL(p.Naziv, ''))
-       AND RTRIM(ISNULL(z.Naimenovanje, '')) = RTRIM(ISNULL(p.Naimenovanje, ''))
-       AND RTRIM(ISNULL(z.JM, '')) = RTRIM(ISNULL(p.JM, ''))
-       AND RTRIM(ISNULL(z.Valuta, '')) = RTRIM(ISNULL(p.Valuta, ''))
-       AND RTRIM(ISNULL(z.Pozicija, '')) = RTRIM(ISNULL(p.Pozicija, ''))
-       AND ISNULL(z.VrstaPaleta, 0) = ISNULL(p.VrstaPaleta, 0)
+        ON z.IDSkladisneStavke = p.IDSkladisneStavke
     LEFT JOIN Rezervisano r
-        ON r.Prijemnica = p.Prijemnica
-       AND ISNULL(r.NHM, 0) = ISNULL(p.NHM, 0)
-       AND RTRIM(ISNULL(r.Naziv, '')) = RTRIM(ISNULL(p.Naziv, ''))
-       AND RTRIM(ISNULL(r.Naimenovanje, '')) = RTRIM(ISNULL(p.Naimenovanje, ''))
-       AND RTRIM(ISNULL(r.JM, '')) = RTRIM(ISNULL(p.JM, ''))
-       AND RTRIM(ISNULL(r.Valuta, '')) = RTRIM(ISNULL(p.Valuta, ''))
-       AND RTRIM(ISNULL(r.Pozicija, '')) = RTRIM(ISNULL(p.Pozicija, ''))
-       AND ISNULL(r.VrstaPaleta, 0) = ISNULL(p.VrstaPaleta, 0)
+        ON r.IDSkladisneStavke = p.IDSkladisneStavke
     -- RAZ-13: izlaz po paletama (RNCarinskoPaletaIzlaz) ne upisuje Promet ni stavke otpremnice, a da li to radi
     -- stara otpremnica nije poznato (procedure nisu u repozitorijumu). Izdato je zato veće od dva izvora, ne zbir:
     -- isti izlaz se ne oduzima dva puta. Stavka na paletama ima rezervaciju iz izbora paleta (status 1), ne iz stavki otpreme.

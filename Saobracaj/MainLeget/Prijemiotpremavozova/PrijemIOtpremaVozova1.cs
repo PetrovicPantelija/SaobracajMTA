@@ -106,7 +106,7 @@ namespace Saobracaj.MainLeget.Prijemiotpremavozova
             if (main == null) return;
 
             main.OtvoriFormuSaPravom(
-                btnPrijemIOtpremaVozova1.Text,
+                btnPrijemIOtpremaVozova7.Text,
                 () => new frmVozPrijem()
             );
         }
@@ -117,7 +117,7 @@ namespace Saobracaj.MainLeget.Prijemiotpremavozova
             if (main == null) return;
 
             main.OtvoriFormuSaPravom(
-                btnPrijemIOtpremaVozova2.Text,
+                btnPrijemIOtpremaVozova8.Text,
                 () => new frmVozOtprema()
             );
         }

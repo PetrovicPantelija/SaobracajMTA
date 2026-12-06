@@ -3068,6 +3068,7 @@
       <DependentUpon>RN11PreglediPostavkaKontejnera.cs</DependentUpon>
     </Compile>
     <Compile Include="RadniNalozi\FormirajProvera.cs" />
+    <Compile Include="RadniNalozi\RNUcitavanje.cs" />
     <Compile Include="RadniNalozi\RN12MedjuskladisniKontejnera.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -3892,6 +3893,7 @@
     <Compile Include="Skladista main\NaloziViljuskaristiPregled.Designer.cs">
       <DependentUpon>NaloziViljuskaristiPregled.cs</DependentUpon>
     </Compile>
+    <Compile Include="Skladista main\StavkaPrijemnice.cs" />
     <Compile Include="Skladista main\OtpremaLager.cs">
       <SubType>Form</SubType>
     </Compile>

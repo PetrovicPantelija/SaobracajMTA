@@ -242,6 +242,7 @@ Where MagacinskiBroj=" + MagacinskiBroj, conn2))
         private void VratiStavkeOtpreme(int rn)
         {
             list.Clear();
+            bool imaKolonu = StavkaPrijemnice.ImaKolonu(connection);
 
             using (SqlConnection conn = new SqlConnection(connection))
             {
@@ -313,61 +314,7 @@ Where MagacinskiBroj=" + MagacinskiBroj, conn2))
         s.PDV,
         s.Carina
 ),
-Zavrseno AS
-(
-    SELECT
-        ot.Prijemnica,
-        st.NHM,
-        st.Naziv,
-        st.Naimenovanje,
-        st.JM,
-        st.Valuta,
-        st.Pozicija,
-        st.VrstaPaleta,
-        SUM(ISNULL(st.Koleta, 0)) AS ZavrsenoKoleta,
-        SUM(ISNULL(st.Bruto, 0)) AS ZavrsenoBruto,
-        SUM(ISNULL(st.Neto, 0)) AS ZavrsenoNeto,
-        SUM(ISNULL(st.Vrednost, 0)) AS ZavrsenaVrednost
-    FROM RNCarinskoSkladisteOtpremnicaStavke st
-    INNER JOIN RNCarinskoSkladisteOtpremnica ot
-        ON st.IDNadredjena = ot.ID
-    GROUP BY
-        ot.Prijemnica,
-        st.NHM,
-        st.Naziv,
-        st.Naimenovanje,
-        st.JM,
-        st.Valuta,
-        st.Pozicija,
-        st.VrstaPaleta
-),
-PomOstali AS
-(
-    SELECT
-        Prijemnica,
-        NHM,
-        Naziv,
-        Naimenovanje,
-        JM,
-        Valuta,
-        Pozicija,
-        VrstaPaleta,
-        SUM(ISNULL(Koleta, 0)) AS PomKoleta,
-        SUM(ISNULL(Bruto, 0)) AS PomBruto,
-        SUM(ISNULL(Neto, 0)) AS PomNeto,
-        SUM(ISNULL(Vrednost, 0)) AS PomVrednost
-    FROM RNCarinskoSkladisteOtpremaStavkePom
-    WHERE ISNULL(IDNadredjena, 0) <> @RN
-    GROUP BY
-        Prijemnica,
-        NHM,
-        Naziv,
-        Naimenovanje,
-        JM,
-        Valuta,
-        Pozicija,
-        VrstaPaleta
-),
+" + StavkaPrijemnice.ZavrsenoIPomOstali(imaKolonu, "@RN") + @",   -- OSK-05: po ID stavke prijemnice
 Lager AS
 (
     SELECT
@@ -386,23 +333,9 @@ Lager AS
                  ELSE p.PrimljenaVrednost - ISNULL(z.ZavrsenaVrednost, 0) - ISNULL(po.PomVrednost, 0) END
     FROM Primljeno p
     LEFT JOIN Zavrseno z
-        ON z.Prijemnica = p.Prijemnica
-       AND ISNULL(z.NHM, 0) = ISNULL(p.NHM, 0)
-       AND RTRIM(ISNULL(z.Naziv, '')) = RTRIM(ISNULL(p.Naziv, ''))
-       AND RTRIM(ISNULL(z.Naimenovanje, '')) = RTRIM(ISNULL(p.Naimenovanje, ''))
-       AND RTRIM(ISNULL(z.JM, '')) = RTRIM(ISNULL(p.JM, ''))
-       AND RTRIM(ISNULL(z.Valuta, '')) = RTRIM(ISNULL(p.Valuta, ''))
-       AND RTRIM(ISNULL(z.Pozicija, '')) = RTRIM(ISNULL(p.Pozicija, ''))
-       AND ISNULL(z.VrstaPaleta, 0) = ISNULL(p.VrstaPaleta, 0)
+        ON z.IDSkladisneStavke = p.IDSkladisneStavke
     LEFT JOIN PomOstali po
-        ON po.Prijemnica = p.Prijemnica
-       AND ISNULL(po.NHM, 0) = ISNULL(p.NHM, 0)
-       AND RTRIM(ISNULL(po.Naziv, '')) = RTRIM(ISNULL(p.Naziv, ''))
-       AND RTRIM(ISNULL(po.Naimenovanje, '')) = RTRIM(ISNULL(p.Naimenovanje, ''))
-       AND RTRIM(ISNULL(po.JM, '')) = RTRIM(ISNULL(p.JM, ''))
-       AND RTRIM(ISNULL(po.Valuta, '')) = RTRIM(ISNULL(p.Valuta, ''))
-       AND RTRIM(ISNULL(po.Pozicija, '')) = RTRIM(ISNULL(p.Pozicija, ''))
-       AND ISNULL(po.VrstaPaleta, 0) = ISNULL(p.VrstaPaleta, 0)
+        ON po.IDSkladisneStavke = p.IDSkladisneStavke
 )
 SELECT
     ISNULL(l.IDSkladisneStavke, 0) AS IDStavka,
@@ -442,14 +375,7 @@ SELECT
     o.Kreirao
 FROM RNCarinskoSkladisteOtpremaStavkePom o
 LEFT JOIN Lager l
-    ON l.Prijemnica = o.Prijemnica
-   AND ISNULL(l.NHM, 0) = ISNULL(o.NHM, 0)
-   AND RTRIM(ISNULL(l.Naziv, '')) = RTRIM(ISNULL(o.Naziv, ''))
-   AND RTRIM(ISNULL(l.Naimenovanje, '')) = RTRIM(ISNULL(o.Naimenovanje, ''))
-   AND RTRIM(ISNULL(l.JM, '')) = RTRIM(ISNULL(o.JM, ''))
-   AND RTRIM(ISNULL(l.Valuta, '')) = RTRIM(ISNULL(o.Valuta, ''))
-   AND RTRIM(ISNULL(l.Pozicija, '')) = RTRIM(ISNULL(o.Pozicija, ''))
-   AND ISNULL(l.VrstaPaleta, 0) = ISNULL(o.VrstaPaleta, 0)
+    ON " + StavkaPrijemnice.Uslov(imaKolonu, "o", "o.Prijemnica", "l") + @"
 WHERE o.IDNadredjena = @RN
 ORDER BY o.RB;";
 
@@ -1639,6 +1565,7 @@ Where ID=" + PrijemRN, conn))
             list.Clear();
 
             int trenutniRN = string.IsNullOrWhiteSpace(txtID.Text) ? 0 : Convert.ToInt32(txtID.Text);
+            bool imaKolonu = StavkaPrijemnice.ImaKolonu(connection);
 
             using (SqlConnection conn = new SqlConnection(connection))
             {
@@ -1699,45 +1626,7 @@ Where ID=" + PrijemRN, conn))
         s.PDV,
         s.Carina
 ),
-Zavrseno AS
-(
-    SELECT
-        ot.Prijemnica,
-        st.NHM,
-        st.Naziv,
-        st.Naimenovanje,
-        st.JM,
-        st.Valuta,
-        st.Pozicija,
-        st.VrstaPaleta,
-        SUM(ISNULL(st.Koleta, 0)) AS ZavrsenoKoleta,
-        SUM(ISNULL(st.Bruto, 0)) AS ZavrsenoBruto,
-        SUM(ISNULL(st.Neto, 0)) AS ZavrsenoNeto,
-        SUM(ISNULL(st.Vrednost, 0)) AS ZavrsenaVrednost
-    FROM RNCarinskoSkladisteOtpremnicaStavke st
-    INNER JOIN RNCarinskoSkladisteOtpremnica ot
-        ON st.IDNadredjena = ot.ID
-    GROUP BY
-        ot.Prijemnica,
-        st.NHM,
-        st.Naziv,
-        st.Naimenovanje,
-        st.JM,
-        st.Valuta,
-        st.Pozicija,
-        st.VrstaPaleta
-),
-PomOstali AS
-(
-    SELECT Prijemnica, NHM, Naziv, Naimenovanje, JM, Valuta, Pozicija, VrstaPaleta,
-           SUM(ISNULL(Koleta, 0)) AS PomKoleta,
-           SUM(ISNULL(Bruto, 0)) AS PomBruto,
-           SUM(ISNULL(Neto, 0)) AS PomNeto,
-           SUM(ISNULL(Vrednost, 0)) AS PomVrednost
-    FROM RNCarinskoSkladisteOtpremaStavkePom
-    WHERE ISNULL(IDNadredjena, 0) <> @TrenutniRN
-    GROUP BY Prijemnica, NHM, Naziv, Naimenovanje, JM, Valuta, Pozicija, VrstaPaleta
-)
+" + StavkaPrijemnice.ZavrsenoIPomOstali(imaKolonu, "@TrenutniRN") + @"   -- OSK-05: po ID stavke prijemnice
 SELECT
     p.IDSkladisneStavke,
     p.Prijemnica,
@@ -1764,23 +1653,9 @@ SELECT
     p.TabelaPozicija
 FROM Primljeno p
 LEFT JOIN Zavrseno z
-    ON z.Prijemnica = p.Prijemnica
-   AND ISNULL(z.NHM, 0) = ISNULL(p.NHM, 0)
-   AND RTRIM(ISNULL(z.Naziv, '')) = RTRIM(ISNULL(p.Naziv, ''))
-   AND RTRIM(ISNULL(z.Naimenovanje, '')) = RTRIM(ISNULL(p.Naimenovanje, ''))
-   AND RTRIM(ISNULL(z.JM, '')) = RTRIM(ISNULL(p.JM, ''))
-   AND RTRIM(ISNULL(z.Valuta, '')) = RTRIM(ISNULL(p.Valuta, ''))
-   AND RTRIM(ISNULL(z.Pozicija, '')) = RTRIM(ISNULL(p.Pozicija, ''))
-   AND ISNULL(z.VrstaPaleta, 0) = ISNULL(p.VrstaPaleta, 0)
+    ON z.IDSkladisneStavke = p.IDSkladisneStavke
 LEFT JOIN PomOstali po
-    ON po.Prijemnica = p.Prijemnica
-   AND ISNULL(po.NHM, 0) = ISNULL(p.NHM, 0)
-   AND RTRIM(ISNULL(po.Naziv, '')) = RTRIM(ISNULL(p.Naziv, ''))
-   AND RTRIM(ISNULL(po.Naimenovanje, '')) = RTRIM(ISNULL(p.Naimenovanje, ''))
-   AND RTRIM(ISNULL(po.JM, '')) = RTRIM(ISNULL(p.JM, ''))
-   AND RTRIM(ISNULL(po.Valuta, '')) = RTRIM(ISNULL(p.Valuta, ''))
-   AND RTRIM(ISNULL(po.Pozicija, '')) = RTRIM(ISNULL(p.Pozicija, ''))
-   AND ISNULL(po.VrstaPaleta, 0) = ISNULL(p.VrstaPaleta, 0)
+    ON po.IDSkladisneStavke = p.IDSkladisneStavke
 WHERE
     (CASE WHEN p.KoletaPoPrometu - ISNULL(po.PomKoleta, 0) < 0 THEN 0 ELSE p.KoletaPoPrometu - ISNULL(po.PomKoleta, 0) END > 0.0001
      OR CASE WHEN p.PrimljenoBruto - ISNULL(z.ZavrsenoBruto, 0) - ISNULL(po.PomBruto, 0) < 0 THEN 0 ELSE p.PrimljenoBruto - ISNULL(z.ZavrsenoBruto, 0) - ISNULL(po.PomBruto, 0) END > 0.0001
