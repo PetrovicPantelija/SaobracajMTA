@@ -4744,11 +4744,12 @@ namespace Saobracaj.RadniNalozi
         }
 
         public void UpdRNPPrijemPlatforme(int ID, DateTime DatumRasporeda, string NalogIzdao, DateTime DatumRealizacije, int SaVoznogSredstva, string BrojKontejnera, int VrstaKontejnera,
-            string BrojPlombe, int Izvoznik, int NazivBrodara, int CarinskiPostupak, int InspekcijskiPregled, int VrstaRobe, int NaSkladiste, int NaPozicijuSklad, int IdUsluge,
+            string BrojPlombe, int? Izvoznik, int NazivBrodara, int? CarinskiPostupak, int? InspekcijskiPregled, int VrstaRobe, int NaSkladiste, int NaPozicijuSklad, int IdUsluge,
             string NalogRealizovao, string Napomena, string Kamion, int PrijemID, int NalogID, int Zavrsen, int ZavrsenCIR, string  NalogRealizovaoCIR,
-            DateTime DatumRealizacijeCIR, int USkladisteCIR, int ZavrsenKalmarista, string NalogRealizovaoKal, DateTime DatumRealizacijeKal, int PotrebanCIR,
-            int VizuelniPotreban, int IzUvoza, string VizuelniUradio, DateTime VizuelniDatumReal, int VizuelniZavrsen)
+            DateTime? DatumRealizacijeCIR, int? USkladisteCIR, int ZavrsenKalmarista, string NalogRealizovaoKal, DateTime? DatumRealizacijeKal, int PotrebanCIR,
+            int VizuelniPotreban, int IzUvoza, string VizuelniUradio, DateTime? VizuelniDatumReal, int VizuelniZavrsen)
         {
+            // ITR-01: null se upisuje kao NULL (polje koje nije uneto ostaje prazno)
 
 
 
@@ -4774,9 +4775,9 @@ namespace Saobracaj.RadniNalozi
                             cmd.Parameters.Add(new SqlParameter("@SaVoznogSredstva", SqlDbType.Int) { Value = SaVoznogSredstva });
                             cmd.Parameters.Add(new SqlParameter("@BrojKontejnera", SqlDbType.NVarChar, 50) { Value = BrojKontejnera });
                             cmd.Parameters.Add(new SqlParameter("@BrojPlombe", SqlDbType.NVarChar, 50) { Value = BrojPlombe });
-                            cmd.Parameters.Add(new SqlParameter("@Izvoznik", SqlDbType.Int) { Value = Izvoznik });
-                            cmd.Parameters.Add(new SqlParameter("@CarinskiPostupak", SqlDbType.Int) { Value = CarinskiPostupak });
-                            cmd.Parameters.Add(new SqlParameter("@InspekcijskiPregled", SqlDbType.Int) { Value = InspekcijskiPregled });
+                            cmd.Parameters.Add(new SqlParameter("@Izvoznik", SqlDbType.Int) { Value = (object)Izvoznik ?? DBNull.Value });
+                            cmd.Parameters.Add(new SqlParameter("@CarinskiPostupak", SqlDbType.Int) { Value = (object)CarinskiPostupak ?? DBNull.Value });
+                            cmd.Parameters.Add(new SqlParameter("@InspekcijskiPregled", SqlDbType.Int) { Value = (object)InspekcijskiPregled ?? DBNull.Value });
                             cmd.Parameters.Add(new SqlParameter("@NazivBrodara", SqlDbType.Int) { Value = NazivBrodara });
                             cmd.Parameters.Add(new SqlParameter("@VrstaRobe", SqlDbType.Int) { Value = VrstaRobe });
                             cmd.Parameters.Add(new SqlParameter("@USkladiste", SqlDbType.Int) { Value = NaSkladiste });
@@ -4790,16 +4791,16 @@ namespace Saobracaj.RadniNalozi
                             cmd.Parameters.Add(new SqlParameter("@Zavrsen", SqlDbType.Int) { Value = Zavrsen });
                             cmd.Parameters.Add(new SqlParameter("@ZavrsenCIR", SqlDbType.Int) { Value = ZavrsenCIR });
                             cmd.Parameters.Add(new SqlParameter("@NalogRealizovaoCIR", SqlDbType.NVarChar, 50) { Value = NalogRealizovaoCIR });
-                            cmd.Parameters.Add(new SqlParameter("@DatumRealizacijeCIR", SqlDbType.DateTime) { Value = DatumRealizacijeCIR });
-                            cmd.Parameters.Add(new SqlParameter("@USkladisteCIR", SqlDbType.Int) { Value = USkladisteCIR });
+                            cmd.Parameters.Add(new SqlParameter("@DatumRealizacijeCIR", SqlDbType.DateTime) { Value = (object)DatumRealizacijeCIR ?? DBNull.Value });
+                            cmd.Parameters.Add(new SqlParameter("@USkladisteCIR", SqlDbType.Int) { Value = (object)USkladisteCIR ?? DBNull.Value });
                             cmd.Parameters.Add(new SqlParameter("@ZavrsenKalmarista", SqlDbType.Int) { Value = ZavrsenKalmarista });
                             cmd.Parameters.Add(new SqlParameter("@NalogRealizovaoKal", SqlDbType.NVarChar, 50) { Value = NalogRealizovaoKal });
-                            cmd.Parameters.Add(new SqlParameter("@DatumRealizacijeKal", SqlDbType.DateTime) { Value = DatumRealizacijeKal });
+                            cmd.Parameters.Add(new SqlParameter("@DatumRealizacijeKal", SqlDbType.DateTime) { Value = (object)DatumRealizacijeKal ?? DBNull.Value });
                             cmd.Parameters.Add(new SqlParameter("@PotrebanCIR", SqlDbType.Int) { Value = PotrebanCIR });
                             cmd.Parameters.Add(new SqlParameter("@VizuelniPotreban", SqlDbType.Int) { Value = VizuelniPotreban });
                             cmd.Parameters.Add(new SqlParameter("@IzUvoza", SqlDbType.Int) { Value = IzUvoza });
                             cmd.Parameters.Add(new SqlParameter("@VizuelniUradio", SqlDbType.NVarChar, 30) { Value = VizuelniUradio });
-                            cmd.Parameters.Add(new SqlParameter("@VizuelniDatumReal", SqlDbType.DateTime) { Value = VizuelniDatumReal });
+                            cmd.Parameters.Add(new SqlParameter("@VizuelniDatumReal", SqlDbType.DateTime) { Value = (object)VizuelniDatumReal ?? DBNull.Value });
                             cmd.Parameters.Add(new SqlParameter("@VizuelniZavrsen", SqlDbType.Int) { Value = VizuelniZavrsen });
 
 

@@ -102,7 +102,7 @@ namespace Saobracaj.MainLeget.Prijemiotpremavozova
             if (main == null) return;
 
             main.OtvoriFormuSaPravom(
-                btnPrijemIOtpremaVozova46.Text,
+                btnPrijemIOtpremaVozova47.Text,
                 () => new frmPregledOtpreme(Korisnik)
             );
             

@@ -8,8 +8,9 @@ using System.Windows.Forms;
 namespace Saobracaj.RNI
 {
     // Izvoz slika i dokumenata zapisa (TerminalPriv ili TerminalPrivArhiv) na Desktop lokalnog računara, za slanje komitentima.
-    // Za svaki kontejner pravi se folder Desktop\<kontejner> sa svim slikama i dokumentima zapisa. Fajl istog imena iz ranijeg
-    // izvoza se zamenjuje, pa se izvoz može ponoviti.
+    // Za svaki kontejner pravi se folder Desktop\<kontejner> sa svim slikama i dokumentima zapisa; podfolderi zapisa (Pun,
+    // Prazan...) ostaju podfolderi, a isti podfolder slika i dokumenata se spaja. Fajl istog imena iz ranijeg izvoza se
+    // zamenjuje, pa se izvoz može ponoviti.
     public static class TerminalPrivFajloviNaDesktop
     {
         private const string Naslov = "Izvezi slike i dokumenta";
@@ -55,7 +56,16 @@ namespace Saobracaj.RNI
                 foreach (KeyValuePair<int, string> zapis in zapisi)
                 {
                     string ime = ImeFoldera(zapis.Key, zapis.Value);
-                    List<string> fajlovi = izvori.SelectMany(osnovni => Fajlovi(Path.Combine(osnovni, zapis.Key.ToString()))).ToList();
+                    List<KeyValuePair<string, string>> fajlovi;   // fajl i njegov podfolder u folderu zapisa
+                    try
+                    {
+                        fajlovi = izvori.SelectMany(osnovni => Fajlovi(Path.Combine(osnovni, zapis.Key.ToString()))).ToList();
+                    }
+                    catch (Exception ex)
+                    {
+                        greske.Add(ime + ": " + ex.Message);
+                        continue;
+                    }
                     if (fajlovi.Count == 0)
                     {
                         bezFajlova.Add(ime);
@@ -63,36 +73,29 @@ namespace Saobracaj.RNI
                     }
 
                     string cilj = Path.Combine(desktop, ime);
-                    try
+                    foreach (KeyValuePair<string, string> izvor in fajlovi)
                     {
-                        Directory.CreateDirectory(cilj);
-                    }
-                    catch (Exception ex)
-                    {
-                        greske.Add(cilj + ": " + ex.Message);
-                        continue;
-                    }
+                        string ciljFolder = izvor.Value.Length == 0 ? cilj : Path.Combine(cilj, izvor.Value);
+                        HashSet<string> imena;
+                        if (!kopirano.TryGetValue(ciljFolder, out imena))
+                        {
+                            imena = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                            kopirano[ciljFolder] = imena;
+                        }
 
-                    HashSet<string> imena;
-                    if (!kopirano.TryGetValue(cilj, out imena))
-                    {
-                        imena = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-                        kopirano[cilj] = imena;
-                        folderi.Add(cilj);
-                    }
-
-                    foreach (string izvor in fajlovi)
-                    {
-                        string imeFajla = SlobodnoIme(imena, Path.GetFileName(izvor));
+                        string imeFajla = SlobodnoIme(imena, Path.GetFileName(izvor.Key));
                         try
                         {
-                            File.Copy(izvor, Path.Combine(cilj, imeFajla), true);
+                            Directory.CreateDirectory(ciljFolder);
+                            File.Copy(izvor.Key, Path.Combine(ciljFolder, imeFajla), true);
                             imena.Add(imeFajla);
                             brojFajlova++;
+                            if (!folderi.Contains(cilj, StringComparer.OrdinalIgnoreCase))
+                                folderi.Add(cilj);
                         }
                         catch (Exception ex)
                         {
-                            greske.Add(ime + "\\" + Path.GetFileName(izvor) + ": " + ex.Message);
+                            greske.Add(Path.Combine(ime, izvor.Value, Path.GetFileName(izvor.Key)) + ": " + ex.Message);
                         }
                     }
                 }
@@ -143,15 +146,11 @@ namespace Saobracaj.RNI
                 greske.Count > 0 ? MessageBoxIcon.Warning : MessageBoxIcon.Information);
         }
 
-        // Fajlovi foldera zapisa, bez skrivenih i sistemskih (Thumbs.db, desktop.ini)
-        private static IEnumerable<string> Fajlovi(string folder)
+        // Fajlovi foldera zapisa i svih podfoldera (bez skrivenih i sistemskih), sa podfolderom u kom je fajl ("" za glavni)
+        private static IEnumerable<KeyValuePair<string, string>> Fajlovi(string folder)
         {
-            if (!Directory.Exists(folder))
-                return new string[0];
-
-            return Directory.GetFiles(folder)
-                .Where(f => (File.GetAttributes(f) & (FileAttributes.Hidden | FileAttributes.System)) == 0)
-                .OrderBy(f => f, StringComparer.OrdinalIgnoreCase);
+            return TerminalPrivFolderi.Fajlovi(folder)
+                .Select(f => new KeyValuePair<string, string>(f.FullName, TerminalPrivFolderi.Podfolder(folder, f.FullName)));
         }
 
         // Ime foldera je kontejner, bez znakova koje Windows ne dozvoljava; zapis bez kontejnera dobija "ID <broj>"

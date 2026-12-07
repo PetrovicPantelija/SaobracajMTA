@@ -373,6 +373,23 @@ namespace Saobracaj.Uvoz
             ChangeTextBoxGradientPanel2();
             ChangeTextBoxGradientPanel3();
             Korisnik = KorisnikTekuci;
+            // ITR-05: polja naloga prate tekući red i pri izboru tastaturom ili filterom, ne samo na klik
+            gridGroupingControl1.CurrentRecordContextChange += (s, ev) =>
+            {
+                if (ev.Action == CurrentRecordAction.EnterRecordComplete)
+                    PopuniIzZapisa(gridGroupingControl1.Table.CurrentRecord);
+            };
+        }
+
+        // Svi podaci izabranog naloga iz jednog zapisa; null prazni polja
+        private void PopuniIzZapisa(Record r)
+        {
+            textBox1.Text = r == null ? "" : Convert.ToString(r.GetValue("BrojOsnov"));
+            txtNALOGID.Text = r == null ? "" : Convert.ToString(r.GetValue("ID"));
+            txtTip.Text = r == null ? "" : Convert.ToString(r.GetValue("TipDokPrevoza"));
+            txtTipBroj.Text = r == null ? "" : Convert.ToString(r.GetValue("BrojDokPrevoza"));
+            txtRNTip.Text = r == null ? "" : Convert.ToString(r.GetValue("TipRN"));
+            txtRNBroj.Text = r == null ? "" : Convert.ToString(r.GetValue("BrojRN"));
         }
 
         private void toolStripButton1_Click(object sender, EventArgs e)
@@ -1112,16 +1129,7 @@ namespace Saobracaj.Uvoz
             try
             {
                 if (gridGroupingControl1.Table.CurrentRecord != null)
-                {
-                    textBox1.Text = gridGroupingControl1.Table.CurrentRecord.GetValue("BrojOsnov").ToString();
-                    txtNALOGID.Text = gridGroupingControl1.Table.CurrentRecord.GetValue("ID").ToString();
-                 //   RadniNalogInterni.TipDokPrevoza, RadniNalogInterni.BrojDokPrevoza, RadniNalogInterni.TipRN, RadniNalogInterni.BrojRN
-                    txtTip.Text = gridGroupingControl1.Table.CurrentRecord.GetValue("TipDokPrevoza").ToString();
-                    txtTipBroj.Text = gridGroupingControl1.Table.CurrentRecord.GetValue("BrojDokPrevoza").ToString();
-                    txtRNTip.Text = gridGroupingControl1.Table.CurrentRecord.GetValue("TipRN").ToString();
-                    txtRNBroj.Text = gridGroupingControl1.Table.CurrentRecord.GetValue("BrojRN").ToString();
-                    // txtSifra.Text = gridGroupingControl1.Table.CurrentRecord.GetValue("ID").ToString();
-                }
+                    PopuniIzZapisa(gridGroupingControl1.Table.CurrentRecord);
 
             }
             catch (Exception ex)
@@ -1154,15 +1162,32 @@ namespace Saobracaj.Uvoz
         {
             try
             {
-                if (this.gridGroupingControl1.Table.SelectedRecords.Count > 0)
+                if (this.gridGroupingControl1.Table.SelectedRecords.Count == 0)
                 {
-                    foreach (SelectedRecord selectedRecord in this.gridGroupingControl1.Table.SelectedRecords)
-                    {
-                        InsertRadniNalogInterni ins = new InsertRadniNalogInterni();
-                        ins.PromeniStatusStorno(Convert.ToInt32(selectedRecord.Record.GetValue("ID").ToString()));
-
-                    }
+                    MessageBox.Show("Izaberite naloge koje stornirate.", "Storniraj", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
                 }
+                // ITR-07: nalog za koji je već formiran RN se ne stornira
+                int stornirano = 0;
+                var saRN = new System.Collections.Generic.List<string>();
+                foreach (SelectedRecord selectedRecord in this.gridGroupingControl1.Table.SelectedRecords)
+                {
+                    int.TryParse(Convert.ToString(selectedRecord.Record.GetValue("BrojRN")), out int brojRN);
+                    string id = Convert.ToString(selectedRecord.Record.GetValue("ID"));
+                    if (brojRN > 0)
+                    {
+                        saRN.Add(id);
+                        continue;
+                    }
+                    InsertRadniNalogInterni ins = new InsertRadniNalogInterni();
+                    ins.PromeniStatusStorno(Convert.ToInt32(id));
+                    stornirano++;
+                }
+                toolStripButton1_Click(sender, e);   // lista sa novim statusom
+                string poruka = "Stornirano naloga: " + stornirano + ".";
+                if (saRN.Count > 0)
+                    poruka += "\nNisu stornirani (već imaju RN): " + string.Join(", ", saRN) + ".";
+                MessageBox.Show(poruka, "Storniraj", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
@@ -1175,17 +1200,20 @@ namespace Saobracaj.Uvoz
         {
             try
             {
-                if (this.gridGroupingControl1.Table.SelectedRecords.Count > 0)
+                if (this.gridGroupingControl1.Table.SelectedRecords.Count == 0)
                 {
-                    foreach (SelectedRecord selectedRecord in this.gridGroupingControl1.Table.SelectedRecords)
-                    {
-                        Saobracaj.Uvoz.InsertRadniNalogInterni ins = new Saobracaj.Uvoz.InsertRadniNalogInterni();
-                        ins.UpdRadniNalogInterniZavrsen(Convert.ToInt32(selectedRecord.Record.GetValue("ID").ToString()), Korisnik);
-                        //To get the cell value of particular column of selected records   
-                        //  string cellValue = selectedRecord.Record.GetValue("ID").ToString();
-                        // MessageBox.Show(cellValue);
-                    }
+                    MessageBox.Show("Izaberite naloge koje završavate.", "Završi", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
                 }
+                int zavrseno = 0;
+                foreach (SelectedRecord selectedRecord in this.gridGroupingControl1.Table.SelectedRecords)
+                {
+                    Saobracaj.Uvoz.InsertRadniNalogInterni ins = new Saobracaj.Uvoz.InsertRadniNalogInterni();
+                    ins.UpdRadniNalogInterniZavrsen(Convert.ToInt32(selectedRecord.Record.GetValue("ID").ToString()), Korisnik);
+                    zavrseno++;
+                }
+                toolStripButton1_Click(sender, e);   // ITR-07: lista sa novim statusom
+                MessageBox.Show("Završeno naloga: " + zavrseno + ".", "Završi", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (Exception ex)
             {
@@ -1499,7 +1527,7 @@ namespace Saobracaj.Uvoz
             {
                    Uradjen = 1; 
                    TipRN =  dr["TipRN"].ToString().TrimEnd();
-                   BrojRN = Convert.ToInt32(dr["BrojRN"].ToString().TrimEnd());
+                   BrojRN = dr["BrojRN"] == DBNull.Value ? 0 : Convert.ToInt32(dr["BrojRN"].ToString().TrimEnd());   // ITR-06: NULL = nema RN
                 if (BrojRN == 0)
                 {
                     Uradjen = 0;
@@ -1557,6 +1585,13 @@ namespace Saobracaj.Uvoz
                 return;
                 }
                 int scenarioIzGrida = 0;
+                // ITR-05: scenario i manipulacija moraju biti iz istog naloga kao txtNALOGID
+                if (gridGroupingControl1.Table.CurrentRecord != null
+                    && Convert.ToString(gridGroupingControl1.Table.CurrentRecord.GetValue("ID")) != txtNALOGID.Text)
+                {
+                    MessageBox.Show("Izabrani red i nalog u polju se razlikuju. Izaberite nalog ponovo.", "Formiraj RN", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
                 if (gridGroupingControl1.Table.CurrentRecord != null)
                 {
                     object val = gridGroupingControl1.Table.CurrentRecord.GetValue("Scenario");
@@ -2016,6 +2051,7 @@ namespace Saobracaj.Uvoz
                     tabela.Rows.RemoveAt(i);
             }
             gridGroupingControl1.Table.SelectedRecords.Clear();
+            PopuniIzZapisa(null);   // ITR-05: polja ne ostaju na obrisanom nalogu
         }
 
         private void button4_Click_1(object sender, EventArgs e)

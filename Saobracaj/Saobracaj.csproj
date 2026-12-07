@@ -3068,6 +3068,7 @@
       <DependentUpon>RN11PreglediPostavkaKontejnera.cs</DependentUpon>
     </Compile>
     <Compile Include="RadniNalozi\FormirajProvera.cs" />
+    <Compile Include="RadniNalozi\RNUcitavanje.cs" />
     <Compile Include="RadniNalozi\RN12MedjuskladisniKontejnera.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -3142,6 +3143,18 @@
       <DependentUpon>frmTerminalPrivremeni.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="RNI\frmTerminalPrivremeni.Ponistavanje.cs">
+      <DependentUpon>frmTerminalPrivremeni.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RNI\frmTerminalPrivremeni.Kamion.cs">
+      <DependentUpon>frmTerminalPrivremeni.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RNI\frmTerminalPrivremeni.Backup.cs">
+      <DependentUpon>frmTerminalPrivremeni.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="RNI\frmTerminalPrivremeniExcel.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -3159,6 +3172,10 @@
     </Compile>
     <Compile Include="RNI\frmTerminalPrivremeniArhiva.Designer.cs">
       <DependentUpon>frmTerminalPrivremeniArhiva.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RNI\frmTerminalPrivremeniArhiva.Izvoz.cs">
+      <DependentUpon>frmTerminalPrivremeniArhiva.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="RNI\frmTerminalPrivremeniLog.cs">
       <SubType>Form</SubType>
@@ -3181,6 +3198,8 @@
     <Compile Include="RNI\TerminalPrivOOCLMailIzvoz.cs" />
     <Compile Include="RNI\TerminalPrivOpstiIzvoz.cs" />
     <Compile Include="RNI\TerminalPrivFajloviNaDesktop.cs" />
+    <Compile Include="RNI\TerminalPrivFolderi.cs" />
+    <Compile Include="RNI\TerminalPrivBackup.cs" />
     <Compile Include="RNI\frmTerminalPrivremeniSlike.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -3892,6 +3911,7 @@
     <Compile Include="Skladista main\NaloziViljuskaristiPregled.Designer.cs">
       <DependentUpon>NaloziViljuskaristiPregled.cs</DependentUpon>
     </Compile>
+    <Compile Include="Skladista main\StavkaPrijemnice.cs" />
     <Compile Include="Skladista main\OtpremaLager.cs">
       <SubType>Form</SubType>
     </Compile>

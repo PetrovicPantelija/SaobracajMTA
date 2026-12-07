@@ -566,61 +566,7 @@ ORDER BY Promet.MagacinskiBroj DESC", conn))
         s.PDV,
         s.Carina
 ),
-Zavrseno AS
-(
-    SELECT
-        ot.Prijemnica,
-        st.NHM,
-        st.Naziv,
-        st.Naimenovanje,
-        st.JM,
-        st.Valuta,
-        st.Pozicija,
-        st.VrstaPaleta,
-        SUM(ISNULL(st.Koleta, 0)) AS ZavrsenoKoleta,
-        SUM(ISNULL(st.Bruto, 0)) AS ZavrsenoBruto,
-        SUM(ISNULL(st.Neto, 0)) AS ZavrsenoNeto,
-        SUM(ISNULL(st.Vrednost, 0)) AS ZavrsenaVrednost
-    FROM RNCarinskoSkladisteOtpremnicaStavke st
-    INNER JOIN RNCarinskoSkladisteOtpremnica ot
-        ON st.IDNadredjena = ot.ID
-    GROUP BY
-        ot.Prijemnica,
-        st.NHM,
-        st.Naziv,
-        st.Naimenovanje,
-        st.JM,
-        st.Valuta,
-        st.Pozicija,
-        st.VrstaPaleta
-),
-PomOstali AS
-(
-    SELECT
-        Prijemnica,
-        NHM,
-        Naziv,
-        Naimenovanje,
-        JM,
-        Valuta,
-        Pozicija,
-        VrstaPaleta,
-        SUM(ISNULL(Koleta, 0)) AS PomKoleta,
-        SUM(ISNULL(Bruto, 0)) AS PomBruto,
-        SUM(ISNULL(Neto, 0)) AS PomNeto,
-        SUM(ISNULL(Vrednost, 0)) AS PomVrednost
-    FROM RNCarinskoSkladisteOtpremaStavkePom
-    WHERE ISNULL(IDNadredjena, 0) <> ISNULL(@TrenutniRN, 0)
-    GROUP BY
-        Prijemnica,
-        NHM,
-        Naziv,
-        Naimenovanje,
-        JM,
-        Valuta,
-        Pozicija,
-        VrstaPaleta
-),
+" + StavkaPrijemnice.ZavrsenoIPomOstali(StavkaPrijemnice.ImaKolonu(connection), "@TrenutniRN") + @",   -- OSK-05: po ID stavke prijemnice
 Stock AS
 (
     SELECT
@@ -660,23 +606,9 @@ Stock AS
         p.TabelaPozicija
     FROM Primljeno p
     LEFT JOIN Zavrseno z
-        ON z.Prijemnica = p.Prijemnica
-       AND ISNULL(z.NHM, 0) = ISNULL(p.NHM, 0)
-       AND RTRIM(ISNULL(z.Naziv, '')) = RTRIM(ISNULL(p.Naziv, ''))
-       AND RTRIM(ISNULL(z.Naimenovanje, '')) = RTRIM(ISNULL(p.Naimenovanje, ''))
-       AND RTRIM(ISNULL(z.JM, '')) = RTRIM(ISNULL(p.JM, ''))
-       AND RTRIM(ISNULL(z.Valuta, '')) = RTRIM(ISNULL(p.Valuta, ''))
-       AND RTRIM(ISNULL(z.Pozicija, '')) = RTRIM(ISNULL(p.Pozicija, ''))
-       AND ISNULL(z.VrstaPaleta, 0) = ISNULL(p.VrstaPaleta, 0)
+        ON z.IDSkladisneStavke = p.IDSkladisneStavke
     LEFT JOIN PomOstali po
-        ON po.Prijemnica = p.Prijemnica
-       AND ISNULL(po.NHM, 0) = ISNULL(p.NHM, 0)
-       AND RTRIM(ISNULL(po.Naziv, '')) = RTRIM(ISNULL(p.Naziv, ''))
-       AND RTRIM(ISNULL(po.Naimenovanje, '')) = RTRIM(ISNULL(p.Naimenovanje, ''))
-       AND RTRIM(ISNULL(po.JM, '')) = RTRIM(ISNULL(p.JM, ''))
-       AND RTRIM(ISNULL(po.Valuta, '')) = RTRIM(ISNULL(p.Valuta, ''))
-       AND RTRIM(ISNULL(po.Pozicija, '')) = RTRIM(ISNULL(p.Pozicija, ''))
-       AND ISNULL(po.VrstaPaleta, 0) = ISNULL(p.VrstaPaleta, 0)
+        ON po.IDSkladisneStavke = p.IDSkladisneStavke
 )
 SELECT
     IDSkladisneStavke,

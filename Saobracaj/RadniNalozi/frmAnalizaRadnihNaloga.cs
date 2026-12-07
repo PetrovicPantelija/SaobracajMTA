@@ -60,7 +60,7 @@ namespace Saobracaj.RadniNalozi
 " inner join VrstaManipulacije on VrstaManipulacije.ID = TerminalRadniNalozi.IDUsluge " +
 " inner join PrijemKontejneraVoz on RNPrijemVoza.PrijemID = PrijemKontejneraVoz.ID " +
 " inner join Voz on PrijemKontejneraVoz.IdVoza = Voz.ID " +
-" inner join PrijemKontejneraVozStavke on PrijemKontejneraVozStavke.BrojKontejnera = TerminalRadniNalozi.BrojKontejnera " +
+" inner join PrijemKontejneraVozStavke on PrijemKontejneraVozStavke.BrojKontejnera = TerminalRadniNalozi.BrojKontejnera and PrijemKontejneraVozStavke.IDNadredjenog = PrijemKontejneraVoz.ID " +
 " inner join UvozKonacna on UvozKonacna.ID = PrijemKontejneraVozStavke.KontejnerID " +
 " inner join TipKontenjera on TipKontenjera.ID = UvozKonacna.TipKontejnera " +
 " inner join PArtnerji On PArtnerji.PaSifra = UvozKonacna.Uvoznik " +
@@ -106,7 +106,7 @@ namespace Saobracaj.RadniNalozi
 " inner join VrstaManipulacije on VrstaManipulacije.ID = TerminalRadniNalozi.IDUsluge " +
 " inner join PrijemKontejneraVoz on RNPrijemVoza.PrijemID = PrijemKontejneraVoz.ID " +
 " inner join Voz on PrijemKontejneraVoz.IdVoza = Voz.ID " +
-" inner join PrijemKontejneraVozStavke on PrijemKontejneraVozStavke.BrojKontejnera = TerminalRadniNalozi.BrojKontejnera " +
+" inner join PrijemKontejneraVozStavke on PrijemKontejneraVozStavke.BrojKontejnera = TerminalRadniNalozi.BrojKontejnera and PrijemKontejneraVozStavke.IDNadredjenog = PrijemKontejneraVoz.ID " +
 " inner join UvozKonacna on UvozKonacna.ID = PrijemKontejneraVozStavke.KontejnerID " +
 " inner join TipKontenjera on TipKontenjera.ID = UvozKonacna.TipKontejnera " +
 " inner join PArtnerji On PArtnerji.PaSifra = UvozKonacna.Uvoznik " +
@@ -195,7 +195,7 @@ namespace Saobracaj.RadniNalozi
 " inner join Pozicija on Pozicija.ID = RNPrijemPlatforme.UPozicijaSklad " +
 " inner join VrstaManipulacije on VrstaManipulacije.ID = TerminalRadniNalozi.IDUsluge " +
 " inner join PrijemKontejneraVoz on RNPrijemPlatforme.PrijemID = PrijemKontejneraVoz.ID " +
-" inner join PrijemKontejneraVozStavke on PrijemKontejneraVozStavke.BrojKontejnera = TerminalRadniNalozi.BrojKontejnera " +
+" inner join PrijemKontejneraVozStavke on PrijemKontejneraVozStavke.BrojKontejnera = TerminalRadniNalozi.BrojKontejnera and PrijemKontejneraVozStavke.IDNadredjenog = PrijemKontejneraVoz.ID " +
 " inner join Izvoz on Izvoz.ID = PrijemKontejneraVozStavke.KontejnerID " +
 " inner join TipKontenjera on TipKontenjera.ID = Izvoz.VrstaKontejnera " +
 " inner join PArtnerji On PArtnerji.PaSifra = Izvoz.Izvoznik " +

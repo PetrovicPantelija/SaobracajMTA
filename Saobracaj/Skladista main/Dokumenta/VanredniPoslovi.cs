@@ -431,16 +431,36 @@ namespace Saobracaj.Skladista_main.Dokumenta
         private void cboVlasnikRobe_SelectionChangeCommitted(object sender, EventArgs e)
         {
 
-            var conn = new SqlConnection(connection);
-            conn.Open();
-            var cmd = new SqlCommand("SELECT PaEMatSt1 from Partnerji Where PaSifra=" + Convert.ToInt32(cboVlasnikRobe.SelectedValue), conn);
-            SqlDataReader dr = cmd.ExecuteReader();
-            while (dr.Read())
+            // OSK-02: strani partner nema numerički matični broj (prazno ili slova); tada je PIB 0 i polje ostaje prazno,
+            // umesto FormatException. Snimanje čita polje preko CeoBroj, kao Otprema.
+            PIB = 0;
+            txtPIB.Text = "";
+            int sifra = CeoBroj(cboVlasnikRobe.SelectedValue);
+            if (sifra == 0)
+                return;
+            try
             {
-                PIB = Convert.ToInt32(dr[0].ToString());
-                txtPIB.Text = PIB.ToString();
+                using (var conn = new SqlConnection(connection))
+                using (var cmd = new SqlCommand("SELECT PaEMatSt1 from Partnerji Where PaSifra = @PaSifra", conn))
+                {
+                    cmd.Parameters.Add("@PaSifra", SqlDbType.Int).Value = sifra;
+                    conn.Open();
+                    object v = cmd.ExecuteScalar();
+                    PIB = CeoBroj(v);
+                    if (PIB != 0)
+                        txtPIB.Text = PIB.ToString();
+                }
             }
-            conn.Close();
+            catch (Exception ex)
+            {
+                MessageBox.Show("Matični broj vlasnika robe nije učitan.\n\n" + ex.Message);
+            }
+        }
+
+        private static int CeoBroj(object v)
+        {
+            int n;
+            return v != null && v != DBNull.Value && int.TryParse(v.ToString().Trim(), out n) ? n : 0;
         }
         int Formiran = 0;
         int? NULL;
@@ -544,7 +564,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
 
                     ins.UpdateRadniNalog(Convert.ToInt32(txtID.Text), stariStatus, stariDatum, stariKorisnik, Vrsta, Tip, textBox1.Text.ToString().TrimEnd(), MagacinskiBroj, Convert.ToInt32(cboNalogodavac.SelectedValue),
                         Convert.ToInt32(cboCarinskiPostupak.SelectedValue), txtOpisPosla.Text.ToString().TrimEnd(), Convert.ToInt32(cboVlasnikRobe.SelectedValue), txtVrstaRobe.Text.ToString().TrimEnd(),
-                        txtNacinPakovanja.Text.ToString().TrimEnd(), Convert.ToInt32(cboADR.SelectedValue), Convert.ToInt32(txtPIB.Text), Convert.ToInt32(cboTipTransportaOtprema.SelectedValue),
+                        txtNacinPakovanja.Text.ToString().TrimEnd(), Convert.ToInt32(cboADR.SelectedValue), CeoBroj(txtPIB.Text), Convert.ToInt32(cboTipTransportaOtprema.SelectedValue),
                         Convert.ToInt32(cboVrstaKamionaOtprema.SelectedValue), txtVoziloOtprema.Text.ToString().TrimEnd(), txtVozacOtprema.Text.ToString().TrimEnd(), txtLKOtprema.Text.ToString().TrimEnd(),
                         txtTelefonOtprema.Text.ToString().TrimEnd(), Convert.ToInt32(cboCarinarnicaOtprema.SelectedValue), Convert.ToInt32(cboSpediterOtprema.SelectedValue), txtKontakOsobaSpediterOtprema.Text.ToString().TrimEnd(),
                         Convert.ToInt32(cboMestoIstovaraOtprema.SelectedValue), txtAdresaOtprema.Text.ToString().TrimEnd(), txtKontaktOsobaOtprema.Text.ToString().TrimEnd(), Convert.ToDateTime(planiranoVremeOtprema.Value),
@@ -612,7 +632,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
                     }
                     ins.InsertRadniNalog("Kreiran", DateTime.Now, Korisnik, Vrsta, Tip, textBox1.Text.ToString().TrimEnd(), MagacinskiBroj, Convert.ToInt32(cboNalogodavac.SelectedValue),
                         Convert.ToInt32(cboCarinskiPostupak.SelectedValue), txtOpisPosla.Text.ToString().TrimEnd(), Convert.ToInt32(cboVlasnikRobe.SelectedValue), txtVrstaRobe.Text.ToString().TrimEnd(),
-                        txtNacinPakovanja.Text.ToString().TrimEnd(), Convert.ToInt32(cboADR.SelectedValue), Convert.ToInt32(txtPIB.Text), Convert.ToInt32(cboTipTransportaOtprema.SelectedValue),
+                        txtNacinPakovanja.Text.ToString().TrimEnd(), Convert.ToInt32(cboADR.SelectedValue), CeoBroj(txtPIB.Text), Convert.ToInt32(cboTipTransportaOtprema.SelectedValue),
                         Convert.ToInt32(cboVrstaKamionaOtprema.SelectedValue), txtVoziloOtprema.Text.ToString().TrimEnd(), txtVozacOtprema.Text.ToString().TrimEnd(), txtLKOtprema.Text.ToString().TrimEnd(),
                         txtTelefonOtprema.Text.ToString().TrimEnd(), Convert.ToInt32(cboCarinarnicaOtprema.SelectedValue), Convert.ToInt32(cboSpediterOtprema.SelectedValue), txtKontakOsobaSpediterOtprema.Text.ToString().TrimEnd(),
                         Convert.ToInt32(cboMestoIstovaraOtprema.SelectedValue), txtAdresaOtprema.Text.ToString().TrimEnd(), txtKontaktOsobaOtprema.Text.ToString().TrimEnd(), Convert.ToDateTime(planiranoVremeOtprema.Value),
@@ -696,7 +716,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
 
                     ins.UpdateRadniNalog(Convert.ToInt32(txtID.Text), stariStatus, stariDatum, stariKorisnik, Vrsta, Tip, textBox1.Text.ToString().TrimEnd(), MagacinskiBroj, Convert.ToInt32(cboNalogodavac.SelectedValue),
                         Convert.ToInt32(cboCarinskiPostupak.SelectedValue), txtOpisPosla.Text.ToString().TrimEnd(), Convert.ToInt32(cboVlasnikRobe.SelectedValue), txtVrstaRobe.Text.ToString().TrimEnd(),
-                        txtNacinPakovanja.Text.ToString().TrimEnd(), Convert.ToInt32(cboADR.SelectedValue), Convert.ToInt32(txtPIB.Text), Convert.ToInt32(cboTipTransportaOtprema.SelectedValue),
+                        txtNacinPakovanja.Text.ToString().TrimEnd(), Convert.ToInt32(cboADR.SelectedValue), CeoBroj(txtPIB.Text), Convert.ToInt32(cboTipTransportaOtprema.SelectedValue),
                         Convert.ToInt32(cboVrstaKamionaOtprema.SelectedValue), txtVoziloOtprema.Text.ToString().TrimEnd(), txtVozacOtprema.Text.ToString().TrimEnd(), txtLKOtprema.Text.ToString().TrimEnd(),
                         txtTelefonOtprema.Text.ToString().TrimEnd(), Convert.ToInt32(cboCarinarnicaOtprema.SelectedValue), Convert.ToInt32(cboSpediterOtprema.SelectedValue), txtKontakOsobaSpediterOtprema.Text.ToString().TrimEnd(),
                         Convert.ToInt32(cboMestoIstovaraOtprema.SelectedValue), txtAdresaOtprema.Text.ToString().TrimEnd(), txtKontaktOsobaOtprema.Text.ToString().TrimEnd(), Convert.ToDateTime(planiranoVremeOtprema.Value),

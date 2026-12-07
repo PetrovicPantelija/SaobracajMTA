@@ -1501,7 +1501,8 @@ END
 GO
 
 -- Uvoz iz Excel-a (frmTerminalPrivremeniExcel): upisuju se samo polja koja se uvoze, ostala ostaju NULL
--- Excel kolona C -> KONTEJNER, D -> VRSTA, K -> BRODAR, L -> NALOGODAVAC/UVOZ, T -> POSTUPAK/UVOZ, M -> UVOZNIK, H -> PLOMBA_UVOZ
+-- Excel kolona C -> KONTEJNER, D -> VRSTA, K -> BRODAR, L -> NALOGODAVAC/UVOZ, T -> POSTUPAK/UVOZ, M -> UVOZNIK, H -> BL/UVOZ,
+-- AC -> VOZ/kamion, E -> L/R, AJ -> PLOMBA_UVOZ; izvozni voz još AL -> BOOKING/IZVOZ i AM -> PLOMBA_UVOZ (kad AM nije prazna)
 IF OBJECT_ID('dbo.insTerminalPrivFromExcel', 'P') IS NOT NULL DROP PROCEDURE dbo.insTerminalPrivFromExcel;
 GO
 CREATE PROCEDURE dbo.insTerminalPrivFromExcel
@@ -1511,16 +1512,17 @@ CREATE PROCEDURE dbo.insTerminalPrivFromExcel
     @NALOGODAVAC_UVOZ nvarchar(50) = NULL,
     @POSTUPAK_UVOZ nvarchar(50) = NULL,
     @UVOZNIK nvarchar(50) = NULL,
-    @PLOMBA_UVOZ nvarchar(30) = NULL,    -- program ga više ne šalje; ostaje zbog starije verzije programa
+    @PLOMBA_UVOZ nvarchar(30) = NULL,    -- kolona AJ u Excel-u; za izvozni voz AM kad nije prazna
     @VOZ_KAMION nvarchar(30) = NULL,     -- kolona AC u Excel-u (najava voza, broj voza)
     @BL_UVOZ nvarchar(30) = NULL,        -- kolona H u Excel-u
-    @L_R nvarchar(30) = NULL             -- kolona E u Excel-u (R/L)
+    @L_R nvarchar(30) = NULL,            -- kolona E u Excel-u (R/L)
+    @BOOKING_IZVOZ nvarchar(30) = NULL   -- kolona AL u Excel-u, samo za izvozni voz
 AS
 BEGIN
     SET NOCOUNT ON;
 
-    INSERT INTO dbo.TerminalPriv ([KONTEJNER], [VRSTA], [BRODAR], [NALOGODAVAC/UVOZ], [POSTUPAK/UVOZ], [UVOZNIK], [PLOMBA_UVOZ], [VOZ/kamion], [BL/UVOZ], [L/R])
-    VALUES (@KONTEJNER, @VRSTA, @BRODAR, @NALOGODAVAC_UVOZ, @POSTUPAK_UVOZ, @UVOZNIK, @PLOMBA_UVOZ, @VOZ_KAMION, @BL_UVOZ, @L_R);
+    INSERT INTO dbo.TerminalPriv ([KONTEJNER], [VRSTA], [BRODAR], [NALOGODAVAC/UVOZ], [POSTUPAK/UVOZ], [UVOZNIK], [PLOMBA_UVOZ], [VOZ/kamion], [BL/UVOZ], [L/R], [BOOKING/IZVOZ])
+    VALUES (@KONTEJNER, @VRSTA, @BRODAR, @NALOGODAVAC_UVOZ, @POSTUPAK_UVOZ, @UVOZNIK, @PLOMBA_UVOZ, @VOZ_KAMION, @BL_UVOZ, @L_R, @BOOKING_IZVOZ);
 END
 GO
 

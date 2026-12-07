@@ -25,6 +25,7 @@ namespace Saobracaj.RNI
         public frmTerminalPrivremeniArhiva()
         {
             InitializeComponent();
+            PovezIzvozIFiltere();
         }
 
         private void frmTerminalPrivremeniArhiva_Load(object sender, EventArgs e)
@@ -60,7 +61,8 @@ namespace Saobracaj.RNI
             }
 
             PodesiKolone();
-            Text = "Arhivirani podaci (" + dt.Rows.Count + ")";
+            PovezFiltere();
+            Text ="Arhivirani podaci (" + dt.Rows.Count + ")";
         }
 
         private void PodesiKolone()
@@ -100,16 +102,21 @@ namespace Saobracaj.RNI
             }
         }
 
-        // Izabrani zapis: oznaceni red, inace red tekuce celije
+        // Izabrani zapis za dugmad koja rade sa jednim zapisom: tekući red ako je među označenima (više redova se označava
+        // sa Ctrl i Shift, kao u terminalu), inače poslednji označeni, inače tekući red
         private Record IzaberiZapis()
         {
+            Record tekuci = gridGroupingControl1.Table.CurrentRecord;
             Record oznaceni = null;
             foreach (SelectedRecord sr in gridGroupingControl1.Table.SelectedRecords)
             {
-                if (sr.Record != null)
-                    oznaceni = sr.Record;
+                if (sr.Record == null)
+                    continue;
+                if (sr.Record == tekuci)
+                    return tekuci;
+                oznaceni = sr.Record;
             }
-            return oznaceni ?? gridGroupingControl1.Table.CurrentRecord;
+            return oznaceni ?? tekuci;
         }
 
         private bool IzaberiArhiviranZapis(string naslov, out int id, out string kontejner)

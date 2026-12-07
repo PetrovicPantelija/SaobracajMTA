@@ -1062,7 +1062,7 @@
             this.btnOpstiIzvoz.Name = "btnOpstiIzvoz";
             this.btnOpstiIzvoz.Size = new System.Drawing.Size(110, 31);
             this.btnOpstiIzvoz.TabIndex = 10;
-            this.btnOpstiIzvoz.Text = "Opšti izvoz";
+            this.btnOpstiIzvoz.Text = "Opšti izvoz ▾";
             this.btnOpstiIzvoz.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageAboveText;
             this.btnOpstiIzvoz.UseVisualStyleBackColor = true;
             this.btnOpstiIzvoz.Click += new System.EventHandler(this.btnOpstiIzvoz_Click);

@@ -13,6 +13,7 @@ namespace Saobracaj.RadniNalozi
     {
         private string connect = Sifarnici.frmLogovanje.connectionString;
         private bool status = false;
+        private bool ucitavanjeNeuspelo = false; // ITR-04
         string KorisnikTekuci = Sifarnici.frmLogovanje.user;
         int BrojRN = 0;
         Action osveziGV; // poslednji prikaz tabele, osvežava se posle Potvrdi završen
@@ -483,11 +484,14 @@ namespace Saobracaj.RadniNalozi
         private void tsNew_Click(object sender, EventArgs e)
         {
             status = true;
+            ucitavanjeNeuspelo = false;
             txtID.Text = "";
         }
 
         private void tsSave_Click(object sender, EventArgs e)
         {
+            if (!RNUcitavanje.SmeDaSnimi(ucitavanjeNeuspelo))
+                return;
             try
             {
                 if (txtID.Text == "")
@@ -552,6 +556,7 @@ namespace Saobracaj.RadniNalozi
         private void dataGridView1_SelectionChanged(object sender, EventArgs e)
         {
 
+            ucitavanjeNeuspelo = false;
             try
             {
                 foreach (DataGridViewRow row in dataGridView1.Rows)
@@ -566,7 +571,13 @@ namespace Saobracaj.RadniNalozi
                     }
                 }
             }
-            catch { }
+            catch (Exception ex)
+            {
+                // ITR-04: delimicno ucitan nalog se ne sme snimiti preko ovog ID-ja
+                txtID.Text = "";
+                ucitavanjeNeuspelo = true;
+                RNUcitavanje.PorukaGreske(ex);
+            }
         }
 
         private void VratiSkladisteIzTekuceg(string ID)
@@ -596,6 +607,13 @@ namespace Saobracaj.RadniNalozi
 
         private void FillDG2()
         {
+            // ITR-04: nalog bez internog RN (NalogID NULL) nema NHM, a ne greska ucitavanja
+            int nalogID;
+            if (!int.TryParse(txtNalogID.Text.Trim(), out nalogID))
+            {
+                dataGridView3.DataSource = null;
+                return;
+            }
 
             var select = "  SELECT     UvozKonacnaNHM.ID, NHM.Broj, UvozKonacnaNHM.IDNHM, NHM.Naziv FROM NHM INNER JOIN " +
 " UvozKonacnaNHM ON NHM.ID = UvozKonacnaNHM.IDNHM " +
@@ -663,27 +681,27 @@ namespace Saobracaj.RadniNalozi
                     chkUvoz.Checked = false;
                     chkIzvoz.Checked = true;
                 }
-                txtDatumRasporeda.Value = Convert.ToDateTime(dr["DatumRasporeda"].ToString());
+                RNUcitavanje.Datum(txtDatumRasporeda, dr["DatumRasporeda"]);
                 txtbrojkontejnera.Text = dr["BrojKontejnera"].ToString();
-                cboVrstaKontejnera.SelectedValue = Convert.ToInt32(dr["VrstaKontejnera"].ToString());
+                RNUcitavanje.Combo(cboVrstaKontejnera, dr["VrstaKontejnera"]);
                 txtRegBr.Text = dr["Kamion"].ToString();
                 txtNalogIzdao.Text = dr["NalogIzdao"].ToString();
-                txtDatumRealizacije.Value = Convert.ToDateTime(dr["DatumRealizacije"].ToString());
-                cboUvoznik.SelectedValue = Convert.ToInt32(dr["Uvoznik"].ToString());
-                cboPostupak.SelectedValue = Convert.ToInt32(dr["CarinskiPostupak"].ToString());
-                cboSpedicija.SelectedValue = Convert.ToInt32(dr["SpedicijaRTC"].ToString());
+                RNUcitavanje.Datum(txtDatumRealizacije, dr["DatumRealizacije"]);
+                RNUcitavanje.Combo(cboUvoznik, dr["Uvoznik"]);
+                RNUcitavanje.Combo(cboPostupak, dr["CarinskiPostupak"]);
+                RNUcitavanje.Combo(cboSpedicija, dr["SpedicijaRTC"]);
 
-                cboBrodar.SelectedValue = Convert.ToInt32(dr["NazivBrodara"].ToString());
-                cboVrstaRobe.SelectedValue = Convert.ToInt32(dr["VrstaRobe"].ToString());
-                cboSaSklad.SelectedValue = Convert.ToInt32(dr["SaSkladista"].ToString());
-                cboSaPoz.SelectedValue = Convert.ToInt32(dr["SaPozicijeSklad"].ToString());
-                cboUsluga.SelectedValue = Convert.ToInt32(dr["IdUsluge"].ToString());
+                RNUcitavanje.Combo(cboBrodar, dr["NazivBrodara"]);
+                RNUcitavanje.Combo(cboVrstaRobe, dr["VrstaRobe"]);
+                RNUcitavanje.Combo(cboSaSklad, dr["SaSkladista"]);
+                RNUcitavanje.Combo(cboSaPoz, dr["SaPozicijeSklad"]);
+                RNUcitavanje.Combo(cboUsluga, dr["IdUsluge"]);
                 txtNalogRealizovao.Text = dr["NalogRealizovao"].ToString();
 
                 txtOtpremaID.Text = dr["OtpremaID"].ToString();
                 txtRegBr.Text = dr["Kamion"].ToString();
                 txtNalogID.Text = dr["NalogID"].ToString();
-                cboIzvoznik.SelectedValue = Convert.ToInt32(dr["Izvoznik"].ToString());
+                RNUcitavanje.Combo(cboIzvoznik, dr["Izvoznik"]);
                 if (dr["Zavrsen"].ToString() == "1")
                 { chkZavrsen.Checked = true; }
                 else

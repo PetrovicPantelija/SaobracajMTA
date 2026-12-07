@@ -128,14 +128,12 @@ namespace Saobracaj.RNI
             return broj;
         }
 
-        // Fajlovi bez skrivenih i sistemskih (Thumbs.db, desktop.ini), kao pri izvozu na Desktop
+        // Fajlovi foldera zapisa i svih podfoldera, bez skrivenih i sistemskih (Thumbs.db, desktop.ini), kao pri izvozu na Desktop
         private static int BrojFajlova(DirectoryInfo folder)
         {
             try
             {
-                return folder.Exists
-                    ? folder.EnumerateFiles().Count(f => (f.Attributes & (FileAttributes.Hidden | FileAttributes.System)) == 0)
-                    : 0;
+                return TerminalPrivFolderi.Fajlovi(folder.FullName).Count;
             }
             catch (IOException)
             {

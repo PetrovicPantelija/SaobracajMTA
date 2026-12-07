@@ -167,17 +167,22 @@ namespace Saobracaj.Izvoz
 
             con.Open();
 
-            SqlCommand cmd = new SqlCommand(" select VrstaKontejnera, BrojKontejnera, Vozilo from IzvozKonacna " +
+            SqlCommand cmd = new SqlCommand(" select VrstaKontejnera, BrojKontejnera, Vozilo, Cirada from IzvozKonacna " +
              " where IzvozKonacna.ID = " + KontID, con);
 
             SqlDataReader dr = cmd.ExecuteReader();
 
             while (dr.Read())
             {
-             
+
                 cbovrstakontejnera.SelectedValue = Convert.ToInt32(dr["VrstaKontejnera"].ToString());
                 txtKontejner.Text = dr["BrojKontejnera"].ToString();
                 txtVozilo.Text = dr["Vozilo"].ToString();
+                // Cerada/platforma iz kontejnera, ne iz dizajnera: bira proceduru za upis neta i šablon izveštaja
+                // (isto kao VratiPodatke, Cirada = 2 je cerada)
+                bool cerada = dr["Cirada"].ToString() == "2";
+                chkCirada.Checked = cerada;
+                chkPlatforma.Checked = !cerada;
             }
 
             con.Close();

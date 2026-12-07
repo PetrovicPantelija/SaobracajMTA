@@ -21,6 +21,50 @@ namespace Saobracaj.RadniNalozi
         private string connect = Sifarnici.frmLogovanje.connectionString;
         private bool status = false;
         string KorisnikTekuci = frmLogovanje.user;
+
+        // ITR-01: vrednosti iz baze za polja koja forma ne prikazuje ili mogu biti NULL;
+        // Sacuvaj ih vraca neizmenjene, umesto da ih prepise nulom ili trenutnim vremenom
+        private int? ucitanIzvoznik, ucitanPostupak, ucitanInspekcijski, ucitanoSkladisteCIR;
+        private DateTime? ucitanDatumCIR, ucitanDatumKal, ucitanDatumVizuelni;
+        private DateTime prikazanDatumCIR, prikazanDatumKal;
+
+        private static int? CeoBrojIliNull(object v)
+        {
+            if (v == null || v == DBNull.Value) return null;
+            int x;
+            return int.TryParse(v.ToString(), out x) ? (int?)x : null;
+        }
+
+        private static DateTime? DatumIliNull(object v)
+        {
+            if (v == null || v == DBNull.Value) return null;
+            return Convert.ToDateTime(v);
+        }
+
+        // vrednost koje nema u listi ostavlja combo prazan
+        private static void PostaviCombo(ComboBox cbo, int? vrednost)
+        {
+            cbo.SelectedIndex = -1;
+            if (vrednost.HasValue && cbo.DataSource != null)
+                cbo.SelectedValue = vrednost.Value;
+        }
+
+        // izbor iz combo-a; bez izbora ostaje vrednost iz baze (i NULL)
+        private static int? IzCombo(ComboBox cbo, int? ucitano)
+        {
+            if (cbo.SelectedIndex >= 0 && cbo.SelectedValue != null)
+                return CeoBrojIliNull(cbo.SelectedValue);
+            return ucitano;
+        }
+
+        // datum koji je u bazi NULL i korisnik ga nije menjao ostaje NULL
+        private static DateTime? IzDatuma(DateTimePicker dtp, DateTime? ucitano, DateTime prikazano)
+        {
+            if (!ucitano.HasValue && dtp.Value == prikazano)
+                return null;
+            return dtp.Value;
+        }
+
         private void ChangeTextBox()
         {
             this.BackColor = Color.White;
@@ -399,12 +443,13 @@ namespace Saobracaj.RadniNalozi
                 {
                     rn.UpdRNPPrijemPlatforme(Convert.ToInt32(txtID.Text.ToString()), Convert.ToDateTime(txtDatumRasporeda.Value), txtNalogIzdao.Text.ToString().TrimEnd(), Convert.ToDateTime(txtDatumRealizacije.Value),
                         Convert.ToInt32(cboSaSredstva.SelectedValue), txtbrojkontejnera.Text.ToString().TrimEnd(), Convert.ToInt32(cboVrstaKontejnera.SelectedValue), txtBrojPlombe.Text.ToString().TrimEnd(),
-                        Convert.ToInt32(cboIzvoznik.SelectedValue), Convert.ToInt32(cboBrodar.SelectedValue), Convert.ToInt32(cboPostupak.SelectedValue), Convert.ToInt32(cboInspekcijski.SelectedValue),
+                        IzCombo(cboIzvoznik, ucitanIzvoznik), Convert.ToInt32(cboBrodar.SelectedValue), IzCombo(cboPostupak, ucitanPostupak), IzCombo(cboInspekcijski, ucitanInspekcijski),
                         Convert.ToInt32(cboVrstaRobe.SelectedValue), Convert.ToInt32(cboNaSklad.SelectedValue), Convert.ToInt32(cboNaPoz.SelectedValue), Convert.ToInt32(cboUsluga.SelectedValue),
                         txtNalogRealizovao.Text.ToString().TrimEnd(), txtNapomena.Text.ToString().TrimEnd(),
                         txtKamion.Text, Convert.ToInt32(txtPrijemID.Text), Convert.ToInt32(txtNalogID.Text), Zavrsen, ZavrsenCIR, txtNalogRealizovaoCIR.Text,
-                Convert.ToDateTime(dtpNalogRealizovaoCIR.Value), Convert.ToInt32(cboNaSkladistePregledac.SelectedValue), ZavrsenKalmarista, txtNalogRealizovaoKal.Text, Convert.ToDateTime(dtpNalogRealizovaoKal.Value), PotrebanCIR,
-                 VizuelniPotreban, IzUvoza, txtVizuelniRealizovao.Text, Convert.ToDateTime(txtDatumRealizacije.Value),  VizuelniZavrsen);
+                IzDatuma(dtpNalogRealizovaoCIR, ucitanDatumCIR, prikazanDatumCIR), IzCombo(cboNaSkladistePregledac, ucitanoSkladisteCIR), ZavrsenKalmarista, txtNalogRealizovaoKal.Text,
+                IzDatuma(dtpNalogRealizovaoKal, ucitanDatumKal, prikazanDatumKal), PotrebanCIR,
+                 VizuelniPotreban, IzUvoza, txtVizuelniRealizovao.Text, ucitanDatumVizuelni, VizuelniZavrsen); // ITR-01: datum vizuelnog nema polje na formi, ostaje iz baze
                 }
                 FillGV();
                 status = false;
@@ -471,7 +516,7 @@ namespace Saobracaj.RadniNalozi
      "  ,[IdUsluge]      ,[NalogRealizovao]      ,[Napomena]      ,[Kamion] " +
      "  ,[PrijemID]      ,[NalogID]      ,[Zavrsen]," +
      "  [ZavrsenCIR]     ,[NalogRealizovaoCIR]      ,[DatumRealizacijeCIR]      ,[USkladisteCIR]     ,[ZavrsenKalmarista]" +
-     "     ,[NalogRealizovaoKal]      ,IsNull(GetDate(),[DatumRealizacijeKal]) as DatumRealizacijeKal," +
+     "     ,[NalogRealizovaoKal]      ,[DatumRealizacijeKal]," +
      " [VizuelniPotreban]          ,[IzUvoza]          ,[VizuelniUradio]          ,[VizuelniDatumReal]           ,[VizuelniZavrsen], PotrebanCIR  FROM [dbo].[RNPrijemPlatforme]" +
              " where ID = " + txtID.Text, con);
 
@@ -480,9 +525,30 @@ namespace Saobracaj.RadniNalozi
             while (dr.Read())
             {
                 txtNalogRealizovaoCIR.Text = dr["NalogRealizovaoCIR"].ToString();
-              //  dtpNalogRealizovaoCIR.Value = Convert.ToDateTime(dr["DatumRealizacijeCIR"].ToString());
                 txtNalogRealizovaoKal.Text = dr["NalogRealizovaoKal"].ToString();
-                dtpNalogRealizovaoKal.Value = Convert.ToDateTime(dr["DatumRealizacijeKal"].ToString());
+
+                // ITR-01: datum iz baze; kad je NULL prikazuje se trenutno vreme, a Sacuvaj
+                // bez izmene datuma ostavlja NULL
+                ucitanDatumCIR = DatumIliNull(dr["DatumRealizacijeCIR"]);
+                dtpNalogRealizovaoCIR.Value = ucitanDatumCIR ?? DateTime.Now;
+                prikazanDatumCIR = dtpNalogRealizovaoCIR.Value;
+
+                ucitanDatumKal = DatumIliNull(dr["DatumRealizacijeKal"]);
+                dtpNalogRealizovaoKal.Value = ucitanDatumKal ?? DateTime.Now;
+                prikazanDatumKal = dtpNalogRealizovaoKal.Value;
+
+                ucitanDatumVizuelni = DatumIliNull(dr["VizuelniDatumReal"]);
+
+                ucitanIzvoznik = CeoBrojIliNull(dr["Izvoznik"]);
+                ucitanPostupak = CeoBrojIliNull(dr["CarinskiPostupak"]);
+                ucitanInspekcijski = CeoBrojIliNull(dr["InspekcijskiPregled"]);
+                ucitanoSkladisteCIR = CeoBrojIliNull(dr["USkladisteCIR"]);
+                PostaviCombo(cboIzvoznik, ucitanIzvoznik);
+                PostaviCombo(cboPostupak, ucitanPostupak);
+                PostaviCombo(cboInspekcijski, ucitanInspekcijski);
+                PostaviCombo(cboNaSkladistePregledac, ucitanoSkladisteCIR);
+
+                chkVizuelniZavrsen.Checked = dr["VizuelniZavrsen"].ToString() == "1";
                 txtDatumRasporeda.Value = Convert.ToDateTime(dr["DatumRasporeda"].ToString());
                 txtbrojkontejnera.Text = dr["BrojKontejnera"].ToString();
                 cboVrstaKontejnera.SelectedValue = Convert.ToInt32(dr["VrstaKontejnera"].ToString());
@@ -491,7 +557,6 @@ namespace Saobracaj.RadniNalozi
                 txtNalogIzdao.Text = dr["NalogIzdao"].ToString();
                 txtDatumRealizacije.Value = Convert.ToDateTime(dr["DatumRealizacije"].ToString());
                 txtPrijemID.Text = dr["PrijemID"].ToString(); 
-                //cboIzvoznik.SelectedValue = Convert.ToInt32(dr["Izvoznik"].ToString());
                 txtBrojPlombe.Text = dr["BrojPlombe"].ToString();
                 txtNalogID.Text = dr["NalogID"].ToString();
                 cboBrodar.SelectedValue = Convert.ToInt32(dr["NazivBrodara"].ToString());
@@ -501,10 +566,8 @@ namespace Saobracaj.RadniNalozi
 
                 cboNaSklad.SelectedValue = Convert.ToInt32(dr["USkladiste"].ToString());
                 txtKamion.Text = dr["Kamion"].ToString();
-             //NIJE DOBRO null   cboPostupak.SelectedValue = Convert.ToInt32(dr["CarinskiPostupak"].ToString());
                 txtNapomena.Text = dr["Napomena"].ToString();
                 txtVizuelniRealizovao.Text = dr["VizuelniUradio"].ToString();
-                //NIJE DOBR NULL   cboInspekcijski.SelectedValue = Convert.ToInt32(dr["InspekcijskiPregled"].ToString());
 
                 if (dr["Zavrsen"].ToString() == "1")
                 { chkZavrsen.Checked = true; }
@@ -676,6 +739,9 @@ namespace Saobracaj.RadniNalozi
                     }
 
                 }
+                // ITR-01: posle potvrde ponovo ucitati nalog, da Sacuvaj ne vrati stare vrednosti
+                if (txtID.Text != "")
+                    VratiPodatkeStavka();
             }
             catch (Exception ex)
             {
@@ -697,6 +763,9 @@ namespace Saobracaj.RadniNalozi
                     }
 
                 }
+                // ITR-01: posle potvrde ponovo ucitati nalog, da Sacuvaj ne vrati stare vrednosti
+                if (txtID.Text != "")
+                    VratiPodatkeStavka();
             }
             catch (Exception ex)
             {
