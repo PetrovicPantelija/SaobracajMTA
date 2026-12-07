@@ -195,7 +195,6 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
             this.gridGroupingControl2.TableDescriptor.VisibleColumns.Remove("PotrebnoVaganje");
             this.gridGroupingControl2.TableDescriptor.VisibleColumns.Remove("FazaUsluge");
             this.gridGroupingControl2.TableDescriptor.VisibleColumns.Remove("OJIzdavanja");
-            this.gridGroupingControl2.TableDescriptor.VisibleColumns.Remove("FazaUsluge");
             KoloneGrida.Primeni(gridGroupingControl2, KljucKolona);
             gridGroupingControl2.ShowGroupDropArea = true;
             this.gridGroupingControl2.TopLevelGroupOptions.ShowFilterBar = true;

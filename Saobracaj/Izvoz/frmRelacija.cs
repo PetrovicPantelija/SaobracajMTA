@@ -694,11 +694,11 @@ namespace Saobracaj.Izvoz
         {
             try
             {
-                if (!ValidacijaSaIkonama())
-                {
-                    MessageBox.Show("Molimo popunite označena polja.", "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return; // Prekida se izvršavanje ako nije validno
-                }
+                //if (!ValidacijaSaIkonama())
+                //{
+                //    MessageBox.Show("Molimo popunite označena polja.", "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                //    return; // Prekida se izvršavanje ako nije validno
+                //}
                 InsertIzvoz ins = new InsertIzvoz();
                 int? odlaznaMorskaLuka = null;
                 int? mestoSpustanjaPunogKontejnera = null;
@@ -828,6 +828,14 @@ namespace Saobracaj.Izvoz
                 adresaUtovaraKontejnera, kontaktOUtovaraKontejnera, planiranDatSpustanjaKontejnera, planiranDatPreuzimanjaKontejnera, planiranDatUtovaraKontejnera,
                 realizacijaDatUtovaraKontejnera, mestoIstovaraCerade, kontaktOIstovaraCerade, planiraniDatumIstovaraCerade, mestoUtovaraCerade, kontaktOUtovaraCerade, planiraniDatumUtovaraCerade, dodatnaNapomenaDrumski, vrstaKamiona);
                 MessageBox.Show("Uspešno snimljeno!");
+                if (prikaziValidaciju == 1)
+                    ValidacijaSaIkonama();
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Relacija nije sačuvana: " + ex.Message, "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
 
         }
 

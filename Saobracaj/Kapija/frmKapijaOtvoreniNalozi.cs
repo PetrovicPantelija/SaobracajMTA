@@ -281,6 +281,19 @@ namespace Saobracaj.Kapija
         private void button1_Click(object sender, EventArgs e)
         {
             // KAP-04: nalog se uzima iz izabranog reda; txtID posle „Potvrdi dolazak“ sadrži ID iz tabele Kapija, ne nalog
+
+            DialogResult rezultat = MessageBox.Show(
+                "Da li ste sigurni da želite da potvrdite neslaganje?",
+                "Potvrda neslaganja",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question
+            );
+
+            if (rezultat != DialogResult.Yes)
+            {
+                return;
+            }
+
             int nalogID;
             var zapis = gridGroupingControl2.Table.CurrentRecord;
             if (zapis == null || !int.TryParse(Convert.ToString(zapis.GetValue("KomNalogID")), out nalogID) || nalogID <= 0)

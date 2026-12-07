@@ -270,6 +270,33 @@ namespace Saobracaj.Izvoz
                     {
                         id = Convert.ToInt32(gridGroupingControl1.Table.CurrentRecord.GetValue("ID"));
 
+                        object valKolicina = gridGroupingControl1.Table.CurrentRecord?.GetValue("Kolicina");
+
+                        if (valKolicina != null && valKolicina != DBNull.Value && !string.IsNullOrWhiteSpace(valKolicina.ToString()))
+                        {
+                            int parsed = Convert.ToInt32(valKolicina);
+                            if (parsed != 0)
+                            {
+                                kolicina = parsed;
+                            }
+                        }
+                        object valVecFormirana = gridGroupingControl1.Table.CurrentRecord?.GetValue("VecFormirana");
+
+                        if (valVecFormirana != null && valVecFormirana != DBNull.Value && !string.IsNullOrWhiteSpace(valVecFormirana.ToString()))
+                        {
+                            int parsed = Convert.ToInt32(valVecFormirana);
+                            if (parsed != 0)
+                            {
+                                vecFormirano = parsed;
+                            }
+                        }
+
+                        if (kolicina == vecFormirano)
+                        {
+                            MessageBox.Show("Nije moguće napraviti novi nalog za otpremu jer je već dostignut maksimalan broj naloga za ovu porudžbenicu.");
+                            return;
+                        }
+
                         //Pitanje za Drumski
                         //Pitanje za ADR
                         string a = gridGroupingControl1.Table.CurrentRecord.GetValue("ScenarioNaziv")?.ToString();

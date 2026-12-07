@@ -3449,17 +3449,37 @@ namespace Saobracaj.Izvoz
                 vratiNaDopunuPodataka = 0;
                 pitanBescarinski = false;
                 var kontejneri = new List<int>();
+                bool validacijaRedovaGrida = true;
                 foreach (DataGridViewRow r in dataGridView1.Rows)
                 {
                     int idK;
                     if (!r.IsNewRow && r.Cells[0].Value != null && int.TryParse(r.Cells[0].Value.ToString(), out idK))
                         kontejneri.Add(idK);
+                    if (!ValidacijaGrida(r, false))
+                        validacijaRedovaGrida = false;
                 }
                 if (kontejneri.Count == 0)
                 {
                     MessageBox.Show("Nema kontejnera. Prvo sačuvajte grupu (Sačuvaj).");
                     return;
                 }
+
+                potrebnaValidacijaPriSnimanju = 1;
+                if(!ValidacijaSaIkonama())
+                {
+                    MessageBox.Show("Molimo popunite označena polja.");
+                    return;
+                }
+                dataGridView1.EndEdit();
+                foreach (DataGridViewRow row in dataGridView1.Rows)
+                {
+                    // if (row.Selected)
+                    // {
+
+                    if (!ValidacijaGrida(row, false))
+                        return;
+                }
+
 
                 foreach (int kontejnerZaProveru in kontejneri)
                 {
@@ -3542,7 +3562,7 @@ namespace Saobracaj.Izvoz
                     List<string> nedostajeGrupe = new List<string>();
                     List<string> nedostajePolja = new List<string>();
 
-                ProveriPodatkeDaLiSuPripreljeni(Convert.ToInt32(row.Cells[0].Value.ToString()));
+
                 if (vratiNaDopunuPodataka == 1)
                 {
                     return;

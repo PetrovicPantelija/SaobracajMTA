@@ -955,11 +955,11 @@ namespace Saobracaj.Uvoz
             {
                 select = "     SELECT IzvozKonacna.ID, ProdajniNalogIzvozStavke.IDNAdredjenog as Porudzbina, t1.KorisnikIzdao as KorisnikIzdao, IzvozKonacna.OpisPosla, p1.PaNaziv as Izvoznik, (select Top 1 Naziv from Scenario inner join IzvozKonacna uv on uv.Scenario = Scenario.ID  where IzvozKonacna.ID = uv.ID) as ScenarioNaziv,  [BrojKontejnera],TipKontenjera.SkNaziv as Vrsta_Kontejnera,  b.PaNaziv as Brodar,Voz.NAzivVoza as Voz ,  " +
  "    n1.PaNaziv as Nalogodavac1, " +
-"	 NetoRobe, BrutoRobe, IzvozKonacna.BrojKoleta, n2.PaNaziv as Nalogodavac2, n3.PaNaziv as Nalogodavac3 , ISNull(rni.RadniNalogInterniPotvrdjen, 0) AS  RadniNalogInterniPotvrdjen, ISNULL(usluge.SveUslugeUradjene, 0) AS SveUslugeUradjene " +
+"	 NetoRobe, BrutoRobe, IzvozKonacna.BrojKoleta, n2.PaNaziv as Nalogodavac2, n3.PaNaziv as Nalogodavac3 , ISNull(rni.RadniNalogPotvrdilaKapija, 0) AS  RadniNalogPotvrdilaKapija, ISNULL(usluge.SveUslugeUradjene, 0) AS SveUslugeUradjene " +
 "  FROM IzvozKonacna  inner join IzvozKonacnaZaglavlje on IzvozKonacnaZaglavlje.ID = IzvozKonacna.IDNadredjena " +
  "    inner join Partnerji p1 on p1.PaSifra = Izvoznik "+
-     "  OUTER APPLY ( SELECT TOP 1  rni.brojosnov, rni.radninaloginternipotvrdjen FROM radninaloginterni rni  WHERE ISNULL(rni.radninaloginternipotvrdjen, 0) = 1  AND rni.brojosnov = izvozkonacna.id  ORDER BY rni.ID DESC ) rni " +
-       "OUTER APPLY ( SELECT CASE WHEN COUNT(*) > 0 AND SUM(CASE WHEN ISNULL(rn.uradjen, 0) = 0 THEN 1 ELSE 0 END) = 0 THEN 1 ELSE 0 END AS SveUslugeUradjene FROM radninaloginterni rn  INNER JOIN IzvozKonacnaVrstaManipulacije ikvm ON ikvm.ID = rn.KonkretaIDUsluge INNER JOIN VrstaManipulacije vm ON vm.ID = ikvm.IDVrstaManipulacije WHERE rn.BrojOsnov = izvozkonacna.id AND ikvm.IDNAdredjena = izvozkonacna.id) usluge" +
+   "  OUTER APPLY ( SELECT CASE WHEN EXISTS ( SELECT 1 FROM RadniNalogInterni rni INNER JOIN RadniNalogInterniPotvrda rnip ON rnip.IDNaloga = rni.ID  WHERE rni.BrojOsnov = IzvozKonacna.ID AND ISNULL(rnip.KapijaUlaz, 0) > 0) THEN 1 ELSE 0 END AS RadniNalogPotvrdilaKapija) rni " +
+     "OUTER APPLY ( SELECT CASE WHEN COUNT(*) > 0 AND SUM(CASE WHEN ISNULL(rn.uradjen, 0) = 0 THEN 1 ELSE 0 END) = 0 THEN 1 ELSE 0 END AS SveUslugeUradjene FROM radninaloginterni rn  INNER JOIN IzvozKonacnaVrstaManipulacije ikvm ON ikvm.ID = rn.KonkretaIDUsluge INNER JOIN VrstaManipulacije vm ON vm.ID = ikvm.IDVrstaManipulacije WHERE rn.BrojOsnov = izvozkonacna.id AND ikvm.IDNAdredjena = izvozkonacna.id) usluge" +
  "    inner join TipKontenjera on TipKontenjera.ID = IzvozKonacna.VrstaKontejnera " +
  "    inner join Partnerji n1 on n1.PaSifra = Klijent1  inner join Partnerji n2 on n2.PaSifra = Klijent2 "+
  "    inner join Partnerji n3 on n3.PaSifra = Klijent3  inner join Partnerji b on b.PaSifra = IzvozKonacna.Brodar "+
@@ -999,7 +999,7 @@ namespace Saobracaj.Uvoz
             GridConditionalFormatDescriptor gcfdPotvrdjen = new GridConditionalFormatDescriptor();
             gcfdPotvrdjen.Appearance.AnyRecordFieldCell.BackColor = Color.Yellow;
             gcfdPotvrdjen.Appearance.AnyRecordFieldCell.TextColor = Color.Black;
-            gcfdPotvrdjen.Expression = "[RadniNalogInterniPotvrdjen] = 1 AND [SveUslugeUradjene] <> 1";
+            gcfdPotvrdjen.Expression = "[RadniNalogPotvrdilaKapija] = 1 AND [SveUslugeUradjene] <> 1";
             this.gridGroupingControl2.TableDescriptor.ConditionalFormats.Add(gcfdPotvrdjen);
 
             GridConditionalFormatDescriptor gcfd4 = new GridConditionalFormatDescriptor();
@@ -1012,8 +1012,7 @@ namespace Saobracaj.Uvoz
             {
                 column.AllowFilter = true;
             }
-            this.gridGroupingControl2.TableDescriptor.VisibleColumns.Remove("RadniNalogInterniPotvrdjen");
-             this.gridGroupingControl2.TableDescriptor.VisibleColumns.Remove("RadniNalogInterniPotvrdjen");
+            this.gridGroupingControl2.TableDescriptor.VisibleColumns.Remove("RadniNalogPotvrdilaKapija");
 
 
             GridDynamicFilter dynamicFilter = new GridDynamicFilter();
@@ -1765,7 +1764,7 @@ namespace Saobracaj.Uvoz
                     }
                     else
                     {
-                        MessageBox.Show("Radni nalog je veće formiran");
+                        MessageBox.Show("Komercijalni je veće formiran");
                     }
 
                
