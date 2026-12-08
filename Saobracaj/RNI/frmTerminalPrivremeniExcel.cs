@@ -11,16 +11,16 @@ namespace Saobracaj.RNI
     {
         // Excel kolone koje se uvoze, redom kao insertTerminalPriv.KoloneIzExcela:
         // KONTEJNER, VRSTA, BRODAR, NALOGODAVAC/UVOZ, POSTUPAK/UVOZ, UVOZNIK, BL/UVOZ, VOZ/kamion (AC = najava voza), L/R, PLOMBA_UVOZ,
-        // BOOKING/IZVOZ (AL, samo kad je izabran Izvoz)
-        private static readonly string[] KoloneZaUvoz = { "C", "D", "K", "L", "T", "M", "H", "AC", "E", "AJ", "AL" };
+        // BOOKING/IZVOZ (AL) i PLOMBA/IZVOZ (AM), oba samo kad je izabran Izvoz
+        private static readonly string[] KoloneZaUvoz = { "C", "D", "K", "L", "T", "M", "H", "AC", "E", "AJ", "AL", "AM" };
         private static readonly string[] NaziviPolja = insertTerminalPriv.KoloneIzExcela;
         private const int MinBrojKolona = 39;   // do kolone AM
 
-        // Izvozni voz: AL ide u BOOKING/IZVOZ, a AM u PLOMBA_UVOZ umesto AJ. Prazna ćelija ništa ne menja.
+        // Izvozni voz: AL ide u BOOKING/IZVOZ, a AM u PLOMBA/IZVOZ. Za uvozni voz se ne uvoze.
         private const string KolonaBooking = "AL";
         private const string KolonaPlombaIzvoz = "AM";
-        private static readonly int MestoPlombe = Array.IndexOf(NaziviPolja, "PLOMBA_UVOZ");
         private static readonly int MestoBookinga = Array.IndexOf(NaziviPolja, "BOOKING/IZVOZ");
+        private static readonly int MestoPlombeIzvoz = Array.IndexOf(NaziviPolja, "PLOMBA/IZVOZ");
 
         private DataTable tabela;
         private int prviRedPodataka;   // broj Excel reda prvog reda u tabeli
@@ -188,22 +188,15 @@ namespace Saobracaj.RNI
                 int excelRed = ExcelRed(i);
 
                 var vrednosti = new string[KoloneZaUvoz.Length];
-                var izvori = (string[])KoloneZaUvoz.Clone();   // Excel kolona iz koje je vrednost (za poruke)
+                string[] izvori = KoloneZaUvoz;   // Excel kolona iz koje je vrednost (za poruke)
                 for (int k = 0; k < KoloneZaUvoz.Length; k++)
                     vrednosti[k] = Vrednost(red, KoloneZaUvoz[k]);
 
                 if (!Izvoz)
                 {
-                    vrednosti[MestoBookinga] = "";   // uvozni voz: BOOKING/IZVOZ se ne uvozi
-                }
-                else
-                {
-                    string plombaIzvoz = Vrednost(red, KolonaPlombaIzvoz);
-                    if (plombaIzvoz.Length > 0)
-                    {
-                        vrednosti[MestoPlombe] = plombaIzvoz;
-                        izvori[MestoPlombe] = KolonaPlombaIzvoz;
-                    }
+                    // uvozni voz: BOOKING/IZVOZ i PLOMBA/IZVOZ se ne uvoze
+                    vrednosti[MestoBookinga] = "";
+                    vrednosti[MestoPlombeIzvoz] = "";
                 }
 
                 var greskeReda = new List<string>();

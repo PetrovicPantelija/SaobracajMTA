@@ -483,7 +483,7 @@ namespace Saobracaj.RNI
         public static readonly string[] KoloneIzExcela =
         {
             "KONTEJNER", "VRSTA", "BRODAR", "NALOGODAVAC/UVOZ", "POSTUPAK/UVOZ", "UVOZNIK", "BL/UVOZ", "VOZ/kamion", "L/R", "PLOMBA_UVOZ",
-            "BOOKING/IZVOZ"
+            "BOOKING/IZVOZ", "PLOMBA/IZVOZ"
         };
 
         // Kolone za SELECT redosledom iz Polja (u migriranoj bazi nova kolona BL/UVOZ je fizički poslednja)
