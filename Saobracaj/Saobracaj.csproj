@@ -2499,6 +2499,12 @@
     <Compile Include="MainLeget\PrijemIOtpremaKamiona\frmPrijemIOtpremaPlatforma.Designer.cs">
       <DependentUpon>frmPrijemIOtpremaPlatforma.cs</DependentUpon>
     </Compile>
+    <Compile Include="MainLeget\PrijemIOtpremaKamiona\frmTaraKontejnera.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MainLeget\PrijemIOtpremaKamiona\frmTaraKontejnera.Designer.cs">
+      <DependentUpon>frmTaraKontejnera.cs</DependentUpon>
+    </Compile>
     <Compile Include="MainLeget\PrijemIOtpremaKamiona\InsertFotografijeDokumenta.cs" />
     <Compile Include="MainLeget\PrijemIOtpremaKamiona\frmPrijemKamionaDetalji.cs">
       <SubType>Form</SubType>
@@ -6398,6 +6404,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="MainLeget\PrijemIOtpremaKamiona\frmPrijemKamionaDetalji.resx">
       <DependentUpon>frmPrijemKamionaDetalji.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MainLeget\PrijemIOtpremaKamiona\frmTaraKontejnera.resx">
+      <DependentUpon>frmTaraKontejnera.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="MainLeget\PrijemIOtpremaKamiona\Pregledac.resx">
       <DependentUpon>Pregledac.cs</DependentUpon>

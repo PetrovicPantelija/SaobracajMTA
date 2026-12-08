@@ -514,5 +514,25 @@ inner join TipKontenjera on TipKontenjera.ID = IzvozKonacna.VrstaKontejnera
             frmFotografijePregledac gp = new frmFotografijePregledac(brojosnov);
             gp.Show();
         }
+
+        private void button6_Click(object sender, EventArgs e)
+        {
+            if (this.gridGroupingControl2.Table.SelectedRecords.Count == 0)
+            {
+                MessageBox.Show("Izaberite nalog u tabeli.");
+                return;
+            }
+
+            foreach (SelectedRecord selectedRecord in this.gridGroupingControl2.Table.SelectedRecords)
+            {
+         
+                int komNalogID = Convert.ToInt32(selectedRecord.Record.GetValue("KomNalogID").ToString());
+
+                frmTaraKontejnera gp = new frmTaraKontejnera(komNalogID);
+                gp.Show();
+            }
+           
+
+        }
     }
 }

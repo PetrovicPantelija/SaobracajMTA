@@ -3983,6 +3983,50 @@ namespace Saobracaj.Izvoz
             }
         }
 
+        public void UpdateTaraKontejnera(int BrojUsluge, decimal Tara)
+        {
+            SqlConnection conn = new SqlConnection(connection);
+            SqlCommand cmd = conn.CreateCommand();
+            cmd.CommandText = "UpdateIzvozTaraKontejnera";
+            cmd.CommandType = CommandType.StoredProcedure;
+
+            SqlParameter brojUsluge = new SqlParameter();
+            brojUsluge.ParameterName = "@BrojUsluge";
+            brojUsluge.SqlDbType = SqlDbType.Int;
+            brojUsluge.Direction = ParameterDirection.Input;
+            brojUsluge.Value = BrojUsluge;
+            cmd.Parameters.Add(brojUsluge);
+
+            SqlParameter cena = new SqlParameter();
+            cena.ParameterName = "@NovaTara";
+            cena.SqlDbType = SqlDbType.Decimal;
+            cena.Direction = ParameterDirection.Input;
+            cena.Value = Tara;
+            cmd.Parameters.Add(cena);
+
+            conn.Open();
+            SqlTransaction myTransaction = conn.BeginTransaction();
+            cmd.Transaction = myTransaction;
+            try
+            {
+                cmd.ExecuteNonQuery();
+                myTransaction.Commit();
+                myTransaction = conn.BeginTransaction();
+                cmd.Transaction = myTransaction;
+            }
+
+            catch (SqlException ex)
+            {
+                throw new Exception("Neuspešan upis: " + ex.Message, ex);
+            }
+
+            finally
+            {
+                conn.Close();
+
+            }
+        }
+
 
     }
 }
