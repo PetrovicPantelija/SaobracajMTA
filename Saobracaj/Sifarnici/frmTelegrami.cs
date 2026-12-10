@@ -470,7 +470,7 @@ namespace Saobracaj.Sifarnici
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("telegram", txt_ID.Text))
                 return;
             InsertTelegrami telegrami = new InsertTelegrami();
             telegrami.DeleteTelegrami(Convert.ToInt32(txt_ID.Text));

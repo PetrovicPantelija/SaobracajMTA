@@ -333,7 +333,7 @@ namespace Saobracaj.Sifarnici
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("trasu", txtSifra.Text, "šifra"))
                 return;
             InsertTrase del = new InsertTrase();
             del.DeleteTrase(Convert.ToInt32(txtSifra.Text));

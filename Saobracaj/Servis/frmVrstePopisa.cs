@@ -101,7 +101,7 @@ namespace Saobracaj.Servis
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("vrstu popisa", txtSifra.Text, "šifra"))
                 return;
             InsertVrstaPopisa del = new InsertVrstaPopisa();
             del.DelVrstaPopisa(Convert.ToInt32(txtSifra.Text));

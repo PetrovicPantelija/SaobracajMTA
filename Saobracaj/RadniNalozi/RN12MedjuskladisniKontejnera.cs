@@ -141,6 +141,7 @@ namespace Saobracaj.RadniNalozi
         public RN12MedjuskladisniKontejnera()
         {
             InitializeComponent();
+            RNUcitavanje.DatumRealizacije(txtDatumRealizacije, null); // IT-16: nov nalog bez datuma realizacije
             FillGV();
             FillCombo();
             ChangeTextBox();
@@ -149,6 +150,7 @@ namespace Saobracaj.RadniNalozi
         public RN12MedjuskladisniKontejnera(int brojrn)
         {
             InitializeComponent();
+            RNUcitavanje.DatumRealizacije(txtDatumRealizacije, null); // IT-16: nov nalog bez datuma realizacije
             BrojRN = brojrn;
             FillGVIzRNI();
             FillCombo();
@@ -172,6 +174,7 @@ namespace Saobracaj.RadniNalozi
         public RN12MedjuskladisniKontejnera(int NalogID, string BrojKontejnera, string Napomena)
         {
             InitializeComponent();
+            RNUcitavanje.DatumRealizacije(txtDatumRealizacije, null); // IT-16: nov nalog bez datuma realizacije
             FillGV();
             FillCombo();
             ChangeTextBox();
@@ -299,6 +302,7 @@ namespace Saobracaj.RadniNalozi
         {
             status = true;
             ucitavanjeNeuspelo = false;
+            RNUcitavanje.DatumRealizacije(txtDatumRealizacije, null); // IT-16
         }
 
         private void tsSave_Click(object sender, EventArgs e)
@@ -311,14 +315,14 @@ namespace Saobracaj.RadniNalozi
                 if (status == true)
                 {
                     rn.InsRnMedjuskladisni(Convert.ToDateTime(txtDatumRasporeda.Value), txtBrojKontejnera.Text.ToString().TrimEnd(), Convert.ToInt32(cboVrstaKontejnera.SelectedValue),
-                        txtNalogIzdao.Text.ToString().TrimEnd(), Convert.ToDateTime(txtDatumRealizacije.Value), Convert.ToInt32(cboBrodar.SelectedValue), Convert.ToInt32(cboVrstaRobe.SelectedValue),
+                        txtNalogIzdao.Text.ToString().TrimEnd(), RNUcitavanje.DatumIliNull(txtDatumRealizacije), Convert.ToInt32(cboBrodar.SelectedValue), Convert.ToInt32(cboVrstaRobe.SelectedValue),
                         Convert.ToInt32(cboSaSklad.SelectedValue), Convert.ToInt32(cboSaPoz.SelectedValue), Convert.ToInt32(cboNaSklad.SelectedValue), Convert.ToInt32(cboNaPoz.SelectedValue),
                         Convert.ToInt32(cboUsluga.SelectedValue), "", txtNapomena.Text.ToString().TrimEnd(), Convert.ToInt32(txtNalogID.Text));
                 }
                 else
                 {
                     rn.UpdRnMedjuskladisni(Convert.ToInt32(txtID.Text), Convert.ToDateTime(txtDatumRasporeda.Value), txtBrojKontejnera.Text.ToString().TrimEnd(), Convert.ToInt32(cboVrstaKontejnera.SelectedValue),
-                        txtNalogIzdao.Text.ToString().TrimEnd(), Convert.ToDateTime(txtDatumRealizacije.Value), Convert.ToInt32(cboBrodar.SelectedValue), Convert.ToInt32(cboVrstaRobe.SelectedValue),
+                        txtNalogIzdao.Text.ToString().TrimEnd(), RNUcitavanje.DatumIliNull(txtDatumRealizacije), Convert.ToInt32(cboBrodar.SelectedValue), Convert.ToInt32(cboVrstaRobe.SelectedValue),
                         Convert.ToInt32(cboSaSklad.SelectedValue), Convert.ToInt32(cboSaPoz.SelectedValue), Convert.ToInt32(cboNaSklad.SelectedValue), Convert.ToInt32(cboNaPoz.SelectedValue),
                         Convert.ToInt32(cboUsluga.SelectedValue), txtNalogRealizovao.Text.ToString().TrimEnd(), txtNapomena.Text.ToString().TrimEnd());
                 }
@@ -369,7 +373,7 @@ namespace Saobracaj.RadniNalozi
             con.Open();
 
             SqlCommand cmd = new SqlCommand("SELECT  ID, DatumRasporeda, VrstaKontejnera, BrojKontejnera, NalogIzdao, SaSkladista, SaPozicijeSklad, NaSkladiste, " +
-                " NaPoziciju, NalogRealizovao, Napomena, Zavrsen, NalogID, POtrebanCIR, NalogRealizovaoCIR, DatumRealizacijeCIR, ZavrsenCIR" +
+                " NaPoziciju, NalogRealizovao, Napomena, Zavrsen, NalogID, POtrebanCIR, NalogRealizovaoCIR, DatumRealizacijeCIR, ZavrsenCIR, DatumRealizacije" +
                 " FROM  RNMedjuskladisni where ID=" + ID, con);
             SqlDataReader dr = cmd.ExecuteReader();
 
@@ -385,6 +389,7 @@ namespace Saobracaj.RadniNalozi
                 RNUcitavanje.Combo(cboNaSklad, dr["NaSkladiste"]);
                 RNUcitavanje.Combo(cboNaPoz, dr["NaPoziciju"]);
                 txtNalogRealizovao.Text = dr["NalogRealizovao"].ToString();
+                RNUcitavanje.DatumRealizacije(txtDatumRealizacije, dr["DatumRealizacije"]); // IT-16: ranije se nije ucitavao, pa je Sacuvaj upisivao zatecenu vrednost
               //  txtNalogRealizovao.Text = dr["NalogRealizovao"].ToString();
                 txtNalogID.Text = dr["NalogID"].ToString();
                 txtNapomena.Text = dr["Napomena"].ToString();
@@ -417,7 +422,7 @@ namespace Saobracaj.RadniNalozi
                 {
                     chkZavrsenCIR.Checked = false;
                 }
-                RNUcitavanje.Datum(dtpNalogRealizovaoCIR, dr["DatumRealizacijeCIR"]);
+                RNUcitavanje.DatumRealizacije(dtpNalogRealizovaoCIR, dr["DatumRealizacijeCIR"]);
 
 
             }

@@ -106,7 +106,7 @@ namespace Saobracaj.Administracija
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("formu", txt_Sifra.Text, "šifra"))
                 return;
             InsertForme forme = new InsertForme();
             forme.DeleteForme(Convert.ToInt32(txt_Sifra.Text));

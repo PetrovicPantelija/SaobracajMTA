@@ -189,7 +189,7 @@ namespace Saobracaj.Administracija
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("položenu lokomotivu", txt_Sifra.Text, "šifra"))
                 return;
             InsertPolozeneLokomotive lok = new InsertPolozeneLokomotive();
             lok.DelPolozeneLokomotive(Convert.ToInt32(txt_Sifra.Text));

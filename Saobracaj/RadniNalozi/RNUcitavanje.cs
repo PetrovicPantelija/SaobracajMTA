@@ -26,6 +26,31 @@ namespace Saobracaj.RadniNalozi
                 dtp.Value = Convert.ToDateTime(vrednost);
         }
 
+        // IT-16: datum realizacije sa stiklom. NULL = neoznacen (prazan), pa Sacuvaj
+        // ne upisuje datum nerealizovanom nalogu. Poziva se i za nov nalog (vrednost null).
+        public static void DatumRealizacije(DateTimePicker dtp, object vrednost)
+        {
+            dtp.ShowCheckBox = true;
+            if (vrednost == null || vrednost == DBNull.Value || vrednost.ToString().Trim() == "")
+            {
+                dtp.Value = DateTime.Now; // predlog kad korisnik oznaci stiklu
+                dtp.Checked = false;
+            }
+            else
+            {
+                dtp.Value = Convert.ToDateTime(vrednost);
+                dtp.Checked = true;
+            }
+        }
+
+        // Vrednost za upis: null kad stikla nije oznacena
+        public static DateTime? DatumIliNull(DateTimePicker dtp)
+        {
+            if (dtp.ShowCheckBox && !dtp.Checked)
+                return null;
+            return dtp.Value;
+        }
+
         public static void PorukaGreske(Exception ex)
         {
             MessageBox.Show("Radni nalog nije učitan: " + ex.Message + Environment.NewLine +

@@ -692,7 +692,7 @@ namespace Saobracaj.Dokumenta
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("zaposlenog sa trase radnog naloga", txtSifraRN.Text, "nalog"))
                 return;
             InsertRadniNalogZaposleni ins = new InsertRadniNalogZaposleni();
             ins.DelRNTLZ(Convert.ToInt32(txtSifraRN.Text), Convert.ToInt32(cboTrase.SelectedValue), Convert.ToInt32(txtRB.Text));

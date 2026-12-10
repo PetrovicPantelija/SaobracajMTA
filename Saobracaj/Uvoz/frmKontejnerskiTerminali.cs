@@ -231,7 +231,7 @@ namespace Saobracaj.Uvoz
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("kontejnerski terminal", txtID.Text))
                 return;
             InsertKontejnerskiTerminali ins = new InsertKontejnerskiTerminali();
             ins.DelKontejnerskiTerminali(Convert.ToInt32(txtID.Text));

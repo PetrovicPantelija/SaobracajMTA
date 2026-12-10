@@ -176,7 +176,7 @@ namespace Saobracaj.Tehnologija
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("tehnologiju", txtSifra.Text, "šifra"))
                 return;
             InsertTehnologija del = new InsertTehnologija();
             del.DeleteTehnologija(Convert.ToInt32(txtSifra.Text));
@@ -766,7 +766,7 @@ namespace Saobracaj.Tehnologija
 
         private void btnIzbaciTrasa_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("trasu iz tehnologije", txtIDTrase.Text))
                 return;
             InsertTehnologija del = new InsertTehnologija();
             del.DelTehnologijaTrase(Convert.ToInt32(txtIDTrase.Text));
@@ -818,7 +818,7 @@ namespace Saobracaj.Tehnologija
 
         private void sfButton4_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("seriju lokomotive sa trase", txtIDSerija.Text))
                 return;
 
             InsertTehnologija del = new InsertTehnologija();
@@ -934,7 +934,7 @@ namespace Saobracaj.Tehnologija
 
         private void sfButton1_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("aktivnost sa trase", txtAktivnostiID.Text))
                 return;
             // txtAktivnostiID
             InsertTehnologija del = new InsertTehnologija();

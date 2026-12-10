@@ -195,7 +195,7 @@ namespace Testiranje.Sifarnici
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!Saobracaj.PotvrdaBrisanja.Pitaj("vrstu robe", txtSifra.Text, "šifra"))
                 return;
             InsertVrstaRobe upd = new InsertVrstaRobe();
             upd.DeleteVrstaRobe(Convert.ToInt32(txtSifra.Text));

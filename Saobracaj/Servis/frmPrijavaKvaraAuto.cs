@@ -243,7 +243,7 @@ namespace Saobracaj.Servis
 
         private void tsb_Delete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("prijavu kvara vozila", txt_Sifra.Text, "šifra"))
                 return;
             InsertPrijavaKvaraAuto prijavaKvaraAuto = new InsertPrijavaKvaraAuto();
             prijavaKvaraAuto.DeletePrijava(Convert.ToInt32(txt_Sifra.Text));

@@ -814,7 +814,7 @@ namespace Saobracaj.Uvoz
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("kontejner uvoza", txtID.Text))
                 return;
             InsertUvozKonacna uv = new InsertUvozKonacna();
             uv.DelUvozKonacna(Convert.ToInt32(txtID.Text));
@@ -1552,7 +1552,7 @@ namespace Saobracaj.Uvoz
 
         private void button6_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("NHM stavku", txtIDNHM.Text))
                 return;
 
             if (txtIDNHM.Text == "")
@@ -1581,7 +1581,7 @@ namespace Saobracaj.Uvoz
 
         private void button4_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("vrstu robe HS", txtVrstaRobeHS.Text))
                 return;
             if (txtVrstaRobeHS.Text == "")
             {
@@ -1783,7 +1783,7 @@ namespace Saobracaj.Uvoz
 
         private void button3_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("zaglavlje uvoza", txtNadredjeni.Text))
                 return;
             InsertUvozKonacnaZaglavlje del = new InsertUvozKonacnaZaglavlje();
             del.DelUvozKonacnaZaglavlje(Convert.ToInt32(txtNadredjeni.Text));
@@ -2235,7 +2235,7 @@ namespace Saobracaj.Uvoz
 
         private void button8_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("napomenu za pozicioniranje", txtNapomenaPoz.Text))
                 return;
             InsertUvozKonacna uvK = new InsertUvozKonacna();
             uvK.DelUvozKonacnaNapomenePozicioniranja(Convert.ToInt32(txtNapomenaPoz.Text));

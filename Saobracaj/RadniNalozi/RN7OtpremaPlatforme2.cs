@@ -138,6 +138,7 @@ namespace Saobracaj.RadniNalozi
         public RN7OtpremaPlatforme2()
         {
             InitializeComponent();
+            RNUcitavanje.DatumRealizacije(txtDatumRealizacije, null); // IT-16: nov nalog bez datuma realizacije
             FillGV();
             FillCombo();
             ChangeTextBox();
@@ -146,6 +147,7 @@ namespace Saobracaj.RadniNalozi
         public RN7OtpremaPlatforme2(int brojrn)
         {
             InitializeComponent();
+            RNUcitavanje.DatumRealizacije(txtDatumRealizacije, null); // IT-16: nov nalog bez datuma realizacije
             FillGVIzRNI();
             FillCombo();
             ChangeTextBox();
@@ -156,6 +158,7 @@ namespace Saobracaj.RadniNalozi
             //Uvoz = 0
             //Izvoz = 1
             InitializeComponent();
+            RNUcitavanje.DatumRealizacije(txtDatumRealizacije, null); // IT-16: nov nalog bez datuma realizacije
             ChangeTextBox();
 
             FillCombo();
@@ -239,6 +242,7 @@ namespace Saobracaj.RadniNalozi
         public RN7OtpremaPlatforme2(string OtpremaID, string Korisnik, string Kamion)
         {
             InitializeComponent();
+            RNUcitavanje.DatumRealizacije(txtDatumRealizacije, null); // IT-16: nov nalog bez datuma realizacije
             FillGV();
             FillCombo();
             txtNalogIzdao.Text = Korisnik;
@@ -343,6 +347,7 @@ namespace Saobracaj.RadniNalozi
         {
             status = true;
             ucitavanjeNeuspelo = false;
+            RNUcitavanje.DatumRealizacije(txtDatumRealizacije, null); // IT-16
             txtID.Text = "";
         }
 
@@ -360,14 +365,14 @@ namespace Saobracaj.RadniNalozi
                 if (status == true)
                 {
                     rn.InsRNOtpremaPlatforme2(Convert.ToDateTime(txtDatumRasporeda.Value), txtBrojKontejnera.Text.ToString().TrimEnd(), Convert.ToInt32(cboVrstaKontejnera.SelectedValue),
-                        txtNalogIzdao.Text.ToString().TrimEnd(), Convert.ToDateTime(txtDatumRealizacije.Value), Convert.ToInt32(cboNaSredstvo.SelectedValue),
+                        txtNalogIzdao.Text.ToString().TrimEnd(), RNUcitavanje.DatumIliNull(txtDatumRealizacije), Convert.ToInt32(cboNaSredstvo.SelectedValue),
                         Convert.ToInt32(cboBrodar.SelectedValue), Convert.ToInt32(cboVrstaRobe.SelectedValue), Convert.ToInt32(cboSaSklad.SelectedValue), Convert.ToInt32(cboSaPoz.SelectedValue),
                         Convert.ToInt32(cboUsluga.SelectedValue), "", txtNapomena.Text.ToString().TrimEnd());
                 }
                 else
                 {
                     rn.UpdRNOtpremaPlatforme2(Convert.ToInt32(txtID.Text), Convert.ToDateTime(txtDatumRasporeda.Value), txtBrojKontejnera.Text.ToString().TrimEnd(), Convert.ToInt32(cboVrstaKontejnera.SelectedValue),
-                        txtNalogIzdao.Text.ToString().TrimEnd(), Convert.ToDateTime(txtDatumRealizacije.Value), Convert.ToInt32(cboNaSredstvo.SelectedValue),
+                        txtNalogIzdao.Text.ToString().TrimEnd(), RNUcitavanje.DatumIliNull(txtDatumRealizacije), Convert.ToInt32(cboNaSredstvo.SelectedValue),
                         Convert.ToInt32(cboBrodar.SelectedValue), Convert.ToInt32(cboVrstaRobe.SelectedValue), Convert.ToInt32(cboSaSklad.SelectedValue), Convert.ToInt32(cboSaPoz.SelectedValue),
                         Convert.ToInt32(cboUsluga.SelectedValue), txtNalogRealizovao.Text.ToString().TrimEnd(), txtNapomena.Text.ToString().TrimEnd());
                 }
@@ -445,7 +450,7 @@ namespace Saobracaj.RadniNalozi
                 RNUcitavanje.Combo(cboVrstaKontejnera, dr["VrstaKontejnera"]);
                 txtKamion.Text = dr["Kamion"].ToString();
                 txtNalogIzdao.Text = dr["NalogIzdao"].ToString();
-                RNUcitavanje.Datum(txtDatumRealizacije, dr["DatumRealizacije"]);
+                RNUcitavanje.DatumRealizacije(txtDatumRealizacije, dr["DatumRealizacije"]);
                 RNUcitavanje.Combo(cboBrodar, dr["NazivBrodara"]);
                 RNUcitavanje.Combo(cboVrstaRobe, dr["VrstaRobe"]);
                 RNUcitavanje.Combo(cboSaSklad, dr["SaSkladista"]);

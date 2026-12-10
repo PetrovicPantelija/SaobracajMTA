@@ -1281,7 +1281,7 @@ namespace Saobracaj.Izvoz
 
         private void button3_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("NHM stavku", txtIDNHM.Text))
                 return;
             InsertIzvoz uvK = new InsertIzvoz();
             uvK.DelIzvozNHM(Convert.ToInt32(txtIDNHM.Text));
@@ -1329,7 +1329,7 @@ namespace Saobracaj.Izvoz
 
         private void button2_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("vrstu robe HS", txtVrstaRobeHS.Text))
                 return;
             InsertIzvoz uvK = new InsertIzvoz();
             uvK.DelIzvozVrstaRobeHS(Convert.ToInt32(txtVrstaRobeHS.Text));
@@ -1371,7 +1371,7 @@ namespace Saobracaj.Izvoz
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("kontejner izvoza sa svim stavkama", txtID.Text))
                 return;
 
 

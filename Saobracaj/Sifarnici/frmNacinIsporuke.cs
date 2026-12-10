@@ -90,7 +90,7 @@ namespace Saobracaj.Sifarnici
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("način isporuke", txtNDobSifra.Text, "šifra"))
                 return;
             InsertNacinDobave del = new InsertNacinDobave();
             del.DelNacinDobave(Convert.ToInt32(txtNDobSifra.Text));

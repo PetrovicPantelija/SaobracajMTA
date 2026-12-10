@@ -463,7 +463,7 @@ namespace Saobracaj.Sifarnici
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("zaposlenog", txtDeSifra.Text, "šifra"))
                 return;
             InsertDelavciMTA del = new InsertDelavciMTA();
             del.DelDelavciMTA(Convert.ToInt32(txtDeSifra.Text));

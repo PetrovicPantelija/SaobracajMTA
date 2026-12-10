@@ -77,7 +77,7 @@ namespace Saobracaj.Nepravilnosti
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("razred nepravilnosti", txtID.Text))
                 return;
             Nepravilnosti.InsertNepravilnosti ins = new InsertNepravilnosti();
             ins.DelSifRazredNepravilnosti(Convert.ToInt32(txtID.Text));

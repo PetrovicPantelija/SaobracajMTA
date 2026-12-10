@@ -204,7 +204,7 @@ namespace Saobracaj.Izvoz
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("zaglavlje izvoza", txtID.Text))
                 return;
             InsertIzvozKonacnaZaglavlje ins = new InsertIzvozKonacnaZaglavlje();
             ins.DelIzvozKonacnaZaglavlje(Convert.ToInt32(txtID.Text));

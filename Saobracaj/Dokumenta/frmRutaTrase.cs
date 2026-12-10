@@ -145,7 +145,7 @@ namespace Saobracaj.Dokumenta
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("rutu trase", txtID.Text))
                 return;
             InsertRutaTrase upd = new InsertRutaTrase();
             upd.DeleteRutaTrase(Convert.ToInt32(txtID.Text));

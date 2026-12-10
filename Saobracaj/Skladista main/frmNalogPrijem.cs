@@ -783,17 +783,12 @@ namespace Saobracaj.Skladista_main
         {
             try
             {
-                if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
-                    return;
-                //if (dgvUsluge.CurrentRow == null)
-                //    return;
-
-                //dgvUsluge.Rows.Remove(dgvUsluge.CurrentRow);
-                if (dgvUsluge.CurrentRow == null)
+                // LG-37: prvo izbor, pa pitanje sa nazivom usluge
+                DataRowView drv = dgvUsluge.CurrentRow == null ? null : dgvUsluge.CurrentRow.DataBoundItem as DataRowView;
+                if (!PotvrdaBrisanja.Pitaj("uslugu sa naloga", drv == null ? "" : drv["Naziv"], ""))
                     return;
 
                 // Uzimamo red iz izvora podatka (DataTable-a) i brišemo ga
-                DataRowView drv = dgvUsluge.CurrentRow.DataBoundItem as DataRowView;
                 if (drv != null)
                 {
                     drv.Row.Delete(); // Briše i iz tabele dtUsluge i iz grida

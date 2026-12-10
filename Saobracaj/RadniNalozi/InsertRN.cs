@@ -3725,7 +3725,7 @@ namespace Saobracaj.RadniNalozi
 
             }
         }
-        public void InsRnMedjuskladisni(DateTime DatumRasporeda, string BrojKontejnera, int VrstaKontejnera, string NalogIzdao, DateTime DatumRealizacije,
+        public void InsRnMedjuskladisni(DateTime DatumRasporeda, string BrojKontejnera, int VrstaKontejnera, string NalogIzdao, DateTime? DatumRealizacije,
     int NazivBrodara, int VrstaRobe, int SaSkladista, int SaPozicijeSklad, int NaSkladiste, int NaPozicijuSklad, int IdUsluge, string NalogRealizovao, string Napomena, int NalogID)
         {
             using (SqlConnection conn = new SqlConnection(connect))
@@ -3745,7 +3745,7 @@ namespace Saobracaj.RadniNalozi
                             cmd.Parameters.Add(new SqlParameter("@BrojKontejnera", SqlDbType.NVarChar, 50) { Value = BrojKontejnera });
                             cmd.Parameters.Add(new SqlParameter("@VrstaKontejnera", SqlDbType.Int) { Value = VrstaKontejnera });
                             cmd.Parameters.Add(new SqlParameter("@NalogIzdao", SqlDbType.NVarChar, 50) { Value = NalogIzdao });
-                            cmd.Parameters.Add(new SqlParameter("@DatumRealizacije", SqlDbType.DateTime) { Value = DatumRealizacije });
+                            cmd.Parameters.Add(new SqlParameter("@DatumRealizacije", SqlDbType.DateTime) { Value = (object)DatumRealizacije ?? DBNull.Value });
                             cmd.Parameters.Add(new SqlParameter("@NazivBrodara", SqlDbType.Int) { Value = NazivBrodara });
                             cmd.Parameters.Add(new SqlParameter("@VrstaRobe", SqlDbType.Int) { Value = VrstaRobe });
                             cmd.Parameters.Add(new SqlParameter("@SaSkladista", SqlDbType.Int) { Value = SaSkladista });
@@ -3772,7 +3772,7 @@ namespace Saobracaj.RadniNalozi
             }
         }
 
-        public void UpdRnMedjuskladisni(int ID, DateTime DatumRasporeda, string BrojKontejnera, int VrstaKontejnera, string NalogIzdao, DateTime DatumRealizacije,
+        public void UpdRnMedjuskladisni(int ID, DateTime DatumRasporeda, string BrojKontejnera, int VrstaKontejnera, string NalogIzdao, DateTime? DatumRealizacije,
             int NazivBrodara, int VrstaRobe, int SaSkladista, int SaPozicijeSklad, int NaSkladiste, int NaPozicijuSklad, int IdUsluge, string NalogRealizovao, string Napomena)
         {
             using (SqlConnection conn = new SqlConnection(connect))
@@ -3793,7 +3793,7 @@ namespace Saobracaj.RadniNalozi
                             cmd.Parameters.Add(new SqlParameter("@BrojKontejnera", SqlDbType.NVarChar, 50) { Value = BrojKontejnera });
                             cmd.Parameters.Add(new SqlParameter("@VrstaKontejnera", SqlDbType.Int) { Value = VrstaKontejnera });
                             cmd.Parameters.Add(new SqlParameter("@NalogIzdao", SqlDbType.NVarChar, 50) { Value = NalogIzdao });
-                            cmd.Parameters.Add(new SqlParameter("@DatumRealizacije", SqlDbType.DateTime) { Value = DatumRealizacije });
+                            cmd.Parameters.Add(new SqlParameter("@DatumRealizacije", SqlDbType.DateTime) { Value = (object)DatumRealizacije ?? DBNull.Value });
                             cmd.Parameters.Add(new SqlParameter("@NazivBrodara", SqlDbType.Int) { Value = NazivBrodara });
                             cmd.Parameters.Add(new SqlParameter("@VrstaRobe", SqlDbType.Int) { Value = VrstaRobe });
                             cmd.Parameters.Add(new SqlParameter("@SaSkladista", SqlDbType.Int) { Value = SaSkladista });
@@ -3968,7 +3968,7 @@ namespace Saobracaj.RadniNalozi
             }
         }
 
-        public void InsRNOtpremaPlatforme(DateTime DatumRasporeda, string BrojKontejnera, int VrstaKontejnera, string NalogIzdao, DateTime DatumRealizacije, int NaVoznoSredstvo,
+        public void InsRNOtpremaPlatforme(DateTime DatumRasporeda, string BrojKontejnera, int VrstaKontejnera, string NalogIzdao, DateTime? DatumRealizacije, int NaVoznoSredstvo,
             int Uvoznik, int CarinskiPostupak, int SpedicijaRTC, int NazivBrodara, int VrstaRobe, int SaSkladista, int SaPozicijeSklad, int IdUsluge, string NalogRealizovao)
         {
             using (SqlConnection conn = new SqlConnection(connect))
@@ -3988,7 +3988,7 @@ namespace Saobracaj.RadniNalozi
                             cmd.Parameters.Add(new SqlParameter("@BrojKontejnera", SqlDbType.NVarChar, 50) { Value = BrojKontejnera });
                             cmd.Parameters.Add(new SqlParameter("@NazivBrodara", SqlDbType.Int) { Value = NazivBrodara });
                             cmd.Parameters.Add(new SqlParameter("@NalogIzdao", SqlDbType.NVarChar, 50) { Value = NalogIzdao });
-                            cmd.Parameters.Add(new SqlParameter("@DatumRealizacije", SqlDbType.DateTime) { Value = DatumRealizacije });
+                            cmd.Parameters.Add(new SqlParameter("@DatumRealizacije", SqlDbType.DateTime) { Value = (object)DatumRealizacije ?? DBNull.Value });
                             cmd.Parameters.Add(new SqlParameter("@NaVoznoSredstvo", SqlDbType.Int) { Value = NaVoznoSredstvo });
                             cmd.Parameters.Add(new SqlParameter("@CarinskiPostupak", SqlDbType.Int) { Value = CarinskiPostupak });
                             cmd.Parameters.Add(new SqlParameter("@VrstaRobe", SqlDbType.Int) { Value = VrstaRobe });
@@ -4014,7 +4014,7 @@ namespace Saobracaj.RadniNalozi
             }
         }
 
-        public void UpdRNOtpremaPlatforme(int ID, DateTime DatumRasporeda, string BrojKontejnera, int VrstaKontejnera, string NalogIzdao, DateTime DatumRealizacije, int NaVoznoSredstvo,
+        public void UpdRNOtpremaPlatforme(int ID, DateTime DatumRasporeda, string BrojKontejnera, int VrstaKontejnera, string NalogIzdao, DateTime? DatumRealizacije, int NaVoznoSredstvo,
             int Uvoznik, int CarinskiPostupak, int SpedicijaRTC, int NazivBrodara, int VrstaRobe, int SaSkladista, int SaPozicijeSklad, int IdUsluge, string NalogRealizovao)
         {
             using (SqlConnection conn = new SqlConnection(connect))
@@ -4035,7 +4035,7 @@ namespace Saobracaj.RadniNalozi
                             cmd.Parameters.Add(new SqlParameter("@BrojKontejnera", SqlDbType.NVarChar, 50) { Value = BrojKontejnera });
                             cmd.Parameters.Add(new SqlParameter("@NazivBrodara", SqlDbType.Int) { Value = NazivBrodara });
                             cmd.Parameters.Add(new SqlParameter("@NalogIzdao", SqlDbType.NVarChar, 50) { Value = NalogIzdao });
-                            cmd.Parameters.Add(new SqlParameter("@DatumRealizacije", SqlDbType.DateTime) { Value = DatumRealizacije });
+                            cmd.Parameters.Add(new SqlParameter("@DatumRealizacije", SqlDbType.DateTime) { Value = (object)DatumRealizacije ?? DBNull.Value });
                             cmd.Parameters.Add(new SqlParameter("@NaVoznoSredstvo", SqlDbType.Int) { Value = NaVoznoSredstvo });
                             cmd.Parameters.Add(new SqlParameter("@CarinskiPostupak", SqlDbType.Int) { Value = CarinskiPostupak });
                             cmd.Parameters.Add(new SqlParameter("@VrstaRobe", SqlDbType.Int) { Value = VrstaRobe });
@@ -4090,7 +4090,7 @@ namespace Saobracaj.RadniNalozi
             }
         }
 
-        public void InsRNOtpremaPlatforme2(DateTime DatumRasporeda, string BrojKontejnera, int VrstaKontejnera, string NalogIzdao, DateTime DatumRealizacije, int NaVoznoSredstvo,
+        public void InsRNOtpremaPlatforme2(DateTime DatumRasporeda, string BrojKontejnera, int VrstaKontejnera, string NalogIzdao, DateTime? DatumRealizacije, int NaVoznoSredstvo,
             int NazivBrodara, int VrstaRobe, int SaSkladista, int SaPozicijeSklad, int IdUsluge, string NalogRealizovao, string Napomena)
         {
             using (SqlConnection conn = new SqlConnection(connect))
@@ -4110,7 +4110,7 @@ namespace Saobracaj.RadniNalozi
                             cmd.Parameters.Add(new SqlParameter("@BrojKontejnera", SqlDbType.NVarChar, 50) { Value = BrojKontejnera });
                             cmd.Parameters.Add(new SqlParameter("@NazivBrodara", SqlDbType.Int) { Value = NazivBrodara });
                             cmd.Parameters.Add(new SqlParameter("@NalogIzdao", SqlDbType.NVarChar, 50) { Value = NalogIzdao });
-                            cmd.Parameters.Add(new SqlParameter("@DatumRealizacije", SqlDbType.DateTime) { Value = DatumRealizacije });
+                            cmd.Parameters.Add(new SqlParameter("@DatumRealizacije", SqlDbType.DateTime) { Value = (object)DatumRealizacije ?? DBNull.Value });
                             cmd.Parameters.Add(new SqlParameter("@NaVoznoSredstvo", SqlDbType.Int) { Value = NaVoznoSredstvo });
                             cmd.Parameters.Add(new SqlParameter("@VrstaRobe", SqlDbType.Int) { Value = VrstaRobe });
                             cmd.Parameters.Add(new SqlParameter("@SaSkladista", SqlDbType.Int) { Value = SaSkladista });
@@ -4133,7 +4133,7 @@ namespace Saobracaj.RadniNalozi
             }
         }
 
-        public void UpdRNOtpremaPlatforme2(int ID, DateTime DatumRasporeda, string BrojKontejnera, int VrstaKontejnera, string NalogIzdao, DateTime DatumRealizacije, int NaVoznoSredstvo,
+        public void UpdRNOtpremaPlatforme2(int ID, DateTime DatumRasporeda, string BrojKontejnera, int VrstaKontejnera, string NalogIzdao, DateTime? DatumRealizacije, int NaVoznoSredstvo,
             int NazivBrodara, int VrstaRobe, int SaSkladista, int SaPozicijeSklad, int IdUsluge, string NalogRealizovao, string Napomena)
         {
             using (SqlConnection conn = new SqlConnection(connect))
@@ -4154,7 +4154,7 @@ namespace Saobracaj.RadniNalozi
                             cmd.Parameters.Add(new SqlParameter("@BrojKontejnera", SqlDbType.NVarChar, 50) { Value = BrojKontejnera });
                             cmd.Parameters.Add(new SqlParameter("@NazivBrodara", SqlDbType.Int) { Value = NazivBrodara });
                             cmd.Parameters.Add(new SqlParameter("@NalogIzdao", SqlDbType.NVarChar, 50) { Value = NalogIzdao });
-                            cmd.Parameters.Add(new SqlParameter("@DatumRealizacije", SqlDbType.DateTime) { Value = DatumRealizacije });
+                            cmd.Parameters.Add(new SqlParameter("@DatumRealizacije", SqlDbType.DateTime) { Value = (object)DatumRealizacije ?? DBNull.Value });
                             cmd.Parameters.Add(new SqlParameter("@NaVoznoSredstvo", SqlDbType.Int) { Value = NaVoznoSredstvo });
                             cmd.Parameters.Add(new SqlParameter("@VrstaRobe", SqlDbType.Int) { Value = VrstaRobe });
                             cmd.Parameters.Add(new SqlParameter("@SaSkladista", SqlDbType.Int) { Value = SaSkladista });
@@ -4855,7 +4855,7 @@ namespace Saobracaj.RadniNalozi
             }
         }
 
-        public void InsRNPPrijemPlatforme2(DateTime DatumRasporeda, string NalogIzdao, DateTime DatumRealizacije, int SaVoznogSredstva, string BrojKontejnera, int VrstaKontejnera,
+        public void InsRNPPrijemPlatforme2(DateTime DatumRasporeda, string NalogIzdao, DateTime? DatumRealizacije, int SaVoznogSredstva, string BrojKontejnera, int VrstaKontejnera,
             int NazivBrodara, int VrstaRobe, int NaSkladiste, int NaPozicijuSklad, int IdUsluge, string NalogRealizovao, string Napomena)
         {
             using (SqlConnection conn = new SqlConnection(connect))
@@ -4874,7 +4874,7 @@ namespace Saobracaj.RadniNalozi
                             cmd.Parameters.Add(new SqlParameter("@DatumRasporeda", SqlDbType.DateTime) { Value = DatumRasporeda });
                             cmd.Parameters.Add(new SqlParameter("@VrstaKontejnera", SqlDbType.Int) { Value = VrstaKontejnera });
                             cmd.Parameters.Add(new SqlParameter("@NalogIzdao", SqlDbType.NVarChar, 50) { Value = NalogIzdao });
-                            cmd.Parameters.Add(new SqlParameter("@DatumRealizacije", SqlDbType.DateTime) { Value = DatumRealizacije });
+                            cmd.Parameters.Add(new SqlParameter("@DatumRealizacije", SqlDbType.DateTime) { Value = (object)DatumRealizacije ?? DBNull.Value });
                             cmd.Parameters.Add(new SqlParameter("@SaVoznogSredstva", SqlDbType.Int) { Value = SaVoznogSredstva });
                             cmd.Parameters.Add(new SqlParameter("@BrojKontejnera", SqlDbType.NVarChar, 50) { Value = BrojKontejnera });
                             cmd.Parameters.Add(new SqlParameter("@NazivBrodara", SqlDbType.Int) { Value = NazivBrodara });
@@ -4898,7 +4898,7 @@ namespace Saobracaj.RadniNalozi
             }
         }
 
-        public void UpdRNPPrijemPlatforme2(int ID, DateTime DatumRasporeda, string NalogIzdao, DateTime DatumRealizacije, int SaVoznogSredstva, string BrojKontejnera, int VrstaKontejnera,
+        public void UpdRNPPrijemPlatforme2(int ID, DateTime DatumRasporeda, string NalogIzdao, DateTime? DatumRealizacije, int SaVoznogSredstva, string BrojKontejnera, int VrstaKontejnera,
             int NazivBrodara, int VrstaRobe, int NaSkladiste, int NaPozicijuSklad, int IdUsluge, string NalogRealizovao, string Napomena)
         {
             using (SqlConnection conn = new SqlConnection(connect))
@@ -4918,7 +4918,7 @@ namespace Saobracaj.RadniNalozi
                             cmd.Parameters.Add(new SqlParameter("@DatumRasporeda", SqlDbType.DateTime) { Value = DatumRasporeda });
                             cmd.Parameters.Add(new SqlParameter("@VrstaKontejnera", SqlDbType.Int) { Value = VrstaKontejnera });
                             cmd.Parameters.Add(new SqlParameter("@NalogIzdao", SqlDbType.NVarChar, 50) { Value = NalogIzdao });
-                            cmd.Parameters.Add(new SqlParameter("@DatumRealizacije", SqlDbType.DateTime) { Value = DatumRealizacije });
+                            cmd.Parameters.Add(new SqlParameter("@DatumRealizacije", SqlDbType.DateTime) { Value = (object)DatumRealizacije ?? DBNull.Value });
                             cmd.Parameters.Add(new SqlParameter("@SaVoznogSredstva", SqlDbType.Int) { Value = SaVoznogSredstva });
                             cmd.Parameters.Add(new SqlParameter("@BrojKontejnera", SqlDbType.NVarChar, 50) { Value = BrojKontejnera });
                             cmd.Parameters.Add(new SqlParameter("@NazivBrodara", SqlDbType.Int) { Value = NazivBrodara });

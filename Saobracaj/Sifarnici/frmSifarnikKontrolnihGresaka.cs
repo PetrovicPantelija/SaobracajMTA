@@ -96,7 +96,7 @@ namespace Saobracaj.Sifarnici
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("kontrolnu grešku", txtSifra.Text, "šifra"))
                 return;
             InsertKontrolneGreske del = new InsertKontrolneGreske();
             del.DeleteKontrolneGreske(Convert.ToInt32(txtSifra.Text));

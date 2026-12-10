@@ -233,7 +233,7 @@ namespace Saobracaj.Sifarnici
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("status kontejnera", txtSifra.Text, "šifra"))
                 return;
             Saobracaj.Sifarnici.InsertKontejnerStatus del = new Saobracaj.Sifarnici.InsertKontejnerStatus();
             del.DelKontejnerStoatus(Convert.ToInt32(txtSifra.Text));

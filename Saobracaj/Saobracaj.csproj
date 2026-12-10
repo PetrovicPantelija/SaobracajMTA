@@ -2837,6 +2837,7 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>PrijemnicaDataSet.xsd</DependentUpon>
     </Compile>
+    <Compile Include="PotvrdaBrisanja.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Promet\frmLager.cs">
       <SubType>Form</SubType>

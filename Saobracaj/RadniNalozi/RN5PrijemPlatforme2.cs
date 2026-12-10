@@ -140,6 +140,7 @@ namespace Saobracaj.RadniNalozi
         public RN5PrijemPlatforme2()
         {
             InitializeComponent();
+            RNUcitavanje.DatumRealizacije(txtDatumRealizacije, null); // IT-16: nov nalog bez datuma realizacije
             FillGV();
             FillCombo();
             txtDatumRasporeda.Value = DateTime.Now;
@@ -150,6 +151,7 @@ namespace Saobracaj.RadniNalozi
         public RN5PrijemPlatforme2(int brojrn)
         {
             InitializeComponent();
+            RNUcitavanje.DatumRealizacije(txtDatumRealizacije, null); // IT-16: nov nalog bez datuma realizacije
             BrojRN = brojrn;
   
             FillGVIZRNI();
@@ -161,6 +163,7 @@ namespace Saobracaj.RadniNalozi
         public RN5PrijemPlatforme2(string PrijemID, string RegBr, string KorisnikCene, string Usluga, int Uvoz, int NalogID)
         {
             InitializeComponent();
+            RNUcitavanje.DatumRealizacije(txtDatumRealizacije, null); // IT-16: nov nalog bez datuma realizacije
             txtNalogIzdao.Text = KorisnikCene;
             txtPrijemID.Text = PrijemID;
             txtKamion.Text = RegBr;
@@ -318,6 +321,7 @@ namespace Saobracaj.RadniNalozi
         {
             status = true;
             ucitavanjeNeuspelo = false;
+            RNUcitavanje.DatumRealizacije(txtDatumRealizacije, null); // IT-16
             txtID.Text = "";
         }
         private void tsSave_Click(object sender, EventArgs e)
@@ -333,14 +337,14 @@ namespace Saobracaj.RadniNalozi
                 InsertRN rn = new InsertRN();
                 if (status == true)
                 {
-                    rn.InsRNPPrijemPlatforme2(Convert.ToDateTime(txtDatumRasporeda.Value), txtNalogIzdao.Text.ToString().TrimEnd(), Convert.ToDateTime(txtDatumRealizacije.Value),
+                    rn.InsRNPPrijemPlatforme2(Convert.ToDateTime(txtDatumRasporeda.Value), txtNalogIzdao.Text.ToString().TrimEnd(), RNUcitavanje.DatumIliNull(txtDatumRealizacije),
                         Convert.ToInt32(cboSaSredstva.SelectedValue), txtbrojkontejnera.Text.ToString().TrimEnd(), Convert.ToInt32(cboVrstaKontejnera.SelectedValue),
                         Convert.ToInt32(cboBrodar.SelectedValue), Convert.ToInt32(cboVrstaRobe.SelectedValue), Convert.ToInt32(cboNaSklad.SelectedValue), Convert.ToInt32(cboNaPoz.SelectedValue),
                         Convert.ToInt32(cboUsluga.SelectedValue), "", txtNapomena.Text.ToString().TrimEnd());
                 }
                 else
                 {
-                    rn.UpdRNPPrijemPlatforme2(Convert.ToInt32(txtID.Text), Convert.ToDateTime(txtDatumRasporeda.Value), txtNalogIzdao.Text.ToString().TrimEnd(), Convert.ToDateTime(txtDatumRealizacije.Value),
+                    rn.UpdRNPPrijemPlatforme2(Convert.ToInt32(txtID.Text), Convert.ToDateTime(txtDatumRasporeda.Value), txtNalogIzdao.Text.ToString().TrimEnd(), RNUcitavanje.DatumIliNull(txtDatumRealizacije),
                         Convert.ToInt32(cboSaSredstva.SelectedValue), txtbrojkontejnera.Text.ToString().TrimEnd(), Convert.ToInt32(cboVrstaKontejnera.SelectedValue),
                         Convert.ToInt32(cboBrodar.SelectedValue), Convert.ToInt32(cboVrstaRobe.SelectedValue), Convert.ToInt32(cboNaSklad.SelectedValue), Convert.ToInt32(cboNaPoz.SelectedValue),
                         Convert.ToInt32(cboUsluga.SelectedValue), txtNalogRealizovao.Text.ToString().TrimEnd(), txtNapomena.Text.ToString().TrimEnd());
@@ -435,7 +439,7 @@ namespace Saobracaj.RadniNalozi
                 RNUcitavanje.Combo(cboUsluga, dr["IdUsluge"]);
                 txtNalogRealizovao.Text = dr["NalogRealizovao"].ToString();
                 txtNalogIzdao.Text = dr["NalogIzdao"].ToString();
-                RNUcitavanje.Datum(txtDatumRealizacije, dr["DatumRealizacije"]);
+                RNUcitavanje.DatumRealizacije(txtDatumRealizacije, dr["DatumRealizacije"]);
                 txtPrijemID.Text = dr["PrijemID"].ToString();
                 txtNalogID.Text = dr["NalogID"].ToString();
                 RNUcitavanje.Combo(cboBrodar, dr["NazivBrodara"]);
@@ -446,7 +450,7 @@ namespace Saobracaj.RadniNalozi
                 //NIJE DOBRO null   RNUcitavanje.Combo(cboPostupak, dr["CarinskiPostupak"]);
                 txtNapomena.Text = dr["Napomena"].ToString();
                 txtNalogRealizovaoCIR.Text = dr["NalogRealizovaoCIR"].ToString();
-                RNUcitavanje.Datum(dtpNalogRealizovaoCIR, dr["DatumRealizacijeCIR"]);
+                RNUcitavanje.DatumRealizacije(dtpNalogRealizovaoCIR, dr["DatumRealizacijeCIR"]);
 
                 if (dr["ZavrsenCIR"].ToString() == "1")
                 { chkZavrsenCIR.Checked = true; }

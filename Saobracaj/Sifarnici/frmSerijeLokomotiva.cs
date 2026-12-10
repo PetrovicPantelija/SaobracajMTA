@@ -587,7 +587,7 @@ namespace Saobracaj.Sifarnici
 
         private void button20_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("seriju lokomotiva", txtSifra.Text, "šifra"))
                 return;
             if (txtSifra.Text.Length != 0)
             {

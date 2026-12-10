@@ -104,7 +104,7 @@ namespace Saobracaj.Sifarnici
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("matične podatke", txtSifra.Text, "šifra"))
                 return;
             InsertMaticniPodatki ins = new InsertMaticniPodatki();
             ins.DeleteMaticniPodatki(Convert.ToInt32(txtSifra.Text));

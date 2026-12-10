@@ -128,7 +128,7 @@ namespace Saobracaj.Dokumenta
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("registraciju vozila", txt_Sifra.Text, "šifra"))
                 return;
             InsertAutomobiliRegistracija reg = new InsertAutomobiliRegistracija();
             reg.DeleteRegistracija(Convert.ToInt32(txt_Sifra.Text));

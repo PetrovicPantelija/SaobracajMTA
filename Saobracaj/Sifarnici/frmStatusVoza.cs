@@ -207,7 +207,7 @@ namespace Saobracaj.Sifarnici
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("status voza", txtSifra.Text, "šifra"))
                 return;
             InsertStatusVoza del = new InsertStatusVoza();
             del.DeleteStatusVoza(Convert.ToInt32(txtSifra.Text));

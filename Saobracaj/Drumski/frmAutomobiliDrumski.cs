@@ -541,7 +541,7 @@ namespace Saobracaj.Dokumenta
         {
             try
             {
-                if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                if (!PotvrdaBrisanja.Pitaj("vozilo", txtSifra.Text, "šifra"))
                     return;
                 int sifraID;
                 if (!string.IsNullOrWhiteSpace(txtSifra.Text) && int.TryParse(txtSifra.Text, out sifraID))

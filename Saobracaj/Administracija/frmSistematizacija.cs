@@ -93,7 +93,7 @@ namespace Saobracaj.Administracija
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("radno mesto iz sistematizacije", txtSifra.Text, "šifra"))
                 return;
             InsertSistematizacija upd = new InsertSistematizacija();
             upd.DeleteSistematizacija(Convert.ToInt32(txtSifra.Text));
