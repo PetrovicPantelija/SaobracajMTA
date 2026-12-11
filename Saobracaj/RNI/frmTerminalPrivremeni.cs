@@ -996,6 +996,9 @@ namespace Saobracaj.RNI
 
             PodesiKolonePriloga();
 
+            // ID i KONTEJNER ostaju u vidnom polju pri pomeranju klizača udesno
+            gridGroupingControl1.TableDescriptor.FrozenColumn = "KONTEJNER";
+
             // Grid je samo za pregled: podaci se menjaju kroz polja na tabSplitterPage2 i Grupnu promenu
             foreach (GridColumnDescriptor kolona in kolone)
                 kolona.Appearance.AnyRecordFieldCell.ReadOnly = true;

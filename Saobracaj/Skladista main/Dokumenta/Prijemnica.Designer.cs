@@ -1623,7 +1623,7 @@
             // 
             // txtSifra
             // 
-            this.txtSifra.Location = new System.Drawing.Point(1072, 7);
+            this.txtSifra.Location = new System.Drawing.Point(1076, 7);
             this.txtSifra.Name = "txtSifra";
             this.txtSifra.Size = new System.Drawing.Size(100, 20);
             this.txtSifra.TabIndex = 7;
@@ -1635,7 +1635,7 @@
             "Saglasnost za carinu",
             "Carinsko obeležje",
             "Prijemnica"});
-            this.cboStampaj.Location = new System.Drawing.Point(883, 6);
+            this.cboStampaj.Location = new System.Drawing.Point(921, 6);
             this.cboStampaj.Name = "cboStampaj";
             this.cboStampaj.Size = new System.Drawing.Size(147, 21);
             this.cboStampaj.TabIndex = 38;

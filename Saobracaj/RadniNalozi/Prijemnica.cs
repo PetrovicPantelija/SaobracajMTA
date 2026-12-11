@@ -21,6 +21,7 @@ namespace Saobracaj.RadniNalozi
         int usao = 0;
         int PrijemnicaID = 0;
         public int novaPrijenicaID = 0;
+        public bool Snimljena = false; // LG-01: pretovar zatvara uslugu samo posle snimljene prijemnice
         private void ChangeTextBox()
         {
             this.BackColor = Color.White;
@@ -456,6 +457,7 @@ namespace Saobracaj.RadniNalozi
             InsertRN up = new InsertRN();
 
            up.PotvrdiUradjenPretovarCirade(nalog, korisnik, 0);
+           Snimljena = novaPrijenicaID > 0;
         }
             else
             {
@@ -481,6 +483,7 @@ namespace Saobracaj.RadniNalozi
                         }
                     }
                 }
+                Snimljena = true;
                 MessageBox.Show("Formirana je prijemnica u centralnoj bazi podataka");
                 PrijemnicaPregled frm = new PrijemnicaPregled();
                 frm.Show();

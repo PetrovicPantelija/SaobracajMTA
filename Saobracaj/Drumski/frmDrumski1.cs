@@ -2597,6 +2597,21 @@ namespace Saobracaj.Drumski
                 }
                 else
                 {
+                    // LG-02 / DR-01: za uvozni nalog ova forma ne skuplja polja i nema update, pa se
+                    // ranije nista nije snimalo bez poruke, a interni nalog se ipak zatvarao (korak 4).
+                    // Uvozni nalog se menja u frmDrumski, kao kad se otvara iz pregleda naloga.
+                    if (Uvoz == 1)
+                    {
+                        if (MessageBox.Show("Uvozni nalog " + iD + " se u ovom prikazu ne može izmeniti, pa izmene nisu snimljene." + Environment.NewLine +
+                            "Da li želite da ga otvorite u formi za uvozne naloge?", "Sačuvaj",
+                            MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
+                        {
+                            frmDrumski frmUvoz = new frmDrumski(iD);
+                            frmUvoz.Show();
+                        }
+                        return;
+                    }
+
                     // 1. Proveri stari status i RadniNalogInterniID
                     int? stariStatusID = null;
                     int? radniNalogInterniID = null;
