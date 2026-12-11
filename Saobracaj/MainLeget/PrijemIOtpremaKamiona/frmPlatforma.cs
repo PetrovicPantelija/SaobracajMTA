@@ -34,6 +34,9 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
             // Štampaj je bio vezan za button8_Click (samo osveži listu); izveštaj za platformu ne postoji, pa se dugme sakriva
             button6.Click -= button8_Click;
             button6.Visible = false;
+            // Pregledac-zahtevi.md, zadatak 3: potvrda pregleda i dodatnih usluga ide kroz jedno dugme Pregledač
+            button21.Text = "Pregledač";
+            button2.Visible = false;
             ChangeTextBox();
         }
 
@@ -518,9 +521,36 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
 
         }
 
+        // Pregledač (Pregledac-zahtevi.md, zadatak 3): nepravilnosti, CIR i dodatne usluge izabranog kontejnera
         private void button21_Click(object sender, EventArgs e)
         {
+            if (this.gridGroupingControl2.Table.SelectedRecords.Count == 0)
+            {
+                MessageBox.Show("Izaberite nalog u tabeli.");
+                return;
+            }
 
+            var rec = this.gridGroupingControl2.Table.SelectedRecords[0].Record;
+            // KontID je IzvozKonacna.ID samo za izvozne naloge
+            if (Convert.ToString(rec.GetValue("OJIzdavanja")) != "2")
+            {
+                MessageBox.Show("Pregledač je dostupan samo za izvozne naloge. Nalog " + rec.GetValue("KomNalID") + " nije izvozni.");
+                return;
+            }
+
+            int kontID, komNalID;
+            if (!int.TryParse(Convert.ToString(rec.GetValue("KontID")), out kontID) || kontID <= 0
+                || !int.TryParse(Convert.ToString(rec.GetValue("KomNalID")), out komNalID))
+            {
+                MessageBox.Show("Za izabrani nalog nije pronađen kontejner.");
+                return;
+            }
+
+            using (var frm = new frmPregledacPlatforma(kontID, komNalID))
+            {
+                if (frm.ShowDialog(this) == DialogResult.OK)
+                    VratiPodatke();
+            }
         }
     }
 }

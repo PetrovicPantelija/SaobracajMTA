@@ -2515,6 +2515,14 @@
     <Compile Include="MainLeget\PrijemIOtpremaKamiona\Pregledac.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="MainLeget\PrijemIOtpremaKamiona\PregledacBaza.cs" />
+    <Compile Include="MainLeget\PrijemIOtpremaKamiona\PregledacIzvestaji.cs" />
+    <Compile Include="MainLeget\PrijemIOtpremaKamiona\frmNepravilnostPregledac.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MainLeget\PrijemIOtpremaKamiona\frmPregledacPlatforma.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="MainLeget\PrijemIOtpremaKamiona\Pregledac.Designer.cs">
       <DependentUpon>Pregledac.cs</DependentUpon>
     </Compile>
@@ -5074,6 +5082,10 @@
       <DependentUpon>frmDodatneUsluge.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Uvoz\frmDodatneUsluge.Pregledac.cs">
+      <DependentUpon>frmDodatneUsluge.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Uvoz\frmDodatneUsluge.Designer.cs">
       <DependentUpon>frmDodatneUsluge.cs</DependentUpon>
     </Compile>
@@ -6123,6 +6135,9 @@
     <EmbeddedResource Include="Izvestaji\rptPopisnaListaKontejnera.rdlc" />
     <EmbeddedResource Include="Izvestaji\rptUkupnoZaPeriod.rdlc" />
     <EmbeddedResource Include="Izvestaji\rptZapisnikONepravilnosti.rdlc" />
+    <EmbeddedResource Include="Izvestaji\rptEvidencijaNepravilnosti.rdlc" />
+    <EmbeddedResource Include="Izvestaji\rptPotvrdaUsluge.rdlc" />
+    <EmbeddedResource Include="Izvestaji\rptCIRPregledac.rdlc" />
     <EmbeddedResource Include="Izvestaji\rptZapisnikOOstecenju.rdlc" />
     <EmbeddedResource Include="Izvestaji\Teretnica2.rdlc" />
     <EmbeddedResource Include="Izvestaji\TeretnicaProba.rdlc" />

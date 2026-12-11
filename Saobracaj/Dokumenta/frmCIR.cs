@@ -706,6 +706,23 @@ namespace Saobracaj.Dokumenta
                 return;
             }
 
+            // Izveštaj o pregledu kontejnera po obrascu CIR.pdf (isti kao u Pregledaču na Platformi).
+            // TA i DPT zadržavaju svoj izveštaj rptCIRTA.
+            if (Sifarnici.frmLogovanje.Firma != "TA" && Sifarnici.frmLogovanje.Firma != "DPT")
+            {
+                try
+                {
+                    Saobracaj.MainLeget.PrijemIOtpremaKamiona.PregledacIzvestaji.Prikazi(reportViewer1,
+                        Saobracaj.MainLeget.PrijemIOtpremaKamiona.PregledacIzvestaji.Cir,
+                        Saobracaj.MainLeget.PrijemIOtpremaKamiona.PregledacBaza.IzvestajCir(Convert.ToInt32(txtSifra.Text)));
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message, "Štampaj", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                }
+                return;
+            }
+
             Saobracaj.TrackModal.TestiranjeDataSet3TableAdapters.SelectCIRTableAdapter ta = new Saobracaj.TrackModal.TestiranjeDataSet3TableAdapters.SelectCIRTableAdapter();
             Saobracaj.TrackModal.TestiranjeDataSet3.SelectCIRDataTable dt = new Saobracaj.TrackModal.TestiranjeDataSet3.SelectCIRDataTable();
 
