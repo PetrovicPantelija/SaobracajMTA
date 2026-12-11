@@ -183,7 +183,7 @@ namespace Saobracaj.Administracija
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("obaveštenje", txt_ID.Text))
                 return;
             InsertObavestenje obavestenja = new InsertObavestenje();
             obavestenja.DelObavestenje(Convert.ToInt32(txt_ID.Text));

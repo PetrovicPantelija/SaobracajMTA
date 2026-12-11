@@ -637,7 +637,7 @@ namespace Saobracaj.Uvoz
 
         private void button3_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.PitajSve(dataGridView2, "NHM stavke"))
                 return;
             InsertUvozKonacna uvK = new InsertUvozKonacna();
 

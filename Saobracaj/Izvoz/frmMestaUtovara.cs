@@ -232,7 +232,7 @@ namespace Saobracaj.Izvoz
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("mesto utovara", txtID.Text))
                 return;
             InsertMestaUtovara del = new InsertMestaUtovara();
             del.DelMestaUtovara(Convert.ToInt32(txtID.Text));

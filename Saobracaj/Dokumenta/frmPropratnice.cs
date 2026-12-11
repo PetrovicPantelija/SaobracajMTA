@@ -252,7 +252,7 @@ namespace Saobracaj.Dokumenta
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("propratnicu", txt_ID.Text))
                 return;
             InsertPropratnica del = new InsertPropratnica();
             del.DeletePropratnica(Convert.ToInt32(txt_ID.Text.ToString().TrimEnd()));

@@ -169,7 +169,7 @@ namespace Saobracaj.Dokumenta
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (System.Windows.Forms.MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", System.Windows.Forms.MessageBoxButtons.YesNo, System.Windows.Forms.MessageBoxIcon.Question) != System.Windows.Forms.DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("registrator", txtSifra.Text, "šifra"))
                 return;
             InsertRegistrator ins = new InsertRegistrator();
             ins.DelRegistrator(Convert.ToInt32(txtSifra.Text));

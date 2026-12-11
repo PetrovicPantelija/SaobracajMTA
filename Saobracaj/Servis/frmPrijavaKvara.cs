@@ -254,7 +254,7 @@ namespace Saobracaj.Servis
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("prijavu kvara", txtSifra.Text, "šifra"))
                 return;
             InsertPrijavaKvara ins = new InsertPrijavaKvara();
             ins.DeletePrijavaKvarovi(Convert.ToInt32(txtSifra.Text));

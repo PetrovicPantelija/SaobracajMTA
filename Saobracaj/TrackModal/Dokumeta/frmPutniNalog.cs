@@ -570,7 +570,7 @@ namespace Testiranje.Dokumeta
 
         private void button3_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!Saobracaj.PotvrdaBrisanja.PitajRedove(dataGridView2, "rute putnog naloga"))
                 return;
             Dokumeta.InsertPutniNalogRuta upd = new InsertPutniNalogRuta();
 
@@ -651,7 +651,7 @@ namespace Testiranje.Dokumeta
 
         private void button6_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!Saobracaj.PotvrdaBrisanja.PitajRedove(dataGridView4, "gume sa putnog naloga"))
                 return;
             Dokumeta.InsertPutniNalogGume upd = new InsertPutniNalogGume();
 
@@ -731,7 +731,7 @@ namespace Testiranje.Dokumeta
 
         private void button9_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!Saobracaj.PotvrdaBrisanja.PitajRedove(dataGridView5, "gorivo sa putnog naloga"))
                 return;
             Dokumeta.InsertPutniNalogGorivo upd = new InsertPutniNalogGorivo();
 
@@ -871,7 +871,7 @@ namespace Testiranje.Dokumeta
 
         private void button19_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!Saobracaj.PotvrdaBrisanja.Pitaj("kvar sa putnog naloga", txtSifra.Text, "šifra"))
                 return;
             Dokumeta.InsertPutniNalogKvarovi ins = new InsertPutniNalogKvarovi();
             ins.DeletePutniNalogKvarovi(Convert.ToInt32(txtSifra.Text));

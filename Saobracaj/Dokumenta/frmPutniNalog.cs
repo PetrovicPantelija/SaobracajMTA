@@ -645,7 +645,7 @@ namespace Saobracaj.Dokumenta
         {
             try
             {
-                if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                if (!PotvrdaBrisanja.PitajRedove(dataGridView2, "rute putnog naloga"))
                     return;
                 Saobracaj.Dokumenta.InsertPutniNalogRuta upd = new InsertPutniNalogRuta();
 
@@ -750,7 +750,7 @@ namespace Saobracaj.Dokumenta
         {
             try
             {
-                if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                if (!PotvrdaBrisanja.PitajRedove(dataGridView4, "gume sa putnog naloga"))
                     return;
                 Saobracaj.Dokumenta.InsertPutniNalogGume upd = new InsertPutniNalogGume();
 
@@ -854,7 +854,7 @@ namespace Saobracaj.Dokumenta
         {
             try
             {
-                if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                if (!PotvrdaBrisanja.PitajRedove(dataGridView5, "gorivo sa putnog naloga"))
                     return;
                 Saobracaj.Dokumenta.InsertPutniNalogGorivo upd = new InsertPutniNalogGorivo();
 
@@ -1026,7 +1026,7 @@ namespace Saobracaj.Dokumenta
         {
             try
             {
-                if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                if (!PotvrdaBrisanja.Pitaj("kvar sa putnog naloga", txtSifra.Text, "šifra"))
                     return;
                 Saobracaj.Dokumenta.InsertPutniNalogKvarovi ins = new InsertPutniNalogKvarovi();
                 ins.DeletePutniNalogKvarovi(Convert.ToInt32(txtSifra.Text));

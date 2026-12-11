@@ -151,7 +151,7 @@ namespace Saobracaj.Administracija
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("korisnika iz grupe " + combo_Grupa.Text.Trim(), combo_Korisnik.Text, ""))
                 return;
             Administracija.InsertKorisnikGrupa korisnikGrupa = new InsertKorisnikGrupa();
             korisnikGrupa.DeleteKorisnikGrupa(combo_Korisnik.SelectedValue.ToString(), Convert.ToInt32(combo_Grupa.SelectedValue.ToString()));

@@ -231,7 +231,7 @@ namespace Saobracaj.Uvoz
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("zaglavlje uvoza", txtID.Text))
                 return;
             InsertUvozKonacnaZaglavlje ins = new InsertUvozKonacnaZaglavlje();
             ins.DelUvozKonacnaZaglavlje(Convert.ToInt32(txtID.Text));

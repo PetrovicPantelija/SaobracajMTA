@@ -353,7 +353,7 @@ namespace Saobracaj.Dokumenta
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("osnovnu zaradu zaposlenog", cboZaposleni.Text, ""))
                 return;
             InsertOsnovnaZarada del = new InsertOsnovnaZarada();
             del.DeleteZar(Convert.ToInt32(cboZaposleni.SelectedValue));

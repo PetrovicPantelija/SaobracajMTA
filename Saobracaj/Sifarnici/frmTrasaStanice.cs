@@ -249,7 +249,7 @@ namespace Saobracaj.Sifarnici
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("stanicu sa trase", txtID.Text))
                 return;
             InsertTrasaStanice upd = new InsertTrasaStanice();
             upd.DelTStan(Convert.ToInt32(txtID.Text));

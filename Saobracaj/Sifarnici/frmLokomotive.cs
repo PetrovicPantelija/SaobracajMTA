@@ -335,7 +335,7 @@ namespace Saobracaj.Sifarnici
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("lokomotivu", txtLokomotiva.Text, ""))
                 return;
             InsertLokomotive upd = new InsertLokomotive();
             upd.DeleteLokomotive(txtLokomotiva.Text);

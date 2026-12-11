@@ -370,19 +370,28 @@ inner join TipKontenjera on TipKontenjera.ID = IzvozKonacna.VrstaKontejnera
 
         }
 
+        // Evidencija nepravilnosti (Pregledac-zahtevi.md, zadatak 1): BrojOsnov = IzvozKonacna.ID (kolona IzvozID), KomNalogID iz reda
         private void button8_Click(object sender, EventArgs e)
         {
-            if (this.gridGroupingControl2.Table.SelectedRecords.Count > 0)
+            int broj = this.gridGroupingControl2.Table.SelectedRecords.Count;
+            if (broj != 1)
             {
-                foreach (SelectedRecord selectedRecord in this.gridGroupingControl2.Table.SelectedRecords)
-                {
-                    ZapisnikONepravilnosti zon = new ZapisnikONepravilnosti(selectedRecord.Record.GetValue("KomNalogID").ToString());
-                    zon.Show();
-
-                }
+                MessageBox.Show(broj == 0 ? "Izaberite nalog u tabeli." : "Izaberite samo jedan nalog u tabeli.");
+                return;
             }
 
-         
+            var rec = this.gridGroupingControl2.Table.SelectedRecords[0].Record;
+            int izvozID, komNalogID;
+            if (!int.TryParse(Convert.ToString(rec.GetValue("IzvozID")), out izvozID) || izvozID <= 0
+                || !int.TryParse(Convert.ToString(rec.GetValue("KomNalogID")), out komNalogID))
+            {
+                MessageBox.Show("Za izabrani nalog nije pronađen kontejner.");
+                return;
+            }
+
+            frmNepravilnostPregledac zon = new frmNepravilnostPregledac(izvozID, komNalogID);
+            zon.FormClosed += (s, a) => VratiPodatke();
+            zon.Show();
         }
         int VratiPrijemID(int NajavaID, int Scenario, int fazaUsluge, int idManipulacija)
         {
@@ -491,13 +500,14 @@ inner join TipKontenjera on TipKontenjera.ID = IzvozKonacna.VrstaKontejnera
             return brojosnov;
         }
 
+        // Dodatne usluge (Pregledac-zahtevi.md, zadatak 2): kontejner izabranog reda, upis iz Pregledača
         private void button4_Click(object sender, EventArgs e)
         {
             int brojosnov = VratiIzabraniBrojOsnov();
             if (brojosnov == 0)
                 return;
-             //= VratiBrojOsnov(Convert.ToInt32(this.gridGroupingControl2.Table.SelectedRecords[0].Record.GetValue("ID").ToString()));
-            frmDodatneUsluge dd = new frmDodatneUsluge(brojosnov.ToString(),2);
+            string brojKontejnera = Convert.ToString(this.gridGroupingControl2.Table.SelectedRecords[0].Record.GetValue("BrojKontejnera"));
+            frmDodatneUsluge dd = new frmDodatneUsluge(brojosnov, brojKontejnera);
             dd.Show();
         }
 

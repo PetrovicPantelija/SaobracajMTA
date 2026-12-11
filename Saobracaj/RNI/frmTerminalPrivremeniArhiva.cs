@@ -100,6 +100,9 @@ namespace Saobracaj.RNI
                 arhivirano.Appearance.AnyRecordFieldCell.CellValueType = typeof(DateTime);
                 arhivirano.Appearance.AnyRecordFieldCell.Format = FormatDatuma;
             }
+
+            // ID i KONTEJNER ostaju u vidnom polju pri pomeranju klizača udesno
+            gridGroupingControl1.TableDescriptor.FrozenColumn = "KONTEJNER";
         }
 
         // Izabrani zapis za dugmad koja rade sa jednim zapisom: tekući red ako je među označenima (više redova se označava

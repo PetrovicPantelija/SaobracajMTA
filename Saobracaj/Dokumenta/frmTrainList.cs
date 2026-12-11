@@ -1001,7 +1001,7 @@ namespace Saobracaj.Dokumenta
 
         private void button1_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("sve stavke train liste", textBoxSearch.Text, "broj"))
                 return;
             InsertTrainList del = new InsertTrainList();
 

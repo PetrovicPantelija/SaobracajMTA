@@ -53,7 +53,7 @@ namespace Saobracaj.Sifarnici
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("tip dokumenta za kontrolu", txtSifra.Text, "šifra"))
                 return;
 
             InsertKontrolneGreskeTipDokumenta del = new InsertKontrolneGreskeTipDokumenta();

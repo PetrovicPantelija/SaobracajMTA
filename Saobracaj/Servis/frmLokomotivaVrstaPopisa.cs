@@ -146,7 +146,7 @@ namespace Saobracaj.Servis
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("vrstu popisa lokomotive", txtSifra.Text, "šifra"))
                 return;
             InsertLokomotiveVrstaPopisa del = new InsertLokomotiveVrstaPopisa();
             del.DeleteLokomotiveVrstePopisa(Convert.ToInt32(txtSifra.Text));

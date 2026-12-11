@@ -95,7 +95,7 @@ namespace Saobracaj.Servis
         }
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("plombu", txt_ID.Text))
                 return;
             InsertPlombe ins = new InsertPlombe();
             ins.DelPlombe(Convert.ToInt32(txt_ID.Text));

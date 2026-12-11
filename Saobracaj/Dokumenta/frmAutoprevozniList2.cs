@@ -337,7 +337,7 @@ namespace Saobracaj.Dokumenta
         {
             try
             {
-                if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                if (!PotvrdaBrisanja.Pitaj("stavku autoprevoznog lista", txtStavkaKameni.Text))
                     return;
                 Saobracaj.Dokumenta.InsertAutoprevozniList ins = new InsertAutoprevozniList();
                 ins.DelAutoprevozniListGeneralni(Convert.ToInt32(txtStavkaKameni.Text));

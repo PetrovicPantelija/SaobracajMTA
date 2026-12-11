@@ -169,7 +169,7 @@ namespace Saobracaj.Dokumenta
 
         private void button1_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.PitajRedove(dataGridView1, "prava na aktivnosti"))
                 return;
             foreach (DataGridViewRow row in dataGridView1.Rows)
             {

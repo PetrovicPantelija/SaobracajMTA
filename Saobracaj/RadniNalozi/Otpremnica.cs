@@ -15,6 +15,7 @@ namespace Saobracaj.RadniNalozi
         string korisnik;
         bool dgvComboEnabled = true;
         int OtpremnicaID = 0;
+        public bool Snimljena = false; // LG-01: pretovar zatvara uslugu samo posle snimljene otpremnice
 
         private void ChangeTextBox()
         {
@@ -419,6 +420,7 @@ namespace Saobracaj.RadniNalozi
                         ins.InsertPromet(Convert.ToDateTime(dtpVreme.Value), "OTP", prStDokumenta, txtBrojKontejnera.Text.ToString().TrimEnd(), "OTP", 0, Convert.ToDecimal(row.Cells["PrIzdKol"].Value), 0, 0, Convert.ToInt32(cbo_Skladiste.SelectedValue),
                             Convert.ToInt32(cbo_Lokacija.SelectedValue),  Convert.ToDateTime(DateTime.Now), korisnik, 0, Convert.ToInt32(comboBox1.SelectedValue), Convert.ToDateTime(dtpVreme.Value.ToString()), row.Cells["JedinicaMere"].Value.ToString(),
                             row.Cells["Lot"].Value.ToString(), nalog, Convert.ToInt32(row.Cells["MpSifra"].Value), skladisteno, Tip);
+                        Snimljena = true;
                         //isporuka.InsertPrijemnicaPostav(Convert.ToInt32(row.Cells[0].Value), Convert.ToDecimal(row.Cells[1].Value), Convert.ToInt32(cbo_Skladiste.SelectedValue), cbo_Lokacija.SelectedValue.ToString(), cbo_MestoTroska.SelectedValue.ToString());
                         // progressBar1.Value = progressBar1.Value + 1;
                     }
@@ -455,6 +457,7 @@ namespace Saobracaj.RadniNalozi
                         }
                     }
                 }
+                Snimljena = true;
                 MessageBox.Show("Formirana je otpremnica u centralnoj bazi podataka");
                 OtpremnicaPregled frm = new OtpremnicaPregled();
                 frm.Show();

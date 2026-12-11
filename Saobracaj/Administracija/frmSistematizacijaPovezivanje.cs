@@ -130,7 +130,7 @@ namespace Saobracaj.Administracija
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("vezu sistematizacije", cboSistematizacija.Text, ""))
                 return;
             InsertSistematizacija ins = new InsertSistematizacija();
             ins.DeleteSistematizacijaPovezivanje(Convert.ToInt32(cboSistematizacija.SelectedValue), Convert.ToInt32(cboSistematizacijaDincic.SelectedValue));

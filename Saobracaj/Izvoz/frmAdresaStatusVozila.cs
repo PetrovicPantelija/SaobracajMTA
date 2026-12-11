@@ -225,7 +225,7 @@ namespace Saobracaj.Izvoz
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("adresu za status vozila", txtID.Text))
                 return;
             InsertAdresaStatusVozila del = new InsertAdresaStatusVozila();
             del.DelAdresaStatusVozila(Convert.ToInt32(txtID.Text));

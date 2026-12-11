@@ -208,7 +208,7 @@ namespace Saobracaj.Uvoz
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("brod", txtID.Text))
                 return;
             InsertBrodovi ins = new InsertBrodovi();
             ins.DelBrodovi(Convert.ToInt32(txtID.Text));

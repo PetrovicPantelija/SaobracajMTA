@@ -1117,7 +1117,7 @@ namespace Testiranje.Dokumeta
 
         private void button6_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!Saobracaj.PotvrdaBrisanja.Pitaj("seriju kola", txtSifraSerijeKola.Text, "šifra"))
                 return;
             InsertVoz ins = new InsertVoz();
             ins.DelSerijeKola(Convert.ToInt32(txtSifraSerijeKola.Text));

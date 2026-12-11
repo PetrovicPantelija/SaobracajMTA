@@ -259,6 +259,12 @@ namespace Saobracaj.Uvoz
 
             usao = 1;
 
+            if (pregledacKontID > 0)   // otvoreno iz Pregledača (frmDodatneUsluge.Pregledac.cs)
+            {
+                PripremiPregledac();
+                return;
+            }
+
             if (IzPomForme == 1)
             {
 
@@ -324,6 +330,11 @@ namespace Saobracaj.Uvoz
 
         private void button4_Click(object sender, EventArgs e)
         {
+            if (pregledacKontID > 0)   // otvoreno iz Pregledača (frmDodatneUsluge.Pregledac.cs)
+            {
+                SacuvajPregledac();
+                return;
+            }
             try
             {
                 int pom = 0;
@@ -506,6 +517,8 @@ namespace Saobracaj.Uvoz
 
         private void gridGroupingControl1_TableControlCellClick(object sender, GridTableControlCellClickEventArgs e)
         {
+            if (pregledacKontID > 0)   // u režimu Pregledača tabela je samo spisak dodatih usluga
+                return;
             try
             {
                 if (gridGroupingControl1.Table.CurrentRecord != null)

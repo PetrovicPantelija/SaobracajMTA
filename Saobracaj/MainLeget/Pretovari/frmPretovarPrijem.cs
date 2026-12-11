@@ -331,12 +331,27 @@ namespace Saobracaj.MainLeget.Pretovari
                         Prijemnica frm = new Prijemnica(uslugaId, kontejner.TrimEnd(), cboSaSklad, cboSaPoz);
                         frm.ShowDialog();
 
-                        if(frm.novaPrijenicaID > -1)
+                        // LG-01: prijemnica zatvorena bez snimanja ne zatvara uslugu (ranije je 0 prolazio uslov > -1)
+                        if (!frm.Snimljena)
+                        {
+                            MessageBox.Show("Prijemnica za kontejner " + kontejner.TrimEnd() + " nije snimljena. Usluga pretovar ostaje otvorena.",
+                                "Radni nalog pretovar", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            VratiPodatke();
+                            continue;
+                        }
+                        if (frm.novaPrijenicaID > 0)
                             ins.UpdateRadniNalogInterniTipNaloga(uslugaId, "Prij", frm.novaPrijenicaID);
-                   
+
                         Otpremnica fot = new Otpremnica(uslugaId, kontejner.TrimEnd(), null, null);
                         fot.ShowDialog();
-           
+                        if (!fot.Snimljena)
+                        {
+                            MessageBox.Show("Otpremnica za kontejner " + kontejner.TrimEnd() + " nije snimljena. Prijemnica je snimljena, a usluga pretovar ostaje otvorena.",
+                                "Radni nalog pretovar", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                            VratiPodatke();
+                            continue;
+                        }
+
 
                         string Kor = Sifarnici.frmLogovanje.user;
                       

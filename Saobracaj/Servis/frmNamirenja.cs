@@ -194,7 +194,7 @@ namespace Saobracaj.Servis
 
         private void metroButton2_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("namirenje", txtSifra.Text, "šifra"))
                 return;
             InsertNamirenja del = new InsertNamirenja();
             del.DeleteNamirenja(Convert.ToInt32(txtSifra.Text));

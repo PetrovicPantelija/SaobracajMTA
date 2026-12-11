@@ -251,7 +251,7 @@ namespace Saobracaj.VSD
 
         private void btn_svi_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("stavku plana", txtPlaStavkeID.Text))
                 return;
             InsertPlan ins = new InsertPlan();
             ins.DelPlanStavke(Convert.ToInt32(txtPlaStavkeID.Text));

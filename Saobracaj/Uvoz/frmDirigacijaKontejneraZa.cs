@@ -206,7 +206,7 @@ namespace Saobracaj.Uvoz
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("dirigaciju kontejnera", txtID.Text))
                 return;
             InertDirigacijaKontejneraZa ins = new InertDirigacijaKontejneraZa();
             ins.DelDirigacijaKontejneraZa(Convert.ToInt32(txtID.Text));

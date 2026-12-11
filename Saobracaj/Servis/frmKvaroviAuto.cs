@@ -116,7 +116,7 @@ namespace Saobracaj.Servis
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("kvar vozila", txtSifra.Text, "šifra"))
                 return;
             Servis.InsertKvarovi del = new Servis.InsertKvarovi();
             del.DeleteKvaroviAuto(Convert.ToInt32(txtSifra.Text));

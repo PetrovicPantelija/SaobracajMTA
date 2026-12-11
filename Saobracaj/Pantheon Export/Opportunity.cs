@@ -143,7 +143,7 @@ namespace Saobracaj.Pantheon_Export
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("priliku (opportunity)", id > 0 ? id.ToString() : ""))
                 return;
             InsertPatheonExport ins = new InsertPatheonExport();
             ins.DelOpportunity(Convert.ToInt32(id));

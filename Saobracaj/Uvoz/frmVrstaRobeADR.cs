@@ -233,7 +233,7 @@ namespace Saobracaj.Uvoz
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("vrstu robe ADR", txtID.Text))
                 return;
             insertVrstaRobeADR ins = new insertVrstaRobeADR();
             ins.DelVrstaRobeADR(Convert.ToInt32(txtID.Text.ToString()));

@@ -3167,7 +3167,7 @@ namespace TrackModal.Dokumeta
 
         private void btnObrisiPostupak_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!Saobracaj.PotvrdaBrisanja.PitajRedove(dataGridView2, "postupke"))
                 return;
             InsertPrijemKontejneraVoz ins = new InsertPrijemKontejneraVoz();
             foreach(DataGridViewRow row in dataGridView2.Rows)

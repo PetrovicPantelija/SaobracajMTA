@@ -301,7 +301,7 @@ namespace Saobracaj.HR
                 MessageBox.Show("Izaberite red u tabeli.", Def.Naslov, MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
-            if (MessageBox.Show("Obrisati izabrani zapis?", Def.Naslov, MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("zapis iz šifarnika " + Def.Naslov, id, "ID", Def.Naslov))
                 return;
             try
             {

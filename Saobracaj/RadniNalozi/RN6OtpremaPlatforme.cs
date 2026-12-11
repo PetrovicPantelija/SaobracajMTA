@@ -138,6 +138,7 @@ namespace Saobracaj.RadniNalozi
         public RN6OtpremaPlatforme()
         {
             InitializeComponent();
+            RNUcitavanje.DatumRealizacije(txtDatumRealizacije, null); // IT-16: nov nalog bez datuma realizacije
             FillGV();
             FillCombo();
             ChangeTextBox();
@@ -146,6 +147,7 @@ namespace Saobracaj.RadniNalozi
         public RN6OtpremaPlatforme(int brojrn)
         {
             InitializeComponent();
+            RNUcitavanje.DatumRealizacije(txtDatumRealizacije, null); // IT-16: nov nalog bez datuma realizacije
             BrojRN = brojrn;
             FillGVIZRNI();
             FillCombo();
@@ -183,6 +185,7 @@ namespace Saobracaj.RadniNalozi
             //Uvoz = 0
             //Izvoz = 1
             InitializeComponent();
+            RNUcitavanje.DatumRealizacije(txtDatumRealizacije, null); // IT-16: nov nalog bez datuma realizacije
 
 
             FillCombo();
@@ -485,6 +488,7 @@ namespace Saobracaj.RadniNalozi
         {
             status = true;
             ucitavanjeNeuspelo = false;
+            RNUcitavanje.DatumRealizacije(txtDatumRealizacije, null); // IT-16
             txtID.Text = "";
         }
 
@@ -502,14 +506,14 @@ namespace Saobracaj.RadniNalozi
                 if (status == true)
                 {
                     rn.InsRNOtpremaPlatforme(Convert.ToDateTime(txtDatumRasporeda.Value), txtbrojkontejnera.Text.ToString().TrimEnd(), Convert.ToInt32(cboVrstaKontejnera.SelectedValue),
-                        txtNalogIzdao.Text.ToString().TrimEnd(), Convert.ToDateTime(txtDatumRealizacije.Value), Convert.ToInt32(cboNaSredstvo.SelectedValue),
+                        txtNalogIzdao.Text.ToString().TrimEnd(), RNUcitavanje.DatumIliNull(txtDatumRealizacije), Convert.ToInt32(cboNaSredstvo.SelectedValue),
                         Convert.ToInt32(cboUvoznik.SelectedValue), Convert.ToInt32(cboPostupak.SelectedValue), Convert.ToInt32(cboSpedicija.SelectedValue), Convert.ToInt32(cboBrodar.SelectedValue),
                         Convert.ToInt32(cboVrstaRobe.SelectedValue), Convert.ToInt32(cboSaSklad.SelectedValue), Convert.ToInt32(cboSaPoz.SelectedValue), Convert.ToInt32(cboUsluga.SelectedValue), "");
                 }
                 else
                 {
                     rn.UpdRNOtpremaPlatforme(Convert.ToInt32(txtID.Text), Convert.ToDateTime(txtDatumRasporeda.Value), txtbrojkontejnera.Text.ToString().TrimEnd(), Convert.ToInt32(cboVrstaKontejnera.SelectedValue),
-                        txtNalogIzdao.Text.ToString().TrimEnd(), Convert.ToDateTime(txtDatumRealizacije.Value), Convert.ToInt32(cboNaSredstvo.SelectedValue),
+                        txtNalogIzdao.Text.ToString().TrimEnd(), RNUcitavanje.DatumIliNull(txtDatumRealizacije), Convert.ToInt32(cboNaSredstvo.SelectedValue),
                         Convert.ToInt32(cboUvoznik.SelectedValue), Convert.ToInt32(cboPostupak.SelectedValue), Convert.ToInt32(cboSpedicija.SelectedValue), Convert.ToInt32(cboBrodar.SelectedValue),
                         Convert.ToInt32(cboVrstaRobe.SelectedValue), Convert.ToInt32(cboSaSklad.SelectedValue), Convert.ToInt32(cboSaPoz.SelectedValue),
                         Convert.ToInt32(cboUsluga.SelectedValue), txtNalogRealizovao.Text.ToString().TrimEnd());
@@ -686,7 +690,7 @@ namespace Saobracaj.RadniNalozi
                 RNUcitavanje.Combo(cboVrstaKontejnera, dr["VrstaKontejnera"]);
                 txtRegBr.Text = dr["Kamion"].ToString();
                 txtNalogIzdao.Text = dr["NalogIzdao"].ToString();
-                RNUcitavanje.Datum(txtDatumRealizacije, dr["DatumRealizacije"]);
+                RNUcitavanje.DatumRealizacije(txtDatumRealizacije, dr["DatumRealizacije"]);
                 RNUcitavanje.Combo(cboUvoznik, dr["Uvoznik"]);
                 RNUcitavanje.Combo(cboPostupak, dr["CarinskiPostupak"]);
                 RNUcitavanje.Combo(cboSpedicija, dr["SpedicijaRTC"]);

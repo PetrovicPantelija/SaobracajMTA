@@ -150,7 +150,7 @@ namespace Saobracaj.RadniNalozi
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("radni nalog pregleda i postavke kontejnera", txtID.Text))
                 return;
             if (txtID.Text != "")
             {

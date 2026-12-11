@@ -243,7 +243,7 @@ namespace Saobracaj.Uvoz
 
         private void button20_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("zapisnik o oštećenju robe", txtNalogID.Text, "nalog"))
                 return;
             InsertZapisnikOOstecenju ins = new InsertZapisnikOOstecenju();
             ins.DelZapisnikOOstecenju(Convert.ToInt32(txtNalogID.Text.ToString()));

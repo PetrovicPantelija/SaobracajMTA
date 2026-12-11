@@ -265,7 +265,7 @@ select
 
         private void metroButton2_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Obrisati izabrani zapis?", "Brisanje", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!PotvrdaBrisanja.Pitaj("prijavu mašinovođe", txtSifra.Text, "šifra"))
                 return;
             InsertPrijavaMasinovodje del = new InsertPrijavaMasinovodje();
             del.DeletePrijavaMasinovodje(Convert.ToInt32(txtSifra.Text));

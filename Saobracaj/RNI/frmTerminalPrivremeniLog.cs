@@ -18,6 +18,9 @@ namespace Saobracaj.RNI
         // vraća true ako je izmena poništena. null = zapis iz arhive, dugme se ne prikazuje.
         private readonly Func<bool> ponisti;
 
+        // Uključeno: 'Prikaži po datumu' vraća upise svih zapisa u periodu od-do, ne samo izabranog
+        private CheckBox chkSviZapisi;
+
         public frmTerminalPrivremeniLog(int id, string kontejner) : this(id, kontejner, null)
         {
         }
@@ -31,9 +34,25 @@ namespace Saobracaj.RNI
             Text = "Log - ID " + id + (string.IsNullOrEmpty(kontejner) ? "" : " (" + kontejner + ")");
             dtpOd.Value = DateTime.Today;
             dtpDo.Value = DateTime.Today.AddDays(1).AddSeconds(-1);
+            DodajSviZapisi();
 
             if (ponisti != null)
                 DodajDugmePonisti();
+        }
+
+        // Polje za izbor desno od 'Do' u traci filtera
+        private void DodajSviZapisi()
+        {
+            chkSviZapisi = new CheckBox
+            {
+                Name = "chkSviZapisi",
+                Text = "Svi zapisi (ceo log u periodu)",
+                AutoSize = true,
+                Location = new System.Drawing.Point(dtpDo.Right + 20, lblDo.Top - 2),
+                TabIndex = 4,
+                UseVisualStyleBackColor = true
+            };
+            pnlFilter.Controls.Add(chkSviZapisi);
         }
 
         // Dugme na traci desno od 'Prikaži po datumu', kao ostala dugmad (Dock Left); tekst u boji za storniranje
@@ -117,7 +136,7 @@ namespace Saobracaj.RNI
                 "Zadnjih 1000 upisa iz celog loga");
         }
 
-        // Upisi izabranog zapisa od-do, uključujući i granice (Do važi do kraja izabrane sekunde)
+        // Upisi od-do, uključujući i granice (Do važi do kraja izabrane sekunde); izabrani zapis ili svi zapisi
         private void PrikaziPoDatumu()
         {
             DateTime od = dtpOd.Value;
@@ -128,8 +147,13 @@ namespace Saobracaj.RNI
                 return;
             }
 
-            Ucitaj("SELECT " + Kolone + " FROM TerminalPrivremeniLog WHERE TerminalPrivID = @ID AND Datum >= @Od AND Datum < @DoIskljucivo" + Redosled,
-                "Log za zapis ID " + id + " od " + od.ToString(FormatDatuma) + " do " + doKraja.ToString(FormatDatuma),
+            bool sviZapisi = chkSviZapisi.Checked;
+            string period = " od " + od.ToString(FormatDatuma) + " do " + doKraja.ToString(FormatDatuma);
+
+            Ucitaj("SELECT " + Kolone + " FROM TerminalPrivremeniLog WHERE "
+                    + (sviZapisi ? "" : "TerminalPrivID = @ID AND ")
+                    + "Datum >= @Od AND Datum < @DoIskljucivo" + Redosled,
+                (sviZapisi ? "Log svih zapisa" : "Log za zapis ID " + id) + period,
                 new SqlParameter("@ID", SqlDbType.Int) { Value = id },
                 new SqlParameter("@Od", SqlDbType.DateTime) { Value = od },
                 new SqlParameter("@DoIskljucivo", SqlDbType.DateTime) { Value = doKraja.AddSeconds(1) });
