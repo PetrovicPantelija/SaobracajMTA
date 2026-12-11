@@ -21,7 +21,7 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
 
         TextBox txtNalogID, txtBrojKontejnera, txtBrojPlombe, txtOstalePlombe, txtNapomena;
         ComboBox cboVrstaKontejnera;
-        Button btnSnimi, btnStampaj;
+        Button btnSnimi, btnStampaj, btnObrisi;
         ReportViewer reportViewer;
 
         public frmNepravilnostPregledac(int brojOsnov, int komNalogID)
@@ -58,12 +58,15 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
             var traka = new Panel { Dock = DockStyle.Top };
             btnSnimi = new Button { Text = "Snimi", Tag = "primary", Height = 32 };
             btnStampaj = new Button { Text = "Štampaj", Height = 32, Enabled = false };
+            btnObrisi = new Button { Text = "Obriši", Tag = "danger", Height = 32 };
             traka.Controls.Add(btnSnimi);
             traka.Controls.Add(btnStampaj);
+            traka.Controls.Add(btnObrisi);
             ThemeHelper.Toolbar(traka);
             ThemeHelper.SirinaPoTekstu(btnSnimi);
             ThemeHelper.SirinaPoTekstu(btnStampaj);
-            ThemeHelper.PoredjajLevo(traka, btnSnimi, btnStampaj);
+            ThemeHelper.SirinaPoTekstu(btnObrisi);
+            ThemeHelper.PoredjajLevo(traka, btnSnimi, btnStampaj, btnObrisi);
 
             var levo = new Panel { Dock = DockStyle.Left, Width = 360, AutoScroll = true };
             txtNalogID = Polje(levo, "Nalog ID", new TextBox { ReadOnly = true, TabStop = false }, 16, 120);
@@ -82,6 +85,7 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
 
             btnSnimi.Click += (s, e) => Snimi();
             btnStampaj.Click += (s, e) => Stampaj();
+            btnObrisi.Click += (s, e) => Obrisi();
         }
 
         private void Form_Load(object sender, EventArgs e)
@@ -198,6 +202,56 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
                 MessageBox.Show("Zapisnik je snimljen (evidencija broj " + evidencija + "), ali izveštaj nije prikazan: " + ex.Message,
                     Text, MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
+        }
+
+        // Obriši: briše zapisnik snimljen u ovoj formi, a ako ga nema, poslednji zapisnik naloga.
+        // Podaci kontejnera ostaju kakvi jesu (vraćanje je Poništi u Pregledaču na Platformi).
+        private void Obrisi()
+        {
+            int? id;
+            try
+            {
+                id = evidencija ?? PregledacBaza.PoslednjaNepravilnost(komNalogID);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            if (!id.HasValue)
+            {
+                MessageBox.Show("Za nalog " + komNalogID + " nema zapisnika o nepravilnosti.", "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            if (MessageBox.Show("Da li ste sigurni da želite da obrišete zapisnik o nepravilnosti broj " + id + "? " +
+                "Podaci kontejnera ostaju kakvi su sada; stari podaci se vraćaju sa Poništi u Pregledaču na Platformi.",
+                "Obriši", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+                return;
+
+            try
+            {
+                if (PregledacBaza.ObrisiNepravilnost(id.Value) == 0)
+                {
+                    MessageBox.Show("Zapisnik broj " + id + " nije obrisan: ne postoji ili je poništen.", "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+                // Posle brisanja forma kreće od trenutnih podataka kontejnera
+                stare = PregledacBaza.UcitajKontejner(brojOsnov);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Zapisnik nije obrisan. " + ex.Message, "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            if (evidencija == id)
+            {
+                evidencija = null;
+                reportViewer.Reset();
+                btnStampaj.Enabled = false;
+                btnSnimi.Enabled = stare != null;
+            }
+            MessageBox.Show("Zapisnik broj " + id + " je obrisan.", "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void Stampaj()

@@ -64,6 +64,20 @@ ELSE
 GO
 
 -- ============================================================
+-- Deo 1b: RadniNalogInterniPotvrda.DodatnaUslugaUradjena
+--         1 = dodatna usluga urađena (upis iz Pregledača), kasnije potvrda postavlja 2
+-- ============================================================
+IF COL_LENGTH('dbo.RadniNalogInterniPotvrda', 'DodatnaUslugaUradjena') IS NULL
+BEGIN
+    ALTER TABLE dbo.RadniNalogInterniPotvrda ADD DodatnaUslugaUradjena int NULL
+        CONSTRAINT DF_RadniNalogInterniPotvrda_DodatnaUslugaUradjena DEFAULT (0);
+    PRINT 'Dodata kolona RadniNalogInterniPotvrda.DodatnaUslugaUradjena.';
+END
+ELSE
+    PRINT 'Kolona RadniNalogInterniPotvrda.DodatnaUslugaUradjena već postoji.';
+GO
+
+-- ============================================================
 -- Deo 2: provera kolona (samo čitanje)
 -- ============================================================
 DECLARE @potrebno TABLE (Tabela sysname, Kolona sysname);
@@ -76,10 +90,16 @@ INSERT INTO @potrebno (Tabela, Kolona) VALUES
     ('IzvozKonacnaVrstaManipulacije', 'ID'), ('IzvozKonacnaVrstaManipulacije', 'IDNadredjena'),
     ('IzvozKonacnaVrstaManipulacije', 'IDVrstaManipulacije'), ('IzvozKonacnaVrstaManipulacije', 'Kolicina'),
     ('IzvozKonacnaVrstaManipulacije', 'NapomenaDodUsluge'), ('IzvozKonacnaVrstaManipulacije', 'PotvrdiUradjen'),
-    ('RadniNalogInterni', 'ID'), ('RadniNalogInterni', 'BrojOsnov'), ('RadniNalogInterni', 'BrojKontejnera'),
+    ('IzvozKonacnaVrstaManipulacije', 'Cena'), ('IzvozKonacnaVrstaManipulacije', 'OrgJed'), ('IzvozKonacnaVrstaManipulacije', 'Platilac'),
+    ('IzvozKonacnaVrstaManipulacije', 'SaPDV'), ('IzvozKonacnaVrstaManipulacije', 'Pokret'), ('IzvozKonacnaVrstaManipulacije', 'StatusKontejnera'),
+    ('IzvozKonacnaVrstaManipulacije', 'Forma'),
+    ('RadniNalogInterni', 'ID'), ('RadniNalogInterni', 'BrojOsnov'),
     ('RadniNalogInterni', 'IDManipulacijaJed'), ('RadniNalogInterni', 'KonkretaIDUsluge'),
-    ('RadniNalogInterni', 'OJIzdavanja'), ('RadniNalogInterni', 'OJIzvrsavanja'), ('RadniNalogInterni', 'DatumIzdavanja'),
+    ('RadniNalogInterni', 'OJIzdavanja'), ('RadniNalogInterni', 'OJRealizacije'), ('RadniNalogInterni', 'DatumIzdavanja'),
     ('RadniNalogInterni', 'Uradjen'), ('RadniNalogInterni', 'DatumRealizacije'), ('RadniNalogInterni', 'KorisnikIzdao'),
+    ('RadniNalogInterni', 'KorisnikZavrsio'), ('RadniNalogInterni', 'Napomena'), ('RadniNalogInterni', 'Osnov'),
+    ('RadniNalogInterni', 'PlanID'), ('RadniNalogInterni', 'StatusIzdavanja'), ('RadniNalogInterni', 'Pokret'),
+    ('RadniNalogInterni', 'StatusKontejnera'),
     ('RadniNalogInterniPotvrda', 'IDNaloga'), ('RadniNalogInterniPotvrda', 'DodatnaUsluga'),
     ('RadniNalogInterniPotvrda', 'DodatnaUslugaUradjena'), ('RadniNalogInterniPotvrda', 'Pregledac'),
     ('RadniNalogInterniPotvrda', 'CIR'),
@@ -106,8 +126,10 @@ WHERE c.object_id IN (OBJECT_ID('dbo.IzvozKonacnaVrstaManipulacije'), OBJECT_ID(
   AND NOT (c.object_id = OBJECT_ID('dbo.RadniNalogInterniPotvrda')
            AND t.name IN ('bit', 'tinyint', 'smallint', 'int', 'bigint', 'decimal', 'numeric', 'money', 'smallmoney', 'float', 'real'))
   AND c.name NOT IN ('IDNaloga','ID', 'IDNadredjena', 'IDVrstaManipulacije', 'Kolicina', 'NapomenaDodUsluge', 'PotvrdiUradjen',
-                     'BrojOsnov', 'BrojKontejnera', 'IDManipulacijaJed', 'KonkretaIDUsluge', 'OJIzdavanja', 'OJIzvrsavanja',
-                     'DatumIzdavanja', 'Uradjen', 'DatumRealizacije', 'KorisnikIzdao')
+                     'Cena', 'OrgJed', 'Platilac', 'SaPDV', 'Pokret', 'StatusKontejnera', 'Forma',
+                     'BrojOsnov', 'IDManipulacijaJed', 'KonkretaIDUsluge', 'OJIzdavanja', 'OJRealizacije',
+                     'DatumIzdavanja', 'Uradjen', 'DatumRealizacije', 'KorisnikIzdao', 'KorisnikZavrsio',
+                     'Napomena', 'Osnov', 'PlanID', 'StatusIzdavanja')
 ORDER BY Tabela, Kolona;
 
 -- 2.3 Okidači na tabelama u koje Pregledač piše

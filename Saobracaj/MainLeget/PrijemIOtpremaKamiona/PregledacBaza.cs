@@ -214,6 +214,27 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
             }
         }
 
+        // Poslednji zapisnik naloga koji nije poništen; null ako ga nema
+        internal static int? PoslednjaNepravilnost(int komNalID)
+        {
+            var dt = Tabela("SELECT TOP 1 ID FROM RadniNalogInterniNepravilnosti WHERE IDUsluga = @KomNalID AND Ponisten = 0 ORDER BY ID DESC",
+                Int("@KomNalID", komNalID));
+            return dt.Rows.Count == 0 ? (int?)null : Convert.ToInt32(dt.Rows[0][0]);
+        }
+
+        // Obriši zapisnik (ikonica na formi zapisnika): briše se samo zapis, podaci kontejnera ostaju kakvi jesu.
+        // Vraćanje starih podataka je Poništi u Pregledaču na Platformi. Vraća broj obrisanih redova.
+        internal static int ObrisiNepravilnost(int idZapisa)
+        {
+            using (var con = new SqlConnection(Konekcija))
+            using (var cmd = new SqlCommand("DELETE FROM RadniNalogInterniNepravilnosti WHERE ID = @ID AND Ponisten = 0", con))
+            {
+                Dodaj(cmd, "@ID", SqlDbType.Int, idZapisa);
+                con.Open();
+                return cmd.ExecuteNonQuery();
+            }
+        }
+
         internal static DataTable Nepravilnosti(int komNalID)
         {
             return Tabela(
@@ -350,21 +371,10 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
                 Int("@KontID", kontID));
         }
 
-        static HashSet<string> Kolone(SqlConnection con, SqlTransaction tx, string tabela)
-        {
-            var k = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            using (var cmd = new SqlCommand("SELECT name FROM sys.columns WHERE object_id = OBJECT_ID(@T)", con, tx))
-            {
-                Dodaj(cmd, "@T", SqlDbType.NVarChar, "dbo." + tabela);
-                using (var dr = cmd.ExecuteReader())
-                    while (dr.Read())
-                        k.Add(dr.GetString(0));
-            }
-            return k;
-        }
-
         // Sačuvaj promenu (Pregledač): usluga na kontejneru, radni nalog i potvrda u jednoj transakciji.
-        // Vraća ID novog radnog naloga.
+        // Vraća ID novog radnog naloga. Kolone i podrazumevane vrednosti kao u procedurama
+        // InsUbaciDodatnuUsluguIzvoz i InsertRadniNalogInterniDodatnaIzvoz (ID = MAX + 1, tabele nemaju identity).
+        // RadniNalogInterni nema kolonu BrojKontejnera: kontejner je BrojOsnov (IzvozKonacna.ID); OJ izvršavanja je OJRealizacije.
         internal static int DodajDodatnuUslugu(int kontID, string brojKontejnera, int idUsluge, string napomena)
         {
             using (var con = new SqlConnection(Konekcija))
@@ -376,8 +386,9 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
                     int noviIDUsluge;
                     using (var cmd = new SqlCommand(
                         "DECLARE @NoviID int = (SELECT ISNULL(MAX(ID), 0) + 1 FROM IzvozKonacnaVrstaManipulacije WITH (UPDLOCK, HOLDLOCK)); " +
-                        "INSERT INTO IzvozKonacnaVrstaManipulacije (ID, IDNadredjena, IDVrstaManipulacije, Kolicina, NapomenaDodUsluge, PotvrdiUradjen) " +
-                        "VALUES (@NoviID, @KontID, @IDUsluge, 1, @Napomena, 1); " +
+                        "INSERT INTO IzvozKonacnaVrstaManipulacije (ID, IDNadredjena, IDVrstaManipulacije, Cena, Kolicina, OrgJed, Platilac, SaPDV, " +
+                        "Pokret, StatusKontejnera, Forma, NapomenaDodUsluge, PotvrdiUradjen) " +
+                        "VALUES (@NoviID, @KontID, @IDUsluge, 0, 1, 4, 0, 0, '', 0, '', @Napomena, 1); " +
                         "SELECT @NoviID;", con, tx))
                     {
                         Dodaj(cmd, "@KontID", SqlDbType.Int, kontID);
@@ -386,29 +397,23 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
                         noviIDUsluge = Convert.ToInt32(cmd.ExecuteScalar());
                     }
 
-                    // 2. RadniNalogInterni. BrojOsnov = IzvozKonacna.ID, kao kod ostalih naloga izvoza
-                    //    (po njemu postojeće forme traže naloge kontejnera); BrojKontejnera ako kolona postoji.
-                    var kolone = Kolone(con, tx, "RadniNalogInterni");
-                    var imena = new List<string> { "IDManipulacijaJed", "KonkretaIDUsluge", "OJIzdavanja", "OJIzvrsavanja",
-                        "DatumIzdavanja", "Uradjen", "DatumRealizacije", "KorisnikIzdao" };
-                    var vrednosti = new List<string> { "@IDUsluge", "@KonkretaIDUsluge", "4", "4", "GETDATE()", "1", "GETDATE()", "@Korisnik" };
-                    if (kolone.Contains("BrojOsnov")) { imena.Add("BrojOsnov"); vrednosti.Add("@KontID"); }
-                    if (kolone.Contains("BrojKontejnera")) { imena.Add("BrojKontejnera"); vrednosti.Add("@BrojKontejnera"); }
-
+                    // 2. RadniNalogInterni, ID = MAX + 1
                     int noviIDNaloga;
                     using (var cmd = new SqlCommand(
-                        "INSERT INTO RadniNalogInterni (" + string.Join(", ", imena) + ") VALUES (" + string.Join(", ", vrednosti) + "); " +
-                        "SELECT CAST(SCOPE_IDENTITY() AS int);", con, tx))
+                        "DECLARE @NoviID int = (SELECT ISNULL(MAX(ID), 0) + 1 FROM RadniNalogInterni WITH (UPDLOCK, HOLDLOCK)); " +
+                        "DECLARE @Status nvarchar(50) = CASE WHEN EXISTS (SELECT 1 FROM RadniNalogInterni WHERE BrojOsnov = @KontID) THEN 'DOPUNA' ELSE 'POCETNI' END; " +
+                        "INSERT INTO RadniNalogInterni (ID, OJIzdavanja, OJRealizacije, DatumIzdavanja, DatumRealizacije, Napomena, Uradjen, Osnov, BrojOsnov, " +
+                        "KorisnikIzdao, KorisnikZavrsio, IDManipulacijaJed, PlanID, StatusIzdavanja, KonkretaIDUsluge, Pokret, StatusKontejnera) " +
+                        "VALUES (@NoviID, 4, 4, GETDATE(), GETDATE(), @Napomena, 1, 'PlanUtovara', @KontID, " +
+                        "@Korisnik, @Korisnik, @IDUsluge, @KontID, @Status, @KonkretaIDUsluge, '', 0); " +
+                        "SELECT @NoviID;", con, tx))
                     {
                         Dodaj(cmd, "@IDUsluge", SqlDbType.Int, idUsluge);
                         Dodaj(cmd, "@KonkretaIDUsluge", SqlDbType.Int, noviIDUsluge);
                         Dodaj(cmd, "@Korisnik", SqlDbType.NVarChar, Korisnik);
                         Dodaj(cmd, "@KontID", SqlDbType.Int, kontID);
-                        Dodaj(cmd, "@BrojKontejnera", SqlDbType.NVarChar, brojKontejnera ?? "");
-                        object o = cmd.ExecuteScalar();
-                        if (o == null || o == DBNull.Value)
-                            throw new InvalidOperationException("Radni nalog dodatne usluge nije dobio ID.");
-                        noviIDNaloga = Convert.ToInt32(o);
+                        Dodaj(cmd, "@Napomena", SqlDbType.NVarChar, "Dodatna usluga Pregledač, kontejner " + (brojKontejnera ?? ""));
+                        noviIDNaloga = Convert.ToInt32(cmd.ExecuteScalar());
                     }
 
                     // 3. RadniNalogInterniPotvrda: DodatnaUsluga = 1, DodatnaUslugaUradjena = 1, ostale brojčane kolone 0
@@ -597,10 +602,10 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
         {
             using (var con = new SqlConnection(Konekcija))
             using (var cmd = new SqlCommand(
-                "UPDATE RadniNalogInterniPotvrda SET Pregledac = 2 WHERE IDNaloga = @KomNalID OR IDNaloga IN (" +
+                "UPDATE RadniNalogInterniPotvrda SET Pregledac = 2 WHERE IDNaloga = @KomNalID OR (DodatnaUsluga = 1 AND IDNaloga IN (" +
                 "SELECT r.ID FROM IzvozKonacnaVrstaManipulacije m " +
                 "JOIN RadniNalogInterni r ON r.KonkretaIDUsluge = m.ID AND r.IDManipulacijaJed = m.IDVrstaManipulacije " +
-                "WHERE m.IDNadredjena = @KontID)", con))
+                "WHERE m.IDNadredjena = @KontID))", con))
             {
                 Dodaj(cmd, "@KomNalID", SqlDbType.Int, komNalID);
                 Dodaj(cmd, "@KontID", SqlDbType.Int, kontID);
