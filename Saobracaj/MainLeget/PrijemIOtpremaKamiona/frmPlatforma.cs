@@ -286,7 +286,7 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
             Saobracaj.RadniNalozi.frmDodelaSkladista ds = new frmDodelaSkladista(PrijemID.ToString(), tipRN);
             ds.ShowDialog();
 
-            if (MessageBox.Show("Da li je skladište dodeljeno? Posle potvrde kamion se pušta.", "Radni nalog kalmar", MessageBoxButtons.YesNo) != DialogResult.Yes)
+            if (!Saobracaj.Servis.SERDijalog.Potvrdi(this, "Da li je skladište dodeljeno? Posle potvrde kamion se pušta.", "Radni nalog kalmar"))
             {
                 return;
             }
@@ -300,6 +300,15 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
         private void frmPlatforma_Load(object sender, EventArgs e)
         {
             var meni = KoloneGrida.Ukljuci(gridGroupingControl2, KljucKolona);
+            // Tabela se puni pri otvaranju, ne tek na Refresh
+            try
+            {
+                VratiPodatke();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Nalozi nisu učitani: " + ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void button9_Click(object sender, EventArgs e)
@@ -353,8 +362,8 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
                 // Vaganje nije naručeno na nalogu (IzvozKonacna.Vaganje <> 1): aktivira se samo uz potvrdu
                 if (potrebnoVaganje != 1)
                 {
-                    if (MessageBox.Show("Za nalog " + uslugaPun + " vaganje nije naručeno. Da li ipak želite da aktivirate uslugu vaganja?",
-                        "Radni nalog Vaga", MessageBoxButtons.YesNo) != DialogResult.Yes)
+                    if (!Saobracaj.Servis.SERDijalog.Potvrdi(this, "Za nalog " + uslugaPun + " vaganje nije naručeno. Da li ipak želite da aktivirate uslugu vaganja?",
+                        "Radni nalog Vaga"))
                     {
                         continue;
                     }

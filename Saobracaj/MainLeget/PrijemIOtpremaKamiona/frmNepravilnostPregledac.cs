@@ -148,12 +148,6 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
         {
             if (stare == null)
                 return;
-            if (evidencija.HasValue)
-            {
-                MessageBox.Show("Zapisnik je već snimljen (evidencija broj " + evidencija + "). Za novu izmenu otvorite zapisnik ponovo iz Pregledača.",
-                    Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
 
             var nove = new KontejnerVrednosti
             {
@@ -185,9 +179,19 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
                 return;
             }
 
-            btnSnimi.Enabled = false;
+            // Svaki Snimi je nov zapisnik: sledeća izmena polazi od upravo snimljenih podataka
+            try
+            {
+                stare = PregledacBaza.UcitajKontejner(brojOsnov) ?? nove;
+            }
+            catch
+            {
+                stare = nove;
+            }
+            txtNapomena.Text = "";
             btnStampaj.Enabled = true;
             PrikaziIzvestaj();
+            MessageBox.Show("Zapisnik o nepravilnosti je snimljen, evidencija broj " + evidencija + ".", Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void PrikaziIzvestaj()
@@ -223,9 +227,8 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
                 MessageBox.Show("Za nalog " + komNalogID + " nema zapisnika o nepravilnosti.", "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
-            if (MessageBox.Show("Da li ste sigurni da želite da obrišete zapisnik o nepravilnosti broj " + id + "? " +
-                "Podaci kontejnera ostaju kakvi su sada; stari podaci se vraćaju sa Poništi u Pregledaču na Platformi.",
-                "Obriši", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+            if (!Saobracaj.Servis.SERDijalog.Potvrdi(this, "Da li ste sigurni da želite da obrišete zapisnik o nepravilnosti broj " + id + "? " +
+                "Podaci kontejnera ostaju kakvi su sada; stari podaci se vraćaju sa Poništi u Pregledaču na Platformi.", "Obriši"))
                 return;
 
             try

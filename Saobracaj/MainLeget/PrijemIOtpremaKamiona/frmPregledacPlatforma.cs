@@ -204,7 +204,7 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
 
         private bool Pitaj(string pitanje)
         {
-            return MessageBox.Show(pitanje, Text, MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) == DialogResult.Yes;
+            return Saobracaj.Servis.SERDijalog.Potvrdi(this, pitanje, Text);
         }
 
         private void PonistiNepravilnost()
@@ -328,8 +328,7 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
 
         private void PotvrdiSve()
         {
-            if (MessageBox.Show("Potvrditi sve što je pregledač evidentirao za nalog " + komNalID + " i dodatne usluge kontejnera?",
-                Text, MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+            if (!Saobracaj.Servis.SERDijalog.Potvrdi(this, "Potvrditi sve što je pregledač evidentirao za nalog " + komNalID + " i dodatne usluge kontejnera?", Text))
                 return;
             try
             {

@@ -2326,6 +2326,55 @@
     <Compile Include="MainLeget\Drumski\Drumski1.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="MainLeget\Zeleznicki\ZeleznickiKartice.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MainLeget\Zeleznicki\Zeleznicki1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Zeleznicki\Podaci\ZelDb.cs" />
+    <Compile Include="Zeleznicki\Podaci\ZelXlsx.cs" />
+    <Compile Include="Zeleznicki\Forme\ZelSifarnikForma.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Zeleznicki\Forme\ZelSifarnici.cs" />
+    <Compile Include="Zeleznicki\Forme\frmZelMreza.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Zeleznicki\Pravila\ZelRegistarPravila.cs" />
+    <Compile Include="Zeleznicki\Podaci\ZelRegistarUvoz.cs" />
+    <Compile Include="Zeleznicki\Forme\frmZelRegistarUvoz.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Zeleznicki\Pravila\ZelTrasePravila.cs" />
+    <Compile Include="Zeleznicki\Podaci\ZelTraseServis.cs" />
+    <Compile Include="Zeleznicki\Forme\frmZelTrase.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Zeleznicki\Pravila\ZelNazivi.cs" />
+    <Compile Include="Zeleznicki\Pravila\ZelRutiranje.cs" />
+    <Compile Include="Zeleznicki\Pravila\ZelTelegramiPravila.cs" />
+    <Compile Include="Zeleznicki\Forme\frmZelTelegrami.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Zeleznicki\Forme\frmZelRegistar.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Zeleznicki\Pravila\ZelTrainPravila.cs" />
+    <Compile Include="Zeleznicki\Podaci\ZelTrainServis.cs" />
+    <Compile Include="Zeleznicki\Forme\frmZelTrain.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Zeleznicki\Pravila\ZelTrainListPravila.cs" />
+    <Compile Include="Zeleznicki\Podaci\ZelTrainListServis.cs" />
+    <Compile Include="Zeleznicki\Forme\frmZelTrainList.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Zeleznicki\Pravila\ZelTeretnicePravila.cs" />
+    <Compile Include="Zeleznicki\Podaci\ZelTeretniceServis.cs" />
+    <Compile Include="Zeleznicki\Forme\frmZelTeretnice.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="MainLeget\Drumski\Drumski1.Designer.cs">
       <DependentUpon>Drumski1.cs</DependentUpon>
     </Compile>
@@ -6138,6 +6187,7 @@
     <EmbeddedResource Include="Izvestaji\rptEvidencijaNepravilnosti.rdlc" />
     <EmbeddedResource Include="Izvestaji\rptPotvrdaUsluge.rdlc" />
     <EmbeddedResource Include="Izvestaji\rptCIRPregledac.rdlc" />
+    <EmbeddedResource Include="Izvestaji\rptZelTeretnica.rdlc" />
     <EmbeddedResource Include="Izvestaji\rptZapisnikOOstecenju.rdlc" />
     <EmbeddedResource Include="Izvestaji\Teretnica2.rdlc" />
     <EmbeddedResource Include="Izvestaji\TeretnicaProba.rdlc" />
