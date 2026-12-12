@@ -75,8 +75,8 @@ namespace Saobracaj.MainLeget.Zeleznicki
             Dodaj("Train", () => new frmZelTrain());
             Dodaj("TrainList", () => new frmZelTrainList());
             Dodaj("Teretnice", () => new frmZelTeretnice());
-            foreach (string k in new[] { "Prijava masinovodje", "Prijave terenaca" })
-                DodajUIzradi(k, "Z4");
+            Dodaj("Prijava masinovodje", () => new frmZelPrijave());
+            Dodaj("Prijave terenaca", () => new frmZelSmene());
         }
     }
 
@@ -84,8 +84,9 @@ namespace Saobracaj.MainLeget.Zeleznicki
     {
         public ZeleznickiAnalize() : base("Analize")
         {
-            foreach (string k in new[] { "Analiza prijava masinovodja", "Analiza prijava terenaca", "Pregled zeleznickog saobracaja" })
-                DodajUIzradi(k, "Z4");
+            Dodaj("Analiza prijava masinovodja", () => new frmZelPrijaveAnaliza());
+            Dodaj("Analiza prijava terenaca", () => new frmZelSmeneAnaliza());
+            Dodaj("Pregled zeleznickog saobracaja", () => new frmZelPregled());
         }
     }
 }

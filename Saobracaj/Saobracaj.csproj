@@ -2351,6 +2351,27 @@
     <Compile Include="Zeleznicki\Forme\frmZelTrase.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Zeleznicki\Pravila\ZelPrijavePravila.cs" />
+    <Compile Include="Zeleznicki\Podaci\ZelPrijaveServis.cs" />
+    <Compile Include="Zeleznicki\Forme\frmZelPrijave.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Zeleznicki\Forme\frmZelPrijaveAnaliza.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Zeleznicki\Pravila\ZelEvidencijaPravila.cs" />
+    <Compile Include="Zeleznicki\Podaci\ZelEvidencijaServis.cs" />
+    <Compile Include="Zeleznicki\Forme\frmZelSmene.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Zeleznicki\Forme\frmZelSmeneAnaliza.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Zeleznicki\Pravila\ZelPregledPravila.cs" />
+    <Compile Include="Zeleznicki\Podaci\ZelPregledServis.cs" />
+    <Compile Include="Zeleznicki\Forme\frmZelPregled.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Zeleznicki\Pravila\ZelNazivi.cs" />
     <Compile Include="Zeleznicki\Pravila\ZelRutiranje.cs" />
     <Compile Include="Zeleznicki\Pravila\ZelTelegramiPravila.cs" />
