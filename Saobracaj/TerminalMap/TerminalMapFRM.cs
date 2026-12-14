@@ -59,9 +59,15 @@ namespace Saobracaj.TerminalMap
                 return;
             }
 
-            // Pravougaonici iz baze
+            // Pravougaonici iz baze: elementi 3D mape po ID-u (TerminalMapFRM.Mapa3D.cs), inače Skladista.X…H
             _regions.Clear();
-            _regions.AddRange(LoadRegionsFromDb());
+            if (M3DUkljuci())
+            {
+                _full = M3DSlikaPlana() ?? _full;
+                _regions.AddRange(M3DRegioni());
+            }
+            else
+                _regions.AddRange(LoadRegionsFromDb());
 
             // Overlay JSON (linije + settings)
             _overlayPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "terminal_overlay.json"); // ovo je TAJ isti fajl (za linije)
@@ -80,8 +86,10 @@ namespace Saobracaj.TerminalMap
                 .Select(dto => RegionStorage.ToHangarRegion(dto))
                 .ToList();
 
-            foreach (var ln in lines)
-                map1.Regions.Add(ln);
+            // u uređivaču 3D mape linije su elementi u bazi (Element → Prenesi linije u bazu)
+            if (!_m3d)
+                foreach (var ln in lines)
+                    map1.Regions.Add(ln);
 
             lblHangar.Text = "Polje: -";
             // position panel2 to the right of dgvStock inside panel1 and keep it when panel1 resizes
@@ -120,7 +128,7 @@ namespace Saobracaj.TerminalMap
         }
         private void ApplyRectColorsFromOverlay()
         {
-            if (_overlay?.RectColors == null) return;
+            if (_overlay?.RectColors == null || _m3d) return;   // u uređivaču 3D mape boja je iz tipa elementa
 
             foreach (var r in _regions)
             {
@@ -164,7 +172,7 @@ namespace Saobracaj.TerminalMap
         }
         private void Map_RegionChanged(object sender, HangarRegion reg)
         {
-            if (reg == null) return;
+            if (reg == null || _m3d) return;
 
             // 1) Linije -> update u overlay.Lines
             if (reg.Shape == ShapeType.Polyline)
@@ -203,6 +211,18 @@ namespace Saobracaj.TerminalMap
         int sifra;
         private void Map_HangarClicked(object sender, string hangarId)
         {
+            // element 3D mape bez polja (hala, zona, kolosek): nema stanja polja
+            if (_m3d && (hangarId ?? "").StartsWith("#"))
+            {
+                panel1.Visible = false;
+                ID = null;
+                _m3dPoljeId = null;
+                M3DOsveziMeni();
+                return;
+            }
+            // u uređivaču 3D mape panel radi po ID-u polja izabranog elementa (TerminalMapFRM.Mapa3D.cs)
+            if (_m3d)
+                _m3dPoljeId = M3DPoljeIzabranog();
             lblHangar.Text = $"Polje: {hangarId}";
             ID = hangarId;
             
@@ -215,7 +235,7 @@ namespace Saobracaj.TerminalMap
 
         private void Map_RegionAdded(object sender, HangarRegion reg)
         {
-            if (reg == null) return;
+            if (reg == null || _m3d) return;   // uređivač 3D mape dodaje kroz PravougaonikNacrtan
 
             // 1) ako je linija -> samo lokalno u overlay JSON
             if (reg.Shape == ShapeType.Polyline)
@@ -260,6 +280,11 @@ namespace Saobracaj.TerminalMap
         private void Map_RegionDeleteRequested(object sender, HangarRegion reg)
         {
             if (reg == null) return;
+            if (_m3d)
+            {
+                M3DObrisi(reg);
+                return;
+            }
 
             // Ako je linija -> obriši lokalno iz overlay JSON
             if (reg.Shape == ShapeType.Polyline)
@@ -299,6 +324,11 @@ namespace Saobracaj.TerminalMap
 
         private void BtnSaveRegions_Click(object sender, EventArgs e)
         {
+            if (_m3d)
+            {
+                M3DSnimi(true);
+                return;
+            }
             try
             {
                 int saved = 0;
@@ -329,7 +359,9 @@ namespace Saobracaj.TerminalMap
         private void BtnEditMode_Click(object sender, EventArgs e)
         {
             bool newMode = !map1.EditMode;
+            if (_m3d && newMode && !M3DSmeUredjivati()) return;   // pravo „Mapa – Uređivanje“
             map1.EditMode = newMode;
+            if (_m3d) M3DOsveziMeni();
 
             btnEditMode.Text = newMode ? "Edit: ON" : "Edit: OFF";
             btnEditMode.ForeColor = newMode ? Color.Lime : Color.Red;
@@ -521,6 +553,7 @@ namespace Saobracaj.TerminalMap
 
         private void FillGV(string hangarID)
         {
+            if (_m3d && _m3dPoljeId.HasValue) { M3DPopuniSadrzaj(false); return; }
             var select =
                 "Select Zone.Oznaka as Zona, SkladistaGrupa.Oznaka as Lokacija, Skladista.SkNaziv as Polje, Kontejner,  KontejnerStatus.Naziv As StatusKontejnera ,TipKontenjera.SkNaziv as Vrsta,  Pozicija.Opis as Pozicija, " +
 " PArtnerji.PaNaziv as Brodar,  uvKvalitetKontejnera.Naziv as Kvalitet, KontejnerTekuce.Pokret as Pokret " +
@@ -544,6 +577,7 @@ namespace Saobracaj.TerminalMap
 
         private void FillGVDetaljno(string hangarID)
         {
+            if (_m3d && _m3dPoljeId.HasValue) { M3DPopuniSadrzaj(true); return; }
             var select =
                 "Select Zone.Oznaka as Zona, SkladistaGrupa.Oznaka as Lokacija, Skladista.SkNaziv as Polje, Kontejner,  KontejnerStatus.Naziv As StatusKontejnera , " +
 " TipKontenjera.SkNaziv as Vrsta,  Pozicija.Opis as Pozicija, " +
@@ -573,6 +607,7 @@ namespace Saobracaj.TerminalMap
         private void LoadHangarStatus(string skNaziv)
         {
             if (string.IsNullOrWhiteSpace(skNaziv)) return;
+            if (_m3d && _m3dPoljeId.HasValue) { M3DUcitajStatus(); return; }
 
             try
             {
@@ -634,6 +669,7 @@ namespace Saobracaj.TerminalMap
             if (_isLoadingStatus) return;
             if (string.IsNullOrWhiteSpace(ID)) return;
             if (!panel1.Visible) return;
+            if (_m3d && _m3dPoljeId.HasValue) { M3DPostaviStatus(columnName, value); return; }
 
             try
             {
@@ -712,6 +748,13 @@ namespace Saobracaj.TerminalMap
 
         private void sfButton1_Click(object sender, EventArgs e)
         {
+            if (_m3d && _m3dPoljeId.HasValue)
+            {
+                var otvorena = Application.OpenForms.Cast<Form>().FirstOrDefault(f => f.Name == "frmDefinisiPoziciju");
+                if (otvorena != null) { otvorena.Activate(); otvorena.WindowState = FormWindowState.Normal; }
+                else new frmDefinisiPoziciju(_m3dPoljeId.Value).Show();
+                return;
+            }
             SqlConnection conn = new SqlConnection(connection);
             conn.Open();
             SqlCommand cmd = new SqlCommand("Select ID from Skladista Where SkNaziv='" + ID + "'", conn);

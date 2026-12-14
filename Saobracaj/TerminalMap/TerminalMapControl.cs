@@ -32,6 +32,23 @@ namespace Saobracaj.TerminalMap
         public event EventHandler<HangarRegion> RegionDeleteRequested;
         public event EventHandler<HangarRegion> RegionChanged;
 
+        // Uređivač 3D mape (TerminalMapFRM.Mapa3D.cs). Kad je uključen, u Edit modu klik bira element, prevlačenje ga
+        // pomera, ugao dole desno menja veličinu, strelice pomeraju (Shift po 10), Delete briše, dupli klik otvara svojstva.
+        // Nacrtan pravougaonik i linija se prijavljuju formi umesto unosa naziva (SkNaziv).
+        public bool UredjivanjeElemenata { get; set; }
+        [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
+        [Browsable(false)]
+        public HangarRegion Izabran { get; private set; }
+        public event EventHandler IzborPromenjen;
+        public event EventHandler<HangarRegion> ElementPomeren;
+        public event EventHandler<RectangleF> PravougaonikNacrtan;
+        public event EventHandler<List<PointF>> LinijaNacrtana;
+
+        private bool pomeranje, menjanjeVelicine, pomereno;
+        private PointF pomeranjeStart;
+        private RectangleF pomeranjeRect;
+        private List<PointF> pomeranjeTacke;
+
 
         [DesignerSerializationVisibility(DesignerSerializationVisibility.Hidden)]
         [Browsable(false)]
@@ -104,6 +121,14 @@ namespace Saobracaj.TerminalMap
             var miDelete = new ToolStripMenuItem("Obriši region");
             miDelete.Click += (_, __) => { if (_ctxHitRegion != null) RegionDeleteRequested?.Invoke(this, _ctxHitRegion); };
 
+            // u uređivaču boja dolazi iz tipa elementa, a Otvori daje svojstva elementa
+            _ctxRegion.Opening += (_, __) =>
+            {
+                miColor.Visible = !UredjivanjeElemenata;
+                miOpen.Text = UredjivanjeElemenata ? "Svojstva..." : "Otvori";
+                miDelete.Text = UredjivanjeElemenata ? "Obriši element" : "Obriši region";
+                miDelete.Enabled = !UredjivanjeElemenata || EditMode;
+            };
             _ctxRegion.Items.Add(miOpen);
             _ctxRegion.Items.Add(miColor);
             _ctxRegion.Items.Add(new ToolStripSeparator());
@@ -156,6 +181,9 @@ namespace Saobracaj.TerminalMap
                     return;
                 }
 
+                if (e.Button == MouseButtons.Left && UredjivanjeElemenata && PocniPomeranje(e.Location))
+                    return;
+
                 if (e.Button == MouseButtons.Left)
                 {
                     drawingRect = true;
@@ -167,6 +195,14 @@ namespace Saobracaj.TerminalMap
 
             MouseMove += (_, e) =>
             {
+                if (pomeranje || menjanjeVelicine)
+                {
+                    Pomeri(ScreenToImage(e.Location));
+                    return;
+                }
+                if (UredjivanjeElemenata && EditMode && !drawingRect && !panning)
+                    Cursor = NaRucici(e.Location) ? Cursors.SizeNWSE : Cursors.Default;
+
                 if (drawingRect)
                 {
                     var cur = ScreenToImage(e.Location);
@@ -187,6 +223,19 @@ namespace Saobracaj.TerminalMap
                 {
                     panning = false;
                     Cursor = Cursors.Default;
+                }
+
+                if (pomeranje || menjanjeVelicine)
+                {
+                    pomeranje = menjanjeVelicine = false;
+                    if (pomereno && Izabran != null)
+                    {
+                        Izabran.Izmenjen = true;
+                        ElementPomeren?.Invoke(this, Izabran);
+                    }
+                    pomereno = false;
+                    Invalidate();
+                    return;
                 }
 
                 // DESNI KLIK -> prvo pokušaj region
@@ -219,6 +268,15 @@ namespace Saobracaj.TerminalMap
                 {
                     drawingRect = false;
 
+                    if (drawRectImg.Width > 5 && drawRectImg.Height > 5 && UredjivanjeElemenata)
+                    {
+                        var nacrtan = new RectangleF(drawRectImg.X + ImageOffSet.X, drawRectImg.Y + ImageOffSet.Y,
+                                                     drawRectImg.Width, drawRectImg.Height);
+                        drawRectImg = RectangleF.Empty;
+                        Invalidate();
+                        PravougaonikNacrtan?.Invoke(this, nacrtan);
+                        return;
+                    }
                     if (drawRectImg.Width > 5 && drawRectImg.Height > 5)
                     {
                         string id = Prompt.Show("Unesi naziv (SkNaziv):", "Novi region");
@@ -257,13 +315,42 @@ namespace Saobracaj.TerminalMap
                 if (e.Button != MouseButtons.Left) return;
 
                 var hit = HitTestRegion(e.Location);
+                if (UredjivanjeElemenata) Izaberi(hit);
                 if (hit != null)
                     HangarClicked?.Invoke(this, hit.ID);
+            };
+
+            DoubleClick += (_, __) =>
+            {
+                if (!UredjivanjeElemenata || !EditMode || Izabran == null) return;
+                RegionOpenRequested?.Invoke(this, Izabran);
             };
 
             KeyDown += (_, e) =>
             {
                 if (!EditMode) return;
+
+                if (UredjivanjeElemenata && !drawingLine && Izabran != null)
+                {
+                    if (e.KeyCode == Keys.Delete)
+                    {
+                        RegionDeleteRequested?.Invoke(this, Izabran);
+                        e.Handled = true;
+                        return;
+                    }
+                    float korak = e.Shift ? 10f : 1f;
+                    float dx = e.KeyCode == Keys.Left ? -korak : e.KeyCode == Keys.Right ? korak : 0;
+                    float dy = e.KeyCode == Keys.Up ? -korak : e.KeyCode == Keys.Down ? korak : 0;
+                    if (dx != 0 || dy != 0)
+                    {
+                        PomeriZa(Izabran, dx, dy);
+                        Izabran.Izmenjen = true;
+                        ElementPomeren?.Invoke(this, Izabran);
+                        Invalidate();
+                        e.Handled = true;
+                        return;
+                    }
+                }
 
                 if (drawingLine && e.KeyCode == Keys.Enter)
                 {
@@ -283,6 +370,15 @@ namespace Saobracaj.TerminalMap
         private void FinishPolyline()
         {
             drawingLine = false;
+
+            if (UredjivanjeElemenata)
+            {
+                var tacke = linePointsLocal.Select(p => new PointF(p.X + ImageOffSet.X, p.Y + ImageOffSet.Y)).ToList();
+                linePointsLocal.Clear();
+                Invalidate();
+                LinijaNacrtana?.Invoke(this, tacke);
+                return;
+            }
 
             string id = Prompt.Show("Unesi oznaku linije (lokalno):", "Nova linija");
             id = (id ?? "").Trim();
@@ -397,11 +493,11 @@ namespace Saobracaj.TerminalMap
                         e.Graphics.FillRectangle(br, local);
                         e.Graphics.DrawRectangle(pen, local.X, local.Y, local.Width, local.Height);
 
-                        // 1) Kad je slika ON -> ne prikazuj tekst
-                        if (ShowBaseImage) continue;
+                        // 1) Kad je slika ON -> ne prikazuj tekst (u uređivaču samo za element bez slike ispod: plan hale)
+                        if (ShowBaseImage && !(UredjivanjeElemenata && MapImage != null && MapImage.Tag as string == "prazna")) continue;
 
                         // 2) Kad je slika OFF -> tekst centriran + dinamički font
-                        string txt = r.ID ?? "";
+                        string txt = UredjivanjeElemenata && r.Natpis != null ? r.Natpis : r.ID ?? "";
                         if (txt.Length == 0) continue;
 
                         // font u “svetskim” koordinatama (zato /zoom)
@@ -438,6 +534,27 @@ namespace Saobracaj.TerminalMap
                         };
 
                         e.Graphics.DrawLines(pen, ptsLocal);
+                    }
+                }
+
+                // izabran element u uređivaču: cijan okvir i ručica za veličinu (dole desno)
+                if (UredjivanjeElemenata && Izabran != null)
+                {
+                    using (var olovka = new Pen(Color.FromArgb(0x3D, 0xB5, 0xE6), 3f / zoom))
+                    {
+                        if (Izabran.Shape == ShapeType.Rect)
+                        {
+                            var r = Izabran.RectImg;
+                            e.Graphics.DrawRectangle(olovka, r.X - ImageOffSet.X, r.Y - ImageOffSet.Y, r.Width, r.Height);
+                            if (EditMode)
+                            {
+                                float k = RucicaPx / zoom;
+                                using (var b = new SolidBrush(Color.FromArgb(0x3D, 0xB5, 0xE6)))
+                                    e.Graphics.FillRectangle(b, r.Right - ImageOffSet.X - k, r.Bottom - ImageOffSet.Y - k, k, k);
+                            }
+                        }
+                        else if (Izabran.PointsImg != null && Izabran.PointsImg.Count >= 2)
+                            e.Graphics.DrawLines(olovka, Izabran.PointsImg.Select(p => new PointF(p.X - ImageOffSet.X, p.Y - ImageOffSet.Y)).ToArray());
                     }
                 }
 
@@ -502,7 +619,11 @@ namespace Saobracaj.TerminalMap
             var imgPtLocal = ScreenToImage(screenPoint);
             var imgPtOriginal = new PointF(imgPtLocal.X + ImageOffSet.X, imgPtLocal.Y + ImageOffSet.Y);
 
-            var hitRect = Regions.FirstOrDefault(r => r.Shape == ShapeType.Rect && r.RectImg.Contains(imgPtOriginal));
+            // u uređivaču najmanji element ima prednost (polja TER iznad zone terminala)
+            var hitRect = UredjivanjeElemenata
+                ? Regions.Where(r => r.Shape == ShapeType.Rect && r.RectImg.Contains(imgPtOriginal))
+                         .OrderBy(r => r.RectImg.Width * r.RectImg.Height).FirstOrDefault()
+                : Regions.FirstOrDefault(r => r.Shape == ShapeType.Rect && r.RectImg.Contains(imgPtOriginal));
             if (hitRect != null) return hitRect;
 
             const float tol = 6f;
@@ -513,6 +634,85 @@ namespace Saobracaj.TerminalMap
             }
 
             return null;
+        }
+
+        // ====== uređivač 3D mape: izbor, pomeranje, veličina ======
+        private const float RucicaPx = 10f;
+
+        public void Izaberi(HangarRegion r)
+        {
+            if (Izabran == r) return;
+            Izabran = r;
+            Invalidate();
+            IzborPromenjen?.Invoke(this, EventArgs.Empty);
+        }
+
+        protected override bool IsInputKey(Keys keyData)
+        {
+            var k = keyData & Keys.KeyCode;
+            if (UredjivanjeElemenata && (k == Keys.Left || k == Keys.Right || k == Keys.Up || k == Keys.Down))
+                return true;
+            return base.IsInputKey(keyData);
+        }
+
+        private bool NaRucici(Point ekran)
+        {
+            if (Izabran == null || Izabran.Shape != ShapeType.Rect) return false;
+            var r = Izabran.RectImg;
+            float x = (r.Right - ImageOffSet.X) * zoom + pan.X, y = (r.Bottom - ImageOffSet.Y) * zoom + pan.Y;
+            return Math.Abs(ekran.X - x) <= RucicaPx && Math.Abs(ekran.Y - y) <= RucicaPx;
+        }
+
+        // klik u Edit modu: ručica izabranog elementa → veličina; element → izbor i pomeranje; prazno → crtanje
+        private bool PocniPomeranje(Point ekran)
+        {
+            Focus();
+            if (NaRucici(ekran))
+            {
+                menjanjeVelicine = true;
+            }
+            else
+            {
+                var hit = HitTestRegion(ekran);
+                if (hit == null)
+                {
+                    Izaberi(null);
+                    return false;
+                }
+                Izaberi(hit);
+                pomeranje = true;
+            }
+            pomereno = false;
+            var p = ScreenToImage(ekran);
+            pomeranjeStart = new PointF(p.X + ImageOffSet.X, p.Y + ImageOffSet.Y);
+            pomeranjeRect = Izabran.RectImg;
+            pomeranjeTacke = Izabran.PointsImg?.ToList();
+            return true;
+        }
+
+        private void Pomeri(PointF lokalno)
+        {
+            if (Izabran == null) return;
+            float dx = lokalno.X + ImageOffSet.X - pomeranjeStart.X, dy = lokalno.Y + ImageOffSet.Y - pomeranjeStart.Y;
+            if (!pomereno && Math.Abs(dx) * zoom < 3 && Math.Abs(dy) * zoom < 3) return;
+            pomereno = true;
+            if (menjanjeVelicine)
+                Izabran.RectImg = new RectangleF(pomeranjeRect.X, pomeranjeRect.Y,
+                                                 Math.Max(4f, pomeranjeRect.Width + dx), Math.Max(4f, pomeranjeRect.Height + dy));
+            else
+            {
+                Izabran.RectImg = new RectangleF(pomeranjeRect.X + dx, pomeranjeRect.Y + dy, pomeranjeRect.Width, pomeranjeRect.Height);
+                if (pomeranjeTacke != null && Izabran.Shape == ShapeType.Polyline)
+                    Izabran.PointsImg = pomeranjeTacke.Select(t => new PointF(t.X + dx, t.Y + dy)).ToList();
+            }
+            Invalidate();
+        }
+
+        private static void PomeriZa(HangarRegion r, float dx, float dy)
+        {
+            r.RectImg = new RectangleF(r.RectImg.X + dx, r.RectImg.Y + dy, r.RectImg.Width, r.RectImg.Height);
+            if (r.Shape == ShapeType.Polyline && r.PointsImg != null)
+                r.PointsImg = r.PointsImg.Select(t => new PointF(t.X + dx, t.Y + dy)).ToList();
         }
 
         private static bool IsPointNearPolyline(PointF p, List<PointF> pts, float tol)

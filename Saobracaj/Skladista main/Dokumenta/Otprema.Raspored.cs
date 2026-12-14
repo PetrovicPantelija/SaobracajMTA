@@ -46,7 +46,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
 
             // donji deo: dugmad za stavke, polja izabrane stavke (Izmeni, Izbaci) i tabela stavki
             trakaStavki = new FlowLayoutPanel { Height = 44, Padding = new Padding(8, 6, 8, 4), WrapContents = false };
-            foreach (Button b in new[] { btnRazduzi, button1, btnIzborPaleta })   // Izbor paleta postoji samo uz izlaz po paletama
+            foreach (Button b in new[] { btnRazduzi, button1, btnIzborPaleta, btnPrikaziNaMapi })   // Izbor paleta i mapa samo uz izlaz po paletama
             {
                 if (b == null) continue;
                 b.Parent.Controls.Remove(b);

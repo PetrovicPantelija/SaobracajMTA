@@ -70,6 +70,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
             btnIzborPaleta.Click += (s, e) => OtvoriIzborPaleta();
             Controls.Add(btnIzborPaleta);
             btnIzborPaleta.BringToFront();
+            PodesiPrikazNaMapi();   // 3D mapa, rezervisane palete (Otprema.Mapa3D.cs)
 
             try
             {

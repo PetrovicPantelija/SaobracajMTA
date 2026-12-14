@@ -3756,6 +3756,10 @@
     <Compile Include="Skladista main\Dokumenta\Otprema.Designer.cs">
       <DependentUpon>Otprema.cs</DependentUpon>
     </Compile>
+    <Compile Include="Skladista main\Dokumenta\Otprema.Mapa3D.cs">
+      <DependentUpon>Otprema.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Skladista main\Dokumenta\Otprema.Palete.cs">
       <DependentUpon>Otprema.cs</DependentUpon>
       <SubType>Form</SubType>
@@ -3837,6 +3841,10 @@
     </Compile>
     <Compile Include="Skladista main\Dokumenta\ArtikliKatalogDijalozi.cs" />
     <Compile Include="Skladista main\Dokumenta\Prijemnica.Raspored.cs">
+      <DependentUpon>Prijemnica.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\Dokumenta\Prijemnica.Mapa3D.cs">
       <DependentUpon>Prijemnica.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
@@ -4252,7 +4260,15 @@
       <DependentUpon>Mapa3DFRM.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Mapa3D\Mapa3DFRM.Izbor.cs">
+      <DependentUpon>Mapa3DFRM.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Mapa3D\Mapa3DUredjivacDijalozi.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Mapa3D\Mapa3DPodaci.cs" />
+    <Compile Include="Mapa3D\Mapa3DPodaci.Uredjivanje.cs" />
     <Compile Include="Mapa3D\Mapa3DUvoz.cs" />
     <Compile Include="Mapa3D\Mapa3DDugme.cs" />
     <Compile Include="Mapa3D\Mapa3DPoljeVeza.cs" />
@@ -4276,6 +4292,10 @@
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="TerminalMap\TerminalMapFRM.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TerminalMap\TerminalMapFRM.Mapa3D.cs">
+      <DependentUpon>TerminalMapFRM.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="TerminalMap\TerminalMapFRM.Sava.cs">

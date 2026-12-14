@@ -200,7 +200,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
             btnIzaberiSve.Click += (s, e) => { dgvPalete.SelectAll(); dgvPalete.Focus(); };
             btnDodeliPolje.Click += (s, e) => DodeliPolje();
             btnUkloniPolje.Click += (s, e) => UkloniPolje();
-            btnMapa.Click += (s, e) => button1_Click(btnMapa, EventArgs.Empty);   // postojeća Mapa pozicija (pregled)
+            btnMapa.Click += (s, e) => IzaberiPoljeNaMapi();   // 3D mapa u režimu izbora polja (Prijemnica.Mapa3D.cs)
 
             pnlPalete.Controls.AddRange(new Control[] { lblStavka, cboFilterStavka, lblKontejner, cboFilterKontejner, chkSamoBezPolja, btnIzaberiSve,
                 lblPolje, cboPolje, btnDodeliPolje, btnUkloniPolje, btnMapa, lblPoljaStanje });
