@@ -30,8 +30,7 @@ namespace Saobracaj
                     return new CompanyConfiguration
                     {
                         Naziv = "Leget",
-                         DB = @"Data Source=192.168.150.110\MSSQLSERVER2024;Initial Catalog=Testiranje;User ID=sa;Password=P@ss011!;",
-                        //DB = @"Data Source=192.168.99.10\SQLEXPRESS2019;;Initial Catalog=Testiranje;User ID=sa;Password=duki7990;",
+                         DB = Tajne.Konekcija("Leget"),   // ZAJ-02: Tajne.config, Firma.Leget
                         //Dokumenta = @"\\192.168.99.10\Leget\",
                         Dokumenta = @"\\192.168.150.110\Leget\",
                         PIB = "100791711",
@@ -51,7 +50,7 @@ namespace Saobracaj
                     return new CompanyConfiguration
                     {
                         Naziv = "TA",
-                        DB = @"Data Source=192.168.129.7\;Initial Catalog=TESTIRANJE;User ID=sa;Password=duki7990",
+                        DB = Tajne.Konekcija("TA"),   // ZAJ-02: Tajne.config, Firma.TA
                         Dokumenta= @"\\192.168.99.10\TA\",
                         PIB = "108430447",
                         Name_Value = "TRANSAGENT OPERATOR DOO BEOGRAD\r\n",
@@ -71,7 +70,7 @@ namespace Saobracaj
                     return new CompanyConfiguration
                     {
                         Naziv = "TA",
-                        DB = @"Data Source=192.168.129.7\;Initial Catalog=TA_TEST;User ID=sa;Password=duki7990",
+                        DB = Tajne.Konekcija("TA_TEST"),   // ZAJ-02: Tajne.config, Firma.TA_TEST
                         Dokumenta = @"\\192.168.99.10\TA\",
                         PIB = "108430447",
                         Name_Value = "TRANSAGENT OPERATOR DOO BEOGRAD TEST\r\n",
@@ -91,7 +90,7 @@ namespace Saobracaj
                     return new CompanyConfiguration
                     {
                         Naziv = "DPT",
-                        DB = @"Data Source=192.168.150.110\MSSQLServer2024;Initial Catalog=DPTDB;User ID=sa;Password=P@ss011!",
+                        DB = Tajne.Konekcija("DPT"),   // ZAJ-02: Tajne.config, Firma.DPT
                         Dokumenta = @"\\192.168.129.7\TA\",
                         PIB = "111824604",
                         Name_Value = "Dry Port Terminals doo, Beograd\r\n",
@@ -111,8 +110,7 @@ namespace Saobracaj
                     return new CompanyConfiguration
                     {
                         Naziv = "VSD",
-                        DB = @"Data Source=192.168.150.110\MSSQLSERVER2024;Initial Catalog=VSD;User ID=sa;Password=P@ss011!;",
-                        //DB = @"Data Source=192.168.99.10\SQLEXPRESS2019;;Initial Catalog=Testiranje;User ID=sa;Password=duki7990;",
+                        DB = Tajne.Konekcija("VSD"),   // ZAJ-02: Tajne.config, Firma.VSD
                         //Dokumenta = @"\\192.168.99.10\Leget\",
                         Dokumenta = @"\\192.168.150.110\Leget\",
                         PIB = "100791711",
@@ -133,7 +131,7 @@ namespace Saobracaj
                     return new CompanyConfiguration
                     {
                         Naziv = "KP",
-                        DB = @"Data Source=192.168.1.6\SQLEXPRESS2008K;Initial Catalog=Perftech_Beograd;User ID=sa;Password=duki7990;",
+                        DB = Tajne.Konekcija("KP"),   // ZAJ-02: Tajne.config, Firma.KP
 
                         Dokumenta = @"\\192.168.99.10\Leget\",
                         PIB = "100791711",

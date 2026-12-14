@@ -276,7 +276,7 @@ namespace Saobracaj.Dokumenta
 
                         smtpClient.Port = 25;
                         smtpClient.UseDefaultCredentials = true;
-                        smtpClient.Credentials = new NetworkCredential("disp@kprevoz.co.rs", "pele1122.disp");
+                        smtpClient.Credentials = Saobracaj.Tajne.Mail("disp@kprevoz.co.rs");
 
                         smtpClient.EnableSsl = true;
                         smtpClient.Send(mailMessage);
@@ -394,7 +394,7 @@ namespace Saobracaj.Dokumenta
 
                         smtpClient.Port = 25;
                         smtpClient.UseDefaultCredentials = true;
-                        smtpClient.Credentials = new NetworkCredential("disp@kprevoz.co.rs", "pele1122.disp");
+                        smtpClient.Credentials = Saobracaj.Tajne.Mail("disp@kprevoz.co.rs");
 
                         smtpClient.EnableSsl = true;
                         smtpClient.Send(mailMessage);

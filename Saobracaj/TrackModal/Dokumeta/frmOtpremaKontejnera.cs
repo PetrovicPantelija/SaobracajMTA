@@ -1462,7 +1462,7 @@ namespace Testiranje.Dokumeta
 
                     smtpClient.Port = 25;
                     smtpClient.UseDefaultCredentials = true;
-                    smtpClient.Credentials = new NetworkCredential("logistika@zitbgd.rs", "zit2019log");
+                    smtpClient.Credentials = Saobracaj.Tajne.Mail("logistika@zitbgd.rs");
 
                     smtpClient.EnableSsl = false;
                     smtpClient.Send(mailMessage);
@@ -1555,7 +1555,7 @@ namespace Testiranje.Dokumeta
 
                     smtpClient.Port = 25;
                     smtpClient.UseDefaultCredentials = true;
-                    smtpClient.Credentials = new NetworkCredential("logistika@zitbgd.rs", "zit2019log");
+                    smtpClient.Credentials = Saobracaj.Tajne.Mail("logistika@zitbgd.rs");
 
                     smtpClient.EnableSsl = false;
                     smtpClient.Send(mailMessage);
@@ -1648,7 +1648,7 @@ namespace Testiranje.Dokumeta
 
                     smtpClient.Port = 25;
                     smtpClient.UseDefaultCredentials = true;
-                    smtpClient.Credentials = new NetworkCredential("logistika@zitbgd.rs", "zit2019log");
+                    smtpClient.Credentials = Saobracaj.Tajne.Mail("logistika@zitbgd.rs");
 
                     smtpClient.EnableSsl = false;
                     smtpClient.Send(mailMessage);
@@ -1758,7 +1758,7 @@ namespace Testiranje.Dokumeta
 
                     smtpClient.Port = 25;
                     smtpClient.UseDefaultCredentials = true;
-                    smtpClient.Credentials = new NetworkCredential("logistika@zitbgd.rs", "zit2019log");
+                    smtpClient.Credentials = Saobracaj.Tajne.Mail("logistika@zitbgd.rs");
 
                     smtpClient.EnableSsl = false;
                     smtpClient.Send(mailMessage);
@@ -1851,7 +1851,7 @@ namespace Testiranje.Dokumeta
 
                     smtpClient.Port = 25;
                     smtpClient.UseDefaultCredentials = true;
-                    smtpClient.Credentials = new NetworkCredential("logistika@zitbgd.rs", "zit2019log");
+                    smtpClient.Credentials = Saobracaj.Tajne.Mail("logistika@zitbgd.rs");
 
                     smtpClient.EnableSsl = false;
                     smtpClient.Send(mailMessage);
@@ -1961,7 +1961,7 @@ namespace Testiranje.Dokumeta
 
                     smtpClient.Port = 25;
                     smtpClient.UseDefaultCredentials = true;
-                    smtpClient.Credentials = new NetworkCredential("logistika@zitbgd.rs", "zit2019log");
+                    smtpClient.Credentials = Saobracaj.Tajne.Mail("logistika@zitbgd.rs");
 
                     smtpClient.EnableSsl = false;
                     smtpClient.Send(mailMessage);
@@ -2054,7 +2054,7 @@ namespace Testiranje.Dokumeta
 
                     smtpClient.Port = 25;
                     smtpClient.UseDefaultCredentials = true;
-                    smtpClient.Credentials = new NetworkCredential("logistika@zitbgd.rs", "zit2019log");
+                    smtpClient.Credentials = Saobracaj.Tajne.Mail("logistika@zitbgd.rs");
 
                     smtpClient.EnableSsl = false;
                     smtpClient.Send(mailMessage);
@@ -2147,7 +2147,7 @@ namespace Testiranje.Dokumeta
 
                     smtpClient.Port = 25;
                     smtpClient.UseDefaultCredentials = true;
-                    smtpClient.Credentials = new NetworkCredential("logistika@zitbgd.rs", "zit2019log");
+                    smtpClient.Credentials = Saobracaj.Tajne.Mail("logistika@zitbgd.rs");
 
                     smtpClient.EnableSsl = false;
                     smtpClient.Send(mailMessage);
@@ -2235,7 +2235,7 @@ namespace Testiranje.Dokumeta
 
                     smtpClient.Port = 25;
                     smtpClient.UseDefaultCredentials = true;
-                    smtpClient.Credentials = new NetworkCredential("logistika@zitbgd.rs", "zit2019log");
+                    smtpClient.Credentials = Saobracaj.Tajne.Mail("logistika@zitbgd.rs");
 
                     smtpClient.EnableSsl = false;
                     smtpClient.Send(mailMessage);
@@ -2321,7 +2321,7 @@ namespace Testiranje.Dokumeta
 
                     smtpClient.Port = 25;
                     smtpClient.UseDefaultCredentials = true;
-                    smtpClient.Credentials = new NetworkCredential("logistika@zitbgd.rs", "zit2019log");
+                    smtpClient.Credentials = Saobracaj.Tajne.Mail("logistika@zitbgd.rs");
 
                     smtpClient.EnableSsl = false;
                     smtpClient.Send(mailMessage);
@@ -2407,7 +2407,7 @@ namespace Testiranje.Dokumeta
 
                     smtpClient.Port = 25;
                     smtpClient.UseDefaultCredentials = true;
-                    smtpClient.Credentials = new NetworkCredential("logistika@zitbgd.rs", "zit2019log");
+                    smtpClient.Credentials = Saobracaj.Tajne.Mail("logistika@zitbgd.rs");
 
                     smtpClient.EnableSsl = false;
                     smtpClient.Send(mailMessage);
@@ -2493,7 +2493,7 @@ namespace Testiranje.Dokumeta
 
                     smtpClient.Port = 25;
                     smtpClient.UseDefaultCredentials = true;
-                    smtpClient.Credentials = new NetworkCredential("logistika@zitbgd.rs", "zit2019log");
+                    smtpClient.Credentials = Saobracaj.Tajne.Mail("logistika@zitbgd.rs");
 
                     smtpClient.EnableSsl = false;
                     smtpClient.Send(mailMessage);
@@ -2579,7 +2579,7 @@ namespace Testiranje.Dokumeta
 
                     smtpClient.Port = 25;
                     smtpClient.UseDefaultCredentials = true;
-                    smtpClient.Credentials = new NetworkCredential("logistika@zitbgd.rs", "zit2019log");
+                    smtpClient.Credentials = Saobracaj.Tajne.Mail("logistika@zitbgd.rs");
 
                     smtpClient.EnableSsl = false;
                     smtpClient.Send(mailMessage);
@@ -2665,7 +2665,7 @@ namespace Testiranje.Dokumeta
 
                     smtpClient.Port = 25;
                     smtpClient.UseDefaultCredentials = true;
-                    smtpClient.Credentials = new NetworkCredential("logistika@zitbgd.rs", "zit2019log");
+                    smtpClient.Credentials = Saobracaj.Tajne.Mail("logistika@zitbgd.rs");
 
                     smtpClient.EnableSsl = false;
                     smtpClient.Send(mailMessage);
@@ -2751,7 +2751,7 @@ namespace Testiranje.Dokumeta
 
                     smtpClient.Port = 25;
                     smtpClient.UseDefaultCredentials = true;
-                    smtpClient.Credentials = new NetworkCredential("logistika@zitbgd.rs", "zit2019log");
+                    smtpClient.Credentials = Saobracaj.Tajne.Mail("logistika@zitbgd.rs");
 
                     smtpClient.EnableSsl = false;
                     smtpClient.Send(mailMessage);
@@ -2837,7 +2837,7 @@ namespace Testiranje.Dokumeta
 
                     smtpClient.Port = 25;
                     smtpClient.UseDefaultCredentials = true;
-                    smtpClient.Credentials = new NetworkCredential("logistika@zitbgd.rs", "zit2019log");
+                    smtpClient.Credentials = Saobracaj.Tajne.Mail("logistika@zitbgd.rs");
 
                     smtpClient.EnableSsl = false;
                     smtpClient.Send(mailMessage);

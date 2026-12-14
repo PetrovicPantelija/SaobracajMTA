@@ -1553,7 +1553,7 @@ namespace Saobracaj.Dokumenta
 
                 smtpClient.Port = 25;
                 smtpClient.UseDefaultCredentials = true;
-                smtpClient.Credentials = new NetworkCredential("pantelija.petrovic@kprevoz.co.rs", "pele0307.pantelija.petrovic");
+                smtpClient.Credentials = Saobracaj.Tajne.Mail("pantelija.petrovic@kprevoz.co.rs", 2);
 
                 smtpClient.EnableSsl = true;
                 smtpClient.Send(mailMessage);

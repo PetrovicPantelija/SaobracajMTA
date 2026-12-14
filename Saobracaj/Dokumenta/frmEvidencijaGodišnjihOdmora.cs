@@ -765,7 +765,7 @@ order by RzStZapisa desc
 
                 smtpClient.Port = 25;
                 smtpClient.UseDefaultCredentials = true;
-                smtpClient.Credentials = new NetworkCredential("zaposleni@kprevoz.co.rs", "pele1616");
+                smtpClient.Credentials = Saobracaj.Tajne.Mail("zaposleni@kprevoz.co.rs");
 
                 smtpClient.EnableSsl = true;
                 smtpClient.Send(mailMessage);

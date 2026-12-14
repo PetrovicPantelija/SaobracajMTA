@@ -13,8 +13,22 @@ namespace Saobracaj
         /// The main entry point for the application.
         /// </summary>
         [STAThread]
-        static void Main()
+        static void Main(string[] args)
         {
+            // ZAJ-02 (Tajne.cs): instalacija posle kopiranja pokreće „Saobracaj.exe /zastiti“ (sa pravima administratora)
+            if (args.Length > 0 && string.Equals(args[0], "/zastiti", StringComparison.OrdinalIgnoreCase))
+            {
+                Tajne.Zastiti();
+                return;
+            }
+            string greskaTajni = Tajne.Provera();
+            if (greskaTajni != null)
+            {
+                MessageBox.Show(greskaTajni, "Saobraćaj", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            Tajne.Zastiti();   // šifruje sekciju ako još nije (bez prava upisa u folder programa samo preskoči)
+
         string companyosn = "";
             string basedir = AppDomain.CurrentDomain.BaseDirectory;
             string[] txtFile = Directory.GetFiles(basedir, "*txt");

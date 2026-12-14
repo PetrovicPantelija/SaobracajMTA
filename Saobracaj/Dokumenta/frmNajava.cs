@@ -1197,7 +1197,7 @@ namespace Saobracaj.Dokumenta
                 smtpClient.UseDefaultCredentials = true;
 
                 //smtpClient.Credentials = new System.Net.NetworkCredential(emailServerInfo.MailServerUserName, emailServerInfo.MailServerPassword);
-                smtpClient.Credentials = new NetworkCredential("pantelija.petrovic@kprevoz.co.rs", "pele1616");
+                smtpClient.Credentials = Saobracaj.Tajne.Mail("pantelija.petrovic@kprevoz.co.rs");
 
                 //Attachment
                 /*
@@ -1259,7 +1259,7 @@ namespace Saobracaj.Dokumenta
                 smtpClient.UseDefaultCredentials = true;
 
                 //smtpClient.Credentials = new System.Net.NetworkCredential(emailServerInfo.MailServerUserName, emailServerInfo.MailServerPassword);
-                smtpClient.Credentials = new NetworkCredential("pantelija.petrovic@kprevoz.co.rs", "pele1616");
+                smtpClient.Credentials = Saobracaj.Tajne.Mail("pantelija.petrovic@kprevoz.co.rs");
 
                 //Attachment
                 /*
@@ -1349,7 +1349,7 @@ namespace Saobracaj.Dokumenta
 
                 smtpClient.Port = 25;
                 smtpClient.UseDefaultCredentials = true;
-                smtpClient.Credentials = new NetworkCredential("pantelija.petrovic@kprevoz.co.rs", "pele1616");
+                smtpClient.Credentials = Saobracaj.Tajne.Mail("pantelija.petrovic@kprevoz.co.rs");
 
                 smtpClient.EnableSsl = true;
                 smtpClient.Send(mailMessage);

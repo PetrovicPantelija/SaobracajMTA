@@ -241,7 +241,7 @@ namespace Saobracaj.VSD
 
                 smtpClient.Port = 25;
                 smtpClient.UseDefaultCredentials = true;
-                smtpClient.Credentials = new NetworkCredential("disp@kprevoz.co.rs", "QmoqV}%Ep$0@");
+                smtpClient.Credentials = Saobracaj.Tajne.Mail("disp@kprevoz.co.rs", 3);
 
                 smtpClient.EnableSsl = true;
                 smtpClient.Send(mailMessage);
