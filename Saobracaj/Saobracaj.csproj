@@ -4001,6 +4001,7 @@
     <Compile Include="Skladista main\NaloziViljuskaristiPregled.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Skladista main\CarinaPotvrda.cs" />
     <Compile Include="Skladista main\NaloziViljuskaristiPregled.Designer.cs">
       <DependentUpon>NaloziViljuskaristiPregled.cs</DependentUpon>
     </Compile>
@@ -4788,6 +4789,10 @@
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="TrackModal\Sifarnici\frmTipPalete.Sava.cs">
+      <DependentUpon>frmTipPalete.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TrackModal\Sifarnici\frmTipPalete.MaxKoleta.cs">
       <DependentUpon>frmTipPalete.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>

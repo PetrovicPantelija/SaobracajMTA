@@ -559,6 +559,7 @@ ORDER BY
                 cmd.CommandType = CommandType.StoredProcedure;
 
                 cmd.Parameters.Add("@Prijemnica", SqlDbType.Int).Value = brojDokumenta;
+                CarinaPotvrda.DodajKorisnika(cmd);
 
                 conn.Open();
                 cmd.ExecuteNonQuery();
@@ -573,6 +574,7 @@ ORDER BY
                 cmd.CommandType = CommandType.StoredProcedure;
 
                 cmd.Parameters.Add("@Otpremnica", SqlDbType.Int).Value = brojDokumenta;
+                CarinaPotvrda.DodajKorisnika(cmd);
 
                 conn.Open();
                 cmd.ExecuteNonQuery();
