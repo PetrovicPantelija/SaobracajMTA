@@ -2429,7 +2429,7 @@ namespace Saobracaj.Skladista_main
                 cboJM.Text = selectedRecord.GetValue("JM")?.ToString();
                 txtKoletaE.Text = selectedRecord.GetValue("Broj Koleta")?.ToString();
 
-                cboValutaStavka.Text = selectedRecord.GetValue("Valuta")?.ToString();
+                PostaviValutuStavke(selectedRecord.GetValue("Valuta")?.ToString());   // nalaz 18 (frmNalogPrijem.PaketB.cs)
                 txtNapomenaE.Text = selectedRecord.GetValue("Napomena")?.ToString();
             }
 
@@ -2496,7 +2496,7 @@ namespace Saobracaj.Skladista_main
 
                 decimal? vrednost = decimal.TryParse(txtVrednostE.Text, out decimal vrednostValue) ? vrednostValue : (decimal?)null;
 
-                string valuta = cboValutaStavka.Text;
+                string valuta = SifraValuteStavke();   // nalaz 18: šifra (USD), ne naziv
 
                 decimal? pdv = decimal.TryParse(txtPDV.Text, out decimal pdvValue) ? pdvValue : (decimal?)null;
 
@@ -2610,7 +2610,7 @@ namespace Saobracaj.Skladista_main
 
                 decimal? vrednost = decimal.TryParse(txtVrednostE.Text, out decimal vrednostValue) ? vrednostValue : (decimal?)null;
 
-                string valuta = cboValutaStavka.Text;
+                string valuta = SifraValuteStavke();   // nalaz 18: šifra (USD), ne naziv
 
                 decimal? pdv = decimal.TryParse(txtPDV.Text, out decimal pdvValue) ? pdvValue : (decimal?)null;
 

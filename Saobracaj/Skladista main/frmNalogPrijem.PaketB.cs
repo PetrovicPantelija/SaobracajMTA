@@ -35,6 +35,39 @@ namespace Saobracaj.Skladista_main
             };
         }
 
+        // Nalaz 18 (paket C): valuta naimenovanja se snima kao šifra (USD), ne kao naziv iz liste („DOLAR AMERIČKI“, koji je
+        // kolona od 10 znakova skraćivala u „DOLAR AMER“), pa knjiga i C7 imaju istu oznaku valute.
+        private string SifraValuteStavke()
+        {
+            if (cboValutaStavka.SelectedValue != null && cboValutaStavka.SelectedValue != DBNull.Value)
+                return Convert.ToString(cboValutaStavka.SelectedValue).Trim();
+            return SifraValute(cboValutaStavka.Text);
+        }
+
+        private void PostaviValutuStavke(string vrednost)
+        {
+            string sifra = SifraValute(vrednost);
+            cboValutaStavka.SelectedValue = sifra;
+            if (cboValutaStavka.SelectedValue == null || Convert.ToString(cboValutaStavka.SelectedValue) != sifra)
+                cboValutaStavka.Text = vrednost ?? "";
+        }
+
+        // šifra iz šifre ili (skraćenog) naziva valute; nepoznat tekst ostaje kako je
+        private string SifraValute(string tekst)
+        {
+            string t = (tekst ?? "").Trim();
+            if (t == "" || !(cboValutaStavka.DataSource is System.Data.DataTable valute))
+                return t;
+            foreach (System.Data.DataRow r in valute.Rows)
+            {
+                string sifra = Convert.ToString(r["VaSifra"]).Trim(), naziv = Convert.ToString(r["VaNaziv"]).Trim();
+                if (string.Equals(t, sifra, StringComparison.OrdinalIgnoreCase) || string.Equals(t, naziv, StringComparison.OrdinalIgnoreCase)
+                    || (t.Length >= 5 && naziv.StartsWith(t, StringComparison.OrdinalIgnoreCase)))
+                    return sifra;
+            }
+            return t;
+        }
+
         // prazan RB -> sledeći u predmetu; zauzet RB (drugo naimenovanje istog predmeta) -> poruka
         private bool RBNaimenovanjaUredu(int magacinskiPredmet, int idNaimenovanja, ref int? rb)
         {

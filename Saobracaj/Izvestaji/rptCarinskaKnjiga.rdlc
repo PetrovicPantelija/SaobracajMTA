@@ -1,0 +1,201 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <DataSources><DataSource Name="Knjiga"><ConnectionProperties><DataProvider>System.Data.DataSet</DataProvider><ConnectString>/* Local Connection */</ConnectString></ConnectionProperties><rd:DataSourceID>6d2b7f60-3c1a-4b8e-9f1e-0c8a1d5e7b21</rd:DataSourceID></DataSource></DataSources>
+  <DataSets><DataSet Name="Podaci"><Fields>
+<Field Name="Rbr"><DataField>Rbr</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+<Field Name="Datum"><DataField>Datum</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+<Field Name="CIPrijave"><DataField>CIPrijave</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+<Field Name="DokumentPrijave"><DataField>DokumentPrijave</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+<Field Name="RBNaimenovanja"><DataField>RBNaimenovanja</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+<Field Name="Koleta"><DataField>Koleta</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+<Field Name="Tezina"><DataField>Tezina</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+<Field Name="NerazduzenoKoleta"><DataField>NerazduzenoKoleta</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+<Field Name="NerazduzenaTezina"><DataField>NerazduzenaTezina</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+<Field Name="VrstaRobe"><DataField>VrstaRobe</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+<Field Name="Vrednost"><DataField>Vrednost</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+<Field Name="DokumentRazduzenja"><DataField>DokumentRazduzenja</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+<Field Name="DatumIzdavanja"><DataField>DatumIzdavanja</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+<Field Name="Napomena"><DataField>Napomena</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+<Field Name="Sektor"><DataField>Sektor</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+<Field Name="Razduzenje"><DataField>Razduzenje</DataField><rd:TypeName>System.String</rd:TypeName></Field>
+  </Fields><Query><DataSourceName>Knjiga</DataSourceName><CommandText>/* Local Query */</CommandText></Query></DataSet></DataSets>
+  <ReportParameters>
+    <ReportParameter Name="Firma"><DataType>String</DataType><Nullable>true</Nullable><AllowBlank>true</AllowBlank><Prompt>Firma</Prompt></ReportParameter>
+    <ReportParameter Name="Filter"><DataType>String</DataType><Nullable>true</Nullable><AllowBlank>true</AllowBlank><Prompt>Filter</Prompt></ReportParameter>
+  </ReportParameters>
+  <Body><ReportItems>
+<Tablix Name="Knjiga"><TablixBody>
+<TablixColumns><TablixColumn><Width>1.1cm</Width></TablixColumn><TablixColumn><Width>1.7cm</Width></TablixColumn><TablixColumn><Width>1.3cm</Width></TablixColumn><TablixColumn><Width>2.4cm</Width></TablixColumn><TablixColumn><Width>0.9cm</Width></TablixColumn><TablixColumn><Width>1.4cm</Width></TablixColumn><TablixColumn><Width>1.9cm</Width></TablixColumn><TablixColumn><Width>1.4cm</Width></TablixColumn><TablixColumn><Width>1.9cm</Width></TablixColumn><TablixColumn><Width>3.8cm</Width></TablixColumn><TablixColumn><Width>2.3cm</Width></TablixColumn><TablixColumn><Width>2.6cm</Width></TablixColumn><TablixColumn><Width>1.7cm</Width></TablixColumn><TablixColumn><Width>2.6cm</Width></TablixColumn><TablixColumn><Width>1cm</Width></TablixColumn></TablixColumns>
+<TablixRows>
+<TablixRow><Height>0.9cm</Height><TablixCells><TablixCell><CellContents><Textbox Name="ZRbr"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>Rbr</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize><FontWeight>Bold</FontWeight></Style>
+</TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><BackgroundColor>#EAF0F6</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="ZDatum"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>Datum</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize><FontWeight>Bold</FontWeight></Style>
+</TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><BackgroundColor>#EAF0F6</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="ZCIPrijave"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>CI prijave</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize><FontWeight>Bold</FontWeight></Style>
+</TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><BackgroundColor>#EAF0F6</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="ZDokumentPrijave"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>Vrsta dokumenta, broj/godina</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize><FontWeight>Bold</FontWeight></Style>
+</TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><BackgroundColor>#EAF0F6</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="ZRBNaimenovanja"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>RB</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize><FontWeight>Bold</FontWeight></Style>
+</TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><BackgroundColor>#EAF0F6</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="ZKoleta"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>Koleta</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize><FontWeight>Bold</FontWeight></Style>
+</TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><BackgroundColor>#EAF0F6</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="ZTezina"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>Težina kg</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize><FontWeight>Bold</FontWeight></Style>
+</TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><BackgroundColor>#EAF0F6</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="ZNerazduzenoKoleta"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>Nerazduž. koleta</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize><FontWeight>Bold</FontWeight></Style>
+</TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><BackgroundColor>#EAF0F6</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="ZNerazduzenaTezina"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>Nerazduž. kg</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize><FontWeight>Bold</FontWeight></Style>
+</TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><BackgroundColor>#EAF0F6</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="ZVrstaRobe"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>Vrsta robe</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize><FontWeight>Bold</FontWeight></Style>
+</TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><BackgroundColor>#EAF0F6</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="ZVrednost"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>Vrednost</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize><FontWeight>Bold</FontWeight></Style>
+</TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><BackgroundColor>#EAF0F6</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="ZDokumentRazduzenja"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>CI razduženja, vrsta, broj/godina</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize><FontWeight>Bold</FontWeight></Style>
+</TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><BackgroundColor>#EAF0F6</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="ZDatumIzdavanja"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>Datum izdavanja</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize><FontWeight>Bold</FontWeight></Style>
+</TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><BackgroundColor>#EAF0F6</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="ZNapomena"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>Napomena</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize><FontWeight>Bold</FontWeight></Style>
+</TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><BackgroundColor>#EAF0F6</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="ZSektor"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>Sektor</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize><FontWeight>Bold</FontWeight></Style>
+</TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><BackgroundColor>#EAF0F6</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell></TablixCells></TablixRow>
+<TablixRow><Height>0.4cm</Height><TablixCells><TablixCell><CellContents><Textbox Name="BRbr"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>1</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize><FontWeight>Bold</FontWeight></Style>
+</TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><BackgroundColor>#EAF0F6</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="BDatum"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>2</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize><FontWeight>Bold</FontWeight></Style>
+</TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><BackgroundColor>#EAF0F6</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="BCIPrijave"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>3</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize><FontWeight>Bold</FontWeight></Style>
+</TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><BackgroundColor>#EAF0F6</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="BDokumentPrijave"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>4</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize><FontWeight>Bold</FontWeight></Style>
+</TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><BackgroundColor>#EAF0F6</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="BRBNaimenovanja"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>5</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize><FontWeight>Bold</FontWeight></Style>
+</TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><BackgroundColor>#EAF0F6</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="BKoleta"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>6</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize><FontWeight>Bold</FontWeight></Style>
+</TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><BackgroundColor>#EAF0F6</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="BTezina"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>7</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize><FontWeight>Bold</FontWeight></Style>
+</TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><BackgroundColor>#EAF0F6</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="BNerazduzenoKoleta"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>8</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize><FontWeight>Bold</FontWeight></Style>
+</TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><BackgroundColor>#EAF0F6</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="BNerazduzenaTezina"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>9</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize><FontWeight>Bold</FontWeight></Style>
+</TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><BackgroundColor>#EAF0F6</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="BVrstaRobe"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>10</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize><FontWeight>Bold</FontWeight></Style>
+</TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><BackgroundColor>#EAF0F6</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="BVrednost"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>11</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize><FontWeight>Bold</FontWeight></Style>
+</TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><BackgroundColor>#EAF0F6</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="BDokumentRazduzenja"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>12</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize><FontWeight>Bold</FontWeight></Style>
+</TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><BackgroundColor>#EAF0F6</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="BDatumIzdavanja"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>13</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize><FontWeight>Bold</FontWeight></Style>
+</TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><BackgroundColor>#EAF0F6</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="BNapomena"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>14</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize><FontWeight>Bold</FontWeight></Style>
+</TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><BackgroundColor>#EAF0F6</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="BSektor"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>15</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize><FontWeight>Bold</FontWeight></Style>
+</TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><BackgroundColor>#EAF0F6</BackgroundColor><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell></TablixCells></TablixRow>
+<TablixRow><Height>0.5cm</Height><TablixCells><TablixCell><CellContents><Textbox Name="PRbr"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>=Fields!Rbr.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize></Style>
+</TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="PDatum"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>=Fields!Datum.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize></Style>
+</TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="PCIPrijave"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>=Fields!CIPrijave.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize></Style>
+</TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="PDokumentPrijave"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>=Fields!DokumentPrijave.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize></Style>
+</TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="PRBNaimenovanja"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>=Fields!RBNaimenovanja.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize></Style>
+</TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="PKoleta"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>=Fields!Koleta.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize></Style>
+</TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="PTezina"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>=Fields!Tezina.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize></Style>
+</TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="PNerazduzenoKoleta"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>=Fields!NerazduzenoKoleta.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize></Style>
+</TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="PNerazduzenaTezina"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>=Fields!NerazduzenaTezina.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize></Style>
+</TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="PVrstaRobe"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>=Fields!VrstaRobe.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize></Style>
+</TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="PVrednost"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>=Fields!Vrednost.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize></Style>
+</TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="PDokumentRazduzenja"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>=Fields!DokumentRazduzenja.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize></Style>
+</TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="PDatumIzdavanja"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>=Fields!DatumIzdavanja.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize></Style>
+</TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="PNapomena"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>=Fields!Napomena.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize></Style>
+</TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell><TablixCell><CellContents><Textbox Name="PSektor"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>=Fields!Sektor.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize></Style>
+</TextRun></TextRuns><Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs>
+<Style><Border><Color>Black</Color><Style>Solid</Style><Width>0.5pt</Width></Border><VerticalAlign>Middle</VerticalAlign><PaddingLeft>2pt</PaddingLeft><PaddingRight>2pt</PaddingRight><PaddingTop>1pt</PaddingTop><PaddingBottom>1pt</PaddingBottom></Style></Textbox></CellContents></TablixCell></TablixCells></TablixRow>
+</TablixRows></TablixBody>
+<TablixColumnHierarchy><TablixMembers><TablixMember /><TablixMember /><TablixMember /><TablixMember /><TablixMember /><TablixMember /><TablixMember /><TablixMember /><TablixMember /><TablixMember /><TablixMember /><TablixMember /><TablixMember /><TablixMember /><TablixMember /></TablixMembers></TablixColumnHierarchy>
+<TablixRowHierarchy><TablixMembers>
+<TablixMember><KeepWithGroup>After</KeepWithGroup><RepeatOnNewPage>true</RepeatOnNewPage></TablixMember>
+<TablixMember><KeepWithGroup>After</KeepWithGroup><RepeatOnNewPage>true</RepeatOnNewPage></TablixMember>
+<TablixMember><Group Name="Detalji" /></TablixMember>
+</TablixMembers></TablixRowHierarchy>
+<DataSetName>Podaci</DataSetName><Top>0cm</Top><Left>0cm</Left><Height>1.8cm</Height><Width>28.0cm</Width><Style><Border><Style>None</Style></Border></Style></Tablix>
+  </ReportItems><Height>1.8cm</Height></Body>
+  <Width>28.0cm</Width>
+  <Page>
+    <PageHeader><Height>1.6cm</Height><PrintOnFirstPage>true</PrintOnFirstPage><PrintOnLastPage>true</PrintOnLastPage><ReportItems>
+<Textbox Name="Firma"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>=Parameters!Firma.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>9pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns>
+<Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs><Top>0cm</Top><Left>0cm</Left><Height>0.5cm</Height><Width>28.0cm</Width><Style><Border><Style>None</Style></Border></Style></Textbox>
+<Textbox Name="Naslov"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>EVIDENCIJA O ROBI U CARINSKOM SKLADIŠTU (CARINSKA KNJIGA)</Value><Style><FontFamily>Arial</FontFamily><FontSize>11pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns>
+<Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs><Top>0.5cm</Top><Left>0cm</Left><Height>0.6cm</Height><Width>28.0cm</Width><Style><Border><Style>None</Style></Border></Style></Textbox>
+<Textbox Name="Filter"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>=Parameters!Filter.Value</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize></Style></TextRun></TextRuns>
+<Style><TextAlign>Left</TextAlign></Style></Paragraph></Paragraphs><Top>1.1cm</Top><Left>0cm</Left><Height>0.45cm</Height><Width>28.0cm</Width><Style><Border><Style>None</Style></Border></Style></Textbox>
+    </ReportItems></PageHeader>
+    <PageFooter><Height>0.6cm</Height><PrintOnFirstPage>true</PrintOnFirstPage><PrintOnLastPage>true</PrintOnLastPage><ReportItems>
+<Textbox Name="Strana"><CanGrow>true</CanGrow><KeepTogether>true</KeepTogether><Paragraphs><Paragraph><TextRuns><TextRun>
+<Value>=&quot;Strana &quot; &amp; Globals!PageNumber &amp; &quot; od &quot; &amp; Globals!TotalPages &amp; &quot;     Odštampano &quot; &amp; Format(Globals!ExecutionTime, &quot;dd.MM.yyyy HH:mm&quot;)</Value><Style><FontFamily>Arial</FontFamily><FontSize>7pt</FontSize></Style></TextRun></TextRuns>
+<Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Top>0.1cm</Top><Left>0cm</Left><Height>0.45cm</Height><Width>28.0cm</Width><Style><Border><Style>None</Style></Border></Style></Textbox>
+    </ReportItems></PageFooter>
+    <PageHeight>21cm</PageHeight><PageWidth>29.7cm</PageWidth>
+    <LeftMargin>0.8cm</LeftMargin><RightMargin>0.8cm</RightMargin><TopMargin>1cm</TopMargin><BottomMargin>1cm</BottomMargin>
+  </Page>
+  <Language>sr-Latn-RS</Language>
+  <rd:ReportID>2f8c4e91-7a3d-4c6b-b0e5-9d1a6f3c8e47</rd:ReportID>
+  <rd:ReportUnitType>Cm</rd:ReportUnitType>
+</Report>

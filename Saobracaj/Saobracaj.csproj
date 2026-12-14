@@ -3965,6 +3965,10 @@
     <Compile Include="Skladista main\frmCarinskaKnjiga.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Skladista main\frmCarinskaKnjiga.Stampa.cs">
+      <DependentUpon>frmCarinskaKnjiga.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Skladista main\CarinskoSkladiste.NerazduzeniC7.cs">
       <DependentUpon>CarinskoSkladiste.cs</DependentUpon>
       <SubType>Form</SubType>
@@ -6239,6 +6243,7 @@
     <EmbeddedResource Include="Izvestaji\rptUkupnoZaPeriod.rdlc" />
     <EmbeddedResource Include="Izvestaji\rptZapisnikONepravilnosti.rdlc" />
     <EmbeddedResource Include="Izvestaji\rptEvidencijaNepravilnosti.rdlc" />
+    <EmbeddedResource Include="Izvestaji\rptCarinskaKnjiga.rdlc" />
     <EmbeddedResource Include="Izvestaji\rptPotvrdaUsluge.rdlc" />
     <EmbeddedResource Include="Izvestaji\rptCIRPregledac.rdlc" />
     <EmbeddedResource Include="Izvestaji\rptZelTeretnica.rdlc" />
