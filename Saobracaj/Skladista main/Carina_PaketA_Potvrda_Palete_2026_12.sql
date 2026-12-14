@@ -44,6 +44,16 @@ BEGIN
     IF NOT EXISTS (SELECT 1 FROM dbo.RNCarinskoPrijemnicaStavke WHERE IDNadredjena = @Prijemnica)
         THROW 51003, N'Prijemnica nema stavki.', 1;
 
+    -- paket D: zatvoren magacinski predmet (CAR-P05) ne prima nove prijemnice
+    IF COL_LENGTH('dbo.MagacinskiPredmet', 'Zatvoren') IS NOT NULL
+    BEGIN
+        DECLARE @zatvoren int;
+        EXEC sp_executesql N'SELECT @z = COUNT(*) FROM dbo.MagacinskiPredmet WHERE RN = @rn AND Zatvoren = 1',
+             N'@rn int, @z int OUTPUT', @rn = @RN, @z = @zatvoren OUTPUT;
+        IF @zatvoren > 0
+            THROW 51006, N'Magacinski predmet je zatvoren (primljeno = prijavljeno na C7). Za novi prijem ga prvo ponovo otvorite.', 1;
+    END
+
     -- stavke koje bi spojevi ispod preskočili: bez polja ili bez vrste palete
     SET @poruka = STUFF((SELECT N', ' + CONVERT(nvarchar(10), ps.RB)
                                 + CASE WHEN tp.ID IS NULL THEN N' (vrsta palete)' ELSE N' (polje „' + ISNULL(RTRIM(CONVERT(nvarchar(100), ps.Pozicija)), N'') + N'“)' END

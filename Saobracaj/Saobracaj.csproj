@@ -3878,6 +3878,10 @@
       <DependentUpon>frmNalogPrijem.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Skladista main\frmNalogPrijem.RokZatvaranje.cs">
+      <DependentUpon>frmNalogPrijem.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Skladista main\frmNalogPrijem.PaketB.cs">
       <DependentUpon>frmNalogPrijem.cs</DependentUpon>
       <SubType>Form</SubType>

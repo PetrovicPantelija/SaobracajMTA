@@ -686,6 +686,7 @@ namespace Saobracaj.Skladista_main
                 SnimiKontejnere();
                 SnimiIzabranogVlasnika();   // RAZ-07: komercijalni nalog (frmNalogPrijem.VlasnikRobe.cs)
                 PrenesiVlasnikaNaNalog();   // RAZ-06 (frmNalogPrijem.MagacinskiPredmet.cs)
+                PredloziRokSD();            // paket D: SD bez roka dobija 90 dana (frmNalogPrijem.RokZatvaranje.cs)
 
 
                 InsertSkladista ins = new InsertSkladista();

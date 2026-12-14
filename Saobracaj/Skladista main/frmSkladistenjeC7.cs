@@ -45,6 +45,7 @@ namespace Saobracaj.Skladista_main
             new[] { "Pocetak", "Početak skladištenja", "100", "d" },
             new[] { "DanaUkupno", "Dana na skladištu", "80", "N0" },
             new[] { "Preostalo", "Do isteka roka (dana)", "90", "N0" },
+            new[] { "RokRazduzenja", "Rok razduženja", "100", "d" },
             new[] { "NerazduzenoKoleta", "Nerazduženo koleta", "90", "#,##0.###" },
             new[] { "NerazduzenoBruto", "Nerazduženo bruto kg", "110", "N2" },
             new[] { "NerazduzenaVrednost", "Nerazdužena vrednost", "110", "N2" },
@@ -389,21 +390,30 @@ namespace Saobracaj.Skladista_main
         private void PrikaziNerazduzene()
         {
             int rok = (int)numRok.Value;
-            object minDana = cboPrikaz.SelectedIndex == 0 ? rok
-                           : cboPrikaz.SelectedIndex == 1 ? Math.Max(0, rok - 30)
-                           : (object)DBNull.Value;
             nerazduzeni = Upit("dbo.sp_C7_Skladistenje", CommandType.StoredProcedure,
                 new SqlParameter("@Vlasnik", Izbor(cboVlasnik)),
                 new SqlParameter("@MagacinskiBroj", Izbor(cboMagacinskiBroj)),
                 new SqlParameter("@SamoNerazduzeni", true),
-                new SqlParameter("@MinDana", minDana),
+                new SqlParameter("@MinDana", DBNull.Value),
                 new SqlParameter("@C7", C7Filter()));
 
-            // do isteka roka: rok - dani na skladištu (0 ili manje = istekao); najstariji prvi
+            // do isteka roka: rok razduženja predmeta (paket D: SD +90 dana, C7 ručno), inače opšti rok od početka
+            // skladištenja; 0 ili manje = istekao. Filter „preko roka / ističu za 30 dana“ se primenjuje posle računanja.
             nerazduzeni.Columns.Add("Preostalo", typeof(int));
-            foreach (DataRow r in nerazduzeni.Rows)
-                r["Preostalo"] = rok - Convert.ToInt32(r["DanaUkupno"]);
-            nerazduzeni.DefaultView.Sort = "DanaUkupno DESC";
+            bool imaRok = nerazduzeni.Columns.Contains("RokRazduzenja");
+            if (!imaRok)
+                nerazduzeni.Columns.Add("RokRazduzenja", typeof(DateTime));   // baza bez skripte paketa D: kolona prazna
+            foreach (DataRow r in nerazduzeni.Rows.Cast<DataRow>().ToList())
+            {
+                int preostalo = imaRok && !r.IsNull("RokRazduzenja")
+                    ? (Convert.ToDateTime(r["RokRazduzenja"]).Date - DateTime.Today).Days
+                    : rok - Convert.ToInt32(r["DanaUkupno"]);
+                if ((cboPrikaz.SelectedIndex == 0 && preostalo > 0) || (cboPrikaz.SelectedIndex == 1 && preostalo > 30))
+                    nerazduzeni.Rows.Remove(r);
+                else
+                    r["Preostalo"] = preostalo;
+            }
+            nerazduzeni.DefaultView.Sort = "Preostalo ASC, DanaUkupno DESC";
             dgvNerazduzeni.DataSource = nerazduzeni.DefaultView;
 
             var redovi = nerazduzeni.Rows.Cast<DataRow>().ToList();
