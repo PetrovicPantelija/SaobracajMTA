@@ -588,7 +588,7 @@ Where RadniNalogSkladista.ID=" + id, conn);
                         {
                             var stavka = new PrijemnicaStavke
                             {
-                                RB = Convert.ToInt32(dr["RB"]),
+                                RB = dr["RB"] == DBNull.Value ? 0 : Convert.ToInt32(dr["RB"]),   // prazan RB ne sme da obori učitavanje (izveštaj 10, nalaz 5)
                                 NHM = TarifniBroj.Normalizuj(dr["NHM"]),
                                 IDArtikla = dr["IDArtikla"] == DBNull.Value ? 0 : Convert.ToInt32(dr["IDArtikla"]),
                                 Naziv = dr["Naziv"] == DBNull.Value ? "" : dr["Naziv"].ToString(),
@@ -617,6 +617,8 @@ Where RadniNalogSkladista.ID=" + id, conn);
                 }
             }
 
+            foreach (var s in list.Where(x => x.RB == 0))   // stavka bez RB dobija sledeći broj (snima se na Snimi)
+                s.RB = list.Max(x => x.RB) + 1;
             rb = list.Count > 0 ? list.Max(x => x.RB) + 1 : 1;
             OsveziGrid();
         }

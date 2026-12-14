@@ -2475,6 +2475,9 @@ namespace Saobracaj.Skladista_main
                 string naimenovanje = txtNaimenovanje.Text;
 
                 int? rb = int.TryParse(txtRBNaimenovanje.Text, out int rbValue) ? rbValue : (int?)null;
+                // nalaz 4 (izveštaj 10): prazan RB = sledeći u predmetu; zauzet RB se ne prihvata (frmNalogPrijem.PaketB.cs)
+                if (!RBNaimenovanjaUredu(magacinskiID, 0, ref rb))
+                    return;
 
                 string jm = cboJM.Text;
 
@@ -2587,6 +2590,8 @@ namespace Saobracaj.Skladista_main
                 string naimenovanje = txtNaimenovanje.Text;
 
                 int? rb = int.TryParse(txtRBNaimenovanje.Text, out int rbValue) ? rbValue : (int?)null;
+                if (!RBNaimenovanjaUredu(magacinskiID, id, ref rb))   // nalaz 4 (frmNalogPrijem.PaketB.cs)
+                    return;
 
                 string jm = cboJM.Text;
 

@@ -22,6 +22,8 @@ namespace Saobracaj.Skladista_main.Dokumenta
         Label lblPalete;
         Button btnNapraviPalete, btnDodajPaletu, btnIzbaciPaletu, btnSpojiPalete;
         bool popunjavanjePaleta;
+        int? rucnoKoletaPoPaleti;       // poslednje „Koleta po paleti“ koje je korisnik sam upisao
+        bool predlogKoletaPoPaleti;     // program upisuje predlog (TextChanged ne menja ručnu vrednost)
 
         // Polje palete (v0.5.1)
         bool ImaPolja;
@@ -107,6 +109,11 @@ namespace Saobracaj.Skladista_main.Dokumenta
             cboPalVrsta = new ComboBox { Location = new Point(10, y + 18), Width = 200, DropDownStyle = ComboBoxStyle.DropDownList };
             var lblKpp = new Label { Text = "Koleta po paleti", Location = new Point(222, y), AutoSize = true };
             txtKoletaPoPaleti = new TextBox { Location = new Point(222, y + 18), Width = 100, TextAlign = HorizontalAlignment.Right };
+            txtKoletaPoPaleti.TextChanged += (s, e) =>
+            {
+                if (!predlogKoletaPoPaleti && int.TryParse(txtKoletaPoPaleti.Text.Trim(), out int kpp) && kpp > 0)
+                    rucnoKoletaPoPaleti = kpp;
+            };
             var lblKont = new Label { Text = "Kontejneri i koleta (za stavku u više kontejnera po jedan red)", Location = new Point(340, y), AutoSize = true };
 
             dgvKontejneri = NapraviTabelu();
@@ -256,7 +263,15 @@ namespace Saobracaj.Skladista_main.Dokumenta
 
                 pnlPalete.Visible = true;
                 pnlPalete.BringToFront();
+                rucnoKoletaPoPaleti = null;   // nova prijemnica: ponovo predlog iz packing liste ili podešavanja
                 OsveziPalete();
+                // izveštaj 10, nalaz 8: pri prvom otvaranju tabela stavki se veže tek kad je prikazana, pa predlog
+                // (kontejner i koleta) za prvu stavku ostaje prazan; ponavlja se posle prikaza
+                BeginInvoke((Action)(() =>
+                {
+                    if (dgvKontejneri.Rows.Cast<DataGridViewRow>().All(r => r.IsNewRow) && IzabraneStavke().Count == 1)
+                        PrikaziPaleteIzabranih(true);
+                }));
             }
             catch (Exception ex)
             {
@@ -452,7 +467,12 @@ namespace Saobracaj.Skladista_main.Dokumenta
             int koletaPoPaleti = PredlogKoletaPoPaleti(stavka != null ? stavka.IDArtikla : 0, ref vrsta, stavka != null ? stavka.IDPLStavke : null);
             if (vrsta > 0)
                 cboPalVrsta.SelectedValue = vrsta;
+            // izveštaj 10, nalaz 8: ručno uneto „Koleta po paleti“ važi i za sledeće stavke bez vrednosti iz packing liste
+            if (rucnoKoletaPoPaleti.HasValue && !(stavka != null && stavka.IDPLStavke.HasValue))
+                koletaPoPaleti = rucnoKoletaPoPaleti.Value;
+            predlogKoletaPoPaleti = true;
             txtKoletaPoPaleti.Text = koletaPoPaleti.ToString();
+            predlogKoletaPoPaleti = false;
 
             // predlog koleta: neraspoređena koleta, a ako ih nema, sva koja nisu na paletama sa poljem (CAR-PP04)
             dgvKontejneri.Rows.Clear();
