@@ -484,6 +484,8 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
             try
             {
                 string koren = PlatformaBaza.FolderDokumenata();
+                // Prijava na deljeni folder (Mreza.Korisnik/Lozinka iz Podešavanja); baca IOException sa porukom za korisnika
+                Saobracaj.Administracija.MrezniFolder.Povezi(koren);
                 if (!Directory.Exists(koren))
                 {
                     Cursor = Cursors.Default;

@@ -104,6 +104,8 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
 
         static string TraziFotografiju(string koren, int kontID)
         {
+            // Prijava na deljeni folder (Mreza.Korisnik/Lozinka iz Podešavanja), kao frmPregledacSlike; baca IOException sa porukom
+            Saobracaj.Administracija.MrezniFolder.Povezi(koren);
             if (!Directory.Exists(koren))
                 throw new DirectoryNotFoundException("Mrežna lokacija " + koren + " nije dostupna.");
 
