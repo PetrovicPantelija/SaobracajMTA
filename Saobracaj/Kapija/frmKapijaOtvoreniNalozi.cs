@@ -150,7 +150,7 @@ namespace Saobracaj.Kapija
                "  where Uradjen not in (1, 2)";
             */
 
-            select = " select RadniNalogInterni.ID as KomNalogID, 'Izvoz' as Izvor, 'DOLAZAK' as Smer,  KorisnikIzdao, IZvozKonacna.BrojKontejnera, " +
+            select = " select RadniNalogInterni.ID as KomNalogID, 'Izvoz' as Izvor, 'DOLAZAK' as Smer,  KorisnikIzdao, CASE WHEN Cirada = 2 THEN ''ELSE IzvozKonacna.BrojKontejnera END AS BrojKontejnera,   " +
 " TipKontenjera.SkNaziv as VrstaKontejnera, " +
 " (Select Top 1 Scenario.Naziv from Scenario where Scenario.ID = IzvozKonacna.Scenario) as SC, " +
 "  CASE Drumski  WHEN 0 THEN ' '  WHEN 1 THEN 'L'  END AS Drumski,   " +
@@ -169,7 +169,7 @@ namespace Saobracaj.Kapija
 "AND ((RadniNalogInterniPotvrda.Scenario <> 3  AND radninaloginterni.idmanipulacijajed in( 69,70,71))   OR    (RadniNalogInterniPotvrda.Scenario = 3 AND RadniNalogInterni.IDManipulacijaJed = 69) )" +
 // KPJ-13: BrojOsnov pokazuje na IzvozKonacna samo za izvozne naloge (OJIzdavanja = 2)
 " AND RadniNalogInterni.OJIzdavanja = 2 " +
-"    union  select RadniNalogInterni.ID as KomNalogID, 'Izvoz' as Izvor, 'ODLAZAK',  KorisnikIzdao, IZvozKonacna.BrojKontejnera, " +
+"    union  select RadniNalogInterni.ID as KomNalogID, 'Izvoz' as Izvor, 'ODLAZAK',  KorisnikIzdao,CASE WHEN Cirada = 2 THEN ''ELSE IzvozKonacna.BrojKontejnera END AS BrojKontejnera, " +
 " TipKontenjera.SkNaziv as VrstaKontejnera, " +
 " (Select Top 1 Scenario.Naziv from Scenario where Scenario.ID = IzvozKonacna.Scenario) as SC, " +
 " CASE Drumski " +

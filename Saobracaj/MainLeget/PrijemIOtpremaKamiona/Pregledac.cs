@@ -530,8 +530,10 @@ inner join TipKontenjera on TipKontenjera.ID = IzvozKonacna.VrstaKontejnera
             int brojosnov = VratiIzabraniBrojOsnov();
             if (brojosnov == 0)
                 return;
-            frmFotografijePregledac gp = new frmFotografijePregledac(brojosnov);
-            gp.Show();
+            //frmFotografijePregledac gp = new frmFotografijePregledac(brojosnov);
+            //gp.Show();
+            frmPregledacSlike psl = new frmPregledacSlike(brojosnov);
+            psl.Show();
         }
 
         private void button6_Click(object sender, EventArgs e)

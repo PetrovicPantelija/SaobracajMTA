@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -43,7 +44,8 @@ namespace Saobracaj.Izvoz
             }
             else
             {
-                reportViewer1.LocalReport.ReportPath = "VaganjeRpt.rdlc";
+                reportViewer1.LocalReport.ReportPath = Path.Combine(Application.StartupPath, "Izvoz", "VaganjeRpt.rdlc");
+               // reportViewer1.LocalReport.ReportPath = "VaganjeRpt1.rdlc";
             }
 
             reportViewer1.LocalReport.SetParameters(par);
