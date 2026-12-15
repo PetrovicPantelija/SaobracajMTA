@@ -6283,7 +6283,12 @@
     <EmbeddedResource Include="Izvoz\VaganjePregled.resx">
       <DependentUpon>VaganjePregled.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Izvoz\VaganjeRpt.rdlc" />
+    <EmbeddedResource Include="Izvoz\VaganjeRpt1.rdlc">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Izvoz\VaganjeRpt.rdlc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </EmbeddedResource>
     <EmbeddedResource Include="Izvoz\VaganjeRptCirada.rdlc" />
     <EmbeddedResource Include="Kapija\frmKamionDetalji.resx">
       <DependentUpon>frmKamionDetalji.cs</DependentUpon>
@@ -6959,6 +6964,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Skladista\frmIzvestajCarinskoObelezje.resx">
       <DependentUpon>frmIzvestajCarinskoObelezje.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Skladista\KomercijalnoSkladiste.resx">
+      <DependentUpon>KomercijalnoSkladiste.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Skladista\MainRN.resx">
       <DependentUpon>MainRN.cs</DependentUpon>
