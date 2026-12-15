@@ -89,6 +89,8 @@ namespace Saobracaj.Skladista_main
 
             InitZamenaTarife();   // RAZ-05 (frmNalogPrijem.ZamenaTarife.cs)
             InitNoviVlasnik();    // RAZ-07 (frmNalogPrijem.VlasnikRobe.cs)
+            InitPaketB();         // RB naimenovanja, godina C7 (frmNalogPrijem.PaketB.cs)
+            InitRokZatvaranje();  // rok razduženja i zatvaranje predmeta (frmNalogPrijem.RokZatvaranje.cs)
         }
 
         // RAZ-10: vrsta prevoza -> tip transportne jedinice; null = prevoz bez tabele (kao do sada)

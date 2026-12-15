@@ -6,7 +6,7 @@
         <DataProvider>System.Data.DataSet</DataProvider>
         <ConnectString>/* Local Connection */</ConnectString>
       </ConnectionProperties>
-      <rd:DataSourceID>3e8412a9-41f5-48b2-b59f-15c62e8bb487</rd:DataSourceID>
+      <rd:DataSourceID>03d49615-5eec-45cf-bde9-a0cce612efbc</rd:DataSourceID>
     </DataSource>
   </DataSources>
   <DataSets>
@@ -63,7 +63,7 @@
           <MIMEType>image/png</MIMEType>
           <Sizing>FitProportional</Sizing>
           <Top>0cm</Top>
-          <Left>11cm</Left>
+          <Left>10.6cm</Left>
           <Height>2cm</Height>
           <Width>6cm</Width>
           <Style>
@@ -670,7 +670,7 @@
     </ReportItems>
     <Height>17cm</Height>
   </Body>
-  <Width>17cm</Width>
+  <Width>16.6cm</Width>
   <Page>
     <PageFooter>
       <Height>1cm</Height>
@@ -698,7 +698,7 @@
             </Paragraph>
           </Paragraphs>
           <Top>0.2cm</Top>
-          <Left>9cm</Left>
+          <Left>8.4cm</Left>
           <Height>0.6cm</Height>
           <Width>8cm</Width>
           <Style>
@@ -717,6 +717,6 @@
     <BottomMargin>1.5cm</BottomMargin>
   </Page>
   <Language>sr-Latn-RS</Language>
-  <rd:ReportID>eb27b8ea-d5ff-4e05-9a90-cbb26904dbb6</rd:ReportID>
+  <rd:ReportID>2b63eb8e-7d65-44a8-b1f8-6b0a43721b9a</rd:ReportID>
   <rd:ReportUnitType>Cm</rd:ReportUnitType>
 </Report>

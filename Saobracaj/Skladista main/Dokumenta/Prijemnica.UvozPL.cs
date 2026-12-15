@@ -1452,7 +1452,16 @@ namespace Saobracaj.Skladista_main.Dokumenta
         // 4.4: koleta za skladište; neto, bruto i vrednost se preračunavaju srazmerno packing listi (OP-20)
         private void PromeniKoleta(PrijemnicaStavke s, decimal koleta)
         {
+            decimal stara = s.Koleta;
             s.Koleta = koleta;
+            // izveštaj 10, nalaz 10 (pečenjara: 1 komad u 2 kutije): korisnik bira da li je izmena deo isporuke
+            // (srazmerno preračunavanje) ili samo broj koleta; podrazumevano samo broj koleta
+            if ((s.Koeficijent.HasValue || (s.KoletaPL.HasValue && s.KoletaPL.Value > 0)) && stara != koleta
+                && MessageBox.Show("RB " + s.RB + ": koleta " + stara.ToString("N0") + " → " + koleta.ToString("N0") + ".\n\n"
+                        + "Da: primljen je deo (ili više) robe; količina, neto, bruto i vrednost se preračunavaju srazmerno.\n"
+                        + "Ne: roba je ista, menja se samo broj koleta (npr. jedan komad u dve kutije).",
+                        "Izmena koleta", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+                return;
             if (s.Koeficijent.HasValue)
                 s.KolicinaJM = Math.Round(koleta * s.Koeficijent.Value, 3);
 

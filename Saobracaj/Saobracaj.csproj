@@ -2326,6 +2326,76 @@
     <Compile Include="MainLeget\Drumski\Drumski1.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="MainLeget\Zeleznicki\ZeleznickiKartice.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MainLeget\Zeleznicki\Zeleznicki1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Zeleznicki\Podaci\ZelDb.cs" />
+    <Compile Include="Zeleznicki\Podaci\ZelXlsx.cs" />
+    <Compile Include="Zeleznicki\Forme\ZelSifarnikForma.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Zeleznicki\Forme\ZelSifarnici.cs" />
+    <Compile Include="Zeleznicki\Forme\frmZelMreza.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Zeleznicki\Pravila\ZelRegistarPravila.cs" />
+    <Compile Include="Zeleznicki\Podaci\ZelRegistarUvoz.cs" />
+    <Compile Include="Zeleznicki\Forme\frmZelRegistarUvoz.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Zeleznicki\Pravila\ZelTrasePravila.cs" />
+    <Compile Include="Zeleznicki\Podaci\ZelTraseServis.cs" />
+    <Compile Include="Zeleznicki\Forme\frmZelTrase.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Zeleznicki\Pravila\ZelPrijavePravila.cs" />
+    <Compile Include="Zeleznicki\Podaci\ZelPrijaveServis.cs" />
+    <Compile Include="Zeleznicki\Forme\frmZelPrijave.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Zeleznicki\Forme\frmZelPrijaveAnaliza.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Zeleznicki\Pravila\ZelEvidencijaPravila.cs" />
+    <Compile Include="Zeleznicki\Podaci\ZelEvidencijaServis.cs" />
+    <Compile Include="Zeleznicki\Forme\frmZelSmene.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Zeleznicki\Forme\frmZelSmeneAnaliza.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Zeleznicki\Pravila\ZelPregledPravila.cs" />
+    <Compile Include="Zeleznicki\Podaci\ZelPregledServis.cs" />
+    <Compile Include="Zeleznicki\Forme\frmZelPregled.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Zeleznicki\Pravila\ZelNazivi.cs" />
+    <Compile Include="Zeleznicki\Pravila\ZelRutiranje.cs" />
+    <Compile Include="Zeleznicki\Pravila\ZelTelegramiPravila.cs" />
+    <Compile Include="Zeleznicki\Forme\frmZelTelegrami.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Zeleznicki\Forme\frmZelRegistar.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Zeleznicki\Pravila\ZelTrainPravila.cs" />
+    <Compile Include="Zeleznicki\Podaci\ZelTrainServis.cs" />
+    <Compile Include="Zeleznicki\Forme\frmZelTrain.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Zeleznicki\Pravila\ZelTrainListPravila.cs" />
+    <Compile Include="Zeleznicki\Podaci\ZelTrainListServis.cs" />
+    <Compile Include="Zeleznicki\Forme\frmZelTrainList.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Zeleznicki\Pravila\ZelTeretnicePravila.cs" />
+    <Compile Include="Zeleznicki\Podaci\ZelTeretniceServis.cs" />
+    <Compile Include="Zeleznicki\Forme\frmZelTeretnice.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="MainLeget\Drumski\Drumski1.Designer.cs">
       <DependentUpon>Drumski1.cs</DependentUpon>
     </Compile>
@@ -3692,6 +3762,14 @@
     <Compile Include="Skladista main\Dokumenta\Otprema.Designer.cs">
       <DependentUpon>Otprema.cs</DependentUpon>
     </Compile>
+    <Compile Include="Skladista main\Dokumenta\Otprema.PaketB.cs">
+      <DependentUpon>Otprema.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\Dokumenta\Otprema.Mapa3D.cs">
+      <DependentUpon>Otprema.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Skladista main\Dokumenta\Otprema.Palete.cs">
       <DependentUpon>Otprema.cs</DependentUpon>
       <SubType>Form</SubType>
@@ -3776,6 +3854,10 @@
       <DependentUpon>Prijemnica.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Skladista main\Dokumenta\Prijemnica.Mapa3D.cs">
+      <DependentUpon>Prijemnica.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Skladista main\Dokumenta\Prijemnica.Palete.cs">
       <DependentUpon>Prijemnica.cs</DependentUpon>
       <SubType>Form</SubType>
@@ -3799,6 +3881,14 @@
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\frmNalogPrijem.ZamenaTarife.cs">
+      <DependentUpon>frmNalogPrijem.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\frmNalogPrijem.RokZatvaranje.cs">
+      <DependentUpon>frmNalogPrijem.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\frmNalogPrijem.PaketB.cs">
       <DependentUpon>frmNalogPrijem.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
@@ -3885,6 +3975,10 @@
     <Compile Include="Skladista main\frmCarinskaKnjiga.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Skladista main\frmCarinskaKnjiga.Stampa.cs">
+      <DependentUpon>frmCarinskaKnjiga.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Skladista main\CarinskoSkladiste.NerazduzeniC7.cs">
       <DependentUpon>CarinskoSkladiste.cs</DependentUpon>
       <SubType>Form</SubType>
@@ -3929,6 +4023,7 @@
     <Compile Include="Skladista main\NaloziViljuskaristiPregled.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Skladista main\CarinaPotvrda.cs" />
     <Compile Include="Skladista main\NaloziViljuskaristiPregled.Designer.cs">
       <DependentUpon>NaloziViljuskaristiPregled.cs</DependentUpon>
     </Compile>
@@ -4188,7 +4283,15 @@
       <DependentUpon>Mapa3DFRM.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Mapa3D\Mapa3DFRM.Izbor.cs">
+      <DependentUpon>Mapa3DFRM.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Mapa3D\Mapa3DUredjivacDijalozi.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Mapa3D\Mapa3DPodaci.cs" />
+    <Compile Include="Mapa3D\Mapa3DPodaci.Uredjivanje.cs" />
     <Compile Include="Mapa3D\Mapa3DUvoz.cs" />
     <Compile Include="Mapa3D\Mapa3DDugme.cs" />
     <Compile Include="Mapa3D\Mapa3DPoljeVeza.cs" />
@@ -4212,6 +4315,10 @@
       <SubType>Component</SubType>
     </Compile>
     <Compile Include="TerminalMap\TerminalMapFRM.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TerminalMap\TerminalMapFRM.Mapa3D.cs">
+      <DependentUpon>TerminalMapFRM.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="TerminalMap\TerminalMapFRM.Sava.cs">
@@ -4704,6 +4811,10 @@
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="TrackModal\Sifarnici\frmTipPalete.Sava.cs">
+      <DependentUpon>frmTipPalete.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="TrackModal\Sifarnici\frmTipPalete.MaxKoleta.cs">
       <DependentUpon>frmTipPalete.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
@@ -6142,8 +6253,10 @@
     <EmbeddedResource Include="Izvestaji\rptUkupnoZaPeriod.rdlc" />
     <EmbeddedResource Include="Izvestaji\rptZapisnikONepravilnosti.rdlc" />
     <EmbeddedResource Include="Izvestaji\rptEvidencijaNepravilnosti.rdlc" />
+    <EmbeddedResource Include="Izvestaji\rptCarinskaKnjiga.rdlc" />
     <EmbeddedResource Include="Izvestaji\rptPotvrdaUsluge.rdlc" />
     <EmbeddedResource Include="Izvestaji\rptCIRPregledac.rdlc" />
+    <EmbeddedResource Include="Izvestaji\rptZelTeretnica.rdlc" />
     <EmbeddedResource Include="Izvestaji\rptZapisnikOOstecenju.rdlc" />
     <EmbeddedResource Include="Izvestaji\Teretnica2.rdlc" />
     <EmbeddedResource Include="Izvestaji\TeretnicaProba.rdlc" />

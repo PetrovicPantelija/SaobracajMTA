@@ -111,6 +111,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
             PoveziEventeStavki();
             OcistiPanelStavke();
             PodesiIzlazPoPaletama();   // RAZ-13, RAZ-15 (Otprema.Palete.cs)
+            PodesiVrstuPrevoza();      // izveštaj 10, nalaz 17 (Otprema.PaketB.cs)
             PrimeniSava();             // redizajn Sava (Otprema.Sava.cs)
         }
         private void VratiPodatke(int id)
@@ -590,11 +591,16 @@ ORDER BY o.RB;";
 
             if (Vrsta == "Carinsko")
             {
-                var partner5 = @"Select MagacinskiBroj as ID, " + MagacinskiBrojOznaka.IzrazSaNazivom(connection, "MagacinskiBrojCarinski.ID", "MagacinskiBrojCarinski.Naziv") + @" as Naziv
-	From RadniNalogSkladista 
-	inner join RNCarinskoSkladistePrijemnica on RadniNalogSkladista.ID=RNCarinskoSkladistePrijemnica.RN 
+                // izveštaj 10, nalaz 16: potpuno razdužen MB (koleta prijavljena na C7 minus razdužena dokumentima razduženja)
+                // ostaje na listi zbog postojećih naloga, ali je označen i na kraju liste
+                var partner5 = @"Select x.ID, x.Naziv + CASE WHEN x.Stanje <= 0 THEN N' (razduženo)' ELSE N'' END as Naziv
+	From (Select DISTINCT MagacinskiBroj as ID, " + MagacinskiBrojOznaka.IzrazSaNazivom(connection, "MagacinskiBrojCarinski.ID", "MagacinskiBrojCarinski.Naziv") + @" as Naziv,
+	        " + NerazduzenoKoletaMB("RadniNalogSkladista.MagacinskiBroj") + @" as Stanje
+	From RadniNalogSkladista
+	inner join RNCarinskoSkladistePrijemnica on RadniNalogSkladista.ID=RNCarinskoSkladistePrijemnica.RN
 	inner join MagacinskiBrojCarinski on RadniNalogSkladista.MagacinskiBroj=MagacinskiBrojCarinski.ID
-	Where RNCarinskoSkladistePrijemnica.Status='ZA' order by ID desc";
+	Where RNCarinskoSkladistePrijemnica.Status='ZA') x
+	order by CASE WHEN x.Stanje > 0 THEN 0 ELSE 1 END, x.ID desc";
                 var partAD5 = new SqlDataAdapter(partner5, conn);
                 var partDS5 = new System.Data.DataSet();
                 partAD5.Fill(partDS5);
@@ -880,6 +886,8 @@ Where MagacinskiBroj=" + MagacinskiBroj, conn))
         private void btnSnimi_Click(object sender, EventArgs e)
         {
             //OTPREMA
+            if (!VrstaPrevozaIzabrana())   // izveštaj 10, nalaz 17 (Otprema.PaketB.cs)
+                return;
             if (!UskladiRezervacijeSaListom())   // RAZ-15: stavke otpreme = izabrane palete (Otprema.Palete.cs)
                 return;
             InsertSkladista ins = new InsertSkladista();

@@ -80,9 +80,50 @@ function vrednostPalete(p, bojaPo) {
   }
 }
 
+// Raspored pozicija polja (faza 5): mreža je najveći red × najveće mesto iz rasporeda (ili iz elementa, ako je veće).
+// Vraća null kad element nema raspoređenih pozicija.
+export function mrezaPozicija(e, pozicije) {
+  if (!pozicije || !pozicije.length) return null;
+  const red = Math.max(e.redova || 0, ...pozicije.map(p => Number(p.red) || 1));
+  const kol = Math.max(e.mesta || 0, ...pozicije.map(p => Number(p.mesto) || 1));
+  const maxN = Math.max(e.maxNivo || 0, 1, ...pozicije.map(p => Number(p.nivo) || 1));
+  const indeks = new Map();   // pozicijaId → redni broj mesta u mreži (prvo ceo pod, pa sledeći nivo)
+  for (const p of pozicije)
+    indeks.set(String(p.pozicijaId), ((Number(p.nivo) || 1) - 1) * kol * red + ((Number(p.red) || 1) - 1) * kol + ((Number(p.mesto) || 1) - 1));
+  return { kol, red, maxN, mesta: kol * red * maxN, rucno: true, indeks };
+}
+
+// obrisi raspoređenih pozicija na podu polja (tanke linije), za sve elemente sa rasporedom
+export function napraviPozicije(grupe, pozicijePoEl, vidljiv) {
+  const tacke = [];
+  const v = new THREE.Vector3();
+  for (const [elementId, grupa] of grupe) {
+    const poz = pozicijePoEl.get(elementId);
+    if (!poz || !poz.length || !vidljiv(grupa.userData.element)) continue;
+    const m = mrezaPozicija(grupa.userData.element, poz);
+    const { w, d } = grupa.userData;
+    grupa.updateMatrixWorld(true);
+    const cw = w / m.kol, cd = d / m.red, y = 0.17, k = 0.45;
+    const crtane = new Set();
+    for (const p of poz) {
+      const kljuc = p.red + '.' + p.mesto;
+      if (crtane.has(kljuc)) continue;
+      crtane.add(kljuc);
+      const cx = -w / 2 + cw * ((Number(p.mesto) || 1) - 0.5), cz = -d / 2 + cd * ((Number(p.red) || 1) - 0.5);
+      const u = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => v.set(cx + a * cw * k, y, cz + b * cd * k).applyMatrix4(grupa.matrixWorld).clone());
+      for (let i = 0; i < 4; i++) tacke.push(u[i], u[(i + 1) % 4]);
+    }
+  }
+  const geo = new THREE.BufferGeometry().setFromPoints(tacke);
+  const linije = new THREE.LineSegments(geo, new THREE.LineBasicMaterial({ color: 0x4C5D6E, transparent: true, opacity: 0.7 }));
+  linije.name = 'pozicije';
+  return linije;
+}
+
 // Gradi obe InstancedMesh. grupe: Map elementId → THREE.Group elementa; jedinice po elementu iz poruke „scena“.
 // Vraća { kontejneri, palete, zapisi, legenda, preko } – zapisi[mesh.name][instanceId] = { elementId, vrsta, zapis }.
-export function napraviSadrzaj(grupe, kontejneriPoEl, paletePoEl, opcije, vidljiv) {
+// Kontejner sa raspoređenom pozicijom (faza 5) stoji na svom mestu; ostali popunjavaju slobodna mesta.
+export function napraviSadrzaj(grupe, kontejneriPoEl, paletePoEl, opcije, vidljiv, pozicijePoEl = new Map()) {
   const brojK = [...kontejneriPoEl.values()].reduce((s, a) => s + a.length, 0);
   const brojP = [...paletePoEl.values()].reduce((s, a) => s + a.length, 0);
   const geo = new THREE.BoxGeometry(1, 1, 1);
@@ -111,13 +152,35 @@ export function napraviSadrzaj(grupe, kontejneriPoEl, paletePoEl, opcije, vidlji
 
     const slozi = (lista, vrsta) => {
       if (!lista.length) return;
-      const m = mreza(e, lista.length, w, d);
+      const mp = vrsta === 'K' ? mrezaPozicija(e, pozicijePoEl.get(elementId)) : null;
+      const m = mp || mreza(e, lista.length, w, d);
       const visNivoa = vrsta === 'K' ? KONTEJNER_VISINA + 0.05 : PALETA_VISINA + 0.05;
-      const koliko = m.rucno ? Math.min(lista.length, m.mesta) : lista.length;
-      nisuStale += lista.length - koliko;
+      // mesto u mreži: kontejner sa pozicijom na svoje, ostali redom na slobodna
+      let raspored = null;
+      if (mp) {
+        const zauzeta = new Set();
+        raspored = lista.map(z => {
+          const i = mp.indeks.get(String(z.pozicijaId));
+          if (i == null || zauzeta.has(i)) return null;
+          zauzeta.add(i);
+          return i;
+        });
+        let slobodno = 0;
+        raspored = raspored.map(i => {
+          if (i != null) return i;
+          while (zauzeta.has(slobodno)) slobodno++;
+          zauzeta.add(slobodno);
+          return slobodno < mp.mesta ? slobodno : null;
+        });
+      }
+      const koliko = m.rucno && !raspored ? Math.min(lista.length, m.mesta) : lista.length;
+      if (!raspored) nisuStale += lista.length - koliko;
+      else nisuStale += raspored.filter(i => i == null).length;
       let najviseNivoa = 0;
-      for (let i = 0; i < koliko; i++) {
-        const z = lista[i];
+      for (let j = 0; j < koliko; j++) {
+        const z = lista[j];
+        const i = raspored ? raspored[j] : j;
+        if (i == null) continue;
         const mj = mesto(i, m, w, d, visNivoa);
         najviseNivoa = Math.max(najviseNivoa, mj.nivo + 1);
         const duzaX = mj.cw >= mj.cd;

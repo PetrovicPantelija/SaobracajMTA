@@ -450,7 +450,7 @@ inner join TipKontenjera on TipKontenjera.ID = IzvozKonacna.VrstaKontejnera
                         tipRN = "RN4";
                     }
 
-                    DialogResult dialogResult = MessageBox.Show("Da li želite da napravite CIR u app?", "Izraditi CIR", MessageBoxButtons.YesNo);
+                    DialogResult dialogResult = Saobracaj.Servis.SERDijalog.Potvrdi(this, "Da li želite da napravite CIR u app?", "Izraditi CIR") ? DialogResult.Yes : DialogResult.No;
                     if (dialogResult == DialogResult.Yes)
                     {
                         
@@ -514,6 +514,15 @@ inner join TipKontenjera on TipKontenjera.ID = IzvozKonacna.VrstaKontejnera
         private void Pregledac_Load(object sender, EventArgs e)
         {
             var meni = KoloneGrida.Ukljuci(gridGroupingControl2, KljucKolona);
+            // Tabela se puni pri otvaranju, ne tek na Refresh
+            try
+            {
+                VratiPodatke();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Nalozi nisu učitani: " + ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void button5_Click(object sender, EventArgs e)

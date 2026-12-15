@@ -256,6 +256,16 @@ namespace Saobracaj.Skladista_main.Dokumenta
             dgv.DataSource = naim;
             dgv.CellValidating += Dgv_CellValidating;
             dgv.CellEndEdit += Dgv_CellEndEdit;
+            // izveštaj 10, nalaz 11: broj se prihvata i sa decimalnom tačkom (11166.16), ne samo sa zarezom
+            dgv.CellParsing += (s, e) =>
+            {
+                decimal v;
+                if (e.DesiredType == typeof(decimal) && Broj(Convert.ToString(e.Value), out v))
+                {
+                    e.Value = v;
+                    e.ParsingApplied = true;
+                }
+            };
             dgv.DataError += (s, e) =>
             {
                 e.ThrowException = false;
@@ -523,6 +533,54 @@ namespace Saobracaj.Skladista_main.Dokumenta
             return v == null || v == DBNull.Value ? 0m : Convert.ToDecimal(v);
         }
 
+        // Broj sa zarezom ili tačkom kao decimalnim znakom: kad su oba, decimalni je poslednji; jedna tačka koju ne prate
+        // tačno tri cifre je decimalna (11166.16), a „1.500“ ostaje hiljada kao u srpskom zapisu.
+        internal static bool Broj(string tekst, out decimal v)
+        {
+            v = 0;
+            string t = (tekst ?? "").Trim().Replace(" ", "");
+            if (t == "")
+                return false;
+            int tacka = t.LastIndexOf('.'), zarez = t.LastIndexOf(',');
+            string normalizovan;
+            if (tacka >= 0 && zarez >= 0)
+                normalizovan = tacka > zarez ? t.Replace(",", "") : t.Replace(".", "").Replace(",", ".");
+            else if (zarez >= 0)
+                normalizovan = t.Count(c => c == ',') == 1 ? t.Replace(",", ".") : t.Replace(",", "");
+            else if (tacka >= 0)
+                normalizovan = t.Count(c => c == '.') == 1 && t.Length - tacka - 1 != 3 ? t : t.Replace(".", "");
+            else
+                normalizovan = t;
+            return decimal.TryParse(normalizovan, NumberStyles.Number, CultureInfo.InvariantCulture, out v);
+        }
+
+        // Izdato po paletama sa izabranih otpremnica, po naimenovanju C7: koleta, neto, bruto, vrednost
+        // (nalaz 12: predlog iz stvarnih izlaza umesto srazmerno koletima; nalaz 13: upozorenje kad se razdužuje više od izdatog)
+        private Dictionary<int, decimal[]> IzdatoPoNaimenovanju()
+        {
+            var rez = new Dictionary<int, decimal[]>();
+            var otpremnice = lstOtpremnice.CheckedItems.Cast<Stavka>().Select(x => x.ID).ToList();
+            if (otpremnice.Count == 0)
+                return rez;
+            try
+            {
+                var dt = Upit(@"IF OBJECT_ID('dbo.RNCarinskoPaletaIzlaz', 'U') IS NOT NULL
+                    SELECT s.IDNaimenovanja, SUM(x.Koleta) AS Koleta, SUM(ISNULL(x.Neto, 0)) AS Neto, SUM(ISNULL(x.Bruto, 0)) AS Bruto,
+                           SUM(ISNULL(x.Vrednost, 0)) AS Vrednost
+                    FROM dbo.RNCarinskoPaletaIzlaz x
+                    JOIN dbo.RNCarinskoPrijemnicaStavke s ON s.ID = x.IDStavke
+                    WHERE x.Status = 2 AND s.IDNaimenovanja IS NOT NULL AND x.IDOtpremnice IN (" + string.Join(",", otpremnice) + @")
+                    GROUP BY s.IDNaimenovanja", CommandType.Text);
+                foreach (DataRow r in dt.Rows)
+                    rez[Convert.ToInt32(r["IDNaimenovanja"])] = new[] { Dec(r["Koleta"]), Dec(r["Neto"]), Dec(r["Bruto"]), Dec(r["Vrednost"]) };
+            }
+            catch (SqlException)
+            {
+                // bez izlaza po paletama predlog ostaje srazmeran
+            }
+            return rez;
+        }
+
         private void Dgv_CellValidating(object sender, DataGridViewCellValidatingEventArgs e)
         {
             string ime = dgv.Columns[e.ColumnIndex].Name;
@@ -532,7 +590,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
             if (tekst == "")
                 return;
             decimal v;
-            if (!decimal.TryParse(tekst, NumberStyles.Number, CultureInfo.CurrentCulture, out v))
+            if (!Broj(tekst, out v))
             {
                 MessageBox.Show("Upišite broj.");
                 e.Cancel = true;
@@ -576,11 +634,19 @@ namespace Saobracaj.Skladista_main.Dokumenta
                 {
                     decimal k = Dec(red["Koleta"]), nerK = Dec(red["NerKoleta"]);
                     bool poslednje = nerK > 0 && k >= nerK;
-                    foreach (var m in new[] { "Neto", "Bruto", "Vrednost" })
-                    {
-                        decimal ner = Dec(red["Ner" + m]);
-                        red[m] = poslednje ? ner : nerK == 0 ? 0m : Math.Round(ner * k / nerK, m == "Vrednost" ? 2 : 3);
-                    }
+                    // nalaz 12: izdate palete izabranih otpremnica nose stvarni neto, bruto i vrednost (iz packing liste)
+                    decimal[] izdato;
+                    var mere = new[] { "Neto", "Bruto", "Vrednost" };
+                    if (!poslednje && IzdatoPoNaimenovanju().TryGetValue(Convert.ToInt32(red["IDNaimenovanja"]), out izdato) && izdato[0] > 0)
+                        for (int i = 0; i < mere.Length; i++)
+                            red[mere[i]] = Math.Min(Dec(red["Ner" + mere[i]]),
+                                                    k == izdato[0] ? izdato[i + 1] : Math.Round(izdato[i + 1] * k / izdato[0], mere[i] == "Vrednost" ? 2 : 3));
+                    else
+                        foreach (var m in mere)
+                        {
+                            decimal ner = Dec(red["Ner" + m]);
+                            red[m] = poslednje ? ner : nerK == 0 ? 0m : Math.Round(ner * k / nerK, m == "Vrednost" ? 2 : 3);
+                        }
                     red["Predlog"] = true;
                 }
             }
@@ -665,7 +731,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
                 return;
             }
             decimal kurs = 0;
-            if (txtKurs.Text.Trim() != "" && !decimal.TryParse(txtKurs.Text.Trim(), NumberStyles.Number, CultureInfo.CurrentCulture, out kurs))
+            if (txtKurs.Text.Trim() != "" && !Broj(txtKurs.Text.Trim(), out kurs))
             {
                 MessageBox.Show("Kurs mora biti broj.");
                 return;
@@ -692,6 +758,19 @@ namespace Saobracaj.Skladista_main.Dokumenta
             var otpremnice = lstOtpremnice.CheckedItems.Cast<Stavka>().Select(x => x.ID).ToList();
             if (otpremnice.Count == 0 && MessageBox.Show("Dokument nije vezan ni za jednu otpremnicu. Sačuvati?", Text,
                     MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
+
+            // izveštaj 10, nalaz 13: više koleta od izdatih po izabranim otpremnicama (carinski dokument može da se razlikuje,
+            // pa je to upozorenje, ne zabrana)
+            var izdato = IzdatoPoNaimenovanju();
+            var preko = naim.Rows.Cast<DataRow>()
+                .Where(r => izdato.ContainsKey(Convert.ToInt32(r["IDNaimenovanja"])) && Dec(r["Koleta"]) > izdato[Convert.ToInt32(r["IDNaimenovanja"])][0])
+                .Select(r => "RB " + r["RB"] + " " + Convert.ToString(r["Naimenovanje"]).Trim() + ": razdužuje se " + Dec(r["Koleta"]).ToString("N0")
+                             + ", izdato " + izdato[Convert.ToInt32(r["IDNaimenovanja"])][0].ToString("N0"))
+                .ToList();
+            if (preko.Count > 0 && MessageBox.Show("Razdužuje se više koleta nego što je izdato po izabranim otpremnicama:\n\n"
+                    + string.Join("\n", preko) + "\n\nSačuvati ipak (npr. tako piše na carinskom dokumentu)?", Text,
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
                 return;
 
             try

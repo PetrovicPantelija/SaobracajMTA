@@ -686,6 +686,7 @@ namespace Saobracaj.Skladista_main
                 SnimiKontejnere();
                 SnimiIzabranogVlasnika();   // RAZ-07: komercijalni nalog (frmNalogPrijem.VlasnikRobe.cs)
                 PrenesiVlasnikaNaNalog();   // RAZ-06 (frmNalogPrijem.MagacinskiPredmet.cs)
+                PredloziRokSD();            // paket D: SD bez roka dobija 90 dana (frmNalogPrijem.RokZatvaranje.cs)
 
 
                 InsertSkladista ins = new InsertSkladista();
@@ -2429,7 +2430,7 @@ namespace Saobracaj.Skladista_main
                 cboJM.Text = selectedRecord.GetValue("JM")?.ToString();
                 txtKoletaE.Text = selectedRecord.GetValue("Broj Koleta")?.ToString();
 
-                cboValutaStavka.Text = selectedRecord.GetValue("Valuta")?.ToString();
+                PostaviValutuStavke(selectedRecord.GetValue("Valuta")?.ToString());   // nalaz 18 (frmNalogPrijem.PaketB.cs)
                 txtNapomenaE.Text = selectedRecord.GetValue("Napomena")?.ToString();
             }
 
@@ -2475,6 +2476,9 @@ namespace Saobracaj.Skladista_main
                 string naimenovanje = txtNaimenovanje.Text;
 
                 int? rb = int.TryParse(txtRBNaimenovanje.Text, out int rbValue) ? rbValue : (int?)null;
+                // nalaz 4 (izveštaj 10): prazan RB = sledeći u predmetu; zauzet RB se ne prihvata (frmNalogPrijem.PaketB.cs)
+                if (!RBNaimenovanjaUredu(magacinskiID, 0, ref rb))
+                    return;
 
                 string jm = cboJM.Text;
 
@@ -2493,7 +2497,7 @@ namespace Saobracaj.Skladista_main
 
                 decimal? vrednost = decimal.TryParse(txtVrednostE.Text, out decimal vrednostValue) ? vrednostValue : (decimal?)null;
 
-                string valuta = cboValutaStavka.Text;
+                string valuta = SifraValuteStavke();   // nalaz 18: šifra (USD), ne naziv
 
                 decimal? pdv = decimal.TryParse(txtPDV.Text, out decimal pdvValue) ? pdvValue : (decimal?)null;
 
@@ -2587,6 +2591,8 @@ namespace Saobracaj.Skladista_main
                 string naimenovanje = txtNaimenovanje.Text;
 
                 int? rb = int.TryParse(txtRBNaimenovanje.Text, out int rbValue) ? rbValue : (int?)null;
+                if (!RBNaimenovanjaUredu(magacinskiID, id, ref rb))   // nalaz 4 (frmNalogPrijem.PaketB.cs)
+                    return;
 
                 string jm = cboJM.Text;
 
@@ -2605,7 +2611,7 @@ namespace Saobracaj.Skladista_main
 
                 decimal? vrednost = decimal.TryParse(txtVrednostE.Text, out decimal vrednostValue) ? vrednostValue : (decimal?)null;
 
-                string valuta = cboValutaStavka.Text;
+                string valuta = SifraValuteStavke();   // nalaz 18: šifra (USD), ne naziv
 
                 decimal? pdv = decimal.TryParse(txtPDV.Text, out decimal pdvValue) ? pdvValue : (decimal?)null;
 

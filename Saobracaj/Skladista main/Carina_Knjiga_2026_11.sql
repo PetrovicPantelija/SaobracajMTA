@@ -85,7 +85,12 @@ BEGIN
            RTRIM(CONVERT(nvarchar(500), ISNULL(n.Naimenovanje, N''))),
            RTRIM(CONVERT(nvarchar(20), ISNULL(n.NHM, N''))),
            ISNULL(n.Koleta, 0), ISNULL(n.Bruto, 0), ISNULL(n.Neto, 0), ISNULL(n.Vrednost, 0),
-           RTRIM(CONVERT(nvarchar(10), ISNULL(n.Valuta, N''))),
+           -- RAZ-18 / nalaz 18 (12.2026): šifra valute iz šifarnika (USD), i kad je u stavci upisan (skraćen) naziv „DOLAR AMER“
+           ISNULL((SELECT TOP 1 RTRIM(va.VaSifra) FROM dbo.Valute va
+                   WHERE RTRIM(va.VaSifra) = RTRIM(n.Valuta) OR RTRIM(va.VaNaziv) = RTRIM(n.Valuta)
+                      OR (LEN(RTRIM(n.Valuta)) >= 5 AND va.VaNaziv LIKE RTRIM(n.Valuta) + N'%')
+                   ORDER BY CASE WHEN RTRIM(va.VaSifra) = RTRIM(n.Valuta) THEN 0 ELSE 1 END),
+                  RTRIM(CONVERT(nvarchar(10), ISNULL(n.Valuta, N'')))),
            v.id,
            RTRIM(CONVERT(nvarchar(200), v.Naziv)),
            STUFF((SELECT N' ' + RTRIM(CONVERT(nvarchar(20), k.BrojKontejnera))
@@ -124,16 +129,18 @@ BEGIN
         Vrednost        decimal(18,2),
         Dokument        nvarchar(150),
         Napomena        nvarchar(1000),
+        DatumUnosa      date,
         PRIMARY KEY (IDNaimenovanja, IDRazduzenja));
 
-    INSERT @r (IDNaimenovanja, IDRazduzenja, Datum, Koleta, Bruto, Neto, Vrednost, Dokument, Napomena)
+    INSERT @r (IDNaimenovanja, IDRazduzenja, Datum, Koleta, Bruto, Neto, Vrednost, Dokument, Napomena, DatumUnosa)
     SELECT rs.IDNaimenovanja, r.ID,
            CAST(ISNULL(r.DatumIzdavanja, r.DatumUnosa) AS date),
            rs.Koleta, rs.Bruto, rs.Neto, rs.Vrednost,
            CASE WHEN RTRIM(r.CI) <> N'' THEN RTRIM(r.CI) + N'/' ELSE N'' END
              + RTRIM(r.Vrsta) + N'/' + RTRIM(r.Broj) + N'/' + CONVERT(nvarchar(4), r.Godina),
            ISNULL(o.Otpremnice, N'') + CASE WHEN o.Otpremnice IS NOT NULL AND o.Napomena IS NOT NULL THEN N'; ' ELSE N'' END
-             + ISNULL(o.Napomena, N'')
+             + ISNULL(o.Napomena, N''),
+           CAST(r.DatumUnosa AS date)
     FROM dbo.RNCarinskoRazduzenjeStavka rs
     JOIN dbo.RNCarinskoRazduzenje r ON r.ID = rs.IDRazduzenja
     CROSS APPLY (SELECT N'Otpremnica ' + STUFF((SELECT N', ' + CONVERT(nvarchar(10), x.IDOtpremnice)
@@ -163,7 +170,7 @@ BEGIN
         UNION ALL
         -- razduženja, sa tekućim stanjem naimenovanja posle reda (redosled: datum izdavanja, pa dokument)
         SELECT 2, n.IDNaimenovanja, r.IDRazduzenja, n.MagacinskiBroj, n.Godina,
-               n.Rbr, CAST(NULL AS date), n.CI, n.Dokument, n.RB,
+               n.Rbr, r.DatumUnosa, n.CI, n.Dokument, n.RB,   -- kolona 2: datum unosa razduženja (nalaz 19), izdavanje je kolona 13
                -r.Koleta, -r.Bruto, n.Koleta - z.Koleta, n.Bruto - z.Bruto,
                n.Naimenovanje + ISNULL(N' ' + NULLIF(n.Kontejneri, N''), N'') + CASE WHEN n.BrojC7 <> N'' THEN N' C7-' + n.BrojC7 ELSE N'' END,
                -r.Vrednost, n.Valuta, r.Dokument, r.Datum, r.Napomena, N'',

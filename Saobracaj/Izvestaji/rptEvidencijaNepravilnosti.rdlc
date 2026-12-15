@@ -6,7 +6,7 @@
         <DataProvider>System.Data.DataSet</DataProvider>
         <ConnectString>/* Local Connection */</ConnectString>
       </ConnectionProperties>
-      <rd:DataSourceID>9be8f6dc-4428-4fdf-b9f3-371be667bd85</rd:DataSourceID>
+      <rd:DataSourceID>fcc92312-1deb-4c33-b672-0191399a11eb</rd:DataSourceID>
     </DataSource>
   </DataSources>
   <DataSets>
@@ -951,7 +951,7 @@
     </ReportItems>
     <Height>13cm</Height>
   </Body>
-  <Width>17cm</Width>
+  <Width>16.6cm</Width>
   <Page>
     <PageFooter>
       <Height>1cm</Height>
@@ -979,7 +979,7 @@
             </Paragraph>
           </Paragraphs>
           <Top>0.2cm</Top>
-          <Left>9cm</Left>
+          <Left>8.4cm</Left>
           <Height>0.6cm</Height>
           <Width>8cm</Width>
           <Style>
@@ -998,6 +998,6 @@
     <BottomMargin>1.5cm</BottomMargin>
   </Page>
   <Language>sr-Latn-RS</Language>
-  <rd:ReportID>5aa77cfc-108b-4a30-8d70-107eb6805ebb</rd:ReportID>
+  <rd:ReportID>ba40f505-4fb3-4066-a7b4-0d482d4b1b7f</rd:ReportID>
   <rd:ReportUnitType>Cm</rd:ReportUnitType>
 </Report>

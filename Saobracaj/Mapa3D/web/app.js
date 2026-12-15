@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/OrbitControls.js';
 import { napraviElement, natpis, obojElement, okvirIzbora, postaviProvidnost, SIVA_NEAKTIVNO, CIJAN } from './elementi.js';
-import { napraviSadrzaj, istakni, stanjePalete, NAZIV_STANJA } from './sadrzaj.js';
+import { napraviSadrzaj, napraviPozicije, istakni, stanjePalete, NAZIV_STANJA } from './sadrzaj.js';
 
 const host = window.chrome && window.chrome.webview;
 const posalji = o => { if (host) host.postMessage(o); else console.log('→', o); };
@@ -50,7 +50,9 @@ const opcije = {
 let plan = null, rezim = 'Pregled';
 let grupe = new Map();          // elementId → Group
 let natpisi = new Map();        // elementId → Sprite
-let kontejneriPoEl = new Map(), paletePoEl = new Map(), robaPoEl = new Map();
+let kontejneriPoEl = new Map(), paletePoEl = new Map(), robaPoEl = new Map(), pozicijePoEl = new Map();
+let dozvoljena = null;          // režim IzborPolja: polja koja se smeju izabrati (null = sva aktivna)
+let linijePozicija = null;      // faza 5: obrisi raspoređenih pozicija
 let sadrzaj = null;
 let izabran = null;
 let pozadinaTex = null;
@@ -108,6 +110,8 @@ function ucitajScenu(m) {
   kontejneriPoEl = grupisi(m.kontejneri || []);
   paletePoEl = grupisi(m.palete || []);
   robaPoEl = grupisi(m.roba || []);
+  pozicijePoEl = grupisi(m.pozicije || []);
+  dozvoljena = Array.isArray(m.dozvoljena) ? new Set(m.dozvoljena) : null;
 
   for (const e of m.elementi || []) {
     for (const k of ['x', 'y', 'w', 'h', 'visina', 'rotacija']) e[k] = Number(e[k]) || 0;
@@ -140,20 +144,26 @@ function grupisi(lista) {
 // sadržaj, boje elemenata, natpisi i legenda (posle promene opcija se gradi iznova)
 function gradiSadrzaj() {
   if (sadrzaj) { scena.remove(sadrzaj.kontejneri, sadrzaj.palete); oslobodi(sadrzaj.kontejneri); oslobodi(sadrzaj.palete); }
-  sadrzaj = napraviSadrzaj(grupe, kontejneriPoEl, paletePoEl, opcije, vidljiv);
+  sadrzaj = napraviSadrzaj(grupe, kontejneriPoEl, paletePoEl, opcije, vidljiv, pozicijePoEl);
   scena.add(sadrzaj.kontejneri, sadrzaj.palete);
+  if (linijePozicija) { scena.remove(linijePozicija); oslobodi(linijePozicija); }
+  linijePozicija = napraviPozicije(grupe, pozicijePoEl, vidljiv);
+  scena.add(linijePozicija);
   if (istaknuto) istakni(sadrzaj, istaknuto, CIJAN);
   obojiElemente();
   gradiNatpise();
   legenda();
 }
 
+// režim IzborPolja: aktivno dozvoljeno polje, ili hala (objekat) u kojoj se bira polje
+const izborni = e => !!e.aktivan && ((e.skladistaId && (!dozvoljena || dozvoljena.has(e.skladistaId))) || !!e.objekatId);
+
 const POPUNJENOST = [new THREE.Color('#7CC576'), new THREE.Color('#F2C94C'), new THREE.Color('#D9534F')];
 
 function bojaElementa(e) {
   if (e.aktivan === 0) return SIVA_NEAKTIVNO;
   if (!vidljiv(e)) return '#C9CED3';
-  if (rezim === 'IzborPolja' && !(e.skladistaId && e.aktivan)) return '#C9CED3';
+  if (rezim === 'IzborPolja' && !izborni(e)) return '#C9CED3';
   if (e.tip === 'DEKOR' || e.oblik === 'ZONA') return e.boja;
   if (opcije.bojaElementa === 'status') {
     if (e.puniSe) return '#F2C94C';
@@ -344,8 +354,11 @@ renderer.domElement.addEventListener('pointerup', ev => {
   const p = pogodak(ev);
   if (!p) { izaberi(null); posalji({ tip: 'prazanKlik' }); return; }
   const e = grupe.get(p.elementId).userData.element;
-  if (rezim === 'IzborPolja' && !p.jedinica && e.skladistaId && e.aktivan) {
-    posalji({ tip: 'poljeIzabrano', skladistaId: e.skladistaId });
+  if (rezim === 'IzborPolja' && izborni(e)) {
+    // polje → izbor; hala sa planom unutrašnjosti → plan; hala bez plana → lista njenih polja
+    if (e.skladistaId) posalji({ tip: 'poljeIzabrano', skladistaId: e.skladistaId });
+    else if (e.detaljniPlanId) posalji({ tip: 'otvoriDetalj', planId: e.detaljniPlanId });
+    else posalji({ tip: 'izborObjekta', objekatId: e.objekatId });
     return;
   }
   izaberi(p.elementId);
@@ -376,7 +389,7 @@ function azurirajOpis() {
   if (p.jedinica) {
     const z = p.jedinica.zapis;
     tekst = p.jedinica.vrsta === 'K'
-      ? `${z.kontejner} · ${z.tip || ''}${z.brodar ? ' · ' + z.brodar : ''}`
+      ? `${z.kontejner} · ${z.tip || ''}${z.brodar ? ' · ' + z.brodar : ''}${z.pozicija ? ' · pozicija ' + z.pozicija : ''}`
       : `Paleta ${z.brojPalete} · MB ${z.mb ?? ''} · ${z.koleta} kol. · ${NAZIV_STANJA[stanjePalete(z)]}`;
   } else {
     const e = grupe.get(p.elementId).userData.element;
@@ -386,7 +399,7 @@ function azurirajOpis() {
     tekst = `${e.oznaka}${naziv && naziv !== e.oznaka ? ' · ' + naziv : ''}` +
             (z.kontejnera ? ` · kontejnera ${z.kontejnera}` : '') +
             (z.koleta ? ` · roba ${broj(z.koleta)} kol. (stavki ${z.stavki})` : '') + (z.paleta ? ` · paleta ${z.paleta}` : '') +
-            (!e.skladistaId && !e.objekatId && e.tip !== 'DEKOR' && e.oblik !== 'ZONA' ? ' · nije povezano' : '');
+            (!e.skladistaId && !e.objekatId && e.tip !== 'DEKOR' && e.oblik !== 'ZONA' && e.oblik !== 'LINIJA' ? ' · nije povezano' : '');
   }
   opis.textContent = tekst;
   opis.style.display = 'block';

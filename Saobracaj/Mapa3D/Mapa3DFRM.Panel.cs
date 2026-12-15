@@ -206,7 +206,7 @@ namespace Saobracaj.Mapa3D
             else if (objekat)
                 opis.Add("Objekat: " + S(e, "objekat") + (S(e, "objekatNaziv").Length > 0 ? " – " + S(e, "objekatNaziv") : "") +
                          " · polja: " + S(e, "brojPolja"));
-            else if (tip != "DEKOR" && oblik != "ZONA")
+            else if (tip != "DEKOR" && oblik != "ZONA" && oblik != "LINIJA")
                 opis.Add("Nije povezano sa poljem. Izaberite „Poveži polje“.");
             if (S(e, "lokacija").Length > 0)
                 opis.Add("Lokacija: " + S(e, "lokacija") + (S(e, "carinsko") == "1" ? " · carinsko skladište" : ""));
@@ -267,7 +267,7 @@ namespace Saobracaj.Mapa3D
                     }
             _prikazTabele = false;
 
-            Dugmad(polje && S(e, "polje").Length > 0, tip != "DEKOR" && oblik != "ZONA" || polje || objekat, false);
+            Dugmad(polje && S(e, "polje").Length > 0, tip != "DEKOR" && oblik != "ZONA" && oblik != "LINIJA" || polje || objekat, false);
             _btnPovezi.Text = polje || objekat ? "Promeni vezu" : "Poveži polje";
             ThemeHelper.SirinaPoTekstu(_btnPovezi);
             RasporediDugmad();

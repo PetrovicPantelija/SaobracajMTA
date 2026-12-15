@@ -6,7 +6,7 @@ namespace Saobracaj.Mapa3D
 {
     // Pristup bazi za 3D mapu polja: procedure i upiti sa parametrima (bez lepljenja vrednosti u SQL tekst).
     // Postojeće tabele (Skladista, SkladisteObjekat, SkladistaGrupa) se samo čitaju; piše se samo u Mapa3D* tabele.
-    public static class Mapa3DPodaci
+    public static partial class Mapa3DPodaci
     {
         public static string Konekcija => Sifarnici.frmLogovanje.connectionString;
 

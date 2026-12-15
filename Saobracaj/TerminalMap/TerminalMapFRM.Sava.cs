@@ -28,10 +28,11 @@ namespace Saobracaj.TerminalMap
         private void Otvori3D()
         {
             var main = TopLevelControl as NewMain;
+            // isti plan kao u uređivaču, izabrano polje u fokusu (TerminalMapFRM.Mapa3D.cs)
             if (main != null)
-                main.OtvoriFormuBezPrava(() => new Mapa3D.Mapa3DFRM());
+                main.OtvoriFormuBezPrava(M3DNova3DForma);
             else
-                new Mapa3D.Mapa3DFRM().Show();
+                M3DNova3DForma().Show();
         }
     }
 }

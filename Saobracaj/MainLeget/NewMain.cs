@@ -568,8 +568,21 @@ namespace Saobracaj
             BackColorKliknut(2);
         }
 
+        // Modul Železnički transport (plan-dodavanja-u-saobracajmta-newmain-2026-12-12.md); meni i prava:
+        // Zeleznicki\SQL\Zeleznicki_Meni_2026_12.sql
         private void btnZeleznicki_Click(object sender, EventArgs e)
         {
+            string key = btnZeleznicki.Text.Trim().ToLower();
+            if (!_mainMap.TryGetValue(key, out _currentMainId))
+            {
+                MessageBox.Show("Modul 'Železnički transport' nije pronađen u bazi MainNovi.",
+                    "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            _karticaStack.Clear();
+            ShowChild(new Saobracaj.MainLeget.Zeleznicki.Zeleznicki1(), true, true);
+            splitContainer3.Panel2.Show();
+            lblNaslov.Text = "ŽELEZNIČKI TRANSPORT";
             BackColorKliknut(4);
         }
 

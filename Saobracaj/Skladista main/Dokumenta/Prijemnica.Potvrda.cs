@@ -123,6 +123,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
                 using (var cmd = new SqlCommand("PotvrdiPrijem", conn) { CommandType = CommandType.StoredProcedure })
                 {
                     cmd.Parameters.Add("@Prijemnica", SqlDbType.Int).Value = idPrijemnice;
+                    CarinaPotvrda.DodajKorisnika(cmd);
                     conn.Open();
                     cmd.ExecuteNonQuery();
                 }

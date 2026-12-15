@@ -51,7 +51,7 @@ namespace Saobracaj.Mapa3D
         {
             _planId = planId;
             _rezim = rezim;
-            Text = rezim == RezimMape.IzborPolja ? "Izbor polja na mapi" : "Mapa polja 3D";
+            Text = rezim == RezimMape.IzborPolja ? "Izbor polja na mapi: kliknite polje" : "Mapa polja 3D";
             Name = "Mapa3DFRM";
             AutoScaleMode = AutoScaleMode.None;
             Size = new Size(1400, 860);
@@ -218,8 +218,14 @@ namespace Saobracaj.Mapa3D
                     break;
                 case "poljeIzabrano":
                     if (_rezim != RezimMape.IzborPolja) break;
-                    IzabranoSkladisteID = (int)m["skladistaId"];
-                    BeginInvoke((Action)(() => { DialogResult = DialogResult.OK; Close(); }));
+                    int izabrano = (int)m["skladistaId"];
+                    BeginInvoke((Action)(() => PotvrdiIzbor(izabrano)));
+                    break;
+                case "izborObjekta":
+                    // hala sa više polja bez plana unutrašnjosti: lista polja objekta (Mapa3DFRM.Izbor.cs)
+                    if (_rezim != RezimMape.IzborPolja) break;
+                    int objekat = (int)m["objekatId"];
+                    BeginInvoke((Action)(() => IzaberiPoljeObjekta(objekat)));
                     break;
                 case "greska":
                     _lblStanje.Text = "Greška u prikazu: " + (string)m["poruka"];
@@ -272,7 +278,10 @@ namespace Saobracaj.Mapa3D
                     elementi = el ?? new DataTable(),
                     kontejneri = _ds?.Tables[2] ?? new DataTable(),
                     palete = _ds?.Tables[3] ?? new DataTable(),
-                    roba = _ds != null && _ds.Tables.Count > 5 ? _ds.Tables[5] : new DataTable()
+                    roba = _ds != null && _ds.Tables.Count > 5 ? _ds.Tables[5] : new DataTable(),
+                    // faza 5: raspored pozicija polja; faza 4: polja koja se smeju izabrati (null = sva aktivna)
+                    pozicije = _ds != null && _ds.Tables.Count > 6 ? _ds.Tables[6] : new DataTable(),
+                    dozvoljena = DozvoljenaPolja?.ToArray()
                 });
                 PosaljiOpcije();
 
@@ -292,7 +301,7 @@ namespace Saobracaj.Mapa3D
                 int brK = _ds?.Tables[2].Rows.Count ?? 0;
                 decimal koleta = Roba() == null ? 0 : Roba().AsEnumerable().Sum(r => r.IsNull("koleta") ? 0 : Convert.ToDecimal(r["koleta"]));
                 int bezVeze = el == null ? 0 : el.AsEnumerable().Count(r => r.IsNull("skladistaId") && r.IsNull("objekatId")
-                                                && (string)r["tip"] != "DEKOR" && (string)r["oblik"] != "ZONA");
+                                                && (string)r["tip"] != "DEKOR" && (string)r["oblik"] != "ZONA" && (string)r["oblik"] != "LINIJA");
                 _lblStanje.Text = _planId == 0 ? "Nema plana: Početni uvoz"
                     : string.Format("Elemenata {0} · kontejnera {1} · roba {2:N0} kol.{3}", brEl, brK, koleta,
                                     bezVeze > 0 ? " · nepovezano " + bezVeze : "");
@@ -300,7 +309,9 @@ namespace Saobracaj.Mapa3D
                 DataRow fokus = FokusSkladistaID.HasValue && el != null
                     ? el.Select("skladistaId = " + FokusSkladistaID.Value).FirstOrDefault() : null;
                 FokusSkladistaID = null;
-                if (fokus != null)
+                if (FokusPaleta != null)
+                    PrikaziFokusPaleta();
+                else if (fokus != null)
                 {
                     int id = Convert.ToInt32(fokus["id"]);
                     Posalji(new { tip = "fokus", elementId = id });

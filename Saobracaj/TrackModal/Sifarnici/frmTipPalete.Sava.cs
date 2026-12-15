@@ -22,6 +22,7 @@ namespace Saobracaj.TrackModal.Sifarnici
             ThemeHelper.Apply(this);
             panel3.BackgroundImage = null;
             SavaForme.TrakaURed(panelHeader, panel3, button22, button21, button20);
+            InitMaxKoleta();   // CAR-PL07 (frmTipPalete.MaxKoleta.cs)
         }
 
         private static void Dugme(Button b, string tekst, string uloga)

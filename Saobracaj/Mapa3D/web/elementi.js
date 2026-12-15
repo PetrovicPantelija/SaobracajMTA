@@ -101,16 +101,36 @@ export function natpis(tekst, crveno = false, red2 = '') {
   return s;
 }
 
+// kolosek i druge linije: tačke [[x,y],…] u pikselima plana → niske trake po segmentima, u odnosu na centar elementa
+function linija(plan, e, p) {
+  let tacke = [];
+  try { tacke = JSON.parse(e.tacke || '[]'); } catch { tacke = []; }
+  const s = plan.metaraPoPx, delovi = [];
+  const cx = p.x, cz = p.z, h = Math.max(Number(e.visina) || 0.2, 0.05);
+  const svet = t => ({ x: (t[0] - plan.sirinaPx / 2) * s - cx, z: (t[1] - plan.visinaPx / 2) * s - cz });
+  for (let i = 0; i + 1 < tacke.length; i++) {
+    const a = svet(tacke[i]), b = svet(tacke[i + 1]);
+    const duz = Math.hypot(b.x - a.x, b.z - a.z);
+    if (duz < 0.01) continue;
+    const m = new THREE.Mesh(new THREE.BoxGeometry(duz, h, 1.4), mat(new THREE.Color(e.boja)));
+    m.position.set((a.x + b.x) / 2, h / 2, (a.z + b.z) / 2);
+    m.rotation.y = -Math.atan2(b.z - a.z, b.x - a.x);
+    delovi.push(m);
+  }
+  return delovi;
+}
+
 export function napraviElement(plan, e) {
   const p = uSvet(plan, e);
   const grupa = new THREE.Group();
   const oblik = OBLICI[e.oblik] || OBLICI.PLOCA;
-  const delovi = oblik(p.w, p.d, Number(e.visina) || 0.15, new THREE.Color(e.boja));
+  const delovi = e.oblik === 'LINIJA' && e.tacke ? linija(plan, e, p) : oblik(p.w, p.d, Number(e.visina) || 0.15, new THREE.Color(e.boja));
+  if (!delovi.length) delovi.push(...OBLICI.ZONA(p.w, p.d, 0.05, new THREE.Color(e.boja)));
   grupa.add(...delovi);
   grupa.position.set(p.x, (e.sloj || 0) * 0.02, p.z);
   grupa.rotation.y = -THREE.MathUtils.degToRad(e.rotacija || 0);
   // element bez veze sa poljem ili objektom (osim dekora i zone) je providan: vidi se šta treba upariti
-  const bezVeze = !e.skladistaId && !e.objekatId && e.tip !== 'DEKOR' && e.oblik !== 'ZONA';
+  const bezVeze = !e.skladistaId && !e.objekatId && e.tip !== 'DEKOR' && e.oblik !== 'ZONA' && e.oblik !== 'LINIJA';
   grupa.userData = { element: e, w: p.w, d: p.d, bezVeze };
   if (bezVeze) postaviProvidnost(grupa, 0.45);
   return grupa;

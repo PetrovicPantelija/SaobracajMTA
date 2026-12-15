@@ -14,7 +14,7 @@ namespace Saobracaj.Skladista_main
     // Redovi se izvode iz potvrđenih događaja (procedura sp_CarinskaKnjiga, skripta Carina_Knjiga_2026_11.sql):
     // usklađištenje naimenovanja C7 kad je prijemnica potvrđena i razduženja iz dokumenata C4 / IZ3 / C3...
     // sa tekućim nerazduženim stanjem posle svakog reda. Ekran samo prikazuje; ništa se ovde ne menja.
-    public class frmCarinskaKnjiga : Form
+    public partial class frmCarinskaKnjiga : Form
     {
         readonly string connection = Saobracaj.Sifarnici.frmLogovanje.connectionString;
 
@@ -137,6 +137,11 @@ namespace Saobracaj.Skladista_main
             btnExcel.Location = new Point(1056, y + 16);
             btnExcel.Click += (s, e) => IzvozUExcel();
             vrh.Controls.Add(btnExcel);
+
+            var btnStampa = Dugme("Štampa", 90, false);   // RAZ-16: štampa po obrascu (frmCarinskaKnjiga.Stampa.cs)
+            btnStampa.Location = new Point(1186, y + 16);
+            btnStampa.Click += (s, e) => Stampa();
+            vrh.Controls.Add(btnStampa);
             AcceptButton = btnPrikazi;
             txtC7.KeyDown += (s, e) => { if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; Prikazi(); } };
 
