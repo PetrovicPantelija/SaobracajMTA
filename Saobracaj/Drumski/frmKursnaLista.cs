@@ -188,6 +188,7 @@ namespace Saobracaj.Drumski
         public frmKursnaLista()
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             ChangeTextBox();
             FillCombo();
             RefreshDataGrid();

@@ -495,6 +495,7 @@ ORDER BY o.RB;";
             cboSpediterOtprema.DataSource = dsSpediter.Tables[0];
             cboSpediterOtprema.DisplayMember = "PaNaziv";
             cboSpediterOtprema.ValueMember = "PaSifra";
+            Saobracaj.Pomocni.ComboPretraga.Ukljuci(cboSpediterOtprema);
 
             var vrstaVozila = "Select ID,Naziv From VrstePrevoznogSredstva order by ID asc";
             var daVrstaVozila = new SqlDataAdapter(vrstaVozila, conn);

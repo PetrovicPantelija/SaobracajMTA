@@ -33,6 +33,7 @@ namespace Saobracaj.VSD
         public frmDnevniExcel()
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
         }
 
         private void button2_Click(object sender, EventArgs e)

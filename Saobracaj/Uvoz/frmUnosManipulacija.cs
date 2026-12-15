@@ -160,6 +160,7 @@ int terminal;
         public frmUnosManipulacija()
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             ChangeTextBox();
             cboPokret.Visible = false;
             cboForma.Visible = false;
@@ -175,6 +176,7 @@ int terminal;
         public frmUnosManipulacija(int IDPlana, int ID, int Nalogodavac1, int Nalogodavac2, int Nalogodavac3, int Uvoznik, string Korisnik,int Terminal,string Relacija, int Zeleznina, int ADR, int ScenarioGLsf, int pp, int Repozicija)
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             ChangeTextBox();
             cboPokret.Visible = false;
             cboForma.Visible = false;

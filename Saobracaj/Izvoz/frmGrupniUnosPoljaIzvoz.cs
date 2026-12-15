@@ -49,6 +49,7 @@ namespace Saobracaj.Izvoz
         public frmGrupniUnosPoljaIzvoz(int BrojStavkePorudzbenice, int scenario, int _drumski, int VrstaKamiona)
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             ChangeTextBox();
             brojStavkePorudzbenice = BrojStavkePorudzbenice;
             scenarioID = scenario;
@@ -70,6 +71,7 @@ namespace Saobracaj.Izvoz
         public frmGrupniUnosPoljaIzvoz(int ID, int BrojStavkePorudzbenice, int scenario, int _drumski , int GrupID)
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             ChangeTextBox();
             brojStavkePorudzbenice = BrojStavkePorudzbenice;
             grupID = GrupID;
@@ -3932,8 +3934,8 @@ namespace Saobracaj.Izvoz
             {
                 DataGridViewRow selectedRow = dataGridView1.SelectedRows[0];
                 Selektovani = selectedRow.Cells[0].Value?.ToString();
-                frmIzvozPregledKontejneraDrumskeUsluge ppDU = new frmIzvozPregledKontejneraDrumskeUsluge(0, Convert.ToInt32(Selektovani));
-                ppDU.Show();
+                int selektovani = Convert.ToInt32(Selektovani);
+                Saobracaj.NewMain.OtvoriIzForme(this, () => new frmIzvozPregledKontejneraDrumskeUsluge(0, selektovani));
             }
             else
             {

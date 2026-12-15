@@ -25,6 +25,7 @@ namespace Saobracaj.Drumski
         public frmPodesavanjeRaspolozivosti()
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             ChangeTextBox();
             this.Text = "Tehnička dostupnost vozila";
             ucitajComboBox();
@@ -36,6 +37,7 @@ namespace Saobracaj.Drumski
             _tipoviIn = tipoviIn;
             _tipoviNotIn = tipoviNotIn;
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             ChangeTextBox();
             this.Text = "Tehnička dostupnost vozila";
             ucitajComboBox();

@@ -257,6 +257,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
                 AutoCompleteMode = AutoCompleteMode.SuggestAppend,
                 AutoCompleteSource = AutoCompleteSource.ListItems
             };
+            Saobracaj.Pomocni.ComboPretraga.Ukljuci(cboPLKlasifikacija);
 
             // Stablo klasifikacije sa artiklima kataloga; dvoklik na četvrti nivo ga bira za nove artikle
             var btnStablo = NapraviDugme("Pregled klasifikacije", 1090, 8, 160);

@@ -30,6 +30,8 @@ namespace Saobracaj.RNI
             ID = id;
             IzdaoOJ = izdaoOJ;
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
+            Saobracaj.Pomocni.ComboPretraga.SlobodanUnos(cboAdresaUtovaraKontejnera3, cboKontaktUtovaraKontejnera3, cboAdresaIstovaraCerade3, cboKontaktIstovaraCerade3, cboAdresaUtovaraCerade4, cboKontaktUtovaraCerade4, cboAdresaIstovaraCerade4, cboKontaktIstovaraCerade4);
             ChangeTextBox();
             FillCombo();
             txtBrojDokumenta.Text = id.ToString();

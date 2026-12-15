@@ -65,7 +65,7 @@ namespace Saobracaj.Zeleznicki.Forme
 
         static ComboBox Izbor()
         {
-            return new ComboBox { DropDownStyle = ComboBoxStyle.DropDown, AutoCompleteMode = AutoCompleteMode.SuggestAppend, AutoCompleteSource = AutoCompleteSource.ListItems };
+            return Saobracaj.Pomocni.ComboPretraga.Ukljuci(new ComboBox { DropDownStyle = ComboBoxStyle.DropDown });
         }
 
         void NapraviKontrole()

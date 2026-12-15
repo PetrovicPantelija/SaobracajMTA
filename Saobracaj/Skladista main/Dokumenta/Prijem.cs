@@ -245,6 +245,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
             cboSpediterPrijem.DataSource = dsSpediter.Tables[0];
             cboSpediterPrijem.DisplayMember = "PaNaziv";
             cboSpediterPrijem.ValueMember = "PaSifra";
+            Saobracaj.Pomocni.ComboPretraga.Ukljuci(cboSpediterPrijem);
 
 
             var vrstaVozila = "Select ID,Naziv From VrstePrevoznogSredstva order by ID asc";

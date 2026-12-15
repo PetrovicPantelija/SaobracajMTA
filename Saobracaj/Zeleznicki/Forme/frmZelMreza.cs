@@ -131,11 +131,10 @@ namespace Saobracaj.Zeleznicki.Forme
 
         private ComboBox NovaStanica(int x)
         {
-            return new ComboBox
-            {
-                Location = new Point(x, 28), Width = 260, DropDownStyle = ComboBoxStyle.DropDown,
-                AutoCompleteMode = AutoCompleteMode.SuggestAppend, AutoCompleteSource = AutoCompleteSource.ListItems
-            };
+            // pretraga dok se kuca: jedna lista, poređana po poklapanju (ugrađeni AutoComplete otvara drugu listu preko nje)
+            var cb = new ComboBox { Location = new Point(x, 28), Width = 260, DropDownStyle = ComboBoxStyle.DropDown };
+            Saobracaj.Pomocni.ComboPretraga.Ukljuci(cb);
+            return cb;
         }
 
         private void Ucitaj()

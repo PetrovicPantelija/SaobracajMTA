@@ -786,8 +786,8 @@ namespace Saobracaj.Izvoz
 
         private void button4_Click(object sender, EventArgs e)
         {
-            frmIzvozKonacna pUvoz = new frmIzvozKonacna(Convert.ToInt32(cboPlanUtovara.SelectedValue));
-            pUvoz.Show();
+            int plan = Convert.ToInt32(cboPlanUtovara.SelectedValue);
+            Saobracaj.NewMain.OtvoriIzForme(this, () => new frmIzvozKonacna(plan));
         }
     }
 }

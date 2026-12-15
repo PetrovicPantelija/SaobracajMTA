@@ -28,6 +28,8 @@ namespace Saobracaj.Izvoz
         public frmRelacija(List<int> ids, int _drumski, int _scenarioID, int validacija)
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
+            Saobracaj.Pomocni.ComboPretraga.SlobodanUnos(cboAdresaUtovaraKontejnera2, cboKontaktUtovaraKontejnera2, cboAdresaUtovaraKontejnera3, cboKontaktUtovaraKontejnera3, cboAdresaUtovaraCerade3, cboKontaktUtovaraCerade3, cboAdresaIstovaraCerade3, cboKontaktOIstovarCerade3, cboAdresaUtovaraCerade4, cboKontaktUtovaraCerade4, cboAdresaIstovaraCerade4, cboKontaktOIstovarCerade4);
             ChangeTextBox();
             drumski = _drumski;
             scenario = _scenarioID;

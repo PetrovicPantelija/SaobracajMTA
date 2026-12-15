@@ -146,6 +146,7 @@ namespace Saobracaj.Uvoz
         public ZapisnikONepravilnosti(string NalogID)
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             ChangeTextBox();
             nalog = NalogID;
         }

@@ -47,6 +47,7 @@ namespace Saobracaj.Dokumenta
             Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense("NjgxNjY5QDMxMzkyZTM0MmUzMFVQcWRYSEJHSzU3b3kxb0xiYXhKbTR2WUQyZmhWTitWdFhjUEsvUXBPQ1E9");
 
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
 
             RefreshDataGrid();
             tabNajave.TabPages.Remove(tabPage3);
@@ -56,6 +57,7 @@ namespace Saobracaj.Dokumenta
         public frmNajava(string Korisnik, int ArhivskiPodaci)
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
 
             KorisnikNajava = Korisnik;
             Arhiv = ArhivskiPodaci;
@@ -68,6 +70,7 @@ namespace Saobracaj.Dokumenta
         public frmNajava(string Sifra)
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             txtSifra.Text = Sifra;
             // VratiPodatke(txtSifra.Text);
             VratiPodatkeTA(txtSifra.Text);

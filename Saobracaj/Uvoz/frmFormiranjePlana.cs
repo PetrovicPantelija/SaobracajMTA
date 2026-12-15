@@ -637,8 +637,8 @@ namespace Saobracaj.Uvoz
 
         private void button5_Click(object sender, EventArgs e)
         {
-            frmUvozKonacna pUvoz = new frmUvozKonacna(Convert.ToInt32(cboPlanUtovara.SelectedValue), kor);
-            pUvoz.Show();
+            int plan = Convert.ToInt32(cboPlanUtovara.SelectedValue);
+            Saobracaj.NewMain.OtvoriIzForme(this, () => new frmUvozKonacna(plan, kor));
         }
     }
 }

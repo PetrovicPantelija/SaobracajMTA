@@ -45,6 +45,8 @@ namespace Saobracaj.Drumski
             
 
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
+            Saobracaj.Pomocni.ComboPretraga.SlobodanUnos(cboAdresaUtovaraCerade, cboKontaktUtovaraCerade, cboAdresaIstovaraCerade, cboKontaktIstovaraCerade);
             ChangeTextBox();
             ucitajComboBoxove();
             inicijalizujDatume();

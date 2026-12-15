@@ -213,6 +213,7 @@ namespace Saobracaj.Izvoz
         public frmIzvozKonacna()
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             txtVozilo.Text = "";
             txtVozac.Text = "";
             txtVozilo.Enabled = false;
@@ -224,6 +225,7 @@ namespace Saobracaj.Izvoz
         public frmIzvozKonacna(int ID)
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
 
             txtNadredjeni.Text = ID.ToString();
             //  FillDG();
@@ -1098,7 +1100,7 @@ namespace Saobracaj.Izvoz
                 Convert.ToInt32(txtTipKont.SelectedValue), Convert.ToDateTime(dtNalogBrodara.Value.ToString()), txtBZ.Text.ToString().TrimEnd(),
                 txtNapomena.Text.ToString().TrimEnd(), txtPIN.Text.ToString().TrimEnd(), Convert.ToInt32(cbDirigacija.SelectedValue), Convert.ToInt32(cbBrod.SelectedValue),
                 txtTeretnica.Text, Convert.ToInt32(txtADR.SelectedValue), Convert.ToInt32(cbVlasnikKont.SelectedValue), Convert.ToInt32(txtBuking.Text), nalogodavci,
-                usluge, Convert.ToInt32(cboUvoznik.SelectedValue), Convert.ToInt32(cboNHM.SelectedValue), cboNazivRobe.SelectedValue.ToString(), Convert.ToInt32(cboSpedicijaG.SelectedValue),
+                usluge, Convert.ToInt32(cboUvoznik.SelectedValue), Convert.ToInt32(cboNHM.SelectedValue), Convert.ToString(cboNazivRobe.SelectedValue), Convert.ToInt32(cboSpedicijaG.SelectedValue),
                 Convert.ToInt32(cboSpedicijaRTC.SelectedValue), Convert.ToInt32(cboCarinskiPostupak.SelectedValue), Convert.ToInt32(cbPostupak.SelectedValue),
                 Convert.ToInt32(cbNacinPakovanja.SelectedValue), Convert.ToInt32(cbOcarina.SelectedValue), Convert.ToInt32(cbOspedicija.SelectedValue),
                 txtMesto.Text.ToString().TrimEnd(), txtKontaktOsoba.Text.ToString().TrimEnd(), txtMail.Text.ToString(), txtPlomba1.Text,
@@ -1791,7 +1793,7 @@ namespace Saobracaj.Izvoz
             string[] split = Moguce.Split(',');
             foreach (string item in split)
             {
-                if (item == cboScenario.SelectedValue.ToString())
+                if (item == Convert.ToString(cboScenario.SelectedValue))
                 {
                     poklapase = 1;
                 }
@@ -2799,8 +2801,7 @@ namespace Saobracaj.Izvoz
 
         private void toolStripButton8_Click(object sender, EventArgs e)
         {
-            frmOtpremaVozaIzPlana ovizpl = new frmOtpremaVozaIzPlana();
-            ovizpl.Show();
+            Saobracaj.NewMain.OtvoriIzForme(this, () => new frmOtpremaVozaIzPlana());
         }
 
         private void txtID_TextChanged(object sender, EventArgs e)
@@ -2921,8 +2922,8 @@ namespace Saobracaj.Izvoz
 
         private void button32_Click(object sender, EventArgs e)
         {
-            frmIzvozPregledKontejneraDrumskeUsluge ppDU = new frmIzvozPregledKontejneraDrumskeUsluge(Convert.ToInt32(txtNadredjeni.Text), Convert.ToInt32(0));
-            ppDU.Show();
+            int nadredjeni = Convert.ToInt32(txtNadredjeni.Text);
+            Saobracaj.NewMain.OtvoriIzForme(this, () => new frmIzvozPregledKontejneraDrumskeUsluge(nadredjeni, 0));
         }
 
         private void gridGroupingControl1_TableControlCellClick(object sender, GridTableControlCellClickEventArgs e)

@@ -43,6 +43,7 @@ namespace Saobracaj.Izvoz
             int adr, int punPrazan, int zeleznina, int repozicija, int scenarioKonacan)
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             this.kontejnerID = kontejnerID;
             this.kontejneriNaloga = (kontejneriNaloga ?? new int[0]).Concat(new[] { kontejnerID }).Where(id => id > 0).Distinct().ToList();
             this.izvoznik = izvoznik;

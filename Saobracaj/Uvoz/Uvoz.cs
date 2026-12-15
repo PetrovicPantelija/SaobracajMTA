@@ -141,6 +141,7 @@ namespace Saobracaj.Uvoz
 
 
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             this.BackColor = Color.White;
             this.commandBarController1.Style = Syncfusion.Windows.Forms.VisualStyle.Office2010;
             this.commandBarController1.Office2010Theme = Office2010Theme.Managed;
@@ -188,6 +189,7 @@ namespace Saobracaj.Uvoz
         public Uvoz(int sifra, string Korisnik)
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             this.BackColor = Color.White;
             Office2010Colors.ApplyManagedColors(this, Color.White);
           //  this.Font = new System.Drawing.Font("Helvetica", 14, System.Drawing.FontStyle.Regular);
@@ -237,6 +239,7 @@ namespace Saobracaj.Uvoz
         {
           //  this.AutoScroll = true;
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             this.BackColor = Color.White;
             Office2010Colors.ApplyManagedColors(this, Color.White);
         //   this.Font = new System.Drawing.Font("Helvetica", 14, System.Drawing.FontStyle.Regular);
@@ -944,7 +947,7 @@ namespace Saobracaj.Uvoz
                 }
                 con.Close();
                 noviADR = Convert.ToInt32(txtADR.SelectedValue);
-                noviTipKontejnera = txtTipKont.Text.Substring(0,3);
+                noviTipKontejnera = txtTipKont.Text.Length >= 3 ? txtTipKont.Text.Substring(0,3) : txtTipKont.Text;
                 noviRLTErminali = Convert.ToInt32(cboRLTerminal.SelectedValue);
 
                 string promena = "";
@@ -2951,7 +2954,7 @@ namespace Saobracaj.Uvoz
             string[] split = Moguce.Split(',');
             foreach (string item in split)
             {
-                if (item == cboScenario.SelectedValue.ToString())
+                if (item == Convert.ToString(cboScenario.SelectedValue))
                 {
                     poklapase = 1;
                 }

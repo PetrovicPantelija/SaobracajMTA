@@ -26,6 +26,8 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
         {
             ID = id;
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
+            Saobracaj.Pomocni.ComboPretraga.SlobodanUnos(cboAdresaUtovaraKontejnera3, cboKontaktUtovaraKontejnera3, cboAdresaIstovaraCerade3, cboKontaktIstovaraCerade3);
             ChangeTextBox();
             FillCombo();
         }

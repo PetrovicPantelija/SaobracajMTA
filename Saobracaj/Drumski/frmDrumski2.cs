@@ -15,6 +15,8 @@ namespace Saobracaj.Drumski
         public frmDrumski2()
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
+            Saobracaj.Pomocni.ComboPretraga.SlobodanUnos(cboAdresaUtovaraCeradeI4, cboKontaktUtovaraCeradeI4, cboAdresaIstovaraCeradeI4, cboKontaktIstovaraCeradeI4);
         }
     }
 }

@@ -118,6 +118,7 @@ namespace Saobracaj.Izvoz
         public frmIzvozTerminalPovezi()
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             RefreshSync();
             RefreshSync2();
             ChangeTextBox();

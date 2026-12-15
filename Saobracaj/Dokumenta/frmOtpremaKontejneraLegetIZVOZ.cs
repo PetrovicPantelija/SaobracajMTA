@@ -387,6 +387,7 @@ namespace Saobracaj.Dokumenta
         public frmOtpremaKontejneraLegetIZVOZ()
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             ChangeTextBox();
             ChangeTextBoxPanel1();
             ChangeTextBoxPanelSplit1();
@@ -396,6 +397,7 @@ namespace Saobracaj.Dokumenta
         public frmOtpremaKontejneraLegetIZVOZ(string Korisnik)
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             KorisnikCene = Korisnik;
             ChangeTextBox();
             ChangeTextBoxPanel1();
@@ -406,6 +408,7 @@ namespace Saobracaj.Dokumenta
         public frmOtpremaKontejneraLegetIZVOZ(string Korisnik, int Vozom)
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             ChangeTextBox();
             ChangeTextBoxPanel1();
             ChangeTextBoxPanelSplit1();
@@ -439,6 +442,7 @@ namespace Saobracaj.Dokumenta
         public frmOtpremaKontejneraLegetIZVOZ(int sifra, string Korisnik)
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             ChangeTextBox();
             ChangeTextBoxPanel1();
             ChangeTextBoxPanelSplit1();

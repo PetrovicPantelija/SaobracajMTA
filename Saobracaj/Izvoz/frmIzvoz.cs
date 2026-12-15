@@ -214,12 +214,14 @@ namespace Saobracaj.Izvoz
         public frmIzvoz()
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             ChangeTextBox();
           
         }
         public frmIzvoz(string Korisnik)
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             ChangeTextBox();
           
             tslKreirao.Text = Korisnik;
@@ -231,6 +233,7 @@ namespace Saobracaj.Izvoz
         public frmIzvoz(int Terminal, int PlanTerminala)
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             ChangeTextBox();
             // FillDG();
             chkTerminal.Checked = true;
@@ -242,6 +245,7 @@ namespace Saobracaj.Izvoz
         public frmIzvoz(int ID)
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
            // FillDG();
             ChangeTextBox() ;
             IDTrenutni = ID;
@@ -1094,7 +1098,7 @@ namespace Saobracaj.Izvoz
                 Convert.ToInt32(txtTipKont.SelectedValue), Convert.ToDateTime(dtNalogBrodara.Value.ToString()), txtBZ.Text.ToString().TrimEnd(),
                 txtNapomena.Text.ToString().TrimEnd(), txtPIN.Text.ToString().TrimEnd(), Convert.ToInt32(cbDirigacija.SelectedValue), Convert.ToInt32(cbBrod.SelectedValue),
                 txtTeretnica.Text, Convert.ToInt32(txtADR.SelectedValue), Convert.ToInt32(cbVlasnikKont.SelectedValue), Convert.ToInt32(txtBuking.Text), nalogodavci,
-                usluge, Convert.ToInt32(cboUvoznik.SelectedValue), Convert.ToInt32(cboNHM.SelectedValue), cboNazivRobe.SelectedValue.ToString(), Convert.ToInt32(cboSpedicijaG.SelectedValue),
+                usluge, Convert.ToInt32(cboUvoznik.SelectedValue), Convert.ToInt32(cboNHM.SelectedValue), Convert.ToString(cboNazivRobe.SelectedValue), Convert.ToInt32(cboSpedicijaG.SelectedValue),
                 Convert.ToInt32(cboSpedicijaRTC.SelectedValue), Convert.ToInt32(cboCarinskiPostupak.SelectedValue), Convert.ToInt32(cbPostupak.SelectedValue),
                 Convert.ToInt32(cbNacinPakovanja.SelectedValue), Convert.ToInt32(cbOcarina.SelectedValue), Convert.ToInt32(cbOspedicija.SelectedValue),
                 txtMesto.Text.ToString().TrimEnd(), txtKontaktOsoba.Text.ToString().TrimEnd(), txtMail.Text.ToString(), txtPlomba1.Text,
@@ -2443,7 +2447,7 @@ namespace Saobracaj.Izvoz
             string[] split = Moguce.Split(',');
             foreach (string item in split)
             {
-                if (item == cboScenario.SelectedValue.ToString())
+                if (item == Convert.ToString(cboScenario.SelectedValue))
                 {
                     poklapase = 1;
                 }

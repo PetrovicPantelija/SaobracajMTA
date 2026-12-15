@@ -162,6 +162,7 @@ namespace Saobracaj.Izvoz
         public frmIzvozUnosManipulacije()
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             FillDG6(1);
             ChangeTextBox();
             int Usao = 0;
@@ -170,6 +171,7 @@ namespace Saobracaj.Izvoz
         public frmIzvozUnosManipulacije(int IDPlana, int ID, int Nalogodavac1, int Nalogodavac2, int Nalogodavac3, int Izvoznik, int Terminal, string PickUp, int ScenarioGL, int ADR, int pp, int Zeleznina, int Repozicija)
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             pIDPlana = IDPlana;
             pID = ID;
             txtID.Text = ID.ToString();
@@ -232,6 +234,7 @@ namespace Saobracaj.Izvoz
         public frmIzvozUnosManipulacije(int IDPlana, int ID, int Nalogodavac1, int Nalogodavac2, int Nalogodavac3, int Izvoznik, int Terminal, string PickUp, int ScenarioGL, int ADR, int pp, int Zeleznina, int Repozicija, int ScenarioKon)
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             pIDPlana = IDPlana;
             pID = ID;
             txtID.Text = ID.ToString();

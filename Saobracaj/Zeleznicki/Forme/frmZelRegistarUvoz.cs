@@ -120,6 +120,7 @@ namespace Saobracaj.Zeleznicki.Forme
                 Location = new Point(0, 26), Width = 380, DropDownStyle = ComboBoxStyle.DropDown,
                 AutoCompleteMode = AutoCompleteMode.SuggestAppend, AutoCompleteSource = AutoCompleteSource.ListItems
             };
+            Saobracaj.Pomocni.ComboPretraga.Ukljuci(cboStanica);
             btnPovezi = new Button { Text = "Poveži sa stanicom", Height = 32, Location = new Point(396, 24) };
             btnUkloni = new Button { Text = "Ukloni ručnu vezu", Height = 32, Location = new Point(560, 24) };
             lblRucno = new Label { AutoSize = true, Location = new Point(720, 32) };

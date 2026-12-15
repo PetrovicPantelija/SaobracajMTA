@@ -1231,8 +1231,8 @@ namespace Testiranje.Dokumeta
                 {
                     MessageBox.Show("Već postoji kreiran plan!");
                     Postoji = 1;
-                    Saobracaj.Uvoz.frmFormiranjePlana fplan = new Saobracaj.Uvoz.frmFormiranjePlana(Convert.ToInt32(dr[0].ToString()));
-                    fplan.Show();
+                    int plan = Convert.ToInt32(dr[0].ToString());
+                    Saobracaj.NewMain.OtvoriIzForme(this, () => new Saobracaj.Uvoz.frmFormiranjePlana(plan));
                 }
               
             }
@@ -1243,8 +1243,8 @@ namespace Testiranje.Dokumeta
 
                     VratiZadnjiBrojPlanaUvoza();
                     MessageBox.Show("Uspesno ste formirirali novi Plan: " + BrojPlanaUvoza + " potrebno je da dodelite kontejnere planu, koristite opciju Popunjavanje Plana kontejnerima");
-                    Saobracaj.Uvoz.frmFormiranjePlana fplan = new Saobracaj.Uvoz.frmFormiranjePlana(Convert.ToInt32(BrojPlanaUvoza));
-                    fplan.Show();
+                    int plan = Convert.ToInt32(BrojPlanaUvoza);
+                    Saobracaj.NewMain.OtvoriIzForme(this, () => new Saobracaj.Uvoz.frmFormiranjePlana(plan));
 
             }
 
@@ -1282,8 +1282,8 @@ namespace Testiranje.Dokumeta
                 ins.InsIzvozKonacnaZaglavlje(Convert.ToInt32(txtSifra.Text), txtNapomena.Text, 1, "", new DateTime(1900, 1, 1), "", "", Terminal);
                 VratiZadnjiBrojPlanaIzvoza();
                 MessageBox.Show("Uspesno ste formirirali novi Plan: " + BrojPlanaIzvoza + " potrebno je da dodelite kontejnere planu, koristite opciju Popunjavanje Plana kontejnerima");
-                frmFormiranjePlanaIzvoz fpi = new frmFormiranjePlanaIzvoz(Convert.ToInt32(BrojPlanaIzvoza));
-                fpi.Show();
+                int plan = Convert.ToInt32(BrojPlanaIzvoza);
+                Saobracaj.NewMain.OtvoriIzForme(this, () => new frmFormiranjePlanaIzvoz(plan));
             }
 
         }

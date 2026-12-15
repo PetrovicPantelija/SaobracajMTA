@@ -304,6 +304,17 @@ namespace Saobracaj
             ShowChild(frm, true, false);
         }
 
+        // Ekran otvoren iz druge forme (MDI-popis.md, deo B): kad je izvorna forma ugrađena u NewMain, i nova se otvara
+        // u glavnom prozoru (Povratak vraća na izvornu); kad je izvorna poseban prozor ili stari izgled, nova je poseban prozor.
+        public static void OtvoriIzForme(Control izvor, Func<Form> napravi)
+        {
+            var main = izvor == null ? null : izvor.TopLevelControl as NewMain;
+            if (main == null)
+                napravi().Show();
+            else
+                main.OtvoriFormuBezPrava(napravi);
+        }
+
         public void OtvoriFormuSaPravom(string karticaNaziv, Func<Form> createForm)
         {
             if (_currentMainId == 0)

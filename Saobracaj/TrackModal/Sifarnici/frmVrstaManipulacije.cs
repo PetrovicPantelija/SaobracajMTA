@@ -148,6 +148,7 @@ namespace Testiranje.Sifarnici
         public frmVrstaManipulacije()
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             ChangeTextBox();
             KorisnikCene = Saobracaj.Sifarnici.frmLogovanje.user;
 
@@ -156,6 +157,7 @@ namespace Testiranje.Sifarnici
         public frmVrstaManipulacije(string Korisnik)
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             ChangeTextBox();
             KorisnikCene = Korisnik;
 

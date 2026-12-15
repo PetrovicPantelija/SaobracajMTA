@@ -170,12 +170,14 @@ namespace Saobracaj.Carinsko
         public frmOtpremnicaCarinsko()
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             ChangeTextBox();
         }
 
         public frmOtpremnicaCarinsko(string Otpremnica)
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             ChangeTextBox();
             OtpremnicaID = Otpremnica;
         }

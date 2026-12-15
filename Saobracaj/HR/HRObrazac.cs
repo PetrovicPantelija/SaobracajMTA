@@ -62,7 +62,7 @@ namespace Saobracaj.HR
                         AutoCompleteMode = AutoCompleteMode.SuggestAppend,
                         AutoCompleteSource = AutoCompleteSource.ListItems
                     };
-                    PuniListu(cb, p);
+                    PuniListu(cb, p); Saobracaj.Pomocni.ComboPretraga.Ukljuci(cb);
                     cb.SelectedIndexChanged += (s, e) => Promenjeno(p.Kolona);
                     k = cb;
                     break;

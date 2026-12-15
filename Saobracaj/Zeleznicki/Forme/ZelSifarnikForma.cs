@@ -203,7 +203,7 @@ namespace Saobracaj.Zeleznicki.Forme
                 }
                 else if (p.Tip == ZelTip.Veza)
                 {
-                    var cb = new ComboBox { DropDownStyle = ComboBoxStyle.DropDown, AutoCompleteMode = AutoCompleteMode.SuggestAppend, AutoCompleteSource = AutoCompleteSource.ListItems };
+                    var cb = Saobracaj.Pomocni.ComboPretraga.Ukljuci(new ComboBox { DropDownStyle = ComboBoxStyle.DropDown });
                     c = cb;
                 }
                 else if (p.Tip == ZelTip.Datum || p.Tip == ZelTip.DatumVreme)

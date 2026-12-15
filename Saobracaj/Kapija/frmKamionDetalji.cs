@@ -18,6 +18,7 @@ namespace Saobracaj.Kapija
         public frmKamionDetalji()
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             UkljuciPrazneDatume();
             ChangeTextBox();
             FillCombo();
@@ -27,6 +28,7 @@ namespace Saobracaj.Kapija
         {
             this.id = ID;
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             UkljuciPrazneDatume();
             FillCombo();
             VratiPodatke();

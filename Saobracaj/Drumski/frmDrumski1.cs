@@ -134,6 +134,8 @@ namespace Saobracaj.Drumski
         public frmDrumski1()
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
+            Saobracaj.Pomocni.ComboPretraga.SlobodanUnos(cboMestoPreuzimanjaI1, cboMestoPreuzimanjaI2, cboMestoUtovaraI2, cboAdresaPreuzimanjaI1, cbokontaktPreuzimanjaI1, cboAdresaUtovaraCeradeI3, cboKontaktUtovaraCeradeI3, cboAdresaIstovaraCeradeI3, cboKontaktIstovaraCeradeI3, cboAdresaUtovaraCeradeI4, cboKontaktUtovaraCeradeI4, cboAdresaIstovaraCeradeI4, cboKontaktIstovaraCeradeI4);
             ChangeTextBox();
 
             this.BindingContext = new BindingContext();
@@ -192,6 +194,8 @@ namespace Saobracaj.Drumski
             noviZapisSaNovimNalogID = noviNalogID;
             mainNalogID = NalogID;
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
+            Saobracaj.Pomocni.ComboPretraga.SlobodanUnos(cboMestoPreuzimanjaI1, cboMestoPreuzimanjaI2, cboMestoUtovaraI2, cboAdresaPreuzimanjaI1, cbokontaktPreuzimanjaI1, cboAdresaUtovaraCeradeI3, cboKontaktUtovaraCeradeI3, cboAdresaIstovaraCeradeI3, cboKontaktIstovaraCeradeI3, cboAdresaUtovaraCeradeI4, cboKontaktUtovaraCeradeI4, cboAdresaIstovaraCeradeI4, cboKontaktIstovaraCeradeI4);
             ChangeTextBox();
             this.BindingContext = new BindingContext();
             
@@ -253,6 +257,8 @@ namespace Saobracaj.Drumski
         public frmDrumski1(List<int> tipoviIn, List<int> tipoviNotIn, string noviNalogID, int? ID, int IzborADR, int DaLiJeUvoz, int TipNaloga, int DaLiJeCarinskiPostupak)
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
+            Saobracaj.Pomocni.ComboPretraga.SlobodanUnos(cboMestoPreuzimanjaI1, cboMestoPreuzimanjaI2, cboMestoUtovaraI2, cboAdresaPreuzimanjaI1, cbokontaktPreuzimanjaI1, cboAdresaUtovaraCeradeI3, cboKontaktUtovaraCeradeI3, cboAdresaIstovaraCeradeI3, cboKontaktIstovaraCeradeI3, cboAdresaUtovaraCeradeI4, cboKontaktUtovaraCeradeI4, cboAdresaIstovaraCeradeI4, cboKontaktIstovaraCeradeI4);
             ChangeTextBox();
             _tipoviIn = tipoviIn;
             _tipoviNotIn = tipoviNotIn;
@@ -554,6 +560,8 @@ namespace Saobracaj.Drumski
         {
             this.id = ID;
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
+            Saobracaj.Pomocni.ComboPretraga.SlobodanUnos(cboMestoPreuzimanjaI1, cboMestoPreuzimanjaI2, cboMestoUtovaraI2, cboAdresaPreuzimanjaI1, cbokontaktPreuzimanjaI1, cboAdresaUtovaraCeradeI3, cboKontaktUtovaraCeradeI3, cboAdresaIstovaraCeradeI3, cboKontaktIstovaraCeradeI3, cboAdresaUtovaraCeradeI4, cboKontaktUtovaraCeradeI4, cboAdresaIstovaraCeradeI4, cboKontaktIstovaraCeradeI4);
             FillCombo();
             this.BindingContext = new BindingContext();
             ChangeTextBox();
@@ -2214,7 +2222,7 @@ namespace Saobracaj.Drumski
                 }
                 if (Uvoz != 1 && Uvoz != 0 && cboOCarinarnica != null && cboOCarinarnica.SelectedValue != null && cboOCarinarnica.Enabled)
                 {
-                    if (int.TryParse(cbOspedicija.SelectedValue.ToString(), out int odredisnaS))
+                    if (int.TryParse(Convert.ToString(cbOspedicija.SelectedValue), out int odredisnaS))
                     {
                         odredisnaSpedicija = odredisnaS;
                     }
@@ -2361,7 +2369,7 @@ namespace Saobracaj.Drumski
 
                 if (Uvoz != 1 && Uvoz != 0 && cboMestoIstovaraCerade != null && cboMestoUtovaraCerade.SelectedValue != null && cboMestoIstovaraCerade.Enabled)
                 {
-                    if (int.TryParse(cboMestoIstovaraCerade.SelectedValue.ToString(), out int mestoIstovaraCeradeConvert))
+                    if (int.TryParse(Convert.ToString(cboMestoIstovaraCerade.SelectedValue), out int mestoIstovaraCeradeConvert))
                     {
                         mestoIstovaraCerade = mestoIstovaraCeradeConvert;
                     }

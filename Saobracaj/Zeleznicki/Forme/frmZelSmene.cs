@@ -91,7 +91,7 @@ namespace Saobracaj.Zeleznicki.Forme
             lblAudit = new Label { AutoSize = false, AutoEllipsis = true, Height = 18, Width = 2 * Kolona + Razmak, Location = new Point(Levo, 38) };
             pnlUnos.Controls.AddRange(new Control[] { lblIzabran, lblAudit });
 
-            cboZaposleni = new ComboBox { DropDownStyle = ComboBoxStyle.DropDown, AutoCompleteMode = AutoCompleteMode.SuggestAppend, AutoCompleteSource = AutoCompleteSource.ListItems };
+            cboZaposleni = Saobracaj.Pomocni.ComboPretraga.Ukljuci(new ComboBox { DropDownStyle = ComboBoxStyle.DropDown });
             dtpPrijava = new DateTimePicker { Format = DateTimePickerFormat.Custom, CustomFormat = "dd.MM.yyyy. HH:mm" };
             dtpOdjava = new DateTimePicker { Format = DateTimePickerFormat.Custom, CustomFormat = "dd.MM.yyyy. HH:mm", ShowCheckBox = true, Checked = false };
             txtTrain = new TextBox { MaxLength = 10 };

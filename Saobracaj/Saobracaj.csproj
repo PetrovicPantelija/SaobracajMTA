@@ -2466,6 +2466,10 @@
     <Compile Include="MainLeget\Podesavanjesistema\Podesavanje1.Designer.cs">
       <DependentUpon>Podesavanje1.cs</DependentUpon>
     </Compile>
+    <Compile Include="MainLeget\Podesavanjesistema\Podesavanje1.Sifarnici.cs">
+      <DependentUpon>Podesavanje1.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="MainLeget\Pretovari\frmPretovariSkladista.cs">
       <SubType>Form</SubType>
     </Compile>

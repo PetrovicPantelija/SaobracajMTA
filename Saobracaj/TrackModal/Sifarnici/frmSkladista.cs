@@ -156,6 +156,7 @@ namespace Testiranje.Sifarnici
         public frmSkladista()
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             ChangeTextBox();
             // stil Sava (docs/SAVA-DESIGN.md): traka sa dugmadima sa tekstom, boje i fontovi
             SifarnikTema.Primeni(this, panelHeader, panel3, button22, button21, button20, button23, button1, button2, tsNew, tsSave, tsDelete);
@@ -165,6 +166,7 @@ namespace Testiranje.Sifarnici
         public frmSkladista(string Korisnik)
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             ChangeTextBox();
             // stil Sava (docs/SAVA-DESIGN.md): traka sa dugmadima sa tekstom, boje i fontovi
             SifarnikTema.Primeni(this, panelHeader, panel3, button22, button21, button20, button23, button1, button2, tsNew, tsSave, tsDelete);

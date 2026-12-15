@@ -18,6 +18,7 @@ namespace Saobracaj.Administracija
         public frmDodeliGrupu()
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             RefreshGV();
             FillCombo();
 
@@ -97,7 +98,12 @@ namespace Saobracaj.Administracija
 
         private void tsSave_Click(object sender, EventArgs e)
         {
-            string query = "select Count(korisnik) as Pom from KorisnikGrupa where korisnik=" + "'" + combo_Korisnik.SelectedValue.ToString().TrimEnd() + "'";
+            if (combo_Grupa.SelectedIndex < 0)
+            {
+                MessageBox.Show("Izaberite grupu sa liste.", "Grupa", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            string query ="select Count(korisnik) as Pom from KorisnikGrupa where korisnik=" + "'" + combo_Korisnik.SelectedValue.ToString().TrimEnd() + "'";
             SqlConnection conn = new SqlConnection(connect);
             conn.Open();
             SqlCommand cmd = new SqlCommand(query, conn);
@@ -151,6 +157,11 @@ namespace Saobracaj.Administracija
 
         private void tsDelete_Click(object sender, EventArgs e)
         {
+            if (combo_Grupa.SelectedIndex < 0)
+            {
+                MessageBox.Show("Izaberite grupu sa liste.", "Grupa", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
             if (!PotvrdaBrisanja.Pitaj("korisnika iz grupe " + combo_Grupa.Text.Trim(), combo_Korisnik.Text, ""))
                 return;
             Administracija.InsertKorisnikGrupa korisnikGrupa = new InsertKorisnikGrupa();

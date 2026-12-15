@@ -27,6 +27,7 @@ namespace Saobracaj.Izvoz
         public frmProdajniNalogIzvoz()
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             ChangeTextBox();
            
         }
@@ -34,6 +35,7 @@ namespace Saobracaj.Izvoz
         public frmProdajniNalogIzvoz(int ID, string Editabilno)
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             ChangeTextBox();
             id = ID;
             editabilno = Editabilno; //
@@ -224,8 +226,8 @@ namespace Saobracaj.Izvoz
             var partDS = new DataSet();
             partAD.Fill(partDS);
             cboIzvoznik.DataSource = partDS.Tables[0];
-            cboIzvoznik.DisplayMember = "ID";
-            cboIzvoznik.ValueMember = "Naziv";
+            cboIzvoznik.DisplayMember = "Naziv";
+            cboIzvoznik.ValueMember = "ID";
 
 
             var nalogodavac1 = "Select PaSifra,PaNaziv From Partnerji order by PaNaziv";
@@ -235,10 +237,6 @@ namespace Saobracaj.Izvoz
             cboNalogodavac.DataSource = nal1DS.Tables[0];
             cboNalogodavac.DisplayMember = "PaNaziv";
             cboNalogodavac.ValueMember = "PaSifra";
-
-            Saobracaj.Pomocni.ComboPretraga.Ukljuci(cboNalogodavac);
-            Saobracaj.Pomocni.ComboPretraga.Ukljuci(cboBrodar);
-            Saobracaj.Pomocni.ComboPretraga.Ukljuci(cboIzvoznik);
 
         }
         private bool ValidacijaSaIkonama()
@@ -251,7 +249,7 @@ namespace Saobracaj.Izvoz
                 errorProvider1.SetError(txtKorisnik, "Polje je obavezno!");
                 uspesno = false;
             }
-            if (cboNalogodavac.SelectedIndex < 1)
+            if (cboNalogodavac.SelectedIndex < 0)
             {
                 errorProvider1.SetError(cboNalogodavac, "Morate izabrati neku vrednost!");
                 uspesno = false;

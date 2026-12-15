@@ -52,6 +52,11 @@ namespace Saobracaj.Skladista_main
         public frmNalogPrijem(string status, string tip, string vrsta, string ulaz, int brojNaloga, int? lopotvrdjen)
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
+            Saobracaj.Pomocni.ComboPretraga.SlobodanUnos(cboJM);
+            // u Designer-u nemaju AutoComplete, pa ih UkljuciNaFormi preskače
+            foreach (var cbo in new[] { cboTipTransportaPrijem, cboCarinarnicaPrijem, cboSpediterPrijem, cboKontakOsobaSpediterPrijem })
+                Saobracaj.Pomocni.ComboPretraga.Ukljuci(cbo);
             PodesiBrojcanaPolja();   // ISP-04, ISP-05, ISP-06
             InitMagacinskiPredmet(); // količina po JM, brojevi kontejnera
             Status = status; // komercijalninalog, novi, lo

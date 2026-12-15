@@ -129,6 +129,7 @@ namespace Saobracaj.Tehnologija
         public frmDefinisiPoziciju()
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             ChangeTextBox();
             PrimeniSava();   // redizajn Sava (frmDefinisiPoziciju.Sava.cs)
         }
@@ -136,6 +137,7 @@ namespace Saobracaj.Tehnologija
         public frmDefinisiPoziciju(int pozicija) 
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             Pozicija = pozicija;
             ProveriPoziciju();
             PrimeniSava();   // redizajn Sava (frmDefinisiPoziciju.Sava.cs)

@@ -162,11 +162,15 @@ namespace Saobracaj.Carinko
         public frmPrijemnicaCarinsko()
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
+            Saobracaj.Pomocni.ComboPretraga.SlobodanUnos(cboVrstaSkladista, cboSektor);
             this.FormClosing += frmPrijemnicaCarinsko_FormClosing;
         }
         public frmPrijemnicaCarinsko(string Prijemnica)
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
+            Saobracaj.Pomocni.ComboPretraga.SlobodanUnos(cboVrstaSkladista, cboSektor);
             ChangeTextBox();
             PrijemnicaID = Prijemnica;
             this.FormClosing += frmPrijemnicaCarinsko_FormClosing;

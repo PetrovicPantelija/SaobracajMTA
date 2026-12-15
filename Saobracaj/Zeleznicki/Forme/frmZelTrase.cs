@@ -248,7 +248,7 @@ namespace Saobracaj.Zeleznicki.Forme
 
         private static ComboBox Stanica()
         {
-            return new ComboBox { DropDownStyle = ComboBoxStyle.DropDown, AutoCompleteMode = AutoCompleteMode.SuggestAppend, AutoCompleteSource = AutoCompleteSource.ListItems };
+            return Saobracaj.Pomocni.ComboPretraga.Ukljuci(new ComboBox { DropDownStyle = ComboBoxStyle.DropDown });
         }
 
         private static DateTimePicker Datum()

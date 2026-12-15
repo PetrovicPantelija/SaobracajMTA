@@ -241,6 +241,7 @@ namespace Saobracaj.Dokumenta
         public frmPrijemKontejneraKamionLegetIzvoz()
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
 
             chkIzvoz.Checked = true;
 
@@ -249,6 +250,7 @@ namespace Saobracaj.Dokumenta
         public frmPrijemKontejneraKamionLegetIzvoz(string Sifra, int Vozom, int OJ)
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             ChangeTextBox();
             ChangeTextBoxPanel1();
             
@@ -461,6 +463,7 @@ namespace Saobracaj.Dokumenta
         public frmPrijemKontejneraKamionLegetIzvoz(string Korisnik, int Vozom, string NalogID, int Cirada, int Poreklo)
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             FillCombo();
             ChangeTextBox();
             ChangeTextBoxPanel1();

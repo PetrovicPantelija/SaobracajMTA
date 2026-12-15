@@ -23,6 +23,7 @@ namespace Saobracaj.Drumski
         public frmAutomobilEdit()
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             ChangeTextBox();
             ucitajComboBoxove();
             status = true;
@@ -36,6 +37,7 @@ namespace Saobracaj.Drumski
             _tipoviIn = tipoviIn;
             _tipoviNotIn = tipoviNotIn;
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             ChangeTextBox();
             ucitajComboBoxove();
             status = true;
@@ -48,6 +50,7 @@ namespace Saobracaj.Drumski
         {
             rpod = r;
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             ChangeTextBox();
             ucitajComboBoxove();
             VratiPodatke(rpod);
@@ -61,6 +64,7 @@ namespace Saobracaj.Drumski
             _tipoviNotIn = tipoviNotIn;
             rpod = r;
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             ChangeTextBox();
             ucitajComboBoxove();
             VratiPodatke(rpod);

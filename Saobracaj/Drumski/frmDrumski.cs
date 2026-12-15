@@ -36,6 +36,8 @@ namespace Saobracaj.Drumski
         public frmDrumski()
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
+            Saobracaj.Pomocni.ComboPretraga.SlobodanUnos(cboMestoPreuzimanja, cboMestoUtovara, cboMestoIstovara);
             ChangeTextBox();
            
             this.BindingContext = new BindingContext();
@@ -63,6 +65,8 @@ namespace Saobracaj.Drumski
             noviZapisSaNovimNalogID = noviNalogID;
             mainNalogID = NalogID;
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
+            Saobracaj.Pomocni.ComboPretraga.SlobodanUnos(cboMestoPreuzimanja, cboMestoUtovara, cboMestoIstovara);
             ChangeTextBox();
             this.BindingContext = new BindingContext();
             dtpUtovara.Value = DateTime.Today;
@@ -97,6 +101,8 @@ namespace Saobracaj.Drumski
         public frmDrumski(List<int> tipoviIn, List<int> tipoviNotIn, string noviNalogID, int? ID, int IzborADR, int DaLiJeUvoz, int TipNaloga)
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
+            Saobracaj.Pomocni.ComboPretraga.SlobodanUnos(cboMestoPreuzimanja, cboMestoUtovara, cboMestoIstovara);
             ChangeTextBox();
             _tipoviIn = tipoviIn;
             _tipoviNotIn = tipoviNotIn;
@@ -157,6 +163,8 @@ namespace Saobracaj.Drumski
         {
             this.id = ID;
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
+            Saobracaj.Pomocni.ComboPretraga.SlobodanUnos(cboMestoPreuzimanja, cboMestoUtovara, cboMestoIstovara);
             FillCombo();
             this.BindingContext = new BindingContext();
             ChangeTextBox();

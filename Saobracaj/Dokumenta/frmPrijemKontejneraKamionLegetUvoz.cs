@@ -486,6 +486,7 @@ namespace Saobracaj.Dokumenta
         public frmPrijemKontejneraKamionLegetUvoz()
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             ChangeTextBox();
             ChangeTextBoxPanel1();
             ChangeTextBoxPanel6();
@@ -496,6 +497,7 @@ namespace Saobracaj.Dokumenta
         public frmPrijemKontejneraKamionLegetUvoz(string Korisnik, int Vozom)
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             KorisnikCene = Korisnik;
             FillCombo();
             ChangeTextBox();
@@ -609,6 +611,7 @@ namespace Saobracaj.Dokumenta
            //Automatski prenos iz naloga
             
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             KorisnikCene = Korisnik;
             OJ = Modul;
             ChangeTextBox();
@@ -785,6 +788,7 @@ namespace Saobracaj.Dokumenta
         public frmPrijemKontejneraKamionLegetUvoz(int sifra, string Korisnik, int Vozom)
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             KorisnikCene = Korisnik;
             ChangeTextBox();
             ChangeTextBoxPanel1();

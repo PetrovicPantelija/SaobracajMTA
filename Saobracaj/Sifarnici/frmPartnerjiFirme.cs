@@ -19,12 +19,16 @@ namespace Saobracaj.Sifarnici
         public frmPartnerjiFirme()
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
+            Saobracaj.Pomocni.ComboPretraga.SlobodanUnos(txtFirma);
             ChangeTextBox();
         }
 
         public frmPartnerjiFirme(int Partner)
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
+            Saobracaj.Pomocni.ComboPretraga.SlobodanUnos(txtFirma);
             IzPartnera = 1;
             pomPartner = Partner;
             ChangeTextBox();

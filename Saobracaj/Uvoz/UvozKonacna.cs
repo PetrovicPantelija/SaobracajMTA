@@ -230,6 +230,7 @@ namespace Saobracaj.Uvoz
         public frmUvozKonacna()
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense("NjgxNjY5QDMxMzkyZTM0MmUzMFVQcWRYSEJHSzU3b3kxb0xiYXhKbTR2WUQyZmhWTitWdFhjUEsvUXBPQ1E9");
             ChangeTextBox();
             ChangeTextBoxGroupBox();
@@ -268,6 +269,7 @@ namespace Saobracaj.Uvoz
         public frmUvozKonacna(int Sifra, string Korisnik)
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             //UcitajNHMoveCombo();
             Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense("NjgxNjY5QDMxMzkyZTM0MmUzMFVQcWRYSEJHSzU3b3kxb0xiYXhKbTR2WUQyZmhWTitWdFhjUEsvUXBPQ1E9");
             ChangeTextBox();
@@ -3366,7 +3368,7 @@ namespace Saobracaj.Uvoz
             string[] split = Moguce.Split(',');
             foreach (string item in split)
             {
-                if (item == cboScenario.SelectedValue.ToString())
+                if (item == Convert.ToString(cboScenario.SelectedValue))
                 {
                     poklapase = 1;
                 }
@@ -3558,8 +3560,7 @@ namespace Saobracaj.Uvoz
 
         private void toolStripButton7_Click(object sender, EventArgs e)
         {
-            Saobracaj.Uvoz.frmPrijemVozaIzPlana pvizp = new Saobracaj.Uvoz.frmPrijemVozaIzPlana();
-            pvizp.Show();
+            Saobracaj.NewMain.OtvoriIzForme(this, () => new Saobracaj.Uvoz.frmPrijemVozaIzPlana());
         }
 
         private void txtID_TextChanged(object sender, EventArgs e)
@@ -4254,8 +4255,8 @@ namespace Saobracaj.Uvoz
 
         private void button38_Click(object sender, EventArgs e)
         {
-            frmPregledKontejneraDrumskeUsluge ppDU = new frmPregledKontejneraDrumskeUsluge(Convert.ToInt32(txtNadredjeni.Text), Convert.ToInt32(txtID.Text));
-            ppDU.Show();
+            int nadredjeni = Convert.ToInt32(txtNadredjeni.Text), id = Convert.ToInt32(txtID.Text);
+            Saobracaj.NewMain.OtvoriIzForme(this, () => new frmPregledKontejneraDrumskeUsluge(nadredjeni, id));
         }
 
         private void chkDrumskaUsluga_CheckedChanged(object sender, EventArgs e)

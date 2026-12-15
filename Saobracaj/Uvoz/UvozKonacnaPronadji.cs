@@ -19,6 +19,7 @@ namespace Saobracaj.Uvoz
         public UvozKonacnaPronadji()
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             ChangeTextBox();
         }
 

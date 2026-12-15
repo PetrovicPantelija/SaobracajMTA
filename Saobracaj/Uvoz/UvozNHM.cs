@@ -28,11 +28,13 @@ namespace Saobracaj.Uvoz
         public UvozNHM()
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
         }
 
         public UvozNHM(string ID, int Nerasporedjeni)
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             txtID.Text = ID;
            
             ChangeTextBox();

@@ -196,6 +196,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
                 AutoCompleteMode = AutoCompleteMode.SuggestAppend,
                 AutoCompleteSource = AutoCompleteSource.ListItems
             };
+            Saobracaj.Pomocni.ComboPretraga.Ukljuci(cboPolje);
             btnDodeliPolje = NapraviDugme("Dodeli polje", 342, y + 32, 130);
             btnUkloniPolje = NapraviDugme("Ukloni polje", 482, y + 32, 130);
             var btnMapa = NapraviDugme("Mapa", 622, y + 32, 90);

@@ -28,6 +28,7 @@ namespace Saobracaj.Izvoz
         public frmCarinskiPostupak(List<int> ids, int _drumski, int _scenarioID, int validacija)
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             ChangeTextBox();
             drumski = _drumski;
             scenario = _scenarioID;

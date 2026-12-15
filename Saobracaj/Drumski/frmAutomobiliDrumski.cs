@@ -28,6 +28,7 @@ namespace Saobracaj.Dokumenta
         public frmAutomobiliDrumski()
         {
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             ChangeTextBox();
             ucitajComboBoxove();
             UcitajFiltere();
@@ -41,6 +42,7 @@ namespace Saobracaj.Dokumenta
             _tipoviIn = tipoviIn;
             _tipoviNotIn = tipoviNotIn;
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             ChangeTextBox();
             ucitajComboBoxove();
             UcitajFiltere();
@@ -53,6 +55,7 @@ namespace Saobracaj.Dokumenta
         {
             id = ID.ToString();
             InitializeComponent();
+            Saobracaj.Pomocni.ComboPretraga.UkljuciNaFormi(this);
             ChangeTextBox();
             ucitajComboBoxove();
             UcitajFiltere();

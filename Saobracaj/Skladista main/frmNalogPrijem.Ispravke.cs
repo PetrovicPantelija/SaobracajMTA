@@ -20,6 +20,16 @@ namespace Saobracaj.Skladista_main
             NapraviPoljeTarifnogBroja();
             // dvoklik na naimenovanje (obrada iz dizajnera puni polja) pamti učitani broj, da izmena starog naimenovanja prođe
             gridGroupingControl1.TableControlCurrentCellControlDoubleClick += (s, e) => ZapamtiUcitaniNHM();
+            // jedan klik na red naimenovanja puni polja isto kao dvoklik; klik na zaglavlje, filter ili TOTAL ne dira polja
+            gridGroupingControl1.TableControlCellClick += (s, e) =>
+            {
+                var tip = e.TableControl.GetTableViewStyleInfo(e.Inner.RowIndex, e.Inner.ColIndex).TableCellIdentity.TableCellType;
+                if (tip != Syncfusion.Windows.Forms.Grid.Grouping.GridTableCellType.RecordFieldCell
+                    && tip != Syncfusion.Windows.Forms.Grid.Grouping.GridTableCellType.AlternateRecordFieldCell)
+                    return;
+                gridGroupingControl1_TableControlCurrentCellControlDoubleClick(s, null);   // e se u obradi ne koristi
+                ZapamtiUcitaniNHM();
+            };
 
             // ISP-06: klik ili ulazak u brojčano polje označava ceo sadržaj, pa novi broj zamenjuje stari
             foreach (var polje in SvaBrojcanaPolja(this))
