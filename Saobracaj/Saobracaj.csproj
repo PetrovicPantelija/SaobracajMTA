@@ -2593,6 +2593,22 @@
     <Compile Include="MainLeget\PrijemIOtpremaKamiona\frmPregledacPlatforma.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="MainLeget\PrijemIOtpremaKamiona\PlatformaBaza.cs" />
+    <Compile Include="MainLeget\PrijemIOtpremaKamiona\frmPlatforma.Kapija.cs">
+      <DependentUpon>frmPlatforma.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MainLeget\PrijemIOtpremaKamiona\frmKapijaPlatforma.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MainLeget\PrijemIOtpremaKamiona\frmIzmenaVozila.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MainLeget\PrijemIOtpremaKamiona\frmVagaPlatforma.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MainLeget\PrijemIOtpremaKamiona\frmSkeniranjeKontejnera.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="MainLeget\PrijemIOtpremaKamiona\Pregledac.Designer.cs">
       <DependentUpon>Pregledac.cs</DependentUpon>
     </Compile>
@@ -6252,6 +6268,7 @@
     <EmbeddedResource Include="Izvestaji\rptCarinskaKnjiga.rdlc" />
     <EmbeddedResource Include="Izvestaji\rptPotvrdaUsluge.rdlc" />
     <EmbeddedResource Include="Izvestaji\rptCIRPregledac.rdlc" />
+    <EmbeddedResource Include="Izvestaji\rptEvidencijaIzmeneVozila.rdlc" />
     <EmbeddedResource Include="Izvestaji\rptZelTeretnica.rdlc" />
     <EmbeddedResource Include="Izvestaji\rptZapisnikOOstecenju.rdlc" />
     <EmbeddedResource Include="Izvestaji\Teretnica2.rdlc" />

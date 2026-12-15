@@ -326,7 +326,9 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
             }
         }
 
-        private void button5_Click(object sender, EventArgs e)
+        // Potvrdi RN Vaga (ranije klik na Radni nalog Vaga); poziva je forma Vaga (frmPlatforma.Kapija.cs).
+        // Vraća broj naloga za koje je vaganje aktivirano.
+        private int AktivirajVaganje()
         {
             // use the selectedRecord variable and Convert.ToString to avoid NRE
             //if (gridGroupingControl2.Table.SelectedRecords.Count > 0)
@@ -342,7 +344,7 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
             if (this.gridGroupingControl2.Table.SelectedRecords.Count == 0)
             {
                 MessageBox.Show("Izaberite nalog u tabeli.");
-                return;
+                return 0;
             }
 
             int aktivirano = 0;
@@ -379,9 +381,11 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
                 MessageBox.Show("Usluga vaganja je uspešno aktivirana.");
                 VratiPodatke();
             }
+            return aktivirano;
         }
 
-        private void button27_Click(object sender, EventArgs e)
+        // Potvrdi kapiju (ranije klik na Potvrdi kapiju); poziva je forma Kapija (frmPlatforma.Kapija.cs)
+        private void PotvrdiKapiju()
         {
             foreach (SelectedRecord selectedRecord in this.gridGroupingControl2.Table.SelectedRecords)
             {
@@ -523,11 +527,6 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
 
             }
             VratiPodatke();
-        }
-
-        private void button3_Click(object sender, EventArgs e)
-        {
-
         }
 
         // Pregledač (Pregledac-zahtevi.md, zadatak 3): nepravilnosti, CIR i dodatne usluge izabranog kontejnera
