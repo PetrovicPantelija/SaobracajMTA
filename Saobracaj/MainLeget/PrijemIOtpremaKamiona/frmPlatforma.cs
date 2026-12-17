@@ -200,12 +200,14 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
             this.gridGroupingControl2.TableDescriptor.VisibleColumns.Remove("OJIzdavanja");
             KoloneGrida.Primeni(gridGroupingControl2, KljucKolona);
             gridGroupingControl2.ShowGroupDropArea = true;
-            this.gridGroupingControl2.TopLevelGroupOptions.ShowFilterBar = true;
 
             foreach (GridColumnDescriptor column in this.gridGroupingControl2.TableDescriptor.Columns)
             {
                 column.AllowFilter = true;
             }
+
+            // Osveži ponovo puni tabelu, pa se boje redova ne dodaju dvaput
+            this.gridGroupingControl2.TableDescriptor.ConditionalFormats.Clear();
 
             // 1. Deo: Scenario = 1 i Pregledac = 0
             GridConditionalFormatDescriptor gcfdPun1 = new GridConditionalFormatDescriptor();
@@ -222,8 +224,22 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
             // Dodavanje u grid
             this.gridGroupingControl2.TableDescriptor.ConditionalFormats.Add(gcfdPun1);
             this.gridGroupingControl2.TableDescriptor.ConditionalFormats.Add(gcfdPun2);
-            GridDynamicFilter dynamicFilter = new GridDynamicFilter();
-            dynamicFilter.WireGrid(this.gridGroupingControl2);
+            PoveziExcelFilter();
+        }
+
+        // Filter kao u Excel-u (ikonica u zaglavlju kolone). Grid pri svakom novom DataSource pravi kolone iznova,
+        // pa se filter povezuje posle učitavanja; prethodno povezivanje se prvo uklanja da se ne gomila.
+        private GridExcelFilter gridExcelFilter;
+
+        private void PoveziExcelFilter()
+        {
+            if (gridExcelFilter != null)
+                gridExcelFilter.UnWireGrid(this.gridGroupingControl2);
+
+            // EnableDateFilter: za datumske kolone lista je drvo godina > mesec > dan
+            gridExcelFilter = new GridExcelFilter();
+            gridExcelFilter.EnableDateFilter = true;
+            gridExcelFilter.WireGrid(this.gridGroupingControl2);
         }
 
         private void gridGroupingControl2_TableControlCellClick(object sender, GridTableControlCellClickEventArgs e)

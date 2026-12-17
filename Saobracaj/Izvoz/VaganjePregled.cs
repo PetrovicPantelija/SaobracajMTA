@@ -1,6 +1,9 @@
 ﻿using Microsoft.Ajax.Utilities;
 using Microsoft.ReportingServices.Diagnostics.Internal;
+using Syncfusion.GridHelperClasses;
+using Syncfusion.Grouping;
 using Syncfusion.Windows.Forms;
+using Syncfusion.Windows.Forms.Grid.Grouping;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -154,41 +157,58 @@ namespace Saobracaj.Izvoz
             da.SelectCommand.Parameters.AddWithValue("@Cerada", Cerada);
             var ds = new System.Data.DataSet();
             da.Fill(ds);
-            dataGridView1.ReadOnly = true;
-            dataGridView1.DataSource = ds.Tables[0];
-
-            dataGridView1.BorderStyle = BorderStyle.None;
-            // 
-            dataGridView1.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            dataGridView1.DefaultCellStyle.SelectionBackColor = Color.FromArgb(90, 199, 249); // Selektovana boja
-            dataGridView1.DefaultCellStyle.SelectionForeColor = Color.White;
-            dataGridView1.BackgroundColor = Color.White;
-            dataGridView1.DefaultCellStyle.ForeColor = Color.FromArgb(51, 51, 54);
-            dataGridView1.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(240, 240, 248);
-            dataGridView1.RowHeadersDefaultCellStyle.BackColor = Color.FromArgb(240, 240, 248);
-            //Header
-            dataGridView1.EnableHeadersVisualStyles = false;
-            dataGridView1.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dataGridView1.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(51, 51, 54);
-            dataGridView1.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            Napuni(ds.Tables[0]);
         }
 
-        private void dataGridView1_SelectionChanged(object sender, EventArgs e)
+        // Syncfusion tabela sa filterom kao u Excel-u (ikonica u zaglavlju kolone). Grid pri svakom novom
+        // DataSource pravi kolone iznova, pa se filter povezuje posle učitavanja; prethodno povezivanje se prvo uklanja.
+        private GridExcelFilter gridExcelFilter;
+
+        private void Napuni(DataTable podaci)
         {
-            foreach(DataGridViewRow row in dataGridView1.Rows)
+            if (gridExcelFilter != null)
+                gridExcelFilter.UnWireGrid(gridGroupingControl1);
+
+            gridGroupingControl1.DataSource = podaci;
+            gridGroupingControl1.ShowGroupDropArea = true;
+            foreach (GridColumnDescriptor kolona in gridGroupingControl1.TableDescriptor.Columns)
+                kolona.AllowFilter = true;
+
+            // EnableDateFilter: za datumske kolone lista je drvo godina > mesec > dan
+            gridExcelFilter = new GridExcelFilter();
+            gridExcelFilter.EnableDateFilter = true;
+            gridExcelFilter.WireGrid(gridGroupingControl1);
+        }
+
+        // Izabrani kontejner: broj, KontID i ID reda (textBox1); false ako red nije izabran
+        private bool IzabraniKontejner()
+        {
+            Record zapis = null;
+            if (gridGroupingControl1.Table.SelectedRecords.Count > 0)
+                zapis = gridGroupingControl1.Table.SelectedRecords[0].Record;
+            else
+                zapis = gridGroupingControl1.Table.CurrentRecord;
+
+            if (zapis == null)
             {
-                if (row.Selected)
-                {
-                    textBox1.Text = row.Cells[0].Value.ToString();
-                    brojKontejnera = row.Cells["BrojKontejnera"].Value.ToString().TrimEnd();
-                  //  vrstaKontejnera = row.Cells["VrstaKontejnera"].Value.ToString();
-                    // u prikazu „Izvagani kontejneri“ ID je ID vaganja, a kontejner je u koloni KontID
-                    string kolonaKontejnera = dataGridView1.Columns.Contains("KontID") ? "KontID" : "ID";
-                    KontID = Convert.ToInt32(row.Cells[kolonaKontejnera].Value.ToString());
-                   // Vozilo = row.Cells["Vozilo"].Value.ToString();
-                   // Vozac = row.Cells["Vozac"].Value.ToString();
-                }
+                MessageBox.Show("Izaberite kontejner u tabeli.");
+                return false;
             }
+
+            textBox1.Text = Convert.ToString(zapis.GetValue("ID"));
+            brojKontejnera = Convert.ToString(zapis.GetValue("BrojKontejnera")).TrimEnd();
+            // u prikazu „Izvagani kontejneri“ ID je ID vaganja, a kontejner je u koloni KontID
+            string kolonaKontejnera = gridGroupingControl1.TableDescriptor.Fields.IndexOf("KontID") >= 0 ? "KontID" : "ID";
+            KontID = Convert.ToInt32(Convert.ToString(zapis.GetValue(kolonaKontejnera)));
+            return true;
+        }
+
+        private void OtvoriVaganje()
+        {
+            if (!IzabraniKontejner())
+                return;
+            Vaganje frm = new Vaganje(brojKontejnera, KontID, Vozilo, Vozac);
+            frm.Show();
         }
 
         private void toolStripButton1_Click(object sender, EventArgs e)
@@ -204,8 +224,7 @@ namespace Saobracaj.Izvoz
 
         private void button4_Click(object sender, EventArgs e)
         {
-            Vaganje frm = new Vaganje(brojKontejnera, KontID, Vozilo, Vozac);
-            frm.Show();
+            OtvoriVaganje();
         }
 
         private void button5_Click(object sender, EventArgs e)
@@ -215,65 +234,23 @@ namespace Saobracaj.Izvoz
             var da = new SqlDataAdapter(select, conn);
             var ds = new System.Data.DataSet();
             da.Fill(ds);
-            dataGridView1.ReadOnly = true;
-            dataGridView1.DataSource = ds.Tables[0];
-
-            dataGridView1.BorderStyle = BorderStyle.None;
-
-            // 
-
-            dataGridView1.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            dataGridView1.DefaultCellStyle.SelectionBackColor = Color.FromArgb(90, 199, 249); // Selektovana boja
-            dataGridView1.DefaultCellStyle.SelectionForeColor = Color.White;
-            dataGridView1.BackgroundColor = Color.White;
-            dataGridView1.DefaultCellStyle.ForeColor = Color.FromArgb(51, 51, 54);
-            dataGridView1.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(240, 240, 248);
-            dataGridView1.RowHeadersDefaultCellStyle.BackColor = Color.FromArgb(240, 240, 248);
-
-
-            //Header
-            dataGridView1.EnableHeadersVisualStyles = false;
-            dataGridView1.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dataGridView1.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(51, 51, 54);
-            dataGridView1.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            Napuni(ds.Tables[0]);
         }
 
         private void toolStripButton3_Click(object sender, EventArgs e)
         {
-            this.Text = "SPISAK KONTEJNERA ZA KOJE JE URADJENO VAGANJE"; 
+            this.Text = "SPISAK KONTEJNERA ZA KOJE JE URADJENO VAGANJE";
             var select = "Select VagANJE.ID, IzvozKonacna.ID as KontID, IzvozKonacna.BrojKontejnera , Vaganje.Kamion, Vaganje.VagarskaPotvrdaBroj, Vaganje.Bruto, Vaganje.Neto, Vaganje.Tara, Vaganje.DatumMerenja, Vaganje.Korisnik, IzvozKonacna.IDVaganja,  IzvozKonacna.Cirada from Vaganje inner join IzvozKonacna on IzvozKonacna.ID = Vaganje.IzvozKonacnaID where IDVaganja <> 0 ORDER BY Vaganje.ID desc";
             SqlConnection conn = new SqlConnection(connection);
             var da = new SqlDataAdapter(select, conn);
             var ds = new System.Data.DataSet();
             da.Fill(ds);
-            dataGridView1.ReadOnly = true;
-            dataGridView1.DataSource = ds.Tables[0];
-
-            dataGridView1.BorderStyle = BorderStyle.None;
-
-            // 
-
-            dataGridView1.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            dataGridView1.DefaultCellStyle.SelectionBackColor = Color.FromArgb(90, 199, 249); // Selektovana boja
-            dataGridView1.DefaultCellStyle.SelectionForeColor = Color.White;
-            dataGridView1.BackgroundColor = Color.White;
-            dataGridView1.DefaultCellStyle.ForeColor = Color.FromArgb(51, 51, 54);
-            dataGridView1.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(240, 240, 248);
-            dataGridView1.RowHeadersDefaultCellStyle.BackColor = Color.FromArgb(240, 240, 248);
-
-
-            //Header
-            dataGridView1.EnableHeadersVisualStyles = false;
-            dataGridView1.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dataGridView1.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(51, 51, 54);
-            dataGridView1.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-
+            Napuni(ds.Tables[0]);
         }
 
         private void toolStripButton2_Click(object sender, EventArgs e)
         {
-            Vaganje frm = new Vaganje(brojKontejnera, KontID, Vozilo, Vozac);
-            frm.Show();
+            OtvoriVaganje();
         }
     }
 }

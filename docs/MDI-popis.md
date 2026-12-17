@@ -20,9 +20,9 @@ Verzija 1, 14.12.2026. Specifikacija „Comboboxovi-i-MDI“, Zadatak 2 (tačke 
 | M-03 | `Podesavanje1` | Partneri | `frmPartnerji` | **već ugrađena** | `OtvoriFormuSaPravom`; stari `Show()` je u komentaru. Nema izmene |
 | M-04 | `PretovariPrijem` | Prijem | `frmPretovarPrijem` | `Show` | |
 | M-05 | `frmPrijemIOtpremaKamiona1` | PREGLEDAČ | `Pregledac` | `Show` | **Ugradnja je postojala, pa je stavljena u komentar** i vraćena na `Show()`. Pre izmene treba saznati zašto |
-| M-06 | `frmPrijemIOtpremaPlatforma` | Prijem | `frmPlatforma` | `Show` | |
-| M-07 | isti | Otprema | `frmPlatformaOtprema` | `Show` | |
-| M-08 | isti | Vaga | `VaganjePregled` | `Show` | |
+| M-06 | `frmPrijemIOtpremaPlatforma` | Prijem | `frmPlatforma` | **ugrađena 17.12.2026.** | `OtvoriIzForme`, bez provere prava (kartica nije proverena) |
+| M-07 | isti | Otprema | `frmPlatformaOtprema` | **ugrađena 17.12.2026.** | isto |
+| M-08 | isti | Vaga | `VaganjePregled` | **ugrađena 17.12.2026.** | isto; tabela je sada Syncfusion `GridGroupingControl` sa Excel filterom |
 | M-09 | `frmPrijemIOtpremaCerada` | Prijem | `frmCerada` | `Show` | |
 | M-10 | isti | Otprema | `frmCeradaOtprema` | `Show` | |
 | M-11 | isti | Vaga | `VaganjePregled(2)` | `ShowDialog` | Posle `ShowDialog` nema koda koji čeka rezultat, pa ugradnja ne menja ponašanje |

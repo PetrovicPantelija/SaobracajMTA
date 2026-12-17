@@ -195,7 +195,6 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
 
             gridGroupingControl2.DataSource = ds.Tables[0];
             gridGroupingControl2.ShowGroupDropArea = true;
-            this.gridGroupingControl2.TopLevelGroupOptions.ShowFilterBar = true;
             KoloneGrida.Primeni(gridGroupingControl2, KljucGrid);
 
             foreach (GridColumnDescriptor column in this.gridGroupingControl2.TableDescriptor.Columns)
@@ -229,9 +228,22 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
             //gcfd3.Expression = "(RadniNalogInterniPotvrda.KapijaUlaz >= 1 AND RadniNalogInterniPotvrda.Kalmar = 0)  OR (RadniNalogInterniPotvrda.Kalmar = 1 AND RadniNalogInterniPotvrda.Pregledac = 2)";
             //this.gridGroupingControl2.TableDescriptor.ConditionalFormats.Add(gcfd3);
 
-            GridDynamicFilter dynamicFilter = new GridDynamicFilter();
-            dynamicFilter.WireGrid(this.gridGroupingControl2);
+            PoveziExcelFilter();
+        }
 
+        // Filter kao u Excel-u (ikonica u zaglavlju kolone). Grid pri svakom novom DataSource pravi kolone iznova,
+        // pa se filter povezuje posle učitavanja; prethodno povezivanje se prvo uklanja da se ne gomila.
+        private GridExcelFilter gridExcelFilter;
+
+        private void PoveziExcelFilter()
+        {
+            if (gridExcelFilter != null)
+                gridExcelFilter.UnWireGrid(this.gridGroupingControl2);
+
+            // EnableDateFilter: za datumske kolone lista je drvo godina > mesec > dan
+            gridExcelFilter = new GridExcelFilter();
+            gridExcelFilter.EnableDateFilter = true;
+            gridExcelFilter.WireGrid(this.gridGroupingControl2);
         }
         private void button9_Click(object sender, EventArgs e)
         {
@@ -336,6 +348,15 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
         private void frmPlatformaOtprema_Load(object sender, EventArgs e)
         {
             var meni = KoloneGrida.Ukljuci(gridGroupingControl2, KljucGrid);
+            // Tabela se puni pri otvaranju, ne tek na Refresh (isto kao Prijem)
+            try
+            {
+                VratiPodatke();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Nalozi nisu učitani: " + ex.Message, Text, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }
