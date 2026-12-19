@@ -57,6 +57,8 @@ namespace Saobracaj
             PostaviMaksimalneGranice();
             ShowHome();
             Korisnik = korisnik.ToLower().TrimEnd();
+            // korisnik i „Skupi meni“ na dnu levog menija (NewMain.Meni.cs)
+            PostaviDonjiDeoMenija(korisnik.Trim());
             // tabela Podesavanja (firma, putanje, mail, HR pravila); bez tabele program radi kao do sada
             Saobracaj.Administracija.Podesavanja.Ucitaj();
         }

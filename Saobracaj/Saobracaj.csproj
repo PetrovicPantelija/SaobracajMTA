@@ -2460,6 +2460,10 @@
     <Compile Include="MainLeget\NewMain.Designer.cs">
       <DependentUpon>NewMain.cs</DependentUpon>
     </Compile>
+    <Compile Include="MainLeget\NewMain.Meni.cs">
+      <DependentUpon>NewMain.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="MainLeget\Podesavanjesistema\Podesavanje1.cs">
       <SubType>Form</SubType>
     </Compile>
