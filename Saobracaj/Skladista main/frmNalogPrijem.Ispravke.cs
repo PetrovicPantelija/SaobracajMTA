@@ -9,6 +9,26 @@ namespace Saobracaj.Skladista_main
     // Granice brojčanih polja se postavljaju posle InitializeComponent, da se dizajner ne menja.
     public partial class frmNalogPrijem
     {
+        // Klijent 4.1: C7 upisan na nalogu nije ostajao u bazi (test 19.12.2026: posle Snimi i ponovnog otvaranja polje je prazno),
+        // pa ga prijemnica nije imala odakle da povuče. Upisuje se direktno na nalog i na njegov magacinski predmet.
+        private void SnimiSmestajniDokumentNaloga(int nalogID, string smestajniDokument)
+        {
+            if (nalogID <= 0 || string.IsNullOrWhiteSpace(smestajniDokument))
+                return;
+            using (var conn = new System.Data.SqlClient.SqlConnection(connection))
+            {
+                conn.Open();
+                using (var cmd = new System.Data.SqlClient.SqlCommand(
+                    "UPDATE RadniNalogSkladista SET SmestajniDokument = @SD WHERE ID = @ID; " +
+                    "UPDATE MagacinskiPredmet SET BrojJCI = @SD WHERE RN = @ID", conn))
+                {
+                    cmd.Parameters.AddWithValue("@SD", smestajniDokument.Trim());
+                    cmd.Parameters.AddWithValue("@ID", nalogID);
+                    cmd.ExecuteNonQuery();
+                }
+            }
+        }
+
         private void PodesiBrojcanaPolja()
         {
             // ISP-05: granice koje primaju kontejner (kg) i vrednost pošiljke; PDV i carina su procenti

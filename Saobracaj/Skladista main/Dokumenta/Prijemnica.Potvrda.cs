@@ -163,8 +163,9 @@ namespace Saobracaj.Skladista_main.Dokumenta
         // Spisak polja magacinskog predmeta (po nalogu prijemnice) koja nisu popunjena; prazan tekst = popunjen.
         private string NepopunjenaPoljaMagacinskogPredmeta()
         {
-            int nalogID = VratiNalogIDF();
-            if (nalogID <= 0)
+            // MagacinskiPredmet.RN je ID naloga skladišta (txtID), isto kao u PreuzmiZaglavljeNaloga; VratiNalogIDF vraća ID internog RN20
+            int nalogID;
+            if (!int.TryParse(txtID.Text, out nalogID) || nalogID <= 0)
                 return "";   // prijemnica bez naloga (stariji tok): nema šta da se proverava
             using (var conn = new SqlConnection(connection))
             using (var cmd = new SqlCommand(

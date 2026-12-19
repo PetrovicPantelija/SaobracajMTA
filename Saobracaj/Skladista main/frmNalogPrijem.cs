@@ -686,6 +686,7 @@ namespace Saobracaj.Skladista_main
                                   Convert.ToDateTime(planiranoVremePrijem.Value), Convert.ToDateTime(novoVremePrijem.Value), vaganje, adr, posebniUslovi, 0,
                                   txtNapomena.Text.ToString().TrimEnd(), inspekcijskiTretman, vlasnikRobe, opisRobe, magacinskiBroj, ostalaSkladista, smestajniDokument, upisPodatakaUMP, godina);
 
+                    SnimiSmestajniDokumentNaloga(Convert.ToInt32(txtID.Text), smestajniDokument);   // 4.1: procedura ga ne upisuje u svakoj bazi
                     VratiPodatkeMP();
                 }
                 SnimiKontejnere();
