@@ -113,6 +113,20 @@ namespace Saobracaj.Skladista_main.Dokumenta
                     }
                 }
 
+                // Magacinski predmet mora biti popunjen da bi roba ušla u magacinsku knjigu (primedba klijenta 3.5).
+                // Valuta i vrednost nisu uslov. Isključuje se podešavanjem Carina.MP.ObaveznoZaPotvrdu = 0.
+                if (Administracija.Podesavanja.Get("Carina.MP.ObaveznoZaPotvrdu", "1").Trim() != "0")
+                {
+                    string nepotpuno = NepopunjenaPoljaMagacinskogPredmeta();
+                    if (nepotpuno != "")
+                    {
+                        MessageBox.Show("Magacinski predmet nije popunjen, potvrda nije moguća.\n\nNedostaje: " + nepotpuno
+                            + "\n\nDopunite magacinski predmet na nalogu za prijem (Snimi), pa potvrdite prijemnicu.",
+                            "Potvrdi prijemnicu", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
+                }
+
                 if (MessageBox.Show("Potvrđuje se prijemnica " + txtPrijemnica.Text + ": status ZA i knjiženje u promet skladišta.\n"
                         + "Posle potvrde stavke i palete menja samo korisnik sa pravom korekcije." + napomena + "\n\nNastaviti?",
                         "Potvrdi prijemnicu", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
@@ -143,6 +157,37 @@ namespace Saobracaj.Skladista_main.Dokumenta
             catch (Exception ex)
             {
                 MessageBox.Show("Prijemnica nije potvrđena: " + ex.Message);
+            }
+        }
+
+        // Spisak polja magacinskog predmeta (po nalogu prijemnice) koja nisu popunjena; prazan tekst = popunjen.
+        private string NepopunjenaPoljaMagacinskogPredmeta()
+        {
+            int nalogID = VratiNalogIDF();
+            if (nalogID <= 0)
+                return "";   // prijemnica bez naloga (stariji tok): nema šta da se proverava
+            using (var conn = new SqlConnection(connection))
+            using (var cmd = new SqlCommand(
+                "SELECT mp.MB, mp.VlasnikRobe, mp.SifraSkladista, mp.Koleta, mp.Neto, mp.Bruto, mp.BrojJCI " +
+                "FROM MagacinskiPredmet mp WHERE mp.RN = @RN", conn))
+            {
+                cmd.Parameters.AddWithValue("@RN", nalogID);
+                conn.Open();
+                using (var dr = cmd.ExecuteReader())
+                {
+                    if (!dr.Read())
+                        return "magacinski predmet nije otvoren";
+                    var fali = new System.Collections.Generic.List<string>();
+                    Func<string, decimal> broj = k => dr[k] == DBNull.Value ? 0m : Convert.ToDecimal(dr[k]);
+                    if (broj("MB") <= 0) fali.Add("magacinski broj");
+                    if (broj("VlasnikRobe") <= 0) fali.Add("vlasnik robe");
+                    if (dr["SifraSkladista"] == DBNull.Value || dr["SifraSkladista"].ToString().Trim() == "") fali.Add("skladište");
+                    if (broj("Koleta") <= 0) fali.Add("koleta");
+                    if (broj("Neto") <= 0) fali.Add("neto");
+                    if (broj("Bruto") <= 0) fali.Add("bruto");
+                    if (dr["BrojJCI"] == DBNull.Value || dr["BrojJCI"].ToString().Trim() == "") fali.Add("broj C7 (smeštajni dokument)");
+                    return string.Join(", ", fali);
+                }
             }
         }
 

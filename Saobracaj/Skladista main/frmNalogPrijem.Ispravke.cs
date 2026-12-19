@@ -16,6 +16,22 @@ namespace Saobracaj.Skladista_main
             PostaviMaksimum(999999999.999m, txtNeto, txtBruto, txtNetoE, txtBrutoE, txtVrednost, txtVrednostE);
             PostaviMaksimum(100m, txtPDV, txtCarina);
 
+            // Primedba klijenta 3.2: carina težinu zaokružuje na 2 decimale, koleta i paleta su celi brojevi;
+            // količina po JM ostaje na 3 decimale (dopunska jedinica: KG, M3, LT)
+            foreach (var tezina in new[] { txtNeto, txtBruto, txtNetoE, txtBrutoE })
+            {
+                var t = tezina;
+                t.DecimalPlaces = 2;
+                t.ValueChanged += (s, e) =>
+                {
+                    decimal zaokruzeno = Math.Round(t.Value, 2, MidpointRounding.AwayFromZero);
+                    if (zaokruzeno != t.Value)
+                        t.Value = zaokruzeno;
+                };
+            }
+            foreach (var cele in new[] { txtKoleta, txtKoletaE, txtPaleta })
+                cele.DecimalPlaces = 0;
+
             // RAZ-01/02: tarifni broj je tekst od 8 (ili 10) cifara, sa vodećom nulom; brojčano polje iz dizajnera se skriva
             NapraviPoljeTarifnogBroja();
             // dvoklik na naimenovanje (obrada iz dizajnera puni polja) pamti učitani broj, da izmena starog naimenovanja prođe

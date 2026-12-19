@@ -70,7 +70,19 @@ WHERE rns.ID = @RN";
                 {
                     if (!dr.Read())
                         return;
-                    Dopuni(txtSmestajniDokument, NormalizujBrojC7(dr["BrojC7"].ToString()));
+                    // Primedba klijenta 4.1: C7 uneta na nalogu posle prvog otvaranja prijemnice mora da se povuče.
+                    // Dok prijemnica nije potvrđena (ZA), broj sa naloga zamenjuje stari; posle potvrde ostaje kako je.
+                    string c7Nalog = NormalizujBrojC7(dr["BrojC7"].ToString());
+                    bool potvrdjena = false;
+                    if (txtPrijemnica.Text != "")
+                    {
+                        UcitajStatusPrijemnice();
+                        potvrdjena = StatusPrijemnice == "ZA";
+                    }
+                    if (!potvrdjena && c7Nalog.Trim() != "")
+                        txtSmestajniDokument.Text = c7Nalog;
+                    else
+                        Dopuni(txtSmestajniDokument, c7Nalog);
                     Dopuni(txtVrstaRobe, dr["OpisRobe"].ToString());
                     Dopuni(txtPIB, dr["PIB"].ToString());
                     Dopuni(txtNacinPakovanja, dr["NacinPakovanja"].ToString());

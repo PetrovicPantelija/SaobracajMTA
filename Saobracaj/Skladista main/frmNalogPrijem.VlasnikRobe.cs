@@ -47,7 +47,49 @@ namespace Saobracaj.Skladista_main
                 vlasnikIzabran = cboVlasnikRobe.SelectedValue == null ? (int?)null : Convert.ToInt32(cboVlasnikRobe.SelectedValue);
                 cboVlasnikRobe_Leave(cboVlasnikRobe, EventArgs.Empty);   // PIB, šifra i naziv odmah, ne tek po izlasku iz polja
             };
+            InitStampaSaglasnosti();
             Load += (s, e) => PrikaziVlasnikaKomercijalnog();   // posle frmNalogPrijem_Load (liste i podaci naloga)
+        }
+
+        // Primedba klijenta 3.3: dugme "Stampaj saglasnost" na nalogu za prijem (isti izvestaj kao
+        // "Saglasnost za carinu" u pregledu naloga: rpt_CarinskoObelezje + rptSaglasnost.rdlc, tip 0)
+        private void InitStampaSaglasnosti()
+        {
+            var btn = new Button
+            {
+                Text = "Stampaj saglasnost",
+                AutoSize = true,
+                Dock = DockStyle.Left,
+                Font = button2.Font,
+                ForeColor = button2.ForeColor,
+                FlatStyle = button2.FlatStyle,
+                Margin = button2.Margin,
+                UseVisualStyleBackColor = true
+            };
+            btn.FlatAppearance.BorderSize = 0;
+            btn.FlatAppearance.MouseDownBackColor = button2.FlatAppearance.MouseDownBackColor;
+            btn.FlatAppearance.MouseOverBackColor = button2.FlatAppearance.MouseOverBackColor;
+            btn.Click += (s, e) =>
+            {
+                int nalogID;
+                if (!int.TryParse((txtID.Text ?? "").Trim(), out nalogID) || nalogID <= 0)
+                {
+                    MessageBox.Show("Nalog nije izabran ili jos nije snimljen.", "Stampaj saglasnost", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+                try
+                {
+                    new Saobracaj.Skladista.frmIzvestajCarinskoObelezje(nalogID, 0).ShowDialog();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Saglasnost nije moguce prikazati: " + ex.Message, "Stampaj saglasnost");
+                }
+            };
+
+            var traka = button2.Parent;
+            traka.Controls.Add(btn);
+            traka.Controls.SetChildIndex(btn, traka.Controls.GetChildIndex(button2));
         }
 
         // komercijalni nalog: status NOVI ili KOMERCIJALNINALOG (LO nalog ima magacinski predmet)

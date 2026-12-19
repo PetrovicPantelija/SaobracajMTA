@@ -417,7 +417,7 @@ namespace Saobracaj.Skladista_main
 
                 // 4. Špediter
                 DataTable dtSpediteri = UcitajTabelu("SELECT PaSifra, PaNaziv FROM Partnerji WHERE Spediter = 1 ORDER BY PaSifra DESC");
-                PostaviCombo(cboSpediterPrijem, dtSpediteri, "PaNaziv", "PaSifra");
+                PostaviCombo(cboSpediterPrijem, dtSpediteri, "PaNaziv", "PaSifra", defaultIndex: -1);   // špediter prazan; bira se kucanjem početnih slova
 
                 // 5. Kontakt osoba špeditera (sa parametrom radi bezbednosti)
                 if (cboSpediterPrijem.SelectedValue != null && int.TryParse(cboSpediterPrijem.SelectedValue.ToString(), out int spediterSifra))
@@ -1274,8 +1274,14 @@ namespace Saobracaj.Skladista_main
 
                 int id;
 
+                // Primedba klijenta 3.1: red sa praznim nazivom se nudi ponovo samo dok ga nijedan nalog ni magacinski predmet
+                // ne koristi; inače bi se isti broj (27) ponudio i posle dodele. Provera važi za carinske brojeve.
+                string slobodan = Vrsta == "Carinsko" && !komercijalno
+                    ? " AND NOT EXISTS (SELECT 1 FROM RadniNalogSkladista r WHERE r.MagacinskiBroj = " + tabela + ".ID AND r.VrstaRN = 'Carinsko')"
+                      + " AND NOT EXISTS (SELECT 1 FROM MagacinskiPredmet m WHERE m.MB = " + tabela + ".ID)"
+                    : "";
                 using (SqlCommand cmd = new SqlCommand(
-                    $"SELECT ISNULL(MIN(ID), 0) FROM {tabela} WHERE Naziv = ''", conn))
+                    $"SELECT ISNULL(MIN(ID), 0) FROM {tabela} WHERE Naziv = ''" + slobodan, conn))
                 {
                     id = Convert.ToInt32(cmd.ExecuteScalar());
                 }
@@ -1332,6 +1338,13 @@ namespace Saobracaj.Skladista_main
 
                     string naziv = txtMbNaziv.Text.Trim();
 
+                    // Primedba klijenta 3.1: broj dodeljuje program (broj/godina), ručni unos broja se ne prihvata.
+                    if (System.Text.RegularExpressions.Regex.IsMatch(naziv, @"^\d+\s*/\s*\d{2,4}$"))
+                    {
+                        MessageBox.Show("Magacinski broj ne može da se upisuje ručno: dodeljuje ga program. U naziv upišite opis, a ne broj.", "Snimi");
+                        return;
+                    }
+
                     using (SqlConnection conn = new SqlConnection(connection))
                     {
                         conn.Open();
@@ -1365,6 +1378,9 @@ namespace Saobracaj.Skladista_main
 
                     // Aktivan = 1;
                     panelMPEdit.Visible = false;
+                    string dodeljen = MagacinskiBrojOznaka.Za(connection, magacinskiBroj);
+                    if (dodeljen != "")
+                        MessageBox.Show("Magacinski broj: " + dodeljen, "Snimi");
                 }
             }
             catch (Exception ex)
