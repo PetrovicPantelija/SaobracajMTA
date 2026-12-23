@@ -1097,11 +1097,19 @@ namespace Saobracaj.Zeleznicki.Forme
             return new[] { z, p, s };
         }
 
+        // Naziv firme na svim izveštajima modula Železnički transport (teretnica, nalog za prevoz). Kod Legeta prevoz radi OBL Logistic;
+        // ostale firme imaju svoj naziv iz Config.cs.
+        internal static string NazivFirme()
+        {
+            return Saobracaj.Sifarnici.frmLogovanje.Firma == "Leget" ? "OBL LOGISTIC DOO SREMSKA MITROVICA"
+                : Saobracaj.MainLeget.PrijemIOtpremaKamiona.PregledacIzvestaji.NazivFirme();
+        }
+
         // Izveštaj sa podacima teretnice (koristi ga prozor za pregled i štampu)
         public static void Postavi(LocalReport r, int teretnicaId)
         {
             var c = ZelTeretniceServis.Izvestaj(teretnicaId);
-            var t = Tabele(c, Saobracaj.MainLeget.PrijemIOtpremaKamiona.PregledacIzvestaji.NazivFirme(), Saobracaj.MainLeget.PrijemIOtpremaKamiona.PregledacIzvestaji.Logo());
+            var t = Tabele(c, NazivFirme(), Saobracaj.MainLeget.PrijemIOtpremaKamiona.PregledacIzvestaji.Logo());
             r.ReportEmbeddedResource = Izvestaj;
             r.DataSources.Clear();
             foreach (var d in t) r.DataSources.Add(new ReportDataSource(d.TableName, d));
