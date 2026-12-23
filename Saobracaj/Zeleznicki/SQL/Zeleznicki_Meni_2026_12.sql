@@ -70,7 +70,7 @@ INSERT INTO @kartice (Grupa, Naziv) VALUES
     (N'Dokumenta', N'Trase'), (N'Dokumenta', N'Train'), (N'Dokumenta', N'Nalozi za prevoz'), (N'Dokumenta', N'TrainList'), (N'Dokumenta', N'Teretnice'),
     (N'Dokumenta', N'Prijava masinovodje'), (N'Dokumenta', N'Prijave terenaca'),
     (N'Analize', N'Analiza prijava masinovodja'), (N'Analize', N'Analiza prijava terenaca'),
-    (N'Analize', N'Pregled zeleznickog saobracaja');
+    (N'Analize', N'Pregled zeleznickog saobracaja'), (N'Analize', N'Dashboard');
 
 DECLARE @Sablon int = (SELECT TOP (1) ID FROM dbo.mainNoviKartice WHERE MainID = @AdminMain AND Parent IS NULL ORDER BY ID);
 IF @Sablon IS NULL

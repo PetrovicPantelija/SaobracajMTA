@@ -751,7 +751,7 @@ namespace Saobracaj.Zeleznicki.Forme
 
         public static void Postavi(LocalReport r, int nalogId)
         {
-            var t = Tabele(ZelNalogServis.Nalog(nalogId), ZelTeretnicaStampa.NazivFirme(), Saobracaj.MainLeget.PrijemIOtpremaKamiona.PregledacIzvestaji.Logo());
+            var t = Tabele(ZelNalogServis.Nalog(nalogId), ZelTeretnicaStampa.NazivFirme(), ZelTeretnicaStampa.Logo());
             r.ReportEmbeddedResource = Izvestaj;
             r.DisplayName = "Nalog za prevoz " + nalogId.ToString(CultureInfo.InvariantCulture);
             r.DataSources.Clear();

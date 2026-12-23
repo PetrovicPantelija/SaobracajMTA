@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Data;
 using System.Drawing;
 using System.Globalization;
+using System.IO;
 using System.Linq;
 using System.Windows.Forms;
 
@@ -1105,11 +1106,35 @@ namespace Saobracaj.Zeleznicki.Forme
                 : Saobracaj.MainLeget.PrijemIOtpremaKamiona.PregledacIzvestaji.NazivFirme();
         }
 
+        // Logo na istim izveštajima: kod Legeta logo OBL Logistic (Zeleznicki\Slike\OBLLogistic.png, ugrađeni resurs);
+        // ostale firme nemaju logo u resursima. null = bez logotipa.
+        internal static byte[] Logo()
+        {
+            if (Saobracaj.Sifarnici.frmLogovanje.Firma != "Leget")
+                return null;
+            try
+            {
+                using (var s = typeof(ZelTeretnicaStampa).Assembly.GetManifestResourceStream("Saobracaj.Zeleznicki.Slike.OBLLogistic.png"))
+                {
+                    if (s == null) return null;
+                    using (var ms = new MemoryStream())
+                    {
+                        s.CopyTo(ms);
+                        return ms.ToArray();
+                    }
+                }
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
         // Izveštaj sa podacima teretnice (koristi ga prozor za pregled i štampu)
         public static void Postavi(LocalReport r, int teretnicaId)
         {
             var c = ZelTeretniceServis.Izvestaj(teretnicaId);
-            var t = Tabele(c, NazivFirme(), Saobracaj.MainLeget.PrijemIOtpremaKamiona.PregledacIzvestaji.Logo());
+            var t = Tabele(c, NazivFirme(), Logo());
             r.ReportEmbeddedResource = Izvestaj;
             r.DataSources.Clear();
             foreach (var d in t) r.DataSources.Add(new ReportDataSource(d.TableName, d));

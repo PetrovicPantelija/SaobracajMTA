@@ -89,6 +89,7 @@ namespace Saobracaj.MainLeget.Zeleznicki
             Dodaj("Analiza prijava masinovodja", () => new frmZelPrijaveAnaliza());
             Dodaj("Analiza prijava terenaca", () => new frmZelSmeneAnaliza());
             Dodaj("Pregled zeleznickog saobracaja", () => new frmZelPregled());
+            Dodaj("Dashboard", () => new frmZelDashboard());
         }
     }
 }

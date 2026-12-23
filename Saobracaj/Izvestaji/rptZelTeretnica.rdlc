@@ -211,9 +211,9 @@
         <MIMEType>image/png</MIMEType>
         <Sizing>FitProportional</Sizing>
         <Top>0cm</Top>
-        <Left>21.2cm</Left>
+        <Left>24.8cm</Left>
         <Height>1.6cm</Height>
-        <Width>6cm</Width>
+        <Width>2.4cm</Width>
         <Visibility>
           <Hidden>=IsNothing(First(Fields!Logo.Value, "Zaglavlje"))</Hidden>
         </Visibility>
