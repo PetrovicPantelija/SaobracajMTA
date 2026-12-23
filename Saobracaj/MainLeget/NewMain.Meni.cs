@@ -20,8 +20,8 @@ namespace Saobracaj
         private const int UskiMeniSirina = 64;
         private const int IkonaVisina = 40;
         private const int DonjiDeoVisina = 104;
-        private const int CentarIkone = 33;      // dugme modula: Left 3 + ImageMargin 20 + pola ikonice 10
-        private const int TekstOdIvice = 61;
+        private const int CentarIkone = 30;      // dugme modula: ImageMargin 20 + pola ikonice 10
+        private const int TekstOdIvice = 58;
 
         private static readonly Color MeniPozadina = Color.FromArgb(32, 61, 85);
         private static readonly Color MeniPreko = Color.FromArgb(48, 82, 110);
@@ -71,6 +71,9 @@ namespace Saobracaj
 
             flowLayoutPanel1.Anchor = AnchorStyles.Top | AnchorStyles.Left;
             flowLayoutPanel1.AutoScroll = true;
+            // Dugmad modula stoje jedno do drugog, celom širinom menija; usku traku sa ikonicama prati ista margina
+            foreach (Control c in flowLayoutPanel1.Controls)
+                c.Margin = Padding.Empty;
 
             var levi = splitContainer2.Panel1;
             levi.BackColor = MeniPozadina;
