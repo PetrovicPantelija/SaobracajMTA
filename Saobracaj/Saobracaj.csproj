@@ -2396,6 +2396,11 @@
     <Compile Include="Zeleznicki\Forme\frmZelTeretnice.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Zeleznicki\Pravila\ZelNalogPravila.cs" />
+    <Compile Include="Zeleznicki\Podaci\ZelNalogServis.cs" />
+    <Compile Include="Zeleznicki\Forme\frmZelNalozi.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="MainLeget\Drumski\Drumski1.Designer.cs">
       <DependentUpon>Drumski1.cs</DependentUpon>
     </Compile>
@@ -6284,6 +6289,7 @@
     <EmbeddedResource Include="Izvestaji\rptCIRPregledac.rdlc" />
     <EmbeddedResource Include="Izvestaji\rptEvidencijaIzmeneVozila.rdlc" />
     <EmbeddedResource Include="Izvestaji\rptZelTeretnica.rdlc" />
+    <EmbeddedResource Include="Izvestaji\rptZelNalog.rdlc" />
     <EmbeddedResource Include="Izvestaji\rptZapisnikOOstecenju.rdlc" />
     <EmbeddedResource Include="Izvestaji\Teretnica2.rdlc" />
     <EmbeddedResource Include="Izvestaji\TeretnicaProba.rdlc" />

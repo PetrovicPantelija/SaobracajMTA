@@ -30,6 +30,9 @@ namespace Saobracaj.Zeleznicki.Podaci
             new[] { "FK_ZelTeretnice", "Train ili pravac ima teretnicu; prvo obrišite teretnicu." },
             new[] { "FK_ZelPrijaveLokomotiva_Train", "Train ima prijave lokomotiva; prvo uklonite vezu sa prijavama." },
             new[] { "FK_ZelSmene_Train", "Train je naveden u smenama; prvo uklonite vezu sa smenama." },
+            new[] { "CK_ZelTrain_Smer", "Train je dolazni ili odlazni." },
+            new[] { "'InternaOznaka'", "Baza nije dopunjena za ovu verziju programa. Pustite Zeleznicki\\SQL\\Zeleznicki_Nalog_2026_12.sql." },
+            new[] { "FK_ZelNalozi_Train", "Train ima nalog za prevoz; prvo obrišite nalog." },
             new[] { "FK_ZelTrainListe_Pravac", "Pravac ima TrainList; prvo obrišite TrainList." }
         };
 
@@ -130,7 +133,7 @@ namespace Saobracaj.Zeleznicki.Podaci
             }
         }
 
-        const string KoloneTrain = "ID,PlatilacID,OrganizatorID,PreuzimaOdID,PredajeOperateruID,TipPrevozaID,StatusID,OtpravnaID,UputnaID,Stanica1ID,Stanica2ID,Stanica3ID,ETD,Napomena,IzvorniID,"
+        const string KoloneTrain = "ID,PlatilacID,OrganizatorID,PreuzimaOdID,PredajeOperateruID,TipPrevozaID,StatusID,OtpravnaID,UputnaID,Stanica1ID,Stanica2ID,Stanica3ID,ETD,Napomena,InternaOznaka,Smer,IzvorniID,"
             + "CreatedBy,CreatedAt,ModifiedBy,ModifiedAt,RowVersion";
         const string KolonePravac = "ID,TrainID,Pravac,OdStaniceID,DoStaniceID,NHMID,BrutoT,NetoT,TaraT,BrojKola,DuzinaM,SerijaVagonaID,RIDBroj,OMBroj,IzvorZbirova,TrainListID,"
             + "CreatedBy,CreatedAt,ModifiedBy,ModifiedAt,RowVersion";
@@ -171,7 +174,8 @@ namespace Saobracaj.Zeleznicki.Podaci
                         Id = (int)r["ID"], PlatilacID = (int?)V(r, "PlatilacID"), OrganizatorID = (int?)V(r, "OrganizatorID"), PreuzimaOdID = (int?)V(r, "PreuzimaOdID"),
                         PredajeOperateruID = (int?)V(r, "PredajeOperateruID"), TipPrevozaID = (int?)V(r, "TipPrevozaID"), StatusID = (int)r["StatusID"],
                         OtpravnaID = (int?)V(r, "OtpravnaID"), UputnaID = (int?)V(r, "UputnaID"), Stanica1ID = (int)r["Stanica1ID"], Stanica2ID = (int?)V(r, "Stanica2ID"),
-                        Stanica3ID = (int)r["Stanica3ID"], ETD = (DateTime?)V(r, "ETD"), Napomena = (string)V(r, "Napomena"), IzvorniID = (int?)V(r, "IzvorniID"),
+                        Stanica3ID = (int)r["Stanica3ID"], ETD = (DateTime?)V(r, "ETD"), Napomena = (string)V(r, "Napomena"),
+                        InternaOznaka = (string)V(r, "InternaOznaka"), Smer = (string)V(r, "Smer"), IzvorniID = (int?)V(r, "IzvorniID"),
                         CreatedBy = (string)r["CreatedBy"], CreatedAt = (DateTime)r["CreatedAt"], ModifiedBy = (string)V(r, "ModifiedBy"), ModifiedAt = (DateTime?)V(r, "ModifiedAt"),
                         RowVersion = (byte[])r["RowVersion"]
                     });
@@ -362,7 +366,8 @@ JOIN dbo.ZelStatusiVozova s ON s.ID=t.StatusID WHERE (@samo IS NULL OR t.ID=@sam
                 Int("@PlatilacID", t.PlatilacID), Int("@OrganizatorID", t.OrganizatorID), Int("@PreuzimaOdID", t.PreuzimaOdID), Int("@PredajeOperateruID", t.PredajeOperateruID),
                 Int("@TipPrevozaID", t.TipPrevozaID), Int("@StatusID", t.StatusID), Int("@OtpravnaID", t.OtpravnaID), Int("@UputnaID", t.UputnaID),
                 Int("@Stanica1ID", t.Stanica1ID), Int("@Stanica2ID", t.Stanica2ID), Int("@Stanica3ID", t.Stanica3ID),
-                ZelDb.Param("@ETD", SqlDbType.DateTime2, t.ETD.HasValue ? (object)t.ETD.Value : null), Tekst("@Napomena", 1000, t.Napomena)
+                ZelDb.Param("@ETD", SqlDbType.DateTime2, t.ETD.HasValue ? (object)t.ETD.Value : null), Tekst("@Napomena", 1000, t.Napomena),
+                Tekst("@InternaOznaka", 50, t.InternaOznaka), Tekst("@Smer", 10, t.Smer)
             };
             return Upisi(con, tx, "ZelTrain", t.Id, p);
         }
@@ -432,6 +437,8 @@ JOIN dbo.ZelStatusiVozova s ON s.ID=t.StatusID WHERE (@samo IS NULL OR t.ID=@sam
             dodaj(ZelTrainPravila.Stanica2, Naziv(con, tx, stanica, t.Stanica2ID));
             dodaj(ZelTrainPravila.Stanica3, Naziv(con, tx, stanica, t.Stanica3ID));
             dodaj(ZelTrainPravila.Etd, t.ETD.HasValue ? t.ETD.Value.ToString("dd.MM.yyyy HH:mm", CultureInfo.InvariantCulture) : null);
+            dodaj(ZelTrainPravila.InternaOznaka, t.InternaOznaka);
+            dodaj(ZelTrainPravila.Smer, t.SmerText);
             dodaj(ZelTrainPravila.Napomena, t.Napomena);
             foreach (var p in t.Pravci) m.AddRange(SnimakRobe(con, tx, p, false));
             return m;

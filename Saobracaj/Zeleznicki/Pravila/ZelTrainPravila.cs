@@ -21,6 +21,7 @@ namespace Saobracaj.Zeleznicki.Pravila
         public int Stanica3ID;
         public DateTime? ETD;
         public string Napomena;
+        public string InternaOznaka, Smer;   // Smer: DOLAZNI, ODLAZNI ili prazno
         public int? IzvorniID;
         public List<ZelTrainPravac> Pravci = new List<ZelTrainPravac>();
         public string CreatedBy, ModifiedBy;
@@ -32,6 +33,8 @@ namespace Saobracaj.Zeleznicki.Pravila
         public bool Zatvoren;
         public decimal? BrutoT;
         public int? BrojKola;
+
+        public string SmerText { get { return ZelTrainPravila.NazivSmera(Smer); } }
 
         // Broj kao na ekranu: ID, a za Train prenet iz starog rešenja i stari broj u zagradi
         public string BrojText
@@ -89,12 +92,13 @@ namespace Saobracaj.Zeleznicki.Pravila
     public static class ZelTrainPravila
     {
         public const string Rucno = "RUCNO", TrainList = "TRAINLIST";
+        public const string Dolazni = "DOLAZNI", Odlazni = "ODLAZNI";
         public const string Nov = "NOV", Izmena = "IZMENA", Brisanje = "BRISANJE", Prenos = "PRENOS", Teretnica = "TERETNICA";
 
         // Nazivi polja (oznake na formi, ključevi u istoriji „polje: staro -> novo“)
         public const string Platilac = "Platilac", Organizator = "Organizator", PreuzimaOd = "Preuzima od", PredajeOperateru = "Predaje operateru",
             TipPrevoza = "Tip prevoza", Status = "Status", Otpravna = "Otpravna stanica", Uputna = "Uputna stanica", Stanica1 = "Stanica 1 (prijem)",
-            Stanica2 = "Stanica 2 (između)", Stanica3 = "Stanica 3 (predaja)", Etd = "ETD", Napomena = "Napomena",
+            Stanica2 = "Stanica 2 (između)", Stanica3 = "Stanica 3 (predaja)", Etd = "ETD", Napomena = "Napomena", InternaOznaka = "Interna oznaka", Smer = "Dolazni / odlazni",
             Nhm = "NHM", BrutoT = "Bruto (t)", NetoT = "Neto (t)", TaraT = "Tara (t)", BrojKola = "Broj kola", DuzinaM = "Dužina (m)", SerijaKola = "Serija kola",
             RidBroj = "RID broj", OmBroj = "OM broj", IzvorZbirova = "Izvor zbirova";
 
@@ -104,6 +108,8 @@ namespace Saobracaj.Zeleznicki.Pravila
         {
             return izvor == TrainList ? "TrainList" : izvor == Rucno ? "Ručno" : izvor ?? "";
         }
+
+        public static string NazivSmera(string smer) { return smer == Dolazni ? "Dolazni" : smer == Odlazni ? "Odlazni" : smer ?? ""; }
 
         public static string NazivAkcije(string akcija)
         {
@@ -144,6 +150,9 @@ namespace Saobracaj.Zeleznicki.Pravila
             if (t.Stanica2ID.HasValue && (t.Stanica2ID.Value == t.Stanica1ID || t.Stanica2ID.Value == t.Stanica3ID))
                 throw new ArgumentException("Stanica 2 mora biti različita od stanice prijema i stanice predaje.");
             t.Napomena = string.IsNullOrWhiteSpace(t.Napomena) ? null : t.Napomena.Trim();
+            t.InternaOznaka = string.IsNullOrWhiteSpace(t.InternaOznaka) ? null : t.InternaOznaka.Trim();
+            t.Smer = string.IsNullOrWhiteSpace(t.Smer) ? null : t.Smer;
+            if (t.Smer != null && t.Smer != Dolazni && t.Smer != Odlazni) throw new ArgumentException("Train je dolazni ili odlazni.");
             int broj = BrojPravaca(t);
             var pravci = new List<ZelTrainPravac>();
             var dati = t.Pravci ?? new List<ZelTrainPravac>();
@@ -165,6 +174,7 @@ namespace Saobracaj.Zeleznicki.Pravila
         public static void ProveriOpsege(ZelTrain t)
         {
             Duzina(t.Napomena, Napomena, 1000);
+            Duzina(t.InternaOznaka, InternaOznaka, 50);
             foreach (var p in t.Pravci)
             {
                 string pre = "Pravac " + p.Pravac.ToString(CultureInfo.InvariantCulture) + ", ";

@@ -27,7 +27,7 @@ namespace Saobracaj.Zeleznicki.Forme
         }
 
         // Toolbar i poruka
-        Button btnNovi, btnIzmeni, btnSacuvaj, btnOtkazi, btnKopiraj, btnZalepi, btnObrisi, btnOsvezi;
+        Button btnNovi, btnIzmeni, btnSacuvaj, btnOtkazi, btnKopiraj, btnZalepi, btnNalog, btnObrisi, btnOsvezi;
         Label lblNaslov, lblPoruka;
 
         // Spisak
@@ -41,8 +41,8 @@ namespace Saobracaj.Zeleznicki.Forme
         TabPage tabPodaci, tabIstorija;
         Panel pnlDetalji;
         Label lblIzabran, lblAudit, lblBezEtd;
-        TextBox txtBroj, txtNapomena;
-        ComboBox cboStatus, cboTip, cboPlatilac, cboOrganizator, cboPreuzima, cboPredaje, cboOtpravna, cboStanica1, cboStanica2, cboStanica3, cboUputna;
+        TextBox txtBroj, txtNapomena, txtOznaka;
+        ComboBox cboSmer, cboStatus, cboTip, cboPlatilac, cboOrganizator, cboPreuzima, cboPredaje, cboOtpravna, cboStanica1, cboStanica2, cboStanica3, cboUputna;
         DateTimePicker dtpEtd;
         readonly List<Celija[]> redoviZaglavlja = new List<Celija[]>();
         DataGridView dgvIstorija;
@@ -77,6 +77,9 @@ namespace Saobracaj.Zeleznicki.Forme
             foreach (var l in new[] { lblBezEtd, lblRidHint[0], lblRidHint[1] }) l.ForeColor = SavaTheme.Text;
             foreach (var t in txtBruto.Concat(txtNeto).Concat(txtTara).Concat(txtKola).Concat(txtDuzina)) t.TextAlign = HorizontalAlignment.Right;
             foreach (var b in btnTrainList) ThemeHelper.SirinaPoTekstu(b);
+            int sirinaNaloga = btnNalog.Width;
+            ThemeHelper.SirinaPoTekstu(btnNalog);   // posle teme, jer je font dugmeta veći
+            lblNaslov.Left += btnNalog.Width - sirinaNaloga;
             // Tema ne menja izgled onemogućenog glavnog dugmeta: Sačuvaj van izmene je sivo, ne plavo
             btnSacuvaj.EnabledChanged += (s, e) =>
             {
@@ -121,10 +124,11 @@ namespace Saobracaj.Zeleznicki.Forme
             btnOtkazi = new Button { Text = "Otkaži", Height = 32 };
             btnKopiraj = new Button { Text = "Kopiraj", Height = 32 };
             btnZalepi = new Button { Text = "Zalepi", Height = 32 };
+            btnNalog = new Button { Text = "Nalog za prevoz", Height = 32 };
             btnObrisi = new Button { Text = "Obriši", Height = 32, Tag = "danger" };
             btnOsvezi = new Button { Text = "Osveži", Height = 32 };
             lblNaslov = new Label { Text = "Train", AutoSize = true };
-            var dugmad = new[] { btnNovi, btnIzmeni, btnSacuvaj, btnOtkazi, btnKopiraj, btnZalepi, btnObrisi, btnOsvezi };
+            var dugmad = new[] { btnNovi, btnIzmeni, btnSacuvaj, btnOtkazi, btnKopiraj, btnZalepi, btnNalog, btnObrisi, btnOsvezi };
             foreach (var b in dugmad) traka.Controls.Add(b);
             traka.Controls.Add(lblNaslov);
             ThemeHelper.Toolbar(traka);
@@ -178,6 +182,7 @@ namespace Saobracaj.Zeleznicki.Forme
             btnOtkazi.Click += (s, e) => Otkazi();
             btnKopiraj.Click += (s, e) => { if (model.Id > 0 && !menjam) { kopija = model.Kopija(); Rezim(false); lblPoruka.Text = "Train " + model.BrojText + " je kopiran; Zalepi pravi nov Train sa istim podacima."; } };
             btnZalepi.Click += (s, e) => Zalepi();
+            btnNalog.Click += (s, e) => OtvoriNaloge();
             btnObrisi.Click += (s, e) => Obrisi();
             btnOsvezi.Click += (s, e) => { if (Radi(() => { UcitajSifarnike(); UcitajSpisak(); })) lblPoruka.Text = "Spisak je osvežen."; };
             chkSvi.CheckedChanged += (s, e) => { if (!menjam) Radi(UcitajSpisak); };
@@ -202,6 +207,9 @@ namespace Saobracaj.Zeleznicki.Forme
             txtBroj = new TextBox { ReadOnly = true };
             cboStatus = Izbor(); cboTip = Izbor(); cboPlatilac = Izbor(); cboOrganizator = Izbor(); cboPreuzima = Izbor(); cboPredaje = Izbor();
             cboOtpravna = Izbor(); cboStanica1 = Izbor(); cboStanica2 = Izbor(); cboStanica3 = Izbor(); cboUputna = Izbor();
+            txtOznaka = new TextBox { MaxLength = 50 };
+            cboSmer = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList };
+            cboSmer.Items.AddRange(new object[] { new ZelIzbor("", ""), new ZelIzbor(ZelTrainPravila.Dolazni, "Dolazni"), new ZelIzbor(ZelTrainPravila.Odlazni, "Odlazni") });
             dtpEtd = new DateTimePicker { Format = DateTimePickerFormat.Custom, CustomFormat = "dd.MM.yyyy. HH:mm", ShowCheckBox = true, Checked = false };
             txtNapomena = new TextBox { MaxLength = 1000, Multiline = true, Height = 48, ScrollBars = ScrollBars.Vertical };
 
@@ -212,7 +220,7 @@ namespace Saobracaj.Zeleznicki.Forme
             Zaglavlje(new Celija(Oznaka(ZelTrainPravila.Stanica1 + " *"), cboStanica1),
                 new Celija(Oznaka(ZelTrainPravila.Stanica2), cboStanica2, Napomena("Istovar ili utovar između; sa njom Train ima dva pravca.")),
                 new Celija(Oznaka(ZelTrainPravila.Stanica3 + " *"), cboStanica3));
-            Zaglavlje(new Celija(Oznaka(ZelTrainPravila.Uputna), cboUputna));
+            Zaglavlje(new Celija(Oznaka(ZelTrainPravila.Uputna), cboUputna), new Celija(Oznaka(ZelTrainPravila.InternaOznaka), txtOznaka), new Celija(Oznaka(ZelTrainPravila.Smer), cboSmer));
             Zaglavlje(new Celija(Oznaka(ZelTrainPravila.Napomena), txtNapomena, null, 3));
             lblBezEtd = new Label { AutoSize = false, BackColor = Color.FromArgb(255, 244, 229), Padding = new Padding(6, 4, 6, 4), Text = "ETD nije unet; Train se može sačuvati i bez njega." };
             pnlDetalji.Controls.Add(lblBezEtd);
@@ -389,12 +397,12 @@ namespace Saobracaj.Zeleznicki.Forme
             try
             {
                 tabela = new DataTable();
-                tabela.Columns.Add("ID", typeof(int)); tabela.Columns.Add("Broj"); tabela.Columns.Add("Relacija"); tabela.Columns.Add("ETD", typeof(DateTime));
+                tabela.Columns.Add("ID", typeof(int)); tabela.Columns.Add("Broj"); tabela.Columns.Add("Interna oznaka"); tabela.Columns.Add("Smer"); tabela.Columns.Add("Relacija"); tabela.Columns.Add("ETD", typeof(DateTime));
                 tabela.Columns.Add("Status"); tabela.Columns.Add("Platilac"); tabela.Columns.Add("Bruto (t)", typeof(decimal)); tabela.Columns.Add("Broj kola", typeof(int));
                 foreach (var t in spisak)
-                    tabela.Rows.Add(t.Id, t.BrojText, t.Relacija, (object)t.ETD ?? DBNull.Value, t.Status, t.Platilac, (object)t.BrutoT ?? DBNull.Value, (object)t.BrojKola ?? DBNull.Value);
+                    tabela.Rows.Add(t.Id, t.BrojText, t.InternaOznaka, t.SmerText, t.Relacija, (object)t.ETD ?? DBNull.Value, t.Status, t.Platilac, (object)t.BrutoT ?? DBNull.Value, (object)t.BrojKola ?? DBNull.Value);
                 dgvSpisak.DataSource = tabela.DefaultView;
-                Kolone(dgvSpisak, "ID", 55, null, "Broj", 70, null, "Relacija", 0, null, "ETD", 125, "dd.MM.yyyy. HH:mm", "Status", 110, null, "Platilac", 140, null,
+                Kolone(dgvSpisak, "ID", 55, null, "Broj", 70, null, "Interna oznaka", 115, null, "Smer", 75, null, "Relacija", 0, null, "ETD", 125, "dd.MM.yyyy. HH:mm", "Status", 110, null, "Platilac", 140, null,
                     "Bruto (t)", 90, "N3", "Broj kola", 75, "N0");
                 Filtriraj();
             }
@@ -486,6 +494,8 @@ namespace Saobracaj.Zeleznicki.Forme
                 dtpEtd.Value = model.ETD ?? DateTime.Today;
                 dtpEtd.Checked = model.ETD.HasValue;
                 txtNapomena.Text = model.Napomena ?? "";
+                txtOznaka.Text = model.InternaOznaka ?? "";
+                cboSmer.SelectedIndex = model.Smer == ZelTrainPravila.Dolazni ? 1 : model.Smer == ZelTrainPravila.Odlazni ? 2 : 0;
                 for (int i = 0; i < 2; i++)
                 {
                     var p = pravci[i];
@@ -543,7 +553,7 @@ namespace Saobracaj.Zeleznicki.Forme
         void Rezim(bool izmena)
         {
             menjam = izmena;
-            foreach (var c in new Control[] { cboStatus, cboTip, cboPlatilac, cboOrganizator, cboPreuzima, cboPredaje, cboOtpravna, cboStanica1, cboStanica2, cboStanica3, cboUputna, dtpEtd, txtNapomena })
+            foreach (var c in new Control[] { cboStatus, cboTip, cboPlatilac, cboOrganizator, cboPreuzima, cboPredaje, cboOtpravna, cboStanica1, cboStanica2, cboStanica3, cboUputna, dtpEtd, txtNapomena, txtOznaka, cboSmer })
                 c.Enabled = izmena;
             for (int i = 0; i < 2; i++)
                 foreach (var c in new Control[] { cboNhm[i], cboSerija[i], txtBruto[i], txtNeto[i], txtTara[i], txtKola[i], txtDuzina[i], txtRid[i], txtOm[i] })
@@ -554,6 +564,7 @@ namespace Saobracaj.Zeleznicki.Forme
             btnOtkazi.Enabled = izmena;
             btnKopiraj.Enabled = !izmena && model.Id > 0;
             btnZalepi.Enabled = !izmena && kopija != null;
+            btnNalog.Enabled = !izmena && model.Id > 0;
             btnObrisi.Enabled = !izmena && model.Id > 0;
             btnOsvezi.Enabled = !izmena;
             chkSvi.Enabled = txtPretraga.Enabled = dgvSpisak.Enabled = !izmena;
@@ -588,7 +599,7 @@ namespace Saobracaj.Zeleznicki.Forme
             if (kopija == null || menjam) return;
             Novi();
             model = kopija.Kopija();
-            model.Id = 0; model.RowVersion = null; model.IzvorniID = null; model.ETD = null; model.Pravci = new List<ZelTrainPravac>();
+            model.Id = 0; model.RowVersion = null; model.IzvorniID = null; model.ETD = null; model.InternaOznaka = null; model.Pravci = new List<ZelTrainPravac>();
             model.CreatedBy = model.ModifiedBy = null; model.ModifiedAt = null;
             pravci = NoviPravci();
             PostaviPolja();
@@ -620,6 +631,8 @@ namespace Saobracaj.Zeleznicki.Forme
             if (!Uzmi(cboUputna, ZelTrainPravila.Uputna, out v)) return null; m.UputnaID = v;
             m.ETD = dtpEtd.Checked ? new DateTime(dtpEtd.Value.Year, dtpEtd.Value.Month, dtpEtd.Value.Day, dtpEtd.Value.Hour, dtpEtd.Value.Minute, 0) : (DateTime?)null;
             m.Napomena = txtNapomena.Text;
+            m.InternaOznaka = txtOznaka.Text;
+            m.Smer = ((ZelIzbor)cboSmer.SelectedItem).Vrednost;
             var lista = new List<ZelTrainPravac>();
             for (int i = 0; i < 2; i++)
             {
@@ -703,6 +716,14 @@ namespace Saobracaj.Zeleznicki.Forme
             model = new ZelTrain();
             Radi(UcitajSpisak);
             lblPoruka.Text = "Train je obrisan.";
+        }
+
+        // Nalozi za prevoz ovog Train-a; kad ih nema, forma odmah počinje nov nalog sa podacima Train-a
+        void OtvoriNaloge()
+        {
+            if (menjam || model.Id <= 0) return;
+            using (var f = new frmZelNalozi(model.Id) { StartPosition = FormStartPosition.CenterParent })
+                f.ShowDialog(this);
         }
 
         // TrainList pravca; posle uvoza, prenosa ili brisanja pravac se ponovo čita

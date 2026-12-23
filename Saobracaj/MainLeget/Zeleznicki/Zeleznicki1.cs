@@ -61,6 +61,7 @@ namespace Saobracaj.MainLeget.Zeleznicki
             Dodaj("Grupe aktivnosti", () => new ZelSifarnikForma(ZelSifarnici.GrupeAktivnosti()));
             Dodaj("Vrste aktivnosti", () => new ZelSifarnikForma(ZelSifarnici.VrsteAktivnosti()));
             Dodaj("Cene rada", () => new ZelSifarnikForma(ZelSifarnici.CeneRada()));
+            Dodaj("Radna mesta", () => new ZelSifarnikForma(ZelNalogSifarnici.RadnaMesta()));
         }
     }
 
@@ -73,6 +74,7 @@ namespace Saobracaj.MainLeget.Zeleznicki
             Dodaj("Telegrami", () => new frmZelTelegrami());
             Dodaj("Trase", () => new frmZelTrase());
             Dodaj("Train", () => new frmZelTrain());
+            Dodaj("Nalozi za prevoz", () => new frmZelNalozi());
             Dodaj("TrainList", () => new frmZelTrainList());
             Dodaj("Teretnice", () => new frmZelTeretnice());
             Dodaj("Prijava masinovodje", () => new frmZelPrijave());

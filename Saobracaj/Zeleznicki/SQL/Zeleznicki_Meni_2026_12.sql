@@ -65,9 +65,9 @@ INSERT INTO @kartice (Grupa, Naziv) VALUES
     (N'Sifarnici', N'Tipovi telegrama'), (N'Sifarnici', N'Serije vagona'), (N'Sifarnici', N'NHM'),
     (N'Sifarnici', N'Stanice'), (N'Sifarnici', N'Veze mreze'), (N'Sifarnici', N'Serije lokomotiva'),
     (N'Sifarnici', N'Lokomotive'), (N'Sifarnici', N'Zaposleni (pregled)'), (N'Sifarnici', N'Grupe aktivnosti'),
-    (N'Sifarnici', N'Vrste aktivnosti'), (N'Sifarnici', N'Cene rada'),
+    (N'Sifarnici', N'Vrste aktivnosti'), (N'Sifarnici', N'Cene rada'), (N'Sifarnici', N'Radna mesta'),
     (N'Dokumenta', N'Registar pruga'), (N'Dokumenta', N'Mreza i stanice'), (N'Dokumenta', N'Telegrami'),
-    (N'Dokumenta', N'Trase'), (N'Dokumenta', N'Train'), (N'Dokumenta', N'TrainList'), (N'Dokumenta', N'Teretnice'),
+    (N'Dokumenta', N'Trase'), (N'Dokumenta', N'Train'), (N'Dokumenta', N'Nalozi za prevoz'), (N'Dokumenta', N'TrainList'), (N'Dokumenta', N'Teretnice'),
     (N'Dokumenta', N'Prijava masinovodje'), (N'Dokumenta', N'Prijave terenaca'),
     (N'Analize', N'Analiza prijava masinovodja'), (N'Analize', N'Analiza prijava terenaca'),
     (N'Analize', N'Pregled zeleznickog saobracaja');
