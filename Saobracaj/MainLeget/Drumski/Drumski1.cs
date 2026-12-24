@@ -12,7 +12,28 @@ namespace Saobracaj.MainLeget.LegNew
         public Drumski1()
         {
             InitializeComponent();
+            DodajTerminalTemp();
+        }
 
+        // Plocica 'Terminal temp' (Terminal privremeni samo za pregled), na slobodnom mestu u drugom redu.
+        // Naziv plocice je naziv kartice za prava.
+        private void DodajTerminalTemp()
+        {
+            var plocica = new Syncfusion.WinForms.Controls.SfButton
+            {
+                Name = "btnTerminalTemp",
+                Text = "Terminal temp",
+                Font = btnForm1.Font,
+                ForeColor = btnForm1.ForeColor,
+                Location = new System.Drawing.Point(btnForm1.Left, sfButton1.Top),
+                Size = sfButton1.Size,
+                UseVisualStyleBackColor = false
+            };
+            plocica.Style.BackColor = plocica.Style.FocusedBackColor = plocica.Style.PressedBackColor = btnForm1.Style.BackColor;
+            plocica.Style.ForeColor = plocica.Style.FocusedForeColor = plocica.Style.PressedForeColor = btnForm1.ForeColor;
+            plocica.Click += (s, e) => (TopLevelControl as NewMain)?.OtvoriFormuSaPravom(
+                plocica.Text, () => new Saobracaj.RNI.frmTerminalPrivremeni(true));
+            Controls.Add(plocica);
         }
 
         private void SfButton1_Click(object sender, EventArgs e) { }

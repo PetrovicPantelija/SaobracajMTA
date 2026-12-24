@@ -3259,6 +3259,9 @@
     <Compile Include="RNI\frmScenarioSCI.Designer.cs">
       <DependentUpon>frmScenarioSCI.cs</DependentUpon>
     </Compile>
+    <Compile Include="RNI\frmTerminalPrivremeni.Pregled.cs">
+      <DependentUpon>frmTerminalPrivremeni.cs</DependentUpon>
+    </Compile>
     <Compile Include="RNI\frmTerminalPrivremeni.cs">
       <SubType>Form</SubType>
     </Compile>

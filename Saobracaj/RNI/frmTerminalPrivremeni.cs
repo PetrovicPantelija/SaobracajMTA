@@ -407,6 +407,9 @@ namespace Saobracaj.RNI
 
         private bool PoljaSuIzmenjena()
         {
+            if (samoPregled)
+                return false;   // polja nisu na ekranu
+
             foreach (TerminalPrivPolje polje in insertTerminalPriv.Polja)
             {
                 object zapamceno;
