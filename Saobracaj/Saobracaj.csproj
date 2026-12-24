@@ -488,11 +488,11 @@
     <Compile Include="Administracija\frmFormePrava.designer.cs">
       <DependentUpon>frmFormePrava.cs</DependentUpon>
     </Compile>
-    <Compile Include="Administracija\frmKorisnici.cs">
+    <Compile Include="Administracija\frmERPKorisnici.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="Administracija\frmKorisnici.Designer.cs">
-      <DependentUpon>frmKorisnici.cs</DependentUpon>
+    <Compile Include="Administracija\frmKorisnici.cs">
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Administracija\frmKreirajGrupu.cs">
       <SubType>Form</SubType>
@@ -5598,9 +5598,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Administracija\frmFormePrava.resx">
       <DependentUpon>frmFormePrava.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Administracija\frmKorisnici.resx">
-      <DependentUpon>frmKorisnici.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Administracija\frmKreirajGrupu.resx">
       <DependentUpon>frmKreirajGrupu.cs</DependentUpon>

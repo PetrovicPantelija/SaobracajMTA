@@ -1,146 +1,162 @@
-﻿using Saobracaj.Sifarnici;
+using Saobracaj.HR;
+using Saobracaj.Theme;
+using Syncfusion.Windows.Forms.Grid.Grouping;
 using System;
-using System.Configuration;
 using System.Data;
-using System.Data.SqlClient;
-using System.Drawing;
 using System.Windows.Forms;
 
 namespace Saobracaj.Administracija
 {
-    public partial class frmKorisnici : Syncfusion.Windows.Forms.Office2010Form
+    // Administracija > Korisnici (stil Sava, isti raspored kao Podešavanja i HR forme): korisnici programa
+    // (tabela Korisnici) i veza sa ERP korisnikom (Delavci). ERP korisnici se unose u frmERPKorisnici.
+    public class frmKorisnici : Form
     {
-        private string Kor = Sifarnici.frmLogovanje.user.ToString();
-        private bool status = false;
+        private const string Naslov = "Korisnici";
+        private readonly GridGroupingControl grid;
+        private readonly Label status;
 
         public frmKorisnici()
         {
-            InitializeComponent();
+            HRStil.PripremiFormu(this, Naslov);
 
-        }
-        private void RefreshDataGrid()
-        {
-            var select = " Select Korisnik, DeSifra from Korisnici";
-            // var select = "SELECT RkShippingItemPak.ShippingItemPakId as ID, RkShipping.ShippingNo as BarkodUtovara, RkShipping.BrojIstovara as BrojUtovara, RkShipping.DatumIstovara as DatumUtovara, RkShipping.BrojUtovara as BrojIstovara,  RkShipping.DatumUtovara as DatumIstovara , Saloni.MestoIsporuke, RkShippingItemPak.PaketName, RkShippingItemPak.LargoPakId, RkShippingItemPak.LargoNaziv, RkShippingItemPak.Paleta, RkShippingItemPak.Tezina,  RkShippingItemPak.LargoDimenzija  FROM [dbo].RkShippingItemPak inner join RkShipping on [dbo].RkShippingItemPak.ShipingIDz = RkShipping.[ShippingID] inner join SysKomitenti on RkShipping.KupacIDz = SysKomitenti.KomintentID inner join Saloni on RkShipping.SalonIDz = Saloni.SifraKomintentaMestoIsporuke where RkShipping.Vozilo  = '" + cboVozila.Text + "' and RkShipping.DatumUtovara = '" + cboDatumUtovara.Text + "' and RkShipping.DatumUtovara = '" + cboDatumUtovara.Text + "'";
-            var s_connection =Saobracaj.Sifarnici.frmLogovanje.connectionString;
-            SqlConnection myConnection = new SqlConnection(s_connection);
-            var c = new SqlConnection(s_connection);
-            var dataAdapter = new SqlDataAdapter(select, c);
+            var telo = new Panel { Dock = DockStyle.Fill, Padding = new Padding(20, 16, 20, 0), BackColor = SavaTheme.Surface };
+            var okvir = HRStil.BeliPanel();
+            okvir.Dock = DockStyle.Fill;
+            grid = HRGrid.Novi();
+            okvir.Controls.Add(grid);
+            telo.Controls.Add(okvir);
+            HRGrid.DuplikKlik(grid, Izmeni);
 
-            var commandBuilder = new SqlCommandBuilder(dataAdapter);
-            var ds = new DataSet();
-            dataAdapter.Fill(ds);
-            dataGridView1.ReadOnly = true;
-            dataGridView1.DataSource = ds.Tables[0];
+            var alati = HRStil.AlatnaTraka(this);
+            alati.Dugme("Novi korisnik", (s, e) => Novi(), "primary");
+            alati.Dugme("Izmeni", (s, e) => Izmeni());
+            alati.Dugme("Obriši", (s, e) => Obrisi(), "danger");
+            alati.Dugme("Osveži", (s, e) => Ucitaj());
+            alati.DugmeDesno("ERP korisnici", (s, e) => ERPKorisnici(), null);
 
-            dataGridView1.BorderStyle = BorderStyle.None;
-            dataGridView1.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(238, 239, 249);
-            dataGridView1.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            dataGridView1.DefaultCellStyle.SelectionBackColor = Color.DarkTurquoise;
-            dataGridView1.DefaultCellStyle.SelectionForeColor = Color.WhiteSmoke;
-            dataGridView1.BackgroundColor = Color.White;
-
-            dataGridView1.EnableHeadersVisualStyles = false;
-            dataGridView1.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dataGridView1.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(20, 25, 72);
-            dataGridView1.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-            //string value = dataGridView3.Rows[0].Cells[0].Value.ToString();
-
-            DataGridViewColumn column = dataGridView1.Columns[0];
-            dataGridView1.Columns[0].HeaderText = "Korisnik";
-            dataGridView1.Columns[0].Width = 150;
-
-            DataGridViewColumn column2 = dataGridView1.Columns[1];
-            dataGridView1.Columns[1].HeaderText = "Largo";
-            dataGridView1.Columns[1].Width = 100;
+            HRStil.NaslovnaTraka(this, "Administracija > Korisnici");
+            status = HRStil.StatusnaLinija(this);
+            Controls.Add(telo);
+            telo.BringToFront();
+            HRStil.PrimeniTemu(this);
+            Load += (s, e) => Ucitaj();
         }
 
-        private void frmKorisnici_Load(object sender, EventArgs e)
+        private void Ucitaj()
         {
-            var select3 = "  Select DeSifra, (Rtrim(DeIme) + ' ' +Rtrim(DePriimek)) as Naziv from Delavci where DeSifStat = 'A' order by DeIme";
-            var s_connection3 = Saobracaj.Sifarnici.frmLogovanje.connectionString;
-            SqlConnection myConnection3 = new SqlConnection(s_connection3);
-            var c3 = new SqlConnection(s_connection3);
-            var dataAdapter3 = new SqlDataAdapter(select3, c3);
-
-            var commandBuilder3 = new SqlCommandBuilder(dataAdapter3);
-            var ds3 = new DataSet();
-            dataAdapter3.Fill(ds3);
-            cboLargoKorisnik.DataSource = ds3.Tables[0];
-            cboLargoKorisnik.DisplayMember = "Naziv";
-            cboLargoKorisnik.ValueMember = "DeSifra";
-
-            RefreshDataGrid();
-        }
-
-        private void tsNew_Click(object sender, EventArgs e)
-        {
-            txtSifra.Text = "";
-            txtOpis.Text = "";
-            status = true;
-        }
-
-        private void tsSave_Click(object sender, EventArgs e)
-        {
-            if (string.IsNullOrWhiteSpace(txtSifra.Text))
-            {
-                MessageBox.Show("Izaberite korisnika u tabeli ili kliknite Novi.", "Korisnici", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
             try
             {
-                InsertKorisnici ins = new InsertKorisnici();
-                if (status == true)
-                {
-                    ins.InsKorisnici(txtSifra.Text, txtOpis.Text, 0, Convert.ToInt32(cboLargoKorisnik.SelectedValue));
-                    status = false;
-                }
-                else
-                {
-                    int izmenjeno = ins.UpdateKorisnici(txtSifra.Text, txtOpis.Text, Convert.ToInt32(cboLargoKorisnik.SelectedValue));
-                    if (izmenjeno == 0)
-                    {
-                        MessageBox.Show("Korisnik „" + txtSifra.Text.Trim() + "“ ne postoji. Za novog korisnika kliknite Novi.", "Korisnici", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                        return;
-                    }
-                }
-                RefreshDataGrid();
-                MessageBox.Show("Sačuvano.", "Korisnici", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                bool imaFirmu = frmERPKorisnici.ImaFirmu();
+                HRGrid.Kolone(grid,
+                    new HRKolona("Korisnik", "Korisnik", 220),
+                    new HRKolona("ERPKorisnik", "ERP korisnik", 320),
+                    new HRKolona(imaFirmu ? "Firma" : "", "Firma", 260));
+                DataTable dt = HRBaza.Tabela(
+                    "SELECT RTRIM(k.Korisnik) AS Korisnik, k.DeSifra, " +
+                    "LTRIM(RTRIM(ISNULL(d.DePriimek, '')) + ' ' + RTRIM(ISNULL(d.DeIme, ''))) AS ERPKorisnik, " +
+                    (imaFirmu ? "d.DeFirma" : "CAST(NULL AS nvarchar(100))") + " AS Firma " +
+                    "FROM dbo.Korisnici k LEFT JOIN dbo.Delavci d ON d.DeSifra = k.DeSifra ORDER BY k.Korisnik");
+                HRGrid.Napuni(grid, dt);
+                status.Text = "Broj korisnika: " + dt.Rows.Count + ". Dupli klik menja korisnika." +
+                              (imaFirmu ? "" : " " + frmERPKorisnici.NemaFirme);
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Korisnici", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Korisnici nisu učitani.\n\n" + ex.Message, Naslov, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        private void tsDelete_Click(object sender, EventArgs e)
+        private string Izabrani()
         {
-            if (!PotvrdaBrisanja.Pitaj("korisnika", txtSifra.Text, ""))
-                return;
-            InsertKorisnici ins = new InsertKorisnici();
-            ins.DeleteKorisnici(txtSifra.Text);
-            RefreshDataGrid();
-            status = false;
+            return Convert.ToString(HRGrid.Vrednost(grid, "Korisnik")).Trim();
         }
 
-        private void dataGridView1_SelectionChanged(object sender, EventArgs e)
+        private void Novi()
         {
+            Dijalog(null, 0);
+        }
+
+        private void Izmeni()
+        {
+            string korisnik = Izabrani();
+            if (korisnik == "")
+            {
+                MessageBox.Show("Izaberite korisnika u tabeli.", Naslov, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            Dijalog(korisnik, HRBaza.CeoBroj(HRGrid.Vrednost(grid, "DeSifra")));
+        }
+
+        // korisnik == null: unos novog korisnika
+        private void Dijalog(string korisnik, int deSifra)
+        {
+            bool novi = korisnik == null;
+            var ime = HRPolje.Tekst("Korisnik", "Korisnik", 50, novi);
+            ime.SamoCitanje = !novi;
+            var lozinka = HRPolje.Tekst("Password", novi ? "Password" : "Password (prazno = bez promene)", 20, novi);
+            var erp = HRPolje.Lista("DeSifra", "ERP korisnik", frmERPKorisnici.UpitListe(deSifra));
+
+            var pocetne = new HRVrednosti();
+            if (!novi)
+            {
+                pocetne["Korisnik"] = korisnik;
+                if (deSifra != 0)
+                    pocetne["DeSifra"] = deSifra;
+            }
+
+            using (var dlg = new frmHRStavka(novi ? "Novi korisnik" : "Izmena korisnika", new[] { ime, lozinka, erp }, pocetne, 1))
+            {
+                if (dlg.Kontrola("Password") is TextBox tb)
+                    tb.UseSystemPasswordChar = true;
+                dlg.Snimanje = v => Snimi(v, novi, deSifra);
+                if (dlg.ShowDialog(this) == DialogResult.OK)
+                    Ucitaj();
+            }
+        }
+
+        private static string Snimi(HRVrednosti v, bool novi, int staraSifra)
+        {
+            string korisnik = v.Tekst("Korisnik").Trim();
+            string password = v.Tekst("Password");
+            int deSifra = v.Broj("DeSifra");
+            var upis = new InsertKorisnici();
+
+            if (novi)
+            {
+                if (HRBaza.CeoBroj(HRBaza.Skalar("SELECT COUNT(*) FROM dbo.Korisnici WHERE RTRIM(Korisnik) = @k", HRBaza.P("@k", korisnik))) > 0)
+                    return "Korisnik " + korisnik + " već postoji.";
+                upis.InsKorisnici(korisnik, password, 0, deSifra);
+                return null;
+            }
+
+            // ranija veza koje nema u listi (nepostojeći zapis u Delavci) ne briše se praznim izborom
+            if (deSifra == 0 && staraSifra != 0 &&
+                HRBaza.CeoBroj(HRBaza.Skalar("SELECT COUNT(*) FROM dbo.Delavci WHERE DeSifra = @s", HRBaza.P("@s", staraSifra))) == 0)
+                deSifra = staraSifra;
+            return upis.UpdateKorisnici(korisnik, password, deSifra) == 0 ? "Korisnik " + korisnik + " više ne postoji." : null;
+        }
+
+        private void Obrisi()
+        {
+            string korisnik = Izabrani();
+            if (korisnik == "" || !PotvrdaBrisanja.Pitaj("korisnika", korisnik, ""))
+                return;
             try
             {
-                foreach (DataGridViewRow row in dataGridView1.Rows)
-                {
-                    if (row.Selected)
-                    {
-                        txtSifra.Text = row.Cells[0].Value.ToString();
-                        txtOpis.Text = row.Cells[1].Value.ToString();
-                        cboLargoKorisnik.SelectedValue = row.Cells[2].Value.ToString();
-                    }
-                }
+                new InsertKorisnici().DeleteKorisnici(korisnik);
+                Ucitaj();
             }
-            catch
+            catch (Exception ex)
             {
-                MessageBox.Show("Nije uspela selekcija stavki");
+                MessageBox.Show(ex.Message, Naslov, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private void ERPKorisnici()
+        {
+            using (var forma = new frmERPKorisnici())
+                forma.ShowDialog(this);
+            Ucitaj();
         }
     }
 }

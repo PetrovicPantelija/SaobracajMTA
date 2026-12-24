@@ -27,8 +27,8 @@ namespace Saobracaj.Administracija
 
             SqlParameter parameter1 = new SqlParameter();
             parameter1.ParameterName = "@Password";
-            parameter.SqlDbType = SqlDbType.NChar;
-            parameter.Size = 20;
+            parameter1.SqlDbType = SqlDbType.NChar;
+            parameter1.Size = 20;
             parameter1.Direction = ParameterDirection.Input;
             parameter1.Value = Password;
             myCommand.Parameters.Add(parameter1);
