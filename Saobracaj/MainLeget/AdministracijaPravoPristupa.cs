@@ -32,6 +32,8 @@ namespace Saobracaj.MainLeget
             // evente za combo i dugme obavezno nakačiti u Designer-u:
             // cboKorisnik.SelectionChangeCommitted += cboKorisnik_SelectionChangeCommitted;
             // button1.Click += button1_Click;
+
+            PrimeniSava();   // redizajn Sava (AdministracijaPravoPristupa.Sava.cs)
         }
 
         private void FillComboBox()

@@ -149,7 +149,7 @@ namespace Saobracaj.Sifarnici
         {
             InitializeComponent();
             ChangeTextBox();
-
+            PrimeniSava();   // redizajn Sava (frmNHM.Sava.cs)
         }
         private void RefreshDataGrid()
         {

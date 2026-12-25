@@ -16,6 +16,7 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
         public frmPrijemIOtpremaPlatforma()
         {
             InitializeComponent();
+            PrimeniSava();
         }
 
         // Pločice otvaraju formu u glavnom prozoru (Povratak vraća na ovaj meni); van NewMain ostaje poseban prozor

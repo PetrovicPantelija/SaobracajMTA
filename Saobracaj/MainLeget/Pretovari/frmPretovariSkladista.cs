@@ -15,6 +15,7 @@ namespace Saobracaj.MainLeget.Pretovari
         public frmPretovariSkladista()
         {
             InitializeComponent();
+            PrimeniSava();
         }
     }
 }

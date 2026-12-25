@@ -67,6 +67,8 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
                 if (pictureBox1.Image != null)
                     pictureBox1.Image.Dispose();
             };
+
+            PrimeniSava();
         }
 
         private void ChangeTextBox()

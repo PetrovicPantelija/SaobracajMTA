@@ -113,6 +113,7 @@ namespace Saobracaj.RadniNalozi
         {
             InitializeComponent();
             ChangeTextBox();
+            PrimeniSava();
         }
         int nalog;
         string kontejner,korisink;
@@ -127,6 +128,7 @@ namespace Saobracaj.RadniNalozi
             btn_Povuci.Visible = false;
             cbo_MestoTroska.Visible = false;
             ChangeTextBox();
+            PrimeniSava();
         }
 
         public Otpremnica(int NalogID, string Kontejner, string Registracija, string Vozac, int SelektovanaOtpremnica)
@@ -141,10 +143,17 @@ namespace Saobracaj.RadniNalozi
             cbo_MestoTroska.Visible = false;
             OtpremnicaID = SelektovanaOtpremnica;
             ChangeTextBox();
+            PrimeniSava();
         }
 
         private void Otpremnica_Load(object sender, EventArgs e)
         {
+            // izbor iz porudžbina (Povuci iz porudžbina): metode su postojale, ali nisu bile povezane sa kontrolama, pa izbor
+            // reda, Izaberi i Nazad nisu radili; povezuje se isto kao na Prijemnici
+            dataGridView2.SelectionChanged += dataGridView2_SelectionChanged;
+            btn_Izaberi.Click += btn_Izaberi_Click;
+            button2.Click += button2_Click_1;
+
             korisnik = frmLogovanje.user;
             FillCombo();
             panel1.Visible = false;

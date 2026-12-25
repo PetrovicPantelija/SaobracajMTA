@@ -15,6 +15,7 @@ namespace Saobracaj.MainLeget.Pretovari
         public PretovariPrijem()
         {
             InitializeComponent();
+            PrimeniSava();
         }
 
         private void btnPretovarPrijem_Click(object sender, EventArgs e)

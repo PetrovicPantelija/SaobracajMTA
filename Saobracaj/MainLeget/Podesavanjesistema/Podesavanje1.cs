@@ -22,6 +22,7 @@ namespace Saobracaj.MainLeget.LegNew.Podesavanjesistema
         {
             InitializeComponent();
             DodajSifarnike();   // Jedinice mere, Valute (Podesavanje1.Sifarnici.cs)
+            PrimeniSava();   // redizajn Sava (Podesavanje1.Sava.cs)
            // OpenInPanel2(new MainLeget.Info(OpenInPanel2));
 
            // btnLogistikaUvoza.Click += (s, e) => OpenInPanel2(new MainLeget.UvozMain(OpenInPanel2));

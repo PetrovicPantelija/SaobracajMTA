@@ -16,6 +16,7 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
         public frmPrijemIOtpremaCerada()
         {
             InitializeComponent();
+            PrimeniSava();
         }
 
         private void btnPrijemIOtprema1_Click(object sender, EventArgs e)

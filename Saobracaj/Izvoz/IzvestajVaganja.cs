@@ -19,10 +19,12 @@ namespace Saobracaj.Izvoz
         public IzvestajVaganja()
         {
             InitializeComponent();
+            PrimeniSava();
         }
         public IzvestajVaganja(int ID, int Cirada)
         {
             InitializeComponent();
+            PrimeniSava();
             id= ID;
             CIRADA= Cirada;
         }

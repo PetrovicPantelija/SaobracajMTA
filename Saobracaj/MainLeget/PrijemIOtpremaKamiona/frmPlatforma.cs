@@ -38,6 +38,7 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
             button21.Text = "Pregledač";
             button2.Visible = false;
             ChangeTextBox();
+            PrimeniSava();
         }
 
         private void button8_Click(object sender, EventArgs e)

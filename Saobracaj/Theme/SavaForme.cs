@@ -79,6 +79,18 @@ namespace Saobracaj.Theme
                 kontejner.Width = System.Math.Max(x, 1);
         }
 
+        // Dugme sa ikonicom (Novo, Sačuvaj, Obriši u traci) postaje dugme sa tekstom; uloga je Tag za ThemeHelper
+        // ("primary", "danger" ili null). Poziva se pre ThemeHelper.Apply.
+        public static void DugmeSaTekstom(Button b, string tekst, string uloga)
+        {
+            b.BackgroundImage = null;
+            b.Image = null;
+            b.Text = tekst;
+            b.Tag = uloga;
+            b.TextImageRelation = TextImageRelation.Overlay;
+            b.Padding = new Padding(0);
+        }
+
         // Red dugmadi (npr. ispod polja forme): sleva od x, visina 32 px, širina po tekstu u jednom redu, razmak 8 px.
         // Skrivena dugmad i null se preskaču. Vraća desnu ivicu poslednjeg dugmeta.
         public static int RedDugmadi(int x, int y, params Button[] redom)

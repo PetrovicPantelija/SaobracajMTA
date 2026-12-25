@@ -23,6 +23,7 @@ namespace Saobracaj.Kapija
             ChangeTextBox();
             FillCombo();
             ResetPolja();
+            PrimeniSava();
         }
         public frmKamionDetalji(int ID)
         {
@@ -33,6 +34,7 @@ namespace Saobracaj.Kapija
             FillCombo();
             VratiPodatke();
             ChangeTextBox();
+            PrimeniSava();
         }
 
         private void ChangeTextBox()

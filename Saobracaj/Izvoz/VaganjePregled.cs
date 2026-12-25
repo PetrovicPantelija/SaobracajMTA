@@ -128,6 +128,7 @@ namespace Saobracaj.Izvoz
         {
             InitializeComponent();
             ChangeTextBox();
+            PrimeniSava();
             Cerada = cerada;
         }
 
@@ -135,6 +136,7 @@ namespace Saobracaj.Izvoz
         {
             InitializeComponent();
             ChangeTextBox();
+            PrimeniSava();
         }
 
         private void VaganjePregled_Load(object sender, EventArgs e)

@@ -195,7 +195,7 @@
             // 
             // dtpDatumMerenja
             // 
-            this.dtpDatumMerenja.CustomFormat = "dd.MM.yyyy hh:mm";
+            this.dtpDatumMerenja.CustomFormat = "dd.MM.yyyy HH:mm";
             this.dtpDatumMerenja.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpDatumMerenja.Location = new System.Drawing.Point(25, 254);
             this.dtpDatumMerenja.Margin = new System.Windows.Forms.Padding(4);

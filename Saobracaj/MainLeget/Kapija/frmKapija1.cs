@@ -16,6 +16,7 @@ namespace Saobracaj.MainLeget.Kapija
         public frmKapija1()
         {
             InitializeComponent();
+            PrimeniSava();
         }
 
         private void sfButton1_Click(object sender, EventArgs e)

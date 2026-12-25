@@ -36,6 +36,7 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
             txtTaraKontejnera.KeyPress += (s, e) => e.Handled = true;
             ChangeTextBox();
             VratiPodatke();
+            PrimeniSava();
         }
 
         private void ChangeTextBox()

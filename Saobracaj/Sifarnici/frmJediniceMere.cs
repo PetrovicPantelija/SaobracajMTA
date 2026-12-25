@@ -142,6 +142,7 @@ namespace Saobracaj.Sifarnici
         {
             InitializeComponent();
             ChangeTextBox();
+            PrimeniSava();   // redizajn Sava (frmJediniceMere.Sava.cs)
         }
 
         private void frmJediniceMere_Load(object sender, EventArgs e)
@@ -169,11 +170,11 @@ namespace Saobracaj.Sifarnici
             dataGridView1.ReadOnly = true;
             dataGridView1.DataSource = ds.Tables[0];
 
-            PodesiDatagridView(dataGridView1);
+            Saobracaj.Theme.ThemeHelper.StyleGrid(dataGridView1);   // redizajn Sava
 
             DataGridViewColumn column = dataGridView1.Columns[0];
             dataGridView1.Columns[0].HeaderText = "Šifra";
-            dataGridView1.Columns[0].Width = 40;
+            dataGridView1.Columns[0].Width = 60;   // Segoe UI: zaglavlje „Šifra“ ne staje u 40 px
 
             DataGridViewColumn column2 = dataGridView1.Columns[1];
             dataGridView1.Columns[1].HeaderText = "Naziv";

@@ -29,6 +29,7 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
         {
             InitializeComponent();
             ChangeTextBox();
+            PrimeniSava();
         }
 
         private void button2_Click(object sender, EventArgs e)

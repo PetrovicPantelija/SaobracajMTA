@@ -12,6 +12,7 @@ namespace Saobracaj.Administracija
         public Administracija1()
         {
             InitializeComponent();
+            PrimeniSava();   // redizajn Sava (Administracija1.Sava.cs)
         }
 
         private void btnKorisnici_Click(object sender, EventArgs e)

@@ -149,7 +149,7 @@ namespace Testiranje.Sifarnici
             InitializeComponent();
             ChangeTextBox();
             KorisnikCene = Saobracaj.Sifarnici.frmLogovanje.user;
-
+            PrimeniSava();   // redizajn Sava (frmTipKontejnera.Sava.cs)
         }
 
         public frmTipKontejnera(string Korisnik)
@@ -158,7 +158,7 @@ namespace Testiranje.Sifarnici
             ChangeTextBox();
             KorisnikCene = Saobracaj.Sifarnici.frmLogovanje.user;
             KorisnikCene = Korisnik;
-
+            PrimeniSava();   // redizajn Sava (frmTipKontejnera.Sava.cs)
         }
         private void tsNew_Click(object sender, EventArgs e)
         {
@@ -232,24 +232,7 @@ namespace Testiranje.Sifarnici
             dataGridView1.ReadOnly = true;
             dataGridView1.DataSource = ds.Tables[0];
 
-            if (Saobracaj.Sifarnici.frmLogovanje.Firma == "Leget")
-            {
-                PodesiDatagridView(dataGridView1);
-            }
-            else
-            {
-                dataGridView1.BorderStyle = BorderStyle.None;
-                dataGridView1.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(238, 239, 249);
-                dataGridView1.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-                dataGridView1.DefaultCellStyle.SelectionBackColor = Color.DarkTurquoise;
-                dataGridView1.DefaultCellStyle.SelectionForeColor = Color.WhiteSmoke;
-                dataGridView1.BackgroundColor = Color.White;
-
-                dataGridView1.EnableHeadersVisualStyles = false;
-                dataGridView1.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-                dataGridView1.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(20, 25, 72);
-                dataGridView1.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-            }
+            Saobracaj.Theme.ThemeHelper.StyleGrid(dataGridView1);   // redizajn Sava (sve firme)
 
             //string value = dataGridView3.Rows[0].Cells[0].Value.ToString();
             DataGridViewColumn column = dataGridView1.Columns[0];
@@ -261,11 +244,11 @@ namespace Testiranje.Sifarnici
             dataGridView1.Columns[1].Width = 150;
 
             DataGridViewColumn column3 = dataGridView1.Columns[2];
-            dataGridView1.Columns[2].HeaderText = "Duzina";
+            dataGridView1.Columns[2].HeaderText = "Dužina";
             dataGridView1.Columns[2].Width = 100;
 
             DataGridViewColumn column4 = dataGridView1.Columns[3];
-            dataGridView1.Columns[3].HeaderText = "Sirina";
+            dataGridView1.Columns[3].HeaderText = "Širina";
             dataGridView1.Columns[3].Width = 100;
 
             DataGridViewColumn column5 = dataGridView1.Columns[4];

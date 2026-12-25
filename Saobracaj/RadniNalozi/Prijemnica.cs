@@ -117,6 +117,7 @@ namespace Saobracaj.RadniNalozi
         {
             InitializeComponent();
             ChangeTextBox();
+            PrimeniSava();
         }
         public Prijemnica(int NalogID,string Kontejner,int Sklad,int Poz)
         {
@@ -135,6 +136,7 @@ namespace Saobracaj.RadniNalozi
                 cbo_Partner.Visible = false;
             }
             ChangeTextBox();
+            PrimeniSava();
             }
 
         public Prijemnica(int NalogID, string Kontejner, int Sklad, int Poz, int Prijemnica)
@@ -155,6 +157,7 @@ namespace Saobracaj.RadniNalozi
             }
             PrijemnicaID = Prijemnica;
             ChangeTextBox();
+            PrimeniSava();
         }
 
         private void Prijemnica_Load(object sender, EventArgs e)

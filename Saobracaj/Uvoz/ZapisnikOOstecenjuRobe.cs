@@ -145,12 +145,14 @@ namespace Saobracaj.Uvoz
         public ZapisnikOOstecenjuRobe()
         {
             InitializeComponent();
+            PrimeniSava();
         }
         public ZapisnikOOstecenjuRobe(string NalogID)
         {
             InitializeComponent();
             ChangeTextBox();
             nalog = NalogID;
+            PrimeniSava();
         }
 
         private void button21_Click(object sender, EventArgs e)

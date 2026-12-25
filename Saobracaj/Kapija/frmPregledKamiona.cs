@@ -29,6 +29,7 @@ namespace Saobracaj.Kapija
             InitializeComponent();
             ChangeTextBox();
             RefreshGrid();
+            PrimeniSava();
         }
 
         private void ChangeTextBox()
