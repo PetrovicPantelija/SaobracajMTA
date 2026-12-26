@@ -740,6 +740,10 @@
     <Compile Include="Dokumenta\frmCIR.Designer.cs">
       <DependentUpon>frmCIR.cs</DependentUpon>
     </Compile>
+    <Compile Include="Dokumenta\frmCIR.Sava.cs">
+      <DependentUpon>frmCIR.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Dokumenta\frmDogovori.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -758,11 +762,19 @@
     <Compile Include="Dokumenta\frmDokumentaOtpremaKontejnera.designer.cs">
       <DependentUpon>frmDokumentaOtpremaKontejnera.cs</DependentUpon>
     </Compile>
+    <Compile Include="Dokumenta\frmDokumentaOtpremaKontejnera.Sava.cs">
+      <DependentUpon>frmDokumentaOtpremaKontejnera.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Dokumenta\frmDokumentaPrijemKontejneraKamion.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Dokumenta\frmDokumentaPrijemKontejneraKamion.designer.cs">
       <DependentUpon>frmDokumentaPrijemKontejneraKamion.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dokumenta\frmDokumentaPrijemKontejneraKamion.Sava.cs">
+      <DependentUpon>frmDokumentaPrijemKontejneraKamion.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Dokumenta\frmEvidencijaGodišnjihOdmora.cs">
       <SubType>Form</SubType>
@@ -866,6 +878,10 @@
     <Compile Include="Dokumenta\frmKontejneriNaPrijemnici.designer.cs">
       <DependentUpon>frmKontejneriNaPrijemnici.cs</DependentUpon>
     </Compile>
+    <Compile Include="Dokumenta\frmKontejneriNaPrijemnici.Sava.cs">
+      <DependentUpon>frmKontejneriNaPrijemnici.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Dokumenta\frmKontrola.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -889,6 +905,10 @@
     </Compile>
     <Compile Include="Dokumenta\frmManipulacije.designer.cs">
       <DependentUpon>frmManipulacije.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dokumenta\frmManipulacije.Sava.cs">
+      <DependentUpon>frmManipulacije.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Dokumenta\frmMapa.cs">
       <SubType>Form</SubType>
@@ -938,6 +958,10 @@
     <Compile Include="Dokumenta\frmNalogZaPrevoz.designer.cs">
       <DependentUpon>frmNalogZaPrevoz.cs</DependentUpon>
     </Compile>
+    <Compile Include="Dokumenta\frmNalogZaPrevoz.Sava.cs">
+      <DependentUpon>frmNalogZaPrevoz.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Dokumenta\frmObracunFiksni.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -956,11 +980,19 @@
     <Compile Include="Dokumenta\frmOtpremaKontejnera.designer.cs">
       <DependentUpon>frmOtpremaKontejnera.cs</DependentUpon>
     </Compile>
+    <Compile Include="Dokumenta\frmOtpremaKontejnera.Sava.cs">
+      <DependentUpon>frmOtpremaKontejnera.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Dokumenta\frmOtpremaKontejneraIzvozKamion.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Dokumenta\frmOtpremaKontejneraIzvozKamion.Designer.cs">
       <DependentUpon>frmOtpremaKontejneraIzvozKamion.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dokumenta\frmOtpremaKontejneraIzvozKamion.Sava.cs">
+      <DependentUpon>frmOtpremaKontejneraIzvozKamion.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Dokumenta\frmOtpremaKontejneraLegetIZVOZ.cs">
       <SubType>Form</SubType>
@@ -968,11 +1000,19 @@
     <Compile Include="Dokumenta\frmOtpremaKontejneraLegetIZVOZ.Designer.cs">
       <DependentUpon>frmOtpremaKontejneraLegetIZVOZ.cs</DependentUpon>
     </Compile>
+    <Compile Include="Dokumenta\frmOtpremaKontejneraLegetIZVOZ.Sava.cs">
+      <DependentUpon>frmOtpremaKontejneraLegetIZVOZ.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Dokumenta\frmOtpremaKontejneraUvozKamion.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Dokumenta\frmOtpremaKontejneraUvozKamion.Designer.cs">
       <DependentUpon>frmOtpremaKontejneraUvozKamion.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dokumenta\frmOtpremaKontejneraUvozKamion.Sava.cs">
+      <DependentUpon>frmOtpremaKontejneraUvozKamion.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Dokumenta\frmParametriObracuna.cs">
       <SubType>Form</SubType>
@@ -1009,6 +1049,10 @@
     </Compile>
     <Compile Include="Dokumenta\frmPovezivanjeKontejneraIVagona.Designer.cs">
       <DependentUpon>frmPovezivanjeKontejneraIVagona.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dokumenta\frmPovezivanjeKontejneraIVagona.Sava.cs">
+      <DependentUpon>frmPovezivanjeKontejneraIVagona.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Dokumenta\frmPravoAktivnosti.cs">
       <SubType>Form</SubType>
@@ -1057,6 +1101,10 @@
     </Compile>
     <Compile Include="Dokumenta\frmPregledNarucenihManipulacija.designer.cs">
       <DependentUpon>frmPregledNarucenihManipulacija.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dokumenta\frmPregledNarucenihManipulacija.Sava.cs">
+      <DependentUpon>frmPregledNarucenihManipulacija.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Dokumenta\frmPregledOtpreme.cs">
       <SubType>Form</SubType>
@@ -1196,11 +1244,19 @@
     <Compile Include="Dokumenta\frmPrijemKontejneraKamionLegetIzvoz.Designer.cs">
       <DependentUpon>frmPrijemKontejneraKamionLegetIzvoz.cs</DependentUpon>
     </Compile>
+    <Compile Include="Dokumenta\frmPrijemKontejneraKamionLegetIzvoz.Sava.cs">
+      <DependentUpon>frmPrijemKontejneraKamionLegetIzvoz.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Dokumenta\frmPrijemKontejneraKamionLegetUvoz.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Dokumenta\frmPrijemKontejneraKamionLegetUvoz.Designer.cs">
       <DependentUpon>frmPrijemKontejneraKamionLegetUvoz.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dokumenta\frmPrijemKontejneraKamionLegetUvoz.Sava.cs">
+      <DependentUpon>frmPrijemKontejneraKamionLegetUvoz.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Dokumenta\frmPrijemKontejneraKamionom.cs">
       <SubType>Form</SubType>
@@ -1219,6 +1275,10 @@
     </Compile>
     <Compile Include="Dokumenta\frmPrijemKontejneraLegetVozUvoz.Designer.cs">
       <DependentUpon>frmPrijemKontejneraLegetVozUvoz.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Dokumenta\frmPrijemKontejneraLegetVozUvoz.Sava.cs">
+      <DependentUpon>frmPrijemKontejneraLegetVozUvoz.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Dokumenta\frmPrijemKontejneraVoz.cs">
       <SubType>Form</SubType>
@@ -1893,6 +1953,10 @@
     <Compile Include="Izvestaji\frmDodatniList.designer.cs">
       <DependentUpon>frmDodatniList.cs</DependentUpon>
     </Compile>
+    <Compile Include="Izvestaji\frmDodatniList.Sava.cs">
+      <DependentUpon>frmDodatniList.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Izvestaji\frmPregledManipulacijaPoPartneru.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -1965,6 +2029,10 @@
     <Compile Include="Izvoz\frmFormiranjePlanaIzvoz.Designer.cs">
       <DependentUpon>frmFormiranjePlanaIzvoz.cs</DependentUpon>
     </Compile>
+    <Compile Include="Izvoz\frmFormiranjePlanaIzvoz.Sava.cs">
+      <DependentUpon>frmFormiranjePlanaIzvoz.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Izvoz\frmGrupniUnosPoljaIzvoz.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -2005,11 +2073,19 @@
     <Compile Include="Izvoz\frmIzvozKonacna.Designer.cs">
       <DependentUpon>frmIzvozKonacna.cs</DependentUpon>
     </Compile>
+    <Compile Include="Izvoz\frmIzvozKonacna.Sava.cs">
+      <DependentUpon>frmIzvozKonacna.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Izvoz\frmIzvozKonacnaTable.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Izvoz\frmIzvozKonacnaTable.Designer.cs">
       <DependentUpon>frmIzvozKonacnaTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Izvoz\frmIzvozKonacnaTable.Sava.cs">
+      <DependentUpon>frmIzvozKonacnaTable.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Izvoz\frmIzvozKonacnaZaglavlje.cs">
       <SubType>Form</SubType>
@@ -2028,6 +2104,10 @@
     </Compile>
     <Compile Include="Izvoz\frmIzvozKopiranjeUslugaKontejnera1.Designer.cs">
       <DependentUpon>frmIzvozKopiranjeUslugaKontejnera1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Izvoz\frmIzvozKopiranjeUslugaKontejnera1.Sava.cs">
+      <DependentUpon>frmIzvozKopiranjeUslugaKontejnera1.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Izvoz\frmIzvozKopoirajKontejner.cs">
       <SubType>Form</SubType>
@@ -2059,6 +2139,10 @@
     <Compile Include="Izvoz\frmIzvozUnosManipulacije.Designer.cs">
       <DependentUpon>frmIzvozUnosManipulacije.cs</DependentUpon>
     </Compile>
+    <Compile Include="Izvoz\frmIzvozUnosManipulacije.Sava.cs">
+      <DependentUpon>frmIzvozUnosManipulacije.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Izvoz\frmIzvozUslugeNaloga.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -2070,6 +2154,10 @@
     </Compile>
     <Compile Include="Izvoz\frmKontaktOsobeMU.Designer.cs">
       <DependentUpon>frmKontaktOsobeMU.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Izvoz\frmKontaktOsobeMU.Sava.cs">
+      <DependentUpon>frmKontaktOsobeMU.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Izvoz\frmKrajnjaDestinacija.cs">
       <SubType>Form</SubType>
@@ -2107,11 +2195,19 @@
     <Compile Include="Izvoz\frmOtpremaKontejneraKamionomIzKontejnera.Designer.cs">
       <DependentUpon>frmOtpremaKontejneraKamionomIzKontejnera.cs</DependentUpon>
     </Compile>
+    <Compile Include="Izvoz\frmOtpremaKontejneraKamionomIzKontejnera.Sava.cs">
+      <DependentUpon>frmOtpremaKontejneraKamionomIzKontejnera.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Izvoz\frmOtpremaVozaIzPlana.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Izvoz\frmOtpremaVozaIzPlana.Designer.cs">
       <DependentUpon>frmOtpremaVozaIzPlana.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Izvoz\frmOtpremaVozaIzPlana.Sava.cs">
+      <DependentUpon>frmOtpremaVozaIzPlana.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Izvoz\frmPlanoviIzvoza.cs">
       <SubType>Form</SubType>
@@ -2452,17 +2548,29 @@
     <Compile Include="MainLeget\Intermodalni\Intermodalni1.Designer.cs">
       <DependentUpon>Intermodalni1.cs</DependentUpon>
     </Compile>
+    <Compile Include="MainLeget\Intermodalni\Intermodalni1.Sava.cs">
+      <DependentUpon>Intermodalni1.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="MainLeget\Intermodalni\IntermodalniKomN.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="MainLeget\Intermodalni\IntermodalniKomN.Designer.cs">
       <DependentUpon>IntermodalniKomN.cs</DependentUpon>
     </Compile>
+    <Compile Include="MainLeget\Intermodalni\IntermodalniKomN.Sava.cs">
+      <DependentUpon>IntermodalniKomN.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="MainLeget\Intermodalni\VozniPlanovi.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="MainLeget\Intermodalni\VozniPlanovi.Designer.cs">
       <DependentUpon>VozniPlanovi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MainLeget\Intermodalni\VozniPlanovi.Sava.cs">
+      <DependentUpon>VozniPlanovi.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="MainLeget\Izvoz\LogistikaIzvoza0.cs">
       <SubType>Form</SubType>
@@ -2513,6 +2621,15 @@
     <Compile Include="MainLeget\NewMain.Meni.cs">
       <DependentUpon>NewMain.cs</DependentUpon>
       <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MainLeget\NewMain.NoviIzgled.cs">
+      <DependentUpon>NewMain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MainLeget\NewMain.Navigacija.cs">
+      <DependentUpon>NewMain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="MainLeget\NewMain.Katalog.cs">
+      <DependentUpon>NewMain.cs</DependentUpon>
     </Compile>
     <Compile Include="MainLeget\Podesavanjesistema\Podesavanje1.cs">
       <SubType>Form</SubType>
@@ -3074,6 +3191,10 @@
     <Compile Include="Promet\frmLagerOperater.designer.cs">
       <DependentUpon>frmLagerOperater.cs</DependentUpon>
     </Compile>
+    <Compile Include="Promet\frmLagerOperater.Sava.cs">
+      <DependentUpon>frmLagerOperater.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Promet\frmMedjuskladisniPrenos.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -3187,6 +3308,10 @@
     <Compile Include="RadniNalozi\frmDodelaSkladista.Designer.cs">
       <DependentUpon>frmDodelaSkladista.cs</DependentUpon>
     </Compile>
+    <Compile Include="RadniNalozi\frmDodelaSkladista.Sava.cs">
+      <DependentUpon>frmDodelaSkladista.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="RadniNalozi\frmKalmarGateIN.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -3228,6 +3353,10 @@
     </Compile>
     <Compile Include="RadniNalozi\frmPregledSkladistaNovi.Designer.cs">
       <DependentUpon>frmPregledSkladistaNovi.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RadniNalozi\frmPregledSkladistaNovi.Sava.cs">
+      <DependentUpon>frmPregledSkladistaNovi.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="RadniNalozi\frmVizuelniPregledi.cs">
       <SubType>Form</SubType>
@@ -3295,11 +3424,19 @@
     <Compile Include="RadniNalozi\RN2OtpremaVoza.Designer.cs">
       <DependentUpon>RN2OtpremaVoza.cs</DependentUpon>
     </Compile>
+    <Compile Include="RadniNalozi\RN2OtpremaVoza.Sava.cs">
+      <DependentUpon>RN2OtpremaVoza.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="RadniNalozi\RN1PrijemVoza.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="RadniNalozi\RN1PrijemVoza.Designer.cs">
       <DependentUpon>RN1PrijemVoza.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RadniNalozi\RN1PrijemVoza.Sava.cs">
+      <DependentUpon>RN1PrijemVoza.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="RadniNalozi\RN10PregledIspraznjenogKontejnera.cs">
       <SubType>Form</SubType>
@@ -3315,11 +3452,16 @@
     </Compile>
     <Compile Include="RadniNalozi\FormirajProvera.cs" />
     <Compile Include="RadniNalozi\RNUcitavanje.cs" />
+    <Compile Include="RadniNalozi\RadniNalogSava.cs" />
     <Compile Include="RadniNalozi\RN12MedjuskladisniKontejnera.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="RadniNalozi\RN12MedjuskladisniKontejnera.Designer.cs">
       <DependentUpon>RN12MedjuskladisniKontejnera.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RadniNalozi\RN12MedjuskladisniKontejnera.Sava.cs">
+      <DependentUpon>RN12MedjuskladisniKontejnera.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="RadniNalozi\RN3PrijemVoza2.cs">
       <SubType>Form</SubType>
@@ -3333,11 +3475,19 @@
     <Compile Include="RadniNalozi\RN4PrijemPlatforme.Designer.cs">
       <DependentUpon>RN4PrijemPlatforme.cs</DependentUpon>
     </Compile>
+    <Compile Include="RadniNalozi\RN4PrijemPlatforme.Sava.cs">
+      <DependentUpon>RN4PrijemPlatforme.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="RadniNalozi\RN5PrijemPlatforme2.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="RadniNalozi\RN5PrijemPlatforme2.Designer.cs">
       <DependentUpon>RN5PrijemPlatforme2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RadniNalozi\RN5PrijemPlatforme2.Sava.cs">
+      <DependentUpon>RN5PrijemPlatforme2.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="RadniNalozi\RN6OtpremaPlatforme.cs">
       <SubType>Form</SubType>
@@ -3345,11 +3495,19 @@
     <Compile Include="RadniNalozi\RN6OtpremaPlatforme.Designer.cs">
       <DependentUpon>RN6OtpremaPlatforme.cs</DependentUpon>
     </Compile>
+    <Compile Include="RadniNalozi\RN6OtpremaPlatforme.Sava.cs">
+      <DependentUpon>RN6OtpremaPlatforme.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="RadniNalozi\RN7OtpremaPlatforme2.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="RadniNalozi\RN7OtpremaPlatforme2.Designer.cs">
       <DependentUpon>RN7OtpremaPlatforme2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RadniNalozi\RN7OtpremaPlatforme2.Sava.cs">
+      <DependentUpon>RN7OtpremaPlatforme2.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="RadniNalozi\RN8OtpremaCirade.cs">
       <SubType>Form</SubType>
@@ -3609,6 +3767,9 @@
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Sifarnici\frmLogovanjeSecond.Designer.cs">
+      <DependentUpon>frmLogovanjeSecond.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Sifarnici\frmLogovanjeSecond.NoviIzgled.cs">
       <DependentUpon>frmLogovanjeSecond.cs</DependentUpon>
     </Compile>
     <Compile Include="Sifarnici\frmLogovanjeVSD.cs">
@@ -4602,6 +4763,11 @@
     <Compile Include="Dokumenta\frmDokumentaPrijemKontejneraVoz.Designer.cs">
       <DependentUpon>frmDokumentaPrijemKontejneraVoz.cs</DependentUpon>
     </Compile>
+    <Compile Include="Dokumenta\frmDokumentaPrijemKontejneraVoz.Sava.cs">
+      <DependentUpon>frmDokumentaPrijemKontejneraVoz.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Dokumenta\DokumentaSava.cs" />
     <Compile Include="TrackModal\Dokumeta\frmDokumentaVozila.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -4631,6 +4797,10 @@
     </Compile>
     <Compile Include="Testiranje\frmTovarniList.Designer.cs">
       <DependentUpon>frmTovarniList.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Testiranje\frmTovarniList.Sava.cs">
+      <DependentUpon>frmTovarniList.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="TrackModal\Dokumeta\frmVoz.cs">
       <SubType>Form</SubType>
@@ -5174,6 +5344,8 @@
     <Compile Include="Theme\SavaTheme.cs" />
     <Compile Include="Theme\ThemeHelper.cs" />
     <Compile Include="Theme\SavaForme.cs" />
+    <Compile Include="Theme\Controls\GornjaTraka.cs" />
+    <Compile Include="Theme\Controls\MeniModula.cs" />
     <Compile Include="TrackModal\Sifarnici\frmPregledSkladistaGrupa.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -5483,6 +5655,10 @@
     <Compile Include="Uvoz\frmPrijemVozaIzPlana.Designer.cs">
       <DependentUpon>frmPrijemVozaIzPlana.cs</DependentUpon>
     </Compile>
+    <Compile Include="Uvoz\frmPrijemVozaIzPlana.Sava.cs">
+      <DependentUpon>frmPrijemVozaIzPlana.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Uvoz\frmRadniNalogInterniPregled.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -5492,6 +5668,10 @@
     </Compile>
     <Compile Include="Uvoz\frmRadniNalogInterniPregled.Designer.cs">
       <DependentUpon>frmRadniNalogInterniPregled.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Uvoz\frmRadniNalogInterniPregled.Sava.cs">
+      <DependentUpon>frmRadniNalogInterniPregled.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Uvoz\frmRAdniNalogInterniPUvoz.cs">
       <SubType>Form</SubType>
@@ -5678,6 +5858,10 @@
     </Compile>
     <Compile Include="Uvoz\ZapisnikONepravilnosti.Designer.cs">
       <DependentUpon>ZapisnikONepravilnosti.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Uvoz\ZapisnikONepravilnosti.Sava.cs">
+      <DependentUpon>ZapisnikONepravilnosti.cs</DependentUpon>
+      <SubType>Form</SubType>
     </Compile>
     <Compile Include="Uvoz\ZapisnikOOstecenjuRobe.cs">
       <SubType>Form</SubType>

@@ -82,14 +82,14 @@ Napomene: **novo** = nije bila na spisku od 27.11. **delimično** = koristi neš
 | 33 | frmPregledPorukeVozacu | `Drumski/frmPregledPorukeVozacu.cs` |  |  |
 | 34 | frmProtokolTransportnogNaloga | `Drumski/frmProtokolTransportnogNaloga.cs` |  |  |
 | 35 | frmStatus | `Drumski/frmStatus.cs` |  |  |
-| 36 | frmTerminalPrivremeni | `RNI/frmTerminalPrivremeni.cs` | Intermodalni terminal |  |
-| 37 | frmTerminalPrivremeniArhiva | `RNI/frmTerminalPrivremeniArhiva.cs` | Intermodalni terminal |  |
-| 38 | frmTerminalPrivremeniDokumenta | `RNI/frmTerminalPrivremeniDokumenta.cs` | Intermodalni terminal |  |
-| 39 | frmTerminalPrivremeniExcel | `RNI/frmTerminalPrivremeniExcel.cs` | Intermodalni terminal |  |
-| 40 | frmTerminalPrivremeniLog | `RNI/frmTerminalPrivremeniLog.cs` | Intermodalni terminal |  |
-| 41 | frmTerminalPrivremeniOpstiIzvoz | `RNI/frmTerminalPrivremeniOpstiIzvoz.cs` | Intermodalni terminal |  |
-| 42 | frmTerminalPrivremeniPromeni | `RNI/frmTerminalPrivremeniPromeni.cs` | Intermodalni terminal |  |
-| 43 | frmTerminalPrivremeniSlike | `RNI/frmTerminalPrivremeniSlike.cs` | Intermodalni terminal |  |
+| 36 | frmTerminalPrivremeni | `RNI/frmTerminalPrivremeni.cs` | Intermodalni terminal | ne radi se: forma u upotrebi (dogovor 25.12.) |
+| 37 | frmTerminalPrivremeniArhiva | `RNI/frmTerminalPrivremeniArhiva.cs` | Intermodalni terminal | ne radi se: forma u upotrebi (dogovor 25.12.) |
+| 38 | frmTerminalPrivremeniDokumenta | `RNI/frmTerminalPrivremeniDokumenta.cs` | Intermodalni terminal | ne radi se: forma u upotrebi (dogovor 25.12.) |
+| 39 | frmTerminalPrivremeniExcel | `RNI/frmTerminalPrivremeniExcel.cs` | Intermodalni terminal | ne radi se: forma u upotrebi (dogovor 25.12.) |
+| 40 | frmTerminalPrivremeniLog | `RNI/frmTerminalPrivremeniLog.cs` | Intermodalni terminal | ne radi se: forma u upotrebi (dogovor 25.12.) |
+| 41 | frmTerminalPrivremeniOpstiIzvoz | `RNI/frmTerminalPrivremeniOpstiIzvoz.cs` | Intermodalni terminal | ne radi se: forma u upotrebi (dogovor 25.12.) |
+| 42 | frmTerminalPrivremeniPromeni | `RNI/frmTerminalPrivremeniPromeni.cs` | Intermodalni terminal | ne radi se: forma u upotrebi (dogovor 25.12.) |
+| 43 | frmTerminalPrivremeniSlike | `RNI/frmTerminalPrivremeniSlike.cs` | Intermodalni terminal | ne radi se: forma u upotrebi (dogovor 25.12.) |
 | 44 | NalogZaDrumski | `MainLeget/Drumski/NalogZaDrumski.cs` |  |  |
 | 45 | PakovanjeKamiona1 | `Drumski/PakovanjeKamiona1.cs` |  |  |
 | 46 | PakovanjeKamionaCerade | `Drumski/PakovanjeKamionaCerade.cs` |  |  |
@@ -106,48 +106,48 @@ Napomene: **novo** = nije bila na spisku od 27.11. **delimično** = koristi neš
 
 | # | Forma | Fajl | Otvara se i iz | Napomena |
 |---|---|---|---|---|
-| 50 | frmCIR | `Dokumenta/frmCIR.cs` | Prijem i otprema kamiona, Kapija | delimično: samo provera boje dugmeta |
-| 51 | frmDodatniList | `Izvestaji/frmDodatniList.cs` | Kapija |  |
-| 52 | frmDodelaSkladista | `RadniNalozi/frmDodelaSkladista.cs` | Prijem i otprema kamiona, Operacije pretovari, Kapija |  |
-| 53 | frmDokumentaOtpremaKontejnera | `Dokumenta/frmDokumentaOtpremaKontejnera.cs` | Kapija |  |
-| 54 | frmDokumentaPrijemKontejneraKamion | `Dokumenta/frmDokumentaPrijemKontejneraKamion.cs` | Operacije pretovari, Kapija |  |
-| 55 | frmDokumentaPrijemKontejneraVoz | `Dokumenta/frmDokumentaPrijemKontejneraVoz.cs` | Kapija |  |
-| 56 | frmFormiranjePlanaIzvoz | `Izvoz/frmFormiranjePlanaIzvoz.cs` |  |  |
-| 57 | frmIzvozKonacna | `Izvoz/frmIzvozKonacna.cs` |  |  |
-| 58 | frmIzvozKonacnaTable | `Izvoz/frmIzvozKonacnaTable.cs` |  |  |
-| 59 | frmIzvozKopiranjeUslugaKontejnera1 | `Izvoz/frmIzvozKopiranjeUslugaKontejnera1.cs` |  |  |
-| 60 | frmIzvozUnosManipulacije | `Izvoz/frmIzvozUnosManipulacije.cs` |  | delimično: samo provera boje dugmeta |
-| 61 | frmKontaktOsobeMU | `Izvoz/frmKontaktOsobeMU.cs` |  |  |
-| 62 | frmKontejneriNaPrijemnici | `Dokumenta/frmKontejneriNaPrijemnici.cs` | Operacije pretovari, Kapija |  |
-| 63 | frmLagerOperater | `Promet/frmLagerOperater.cs` | Kapija |  |
-| 64 | frmManipulacije | `Dokumenta/frmManipulacije.cs` | Kapija |  |
-| 65 | frmNalogZaPrevoz | `Dokumenta/frmNalogZaPrevoz.cs` | Kapija |  |
-| 66 | frmOtpremaKontejnera | `Dokumenta/frmOtpremaKontejnera.cs` | Kapija |  |
-| 67 | frmOtpremaKontejneraIzvozKamion | `Dokumenta/frmOtpremaKontejneraIzvozKamion.cs` | Kapija | delimično: samo provera boje dugmeta |
-| 68 | frmOtpremaKontejneraKamionomIzKontejnera | `Izvoz/frmOtpremaKontejneraKamionomIzKontejnera.cs` | Kapija |  |
-| 69 | frmOtpremaKontejneraLegetIZVOZ | `Dokumenta/frmOtpremaKontejneraLegetIZVOZ.cs` |  | delimično: samo provera boje dugmeta |
-| 70 | frmOtpremaKontejneraUvozKamion | `Dokumenta/frmOtpremaKontejneraUvozKamion.cs` | Kapija | delimično: samo provera boje dugmeta |
-| 71 | frmOtpremaVozaIzPlana | `Izvoz/frmOtpremaVozaIzPlana.cs` |  |  |
-| 72 | frmPovezivanjeKontejneraIVagona | `Dokumenta/frmPovezivanjeKontejneraIVagona.cs` | Kapija |  |
-| 73 | frmPregledNarucenihManipulacija | `Dokumenta/frmPregledNarucenihManipulacija.cs` | Kapija |  |
-| 74 | frmPregledSkladistaNovi | `RadniNalozi/frmPregledSkladistaNovi.cs` | Prijem i otprema kamiona, Operacije pretovari, Kapija |  |
-| 75 | frmPrijemKontejneraKamionLegetIzvoz | `Dokumenta/frmPrijemKontejneraKamionLegetIzvoz.cs` | Kapija | delimično: samo provera boje dugmeta |
-| 76 | frmPrijemKontejneraKamionLegetUvoz | `Dokumenta/frmPrijemKontejneraKamionLegetUvoz.cs` | Operacije pretovari, Kapija | delimično: samo provera boje dugmeta |
-| 77 | frmPrijemKontejneraLegetVozUvoz | `Dokumenta/frmPrijemKontejneraLegetVozUvoz.cs` | Kapija | delimično: samo provera boje dugmeta |
-| 78 | frmPrijemVozaIzPlana | `Uvoz/frmPrijemVozaIzPlana.cs` | Kapija |  |
-| 79 | frmRadniNalogInterniPregled | `Uvoz/frmRadniNalogInterniPregled.cs` |  |  |
-| 80 | frmTovarniList | `Testiranje/frmTovarniList.cs` | Kapija |  |
-| 81 | Intermodalni1 | `MainLeget/Intermodalni/Intermodalni1.cs` |  |  |
-| 82 | IntermodalniKomN | `MainLeget/Intermodalni/IntermodalniKomN.cs` |  |  |
-| 83 | RN12MedjuskladisniKontejnera | `RadniNalozi/RN12MedjuskladisniKontejnera.cs` | Operacije pretovari |  |
-| 84 | RN1PrijemVoza | `RadniNalozi/RN1PrijemVoza.cs` | Kapija | delimično: samo provera boje dugmeta |
-| 85 | RN2OtpremaVoza | `RadniNalozi/RN2OtpremaVoza.cs` |  |  |
-| 86 | RN4PrijemPlatforme | `RadniNalozi/RN4PrijemPlatforme.cs` | Kapija |  |
-| 87 | RN5PrijemPlatforme2 | `RadniNalozi/RN5PrijemPlatforme2.cs` | Kapija | delimično: samo provera boje dugmeta |
-| 88 | RN6OtpremaPlatforme | `RadniNalozi/RN6OtpremaPlatforme.cs` | Kapija |  |
-| 89 | RN7OtpremaPlatforme2 | `RadniNalozi/RN7OtpremaPlatforme2.cs` | Kapija |  |
-| 90 | VozniPlanovi | `MainLeget/Intermodalni/VozniPlanovi.cs` |  |  |
-| 91 | ZapisnikONepravilnosti | `Uvoz/ZapisnikONepravilnosti.cs` |  |  |
+| 50 | frmCIR | `Dokumenta/frmCIR.cs` | Prijem i otprema kamiona, Kapija | **Sava urađen 25.12.** (`frmCIR.Sava.cs`) |
+| 51 | frmDodatniList | `Izvestaji/frmDodatniList.cs` | Kapija | **Sava urađen 25.12.** (`frmDodatniList.Sava.cs`) |
+| 52 | frmDodelaSkladista | `RadniNalozi/frmDodelaSkladista.cs` | Prijem i otprema kamiona, Operacije pretovari, Kapija | **Sava urađen 25.12.** (`frmDodelaSkladista.Sava.cs`) |
+| 53 | frmDokumentaOtpremaKontejnera | `Dokumenta/frmDokumentaOtpremaKontejnera.cs` | Kapija | **Sava urađen 25.12.** (`frmDokumentaOtpremaKontejnera.Sava.cs`) |
+| 54 | frmDokumentaPrijemKontejneraKamion | `Dokumenta/frmDokumentaPrijemKontejneraKamion.cs` | Operacije pretovari, Kapija | **Sava urađen 25.12.** (`frmDokumentaPrijemKontejneraKamion.Sava.cs`) |
+| 55 | frmDokumentaPrijemKontejneraVoz | `Dokumenta/frmDokumentaPrijemKontejneraVoz.cs` | Kapija | **Sava urađen 25.12.** (`frmDokumentaPrijemKontejneraVoz.Sava.cs`) |
+| 56 | frmFormiranjePlanaIzvoz | `Izvoz/frmFormiranjePlanaIzvoz.cs` |  | **Sava urađen 25.12.** (`frmFormiranjePlanaIzvoz.Sava.cs`) |
+| 57 | frmIzvozKonacna | `Izvoz/frmIzvozKonacna.cs` |  | **Sava urađen 25.12.** (`frmIzvozKonacna.Sava.cs`) |
+| 58 | frmIzvozKonacnaTable | `Izvoz/frmIzvozKonacnaTable.cs` |  | **Sava urađen 25.12.** (`frmIzvozKonacnaTable.Sava.cs`) |
+| 59 | frmIzvozKopiranjeUslugaKontejnera1 | `Izvoz/frmIzvozKopiranjeUslugaKontejnera1.cs` |  | **Sava urađen 25.12.** (`frmIzvozKopiranjeUslugaKontejnera1.Sava.cs`) |
+| 60 | frmIzvozUnosManipulacije | `Izvoz/frmIzvozUnosManipulacije.cs` |  | **Sava urađen 25.12.** (`frmIzvozUnosManipulacije.Sava.cs`) |
+| 61 | frmKontaktOsobeMU | `Izvoz/frmKontaktOsobeMU.cs` |  | **Sava urađen 25.12.** (`frmKontaktOsobeMU.Sava.cs`) |
+| 62 | frmKontejneriNaPrijemnici | `Dokumenta/frmKontejneriNaPrijemnici.cs` | Operacije pretovari, Kapija | **Sava urađen 25.12.** (`frmKontejneriNaPrijemnici.Sava.cs`) |
+| 63 | frmLagerOperater | `Promet/frmLagerOperater.cs` | Kapija | **Sava urađen 25.12.** (`frmLagerOperater.Sava.cs`) |
+| 64 | frmManipulacije | `Dokumenta/frmManipulacije.cs` | Kapija | **Sava urađen 25.12.** (`frmManipulacije.Sava.cs`) |
+| 65 | frmNalogZaPrevoz | `Dokumenta/frmNalogZaPrevoz.cs` | Kapija | **Sava urađen 25.12.** (`frmNalogZaPrevoz.Sava.cs`) |
+| 66 | frmOtpremaKontejnera | `Dokumenta/frmOtpremaKontejnera.cs` | Kapija | **Sava urađen 25.12.** (`frmOtpremaKontejnera.Sava.cs`) |
+| 67 | frmOtpremaKontejneraIzvozKamion | `Dokumenta/frmOtpremaKontejneraIzvozKamion.cs` | Kapija | **Sava urađen 25.12.** (`frmOtpremaKontejneraIzvozKamion.Sava.cs`) |
+| 68 | frmOtpremaKontejneraKamionomIzKontejnera | `Izvoz/frmOtpremaKontejneraKamionomIzKontejnera.cs` | Kapija | **Sava urađen 25.12.** (`frmOtpremaKontejneraKamionomIzKontejnera.Sava.cs`) |
+| 69 | frmOtpremaKontejneraLegetIZVOZ | `Dokumenta/frmOtpremaKontejneraLegetIZVOZ.cs` |  | **Sava urađen 25.12.** (`frmOtpremaKontejneraLegetIZVOZ.Sava.cs`) |
+| 70 | frmOtpremaKontejneraUvozKamion | `Dokumenta/frmOtpremaKontejneraUvozKamion.cs` | Kapija | **Sava urađen 25.12.** (`frmOtpremaKontejneraUvozKamion.Sava.cs`) |
+| 71 | frmOtpremaVozaIzPlana | `Izvoz/frmOtpremaVozaIzPlana.cs` |  | **Sava urađen 25.12.** (`frmOtpremaVozaIzPlana.Sava.cs`) |
+| 72 | frmPovezivanjeKontejneraIVagona | `Dokumenta/frmPovezivanjeKontejneraIVagona.cs` | Kapija | **Sava urađen 25.12.** (`frmPovezivanjeKontejneraIVagona.Sava.cs`) |
+| 73 | frmPregledNarucenihManipulacija | `Dokumenta/frmPregledNarucenihManipulacija.cs` | Kapija | **Sava urađen 25.12.** (`frmPregledNarucenihManipulacija.Sava.cs`) |
+| 74 | frmPregledSkladistaNovi | `RadniNalozi/frmPregledSkladistaNovi.cs` | Prijem i otprema kamiona, Operacije pretovari, Kapija | **Sava urađen 25.12.** (`frmPregledSkladistaNovi.Sava.cs`) |
+| 75 | frmPrijemKontejneraKamionLegetIzvoz | `Dokumenta/frmPrijemKontejneraKamionLegetIzvoz.cs` | Kapija | **Sava urađen 25.12.** (`frmPrijemKontejneraKamionLegetIzvoz.Sava.cs`) |
+| 76 | frmPrijemKontejneraKamionLegetUvoz | `Dokumenta/frmPrijemKontejneraKamionLegetUvoz.cs` | Operacije pretovari, Kapija | **Sava urađen 25.12.** (`frmPrijemKontejneraKamionLegetUvoz.Sava.cs`) |
+| 77 | frmPrijemKontejneraLegetVozUvoz | `Dokumenta/frmPrijemKontejneraLegetVozUvoz.cs` | Kapija | **Sava urađen 25.12.** (`frmPrijemKontejneraLegetVozUvoz.Sava.cs`) |
+| 78 | frmPrijemVozaIzPlana | `Uvoz/frmPrijemVozaIzPlana.cs` | Kapija | **Sava urađen 25.12.** (`frmPrijemVozaIzPlana.Sava.cs`) |
+| 79 | frmRadniNalogInterniPregled | `Uvoz/frmRadniNalogInterniPregled.cs` |  | **Sava urađen 25.12.** (`frmRadniNalogInterniPregled.Sava.cs`) |
+| 80 | frmTovarniList | `Testiranje/frmTovarniList.cs` | Kapija | **Sava urađen 25.12.** (`frmTovarniList.Sava.cs`) |
+| 81 | Intermodalni1 | `MainLeget/Intermodalni/Intermodalni1.cs` |  | **Sava urađen 25.12.** (`Intermodalni1.Sava.cs`) |
+| 82 | IntermodalniKomN | `MainLeget/Intermodalni/IntermodalniKomN.cs` |  | **Sava urađen 25.12.** (`IntermodalniKomN.Sava.cs`) |
+| 83 | RN12MedjuskladisniKontejnera | `RadniNalozi/RN12MedjuskladisniKontejnera.cs` | Operacije pretovari | **Sava urađen 25.12.** (`RN12MedjuskladisniKontejnera.Sava.cs`) |
+| 84 | RN1PrijemVoza | `RadniNalozi/RN1PrijemVoza.cs` | Kapija | **Sava urađen 25.12.** (`RN1PrijemVoza.Sava.cs`) |
+| 85 | RN2OtpremaVoza | `RadniNalozi/RN2OtpremaVoza.cs` |  | **Sava urađen 25.12.** (`RN2OtpremaVoza.Sava.cs`) |
+| 86 | RN4PrijemPlatforme | `RadniNalozi/RN4PrijemPlatforme.cs` | Kapija | **Sava urađen 25.12.** (`RN4PrijemPlatforme.Sava.cs`) |
+| 87 | RN5PrijemPlatforme2 | `RadniNalozi/RN5PrijemPlatforme2.cs` | Kapija | **Sava urađen 25.12.** (`RN5PrijemPlatforme2.Sava.cs`) |
+| 88 | RN6OtpremaPlatforme | `RadniNalozi/RN6OtpremaPlatforme.cs` | Kapija | **Sava urađen 25.12.** (`RN6OtpremaPlatforme.Sava.cs`) |
+| 89 | RN7OtpremaPlatforme2 | `RadniNalozi/RN7OtpremaPlatforme2.cs` | Kapija | **Sava urađen 25.12.** (`RN7OtpremaPlatforme2.Sava.cs`) |
+| 90 | VozniPlanovi | `MainLeget/Intermodalni/VozniPlanovi.cs` |  | **Sava urađen 25.12.** (`VozniPlanovi.Sava.cs`) |
+| 91 | ZapisnikONepravilnosti | `Uvoz/ZapisnikONepravilnosti.cs` |  | **Sava urađen 25.12.** (`ZapisnikONepravilnosti.Sava.cs`) |
 
 ## Prijem i otprema vozova (3)
 
@@ -209,17 +209,17 @@ Napomene: **novo** = nije bila na spisku od 27.11. **delimično** = koristi neš
 
 | # | Forma | Fajl | Otvara se i iz | Napomena |
 |---|---|---|---|---|
-| 123 | frmJediniceMere | `Sifarnici/frmJediniceMere.cs` |  | novo |
-| 124 | frmTipKontejnera | `TrackModal/Sifarnici/frmTipKontejnera.cs` |  |  |
-| 125 | frmValute | `Izvoz/frmValute.cs` |  | novo |
-| 126 | Podesavanje1 | `MainLeget/Podesavanjesistema/Podesavanje1.cs` |  |  |
+| 123 | frmJediniceMere | `Sifarnici/frmJediniceMere.cs` |  | novo; **Sava urađen 25.12.** (`frmJediniceMere.Sava.cs`) |
+| 124 | frmTipKontejnera | `TrackModal/Sifarnici/frmTipKontejnera.cs` |  | **Sava urađen 25.12.** (`frmTipKontejnera.Sava.cs`) |
+| 125 | frmValute | `Izvoz/frmValute.cs` |  | novo; **Sava urađen 25.12.** (`frmValute.Sava.cs`) |
+| 126 | Podesavanje1 | `MainLeget/Podesavanjesistema/Podesavanje1.cs` |  | **Sava urađen 25.12.** (`Podesavanje1.Sava.cs`) |
 
 ## Administracija (2)
 
 | # | Forma | Fajl | Otvara se i iz | Napomena |
 |---|---|---|---|---|
-| 127 | Administracija1 | `Administracija/Administracija1.cs` |  |  |
-| 128 | AdministracijaPravoPristupa | `MainLeget/AdministracijaPravoPristupa.cs` |  |  |
+| 127 | Administracija1 | `Administracija/Administracija1.cs` |  | **Sava urađen 25.12.** (`Administracija1.Sava.cs`) |
+| 128 | AdministracijaPravoPristupa | `MainLeget/AdministracijaPravoPristupa.cs` |  | **Sava urađen 25.12.** (`AdministracijaPravoPristupa.Sava.cs`) |
 
 ## Dobile stil posle 27.11. (1)
 

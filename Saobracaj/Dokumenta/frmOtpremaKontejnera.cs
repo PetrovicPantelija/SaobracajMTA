@@ -20,12 +20,14 @@ namespace Saobracaj.Dokumeta
         public frmOtpremaKontejnera()
         {
             InitializeComponent();
+            PrimeniSava();
         }
 
         public frmOtpremaKontejnera(string Korisnik)
         {
             InitializeComponent();
             KorisnikCene = Korisnik;
+            PrimeniSava();
         }
 
         public frmOtpremaKontejnera(string Korisnik, int Vozom)
@@ -79,6 +81,7 @@ namespace Saobracaj.Dokumeta
                 txtSopstvenaMasa.Visible = false;
                 txtBrojOsovina.Visible = false;
             }
+            PrimeniSava();
         }
 
         public frmOtpremaKontejnera(int sifra, string Korisnik)
@@ -133,6 +136,7 @@ namespace Saobracaj.Dokumeta
                 txtSopstvenaMasa.Visible = false;
                 txtBrojOsovina.Visible = false;
             }
+            PrimeniSava();
         }
 
         private void button1_Click(object sender, EventArgs e)

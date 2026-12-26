@@ -461,26 +461,7 @@ namespace Saobracaj.Dokumenta
 
         private void PodesiDatagridView(DataGridView dgv)
         {
-
-            dgv.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            dgv.DefaultCellStyle.SelectionBackColor = Color.FromArgb(90, 199, 249); // Selektovana boja
-            dgv.DefaultCellStyle.SelectionForeColor = Color.White;
-            dgv.BackgroundColor = Color.White;
-
-            dgv.DefaultCellStyle.Font = new Font("Helvetica", 12F, GraphicsUnit.Pixel);
-            dgv.DefaultCellStyle.ForeColor = Color.FromArgb(51, 51, 54);
-            dgv.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(240, 240, 248);
-            dgv.RowHeadersDefaultCellStyle.BackColor = Color.FromArgb(240, 240, 248);
-
-
-            //Header
-            dgv.EnableHeadersVisualStyles = false;
-            //   header.Style.Font = new Font("Arial", 12F, FontStyle.Bold);
-            dgv.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dgv.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(51, 51, 54);
-            dgv.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-            dgv.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
-            dgv.ColumnHeadersHeight = 30;
+            Saobracaj.Theme.ThemeHelper.StyleGrid(dgv);   // redizajn Sava
         }
 
         public frmPrijemKontejneraKamionLegetUvoz()
@@ -492,6 +473,7 @@ namespace Saobracaj.Dokumenta
             ChangeTextBoxPanel6();
             ChangeTextBoxPanel5();
             ChangeTextBoxPanel7();
+            PrimeniSava();
         }
 
         public frmPrijemKontejneraKamionLegetUvoz(string Korisnik, int Vozom)
@@ -533,7 +515,7 @@ namespace Saobracaj.Dokumenta
                 dtpPeriodSkladistenjaDo.Enabled = false;
                 // toolStripButton6.Visible = false;
             }
-
+            PrimeniSava();
         }
         private void VratiPodatkePoNalogu(string NalogID)
         {
@@ -701,6 +683,7 @@ namespace Saobracaj.Dokumenta
                 VratiOstalePodatkeIzUsluge(KOnkretnaUsluga, 0);
 
             }
+            PrimeniSava();
         }
 
         private void VratiOstalePodatkeIzUsluge(int ID, int Modul)
@@ -838,7 +821,7 @@ namespace Saobracaj.Dokumenta
                 FillDGRN();
             }
             RefreshDataGrid();
-
+            PrimeniSava();
         }
 
         private void FillDG3()

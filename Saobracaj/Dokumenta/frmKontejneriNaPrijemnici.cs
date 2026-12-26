@@ -12,6 +12,7 @@ namespace Saobracaj.Dokumenta
         public frmKontejneriNaPrijemnici()
         {
             InitializeComponent();
+            PrimeniSava();
         }
 
         public frmKontejneriNaPrijemnici(string ulazkontejner)
@@ -19,6 +20,7 @@ namespace Saobracaj.Dokumenta
             InitializeComponent();
             uKontejner = ulazkontejner;
             RefreshDataGridPoKontejneru();
+            PrimeniSava();
         }
 
 

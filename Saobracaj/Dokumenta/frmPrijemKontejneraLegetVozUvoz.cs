@@ -213,26 +213,7 @@ namespace Saobracaj.Dokumenta
 
         private void PodesiDatagridView(DataGridView dgv)
         {
-
-            dgv.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            dgv.DefaultCellStyle.SelectionBackColor = Color.FromArgb(90, 199, 249); // Selektovana boja
-            dgv.DefaultCellStyle.SelectionForeColor = Color.White;
-            dgv.BackgroundColor = Color.White;
-
-            dgv.DefaultCellStyle.Font = new Font("Helvetica", 12F, GraphicsUnit.Pixel);
-            dgv.DefaultCellStyle.ForeColor = Color.FromArgb(51, 51, 54);
-            dgv.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(240, 240, 248);
-            dgv.RowHeadersDefaultCellStyle.BackColor = Color.FromArgb(240, 240, 248);
-
-
-            //Header
-            dgv.EnableHeadersVisualStyles = false;
-            //   header.Style.Font = new Font("Arial", 12F, FontStyle.Bold);
-            dgv.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dgv.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(51, 51, 54);
-            dgv.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-            dgv.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
-            dgv.ColumnHeadersHeight = 30;
+            Saobracaj.Theme.ThemeHelper.StyleGrid(dgv);   // redizajn Sava
         }
         public frmPrijemKontejneraLegetVozUvoz()
         {
@@ -241,6 +222,7 @@ namespace Saobracaj.Dokumenta
             InitializeComponent();
             ChangeTextBox();
             ChangeTextBoxPanel1();
+            PrimeniSava();
         }
 
         public frmPrijemKontejneraLegetVozUvoz(string Korisnik, int Vozom)
@@ -280,6 +262,7 @@ namespace Saobracaj.Dokumenta
                 // toolStripButton6.Visible = false;
             }
             FillCombo();
+            PrimeniSava();
         }
 
         public frmPrijemKontejneraLegetVozUvoz(int sifra, string Korisnik, int Vozom)
@@ -314,7 +297,7 @@ namespace Saobracaj.Dokumenta
             FillCombo();
             VratiPodatke(sifra);
             RefreshDataGrid();
-
+            PrimeniSava();
         }
 
         private void tsNew_Click(object sender, EventArgs e)
@@ -1668,17 +1651,7 @@ namespace Saobracaj.Dokumenta
             dataGridView4.ReadOnly = true;
             dataGridView4.DataSource = ds.Tables[0];
 
-            dataGridView4.BorderStyle = BorderStyle.None;
-            dataGridView4.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(238, 239, 249);
-            dataGridView4.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            dataGridView4.DefaultCellStyle.SelectionBackColor = Color.DarkTurquoise;
-            dataGridView4.DefaultCellStyle.SelectionForeColor = Color.WhiteSmoke;
-            dataGridView4.BackgroundColor = Color.White;
-
-            dataGridView4.EnableHeadersVisualStyles = false;
-            dataGridView4.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dataGridView4.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(20, 25, 72);
-            dataGridView4.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            Saobracaj.Theme.ThemeHelper.StyleGrid(dataGridView4);   // redizajn Sava
 
             //string value = dataGridView3.Rows[0].Cells[0].Value.ToString();
             DataGridViewColumn column = dataGridView4.Columns[0];
@@ -1796,17 +1769,7 @@ namespace Saobracaj.Dokumenta
             dataGridView5.DataSource = ds.Tables[0];
 
 
-            dataGridView5.BorderStyle = BorderStyle.None;
-            dataGridView5.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(238, 239, 249);
-            dataGridView5.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            dataGridView5.DefaultCellStyle.SelectionBackColor = Color.DarkTurquoise;
-            dataGridView5.DefaultCellStyle.SelectionForeColor = Color.WhiteSmoke;
-            dataGridView5.BackgroundColor = Color.White;
-
-            dataGridView5.EnableHeadersVisualStyles = false;
-            dataGridView5.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dataGridView5.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(20, 25, 72);
-            dataGridView5.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            Saobracaj.Theme.ThemeHelper.StyleGrid(dataGridView5);   // redizajn Sava
 
             //string value = dataGridView3.Rows[0].Cells[0].Value.ToString();
             DataGridViewColumn column = dataGridView5.Columns[0];

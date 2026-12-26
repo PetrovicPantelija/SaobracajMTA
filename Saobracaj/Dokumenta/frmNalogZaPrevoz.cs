@@ -14,6 +14,7 @@ namespace Saobracaj.Dokumenta
         public frmNalogZaPrevoz()
         {
             InitializeComponent();
+            PrimeniSava();
         }
 
 
@@ -21,13 +22,14 @@ namespace Saobracaj.Dokumenta
         {
             InitializeComponent();
             KorisnikCene = Korisnik;
+            PrimeniSava();
         }
         public frmNalogZaPrevoz(int sifra, string Korisnik)
         {
             InitializeComponent();
             txtSifra.Text = sifra.ToString();
             KorisnikCene = Korisnik;
-
+            PrimeniSava();
         }
 
         private void VratiPodatke(int ID)
@@ -106,6 +108,7 @@ namespace Saobracaj.Dokumenta
             dtpDatumPrevoza.Value = DateTime.Now;
             txtTipKontejnera.Text = TipKontejnera;
             txtTipKontejnera2.Text = TipKontejnera2;
+            PrimeniSava();
         }
 
         private void tsSave_Click(object sender, EventArgs e)

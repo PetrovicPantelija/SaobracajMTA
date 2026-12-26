@@ -19,22 +19,21 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
             PrimeniSava();
         }
 
+        // Pločice otvaraju formu u glavnom prozoru (Povratak vraća na ovaj meni); van NewMain ostaje poseban prozor
         private void btnPrijemIOtprema1_Click(object sender, EventArgs e)
         {
-            frmCerada pl = new frmCerada();
-            pl.Show();
+            Saobracaj.NewMain.OtvoriIzForme(this, () => new frmCerada());
         }
 
         private void btnPrijemIOtprema2_Click(object sender, EventArgs e)
         {
-            frmCeradaOtprema pl = new frmCeradaOtprema();
-            pl.Show();
+            Saobracaj.NewMain.OtvoriIzForme(this, () => new frmCeradaOtprema());
         }
 
+        // Ranije ShowDialog, ali posle zatvaranja nije bilo koda koji čeka rezultat
         private void btnPrijemIOtprema3_Click(object sender, EventArgs e)
         {
-            VaganjePregled vp = new VaganjePregled(2);
-            vp.ShowDialog();
+            Saobracaj.NewMain.OtvoriIzForme(this, () => new VaganjePregled(2));
         }
     }
 }

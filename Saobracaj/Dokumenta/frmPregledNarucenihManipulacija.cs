@@ -34,14 +34,14 @@ namespace Saobracaj.Dokumenta
         public frmPregledNarucenihManipulacija()
         {
             InitializeComponent();
-
+            PrimeniSava();
         }
 
         public frmPregledNarucenihManipulacija(string Korisnik)
         {
             KorisnikCene = Korisnik;
             InitializeComponent();
-
+            PrimeniSava();
         }
 
         public frmPregledNarucenihManipulacija(string Korisnik, int Prijemnica, int Vozom, int TipDokumenta)
@@ -52,7 +52,7 @@ namespace Saobracaj.Dokumenta
             InitializeComponent();
 
             pomTipDokumenta = TipDokumenta;
-            
+            PrimeniSava();
         }
        
         private void frmPregledNarucenihManipulacija_Load(object sender, EventArgs e)

@@ -379,6 +379,7 @@ namespace Saobracaj.Uvoz
                 if (ev.Action == CurrentRecordAction.EnterRecordComplete)
                     PopuniIzZapisa(gridGroupingControl1.Table.CurrentRecord);
             };
+            PrimeniSava();
         }
 
         // Svi podaci izabranog naloga iz jednog zapisa; null prazni polja

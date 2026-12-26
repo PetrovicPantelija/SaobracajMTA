@@ -12,24 +12,26 @@ using System.Windows.Forms;
 
 namespace Saobracaj
 {
-    // Donji deo levog menija: prijavljeni korisnik (krug sa inicijalima i ime) i „Skupi meni“.
+    // Donji deo levog menija: „Odjava“ i „Skupi meni“, ispod linije razdelnika. Prijavljeni korisnik se vidi gore desno, u
+    // gornjoj traci (ime i inicijali se čitaju ovde, u _meniKorisnik, ali se korisnik u meniju ne prikazuje: odluka od 25.12.2026).
     // Skupljen meni je uska traka sa ikonicama modula; klik na ikonicu radi isto što i dugme modula,
-    // a naziv modula se vidi kad se miš zadrži na ikonici. Dugme „≡“ u zaglavlju i dalje sakriva ceo meni.
+    // a naziv modula se vidi kad se miš zadrži na ikonici. Boje su Sava (Noćna Sava, aktivno Leget plava).
     public partial class NewMain
     {
         private const int UskiMeniSirina = 64;
         private const int IkonaVisina = 40;
-        private const int DonjiDeoVisina = 104;
+        private const int DonjiDeoVisina = 92;   // linija 6 + Odjava 40 + Skupi meni 46
         private const int CentarIkone = 30;      // dugme modula: ImageMargin 20 + pola ikonice 10
         private const int TekstOdIvice = 58;
 
-        private static readonly Color MeniPozadina = Color.FromArgb(32, 61, 85);
-        private static readonly Color MeniPreko = Color.FromArgb(48, 82, 110);
-        private static readonly Color MeniLinija = Color.FromArgb(62, 92, 118);
-        private static readonly Color MeniAktivno = Color.FromArgb(1, 115, 199);
+        private static readonly Color MeniPozadina = SavaTheme.Night;
+        private static readonly Color MeniPreko = SavaTheme.MenuHover;
+        private static readonly Color MeniLinija = Color.FromArgb(40, 70, 100);
+        private static readonly Color MeniAktivno = SavaTheme.Primary;
 
         // polja se pune u PostaviDonjiDeoMenija (bez inicijalizatora, kao i ostala polja koja pravi kod)
         private MeniKorisnik _meniKorisnik;
+        private MeniOdjava _meniOdjava;
         private MeniSkupi _meniSkupi;
         private FlowLayoutPanel _meniIkone;
         private ToolTip _meniSavet;
@@ -55,10 +57,19 @@ namespace Saobracaj
             };
             _meniSkupi = new MeniSkupi { Dock = DockStyle.Bottom, Height = 46 };
             _meniSkupi.Click += (s, e) => PrebaciMeni();
+            _meniOdjava = new MeniOdjava { Dock = DockStyle.Bottom, Height = 40 };
+            _meniOdjava.Click += (s, e) => Odjava();   // NewMain.Navigacija.cs
 
+            // dokovanje ide obrnutim redom dodavanja: „Skupi meni“ na samom dnu, iznad njega „Odjava“, iznad linija
             var donjiDeo = new Panel { Dock = DockStyle.Bottom, Height = DonjiDeoVisina, BackColor = MeniPozadina };
-            donjiDeo.Controls.Add(_meniKorisnik);
+            donjiDeo.Controls.Add(_meniOdjava);
             donjiDeo.Controls.Add(_meniSkupi);
+            donjiDeo.Paint += (s, e) =>
+            {
+                int rub = _meniSkupljen ? 12 : 16;
+                using (var linija = new Pen(MeniLinija))
+                    e.Graphics.DrawLine(linija, rub, 2, donjiDeo.Width - rub, 2);
+            };
 
             _meniIkone = new FlowLayoutPanel
             {
@@ -82,6 +93,7 @@ namespace Saobracaj
             // flowLayoutPanel1 ostaje prvi FlowLayoutPanel u Panel1 (traže ga PravaMain i SetLeftButtonWidthToFlow)
             flowLayoutPanel1.BringToFront();
 
+            Disposed += (s, e) => _meniKorisnik.Dispose();   // nije u meniju, pa ga ne oslobađa roditelj
             levi.Resize += (s, e) => RasporediMeni();
             // posle MainLeget_Load: SetLeftButtonWidthToFlow računa širinu dugmadi sa delom ispod skrol trake
             Load += (s, e) => RasporediMeni();
@@ -133,9 +145,10 @@ namespace Saobracaj
             }
 
             _meniSkupljen = !_meniSkupljen;
-            _meniKorisnik.Skupljen = _meniSkupljen;
+            _meniOdjava.Skupljen = _meniSkupljen;
             _meniSkupi.Skupljen = _meniSkupljen;
-            _meniSavet.SetToolTip(_meniKorisnik, _meniSkupljen ? _meniKorisnik.PunoIme : null);
+            _meniOdjava.Parent.Invalidate();   // linija razdelnika je uža u uskoj traci
+            _meniSavet.SetToolTip(_meniOdjava, _meniSkupljen ? "Odjava" : null);
             _meniSavet.SetToolTip(_meniSkupi, _meniSkupljen ? "Proširi meni" : null);
         }
 
@@ -320,6 +333,67 @@ namespace Saobracaj
             }
         }
 
+        // „Odjava“: vrata sa strelicom; u uskoj traci samo ikonica
+        private sealed class MeniOdjava : Control
+        {
+            private bool _skupljen;
+            private bool _preko;
+
+            public MeniOdjava()
+            {
+                SetStyle(ControlStyles.UserPaint | ControlStyles.AllPaintingInWmPaint
+                    | ControlStyles.OptimizedDoubleBuffer | ControlStyles.ResizeRedraw, true);
+                SetStyle(ControlStyles.Selectable, false);
+                BackColor = MeniPozadina;
+                Cursor = Cursors.Hand;
+                AccessibleRole = AccessibleRole.PushButton;
+                AccessibleName = "Odjava";
+            }
+
+            public bool Skupljen
+            {
+                get { return _skupljen; }
+                set { _skupljen = value; Invalidate(); }
+            }
+
+            protected override void OnMouseEnter(EventArgs e) { _preko = true; Invalidate(); base.OnMouseEnter(e); }
+            protected override void OnMouseLeave(EventArgs e) { _preko = false; Invalidate(); base.OnMouseLeave(e); }
+
+            protected override void OnPaint(PaintEventArgs e)
+            {
+                Graphics g = e.Graphics;
+                g.SmoothingMode = SmoothingMode.AntiAlias;
+
+                var red = new Rectangle(8, 0, Width - 16, Height);
+                if (_preko)
+                    using (var b = new SolidBrush(MeniPreko))
+                    using (GraphicsPath p = MeniSkupi.Zaobljeno(red, 6))
+                        g.FillPath(b, p);
+
+                Color boja = _preko ? Color.White : SavaTheme.MenuText;
+                float c = _skupljen ? Width / 2f : CentarIkone;
+                float sredina = Height / 2f;
+                using (var olovka = new Pen(boja, 1.6f) { StartCap = LineCap.Round, EndCap = LineCap.Round, LineJoin = LineJoin.Round })
+                {
+                    // vrata (otvoren pravougaonik) i strelica napolje
+                    g.DrawLines(olovka, new[]
+                    {
+                        new PointF(c + 1, sredina - 7), new PointF(c - 6, sredina - 7),
+                        new PointF(c - 6, sredina + 7), new PointF(c + 1, sredina + 7)
+                    });
+                    g.DrawLine(olovka, c - 2, sredina, c + 7, sredina);
+                    g.DrawLines(olovka, new[] { new PointF(c + 4, sredina - 3), new PointF(c + 7, sredina), new PointF(c + 4, sredina + 3) });
+                }
+
+                if (!_skupljen)
+                {
+                    var tekst = new Rectangle(TekstOdIvice, 0, Width - TekstOdIvice - 12, Height);
+                    TextRenderer.DrawText(g, "Odjava", SavaTheme.ButtonFont, tekst, boja,
+                        TextFormatFlags.Left | TextFormatFlags.VerticalCenter | TextFormatFlags.SingleLine | TextFormatFlags.EndEllipsis);
+                }
+            }
+        }
+
         // „‹ Skupi meni“; u uskoj traci samo „›“ (proširi)
         private sealed class MeniSkupi : Control
         {
@@ -388,7 +462,7 @@ namespace Saobracaj
                 }
             }
 
-            private static GraphicsPath Zaobljeno(Rectangle r, int radijus)
+            internal static GraphicsPath Zaobljeno(Rectangle r, int radijus)
             {
                 int d = radijus * 2;
                 var p = new GraphicsPath();

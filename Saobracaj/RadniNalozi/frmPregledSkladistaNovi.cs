@@ -46,6 +46,7 @@ namespace Saobracaj.RadniNalozi
             ChangeTextBox();
             groupBox1.Visible = false;
             BtnHandler(this.Controls);
+            PrimeniSava();
         }
 
         private void frmPregledSkladistaNovi_Load(object sender, EventArgs e)

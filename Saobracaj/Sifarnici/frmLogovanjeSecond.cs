@@ -68,6 +68,8 @@ namespace Saobracaj.Sifarnici
                 frmLogovanje.Skladiste = companyConfig.OsnovnoSkladiste;
                 frmLogovanje.Lokacija = companyConfig.OsnovnaLokacija;
             }
+
+            PrimeniNoviIzgled();   // izgled Leget+ (frmLogovanjeSecond.NoviIzgled.cs)
         }
 
         private void FillCombo()
@@ -109,46 +111,59 @@ namespace Saobracaj.Sifarnici
 
         private void button1_Click(object sender, EventArgs e)
         {
-            SqlConnection myConnection = new SqlConnection(frmLogovanje.connectionString);
-            SqlCommand command = new SqlCommand("SELECT Korisnik FROM Korisnici where Rtrim(Password) = '" + txtPassword.Text + "' and RTRIM(Korisnik) = '" + cboKorisnik.Text + "'", myConnection);
-            myConnection.Open();
-
-            SqlDataReader reader = command.ExecuteReader();
-            if (reader.HasRows == false)
+            if (!checkBox1.Checked && !checkBox2.Checked)
             {
-                MessageBox.Show("Nije ispravno uneta lozinka");
+                MessageBox.Show("Izaberi izgled: Stari izgled ili Novi izgled.");
                 return;
             }
-            while (reader.Read())
+
+            // Upit sa parametrima; poređenje je isto kao ranije (RTRIM lozinke i korisnika)
+            var otvoreni = new List<Form>();
+            using (SqlConnection myConnection = new SqlConnection(frmLogovanje.connectionString))
+            using (SqlCommand command = new SqlCommand("SELECT Korisnik FROM Korisnici WHERE RTRIM(Password) = @Lozinka AND RTRIM(Korisnik) = @Korisnik", myConnection))
             {
-                string myString = reader.GetString(0); //The 0 stands for "the 0'th column", so the first column of the result.
-                // Do somthing with this rows string, for example to put them in to a list
-                if (myString.TrimEnd() == cboKorisnik.Text)
+                command.Parameters.AddWithValue("@Lozinka", txtPassword.Text);
+                command.Parameters.AddWithValue("@Korisnik", cboKorisnik.Text);
+                myConnection.Open();
+
+                using (SqlDataReader reader = command.ExecuteReader())
                 {
-                    frmLogovanje.user = myString;
-                    if (checkBox1.Checked)
+                    if (reader.HasRows == false)
                     {
-                        MainP mainf = new MainP(cboKorisnik.Text, 1);
-                        mainf.Show();
+                        MessageBox.Show("Nije ispravno uneta lozinka");
+                        return;
                     }
-                    if (checkBox2.Checked)
+                    while (reader.Read())
                     {
-                        /*
-                        LogistikaIzvoza1 frm = new LogistikaIzvoza1();
-                        frm.Show(); Drumski1 frm = new Drumski1();
-                        frm.Show();
-                        */
-                        NewMain frm = new NewMain(cboKorisnik.Text.ToString().TrimEnd());
-                        frm.Show();
+                        string myString = reader.GetString(0); //The 0 stands for "the 0'th column", so the first column of the result.
+                        // Do somthing with this rows string, for example to put them in to a list
+                        if (myString.TrimEnd() == cboKorisnik.Text)
+                        {
+                            frmLogovanje.user = myString;
+                            if (checkBox1.Checked)
+                            {
+                                MainP mainf = new MainP(cboKorisnik.Text, 1);
+                                mainf.Show();
+                                otvoreni.Add(mainf);
+                            }
+                            if (checkBox2.Checked)
+                            {
+                                NewMain frm = new NewMain(cboKorisnik.Text.ToString().TrimEnd());
+                                frm.Show();
+                                otvoreni.Add(frm);
+                            }
+
+                        }
+                        else
+                        {
+                            MessageBox.Show("Nije jedinstvena lozinka");
+                            return;
+                        }
                     }
-                    
-                }
-                else
-                {
-                    MessageBox.Show("Nije jedinstvena lozinka");
-                    return;
                 }
             }
+            // prijava se sakriva dok rade otvoreni prozori (frmLogovanjeSecond.NoviIzgled.cs)
+            SakrijDokRadeProzori(otvoreni);
         }
 
         private void label1_MouseClick(object sender, MouseEventArgs e)

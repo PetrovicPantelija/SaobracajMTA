@@ -15,6 +15,7 @@ namespace Saobracaj.MainLeget.Intermodalni
         public VozniPlanovi()
         {
             InitializeComponent();
+            PrimeniSava();
         }
     }
 }

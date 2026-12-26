@@ -110,6 +110,7 @@ namespace Saobracaj.Izvoz
             gridGroupingControl1.TableOptions.ListBoxSelectionMode = SelectionMode.MultiExtended;
             ChangeTextBox();
             RefreshGV();
+            PrimeniSava();
         }
 
         public frmIzvozKonacnaTable(string PlanID)
@@ -122,6 +123,7 @@ namespace Saobracaj.Izvoz
             txtPlanID.Text = PlanID;
             ChangeTextBox();
             RefreshGVPoPlanu();
+            PrimeniSava();
         }
         public string GetID()
         {

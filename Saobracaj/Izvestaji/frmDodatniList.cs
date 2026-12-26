@@ -8,12 +8,14 @@ namespace Saobracaj.Izvestaji
         public frmDodatniList()
         {
             InitializeComponent();
+            PrimeniSava();
         }
 
         public frmDodatniList(int broj)
         {
             InitializeComponent();
             txtSifra.Text = broj.ToString();
+            PrimeniSava();
         }
 
         private void btnStampa_Click(object sender, EventArgs e)

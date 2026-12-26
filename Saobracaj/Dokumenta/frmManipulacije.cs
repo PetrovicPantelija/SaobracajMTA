@@ -40,14 +40,14 @@ namespace Saobracaj.Dokumenta
         public frmManipulacije()
         {
             InitializeComponent();
-
+            PrimeniSava();
         }
 
         public frmManipulacije(string Korisnik)
         {
             KorisnikCene = Korisnik;
             InitializeComponent();
-
+            PrimeniSava();
         }
 
         public frmManipulacije(string Korisnik, int PrijemnicaOtpremnica, int Vozom, int IzPrijema)
@@ -72,6 +72,7 @@ namespace Saobracaj.Dokumenta
             { chkVoz.Checked = true; }
 
             // RefreshDataGrid3();
+            PrimeniSava();
         }
 
 

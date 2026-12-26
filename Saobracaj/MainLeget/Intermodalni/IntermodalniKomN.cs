@@ -17,6 +17,7 @@ namespace Saobracaj.MainLeget.Intermodalni
         public IntermodalniKomN()
         {
             InitializeComponent();
+            PrimeniSava();
         }
 
         private void btmKomercijalni6_Click(object sender, EventArgs e)
@@ -32,8 +33,7 @@ namespace Saobracaj.MainLeget.Intermodalni
 
         private void btmKomercijalni4_Click(object sender, EventArgs e)
         {
-            frmRadniNalogInterniPregled frm = new frmRadniNalogInterniPregled(Korisnik);
-            frm.Show();
+            Saobracaj.NewMain.OtvoriIzForme(this, () => new frmRadniNalogInterniPregled(Korisnik));
         }
     }
 }

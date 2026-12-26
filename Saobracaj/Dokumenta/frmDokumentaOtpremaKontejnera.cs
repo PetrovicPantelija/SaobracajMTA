@@ -15,6 +15,7 @@ namespace Saobracaj.Dokumenta
         public frmDokumentaOtpremaKontejnera()
         {
             InitializeComponent();
+            PrimeniSava();
         }
 
         public frmDokumentaOtpremaKontejnera(string sifra, string Korisnik)
@@ -24,6 +25,7 @@ namespace Saobracaj.Dokumenta
             KorisnikCene = Korisnik;
 
             RefreshDataGrid();
+            PrimeniSava();
         }
 
         private void button1_Click(object sender, EventArgs e)

@@ -112,25 +112,7 @@ namespace Saobracaj.Izvoz
 
         private void PodesiDatagridView(DataGridView dgv)
         {
-            dgv.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            dgv.DefaultCellStyle.SelectionBackColor = Color.FromArgb(90, 199, 249); // Selektovana boja
-            dgv.DefaultCellStyle.SelectionForeColor = Color.White;
-            dgv.BackgroundColor = Color.White;
-
-            dgv.DefaultCellStyle.Font = new Font("Helvetica", 12F, GraphicsUnit.Pixel);
-            dgv.DefaultCellStyle.ForeColor = Color.FromArgb(51, 51, 54);
-            dgv.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(240, 240, 248);
-            dgv.RowHeadersDefaultCellStyle.BackColor = Color.FromArgb(240, 240, 248);
-
-
-            //Header
-            dgv.EnableHeadersVisualStyles = false;
-            //   header.Style.Font = new Font("Arial", 12F, FontStyle.Bold);
-            dgv.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dgv.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(51, 51, 54);
-            dgv.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-
-
+            Saobracaj.Theme.ThemeHelper.StyleGrid(dgv);   // redizajn Sava
         }
 
 
@@ -141,6 +123,7 @@ namespace Saobracaj.Izvoz
             InitializeComponent();
             IzPartnera = 0;
             ChangeTextBox();
+            PrimeniSava();
         }
         public frmKontaktOsobeMU(int Partner)
         {
@@ -148,6 +131,7 @@ namespace Saobracaj.Izvoz
             IzPartnera = 1;
             pomPartner = Partner;
             ChangeTextBox();
+            PrimeniSava();
         }
 
 
@@ -157,6 +141,7 @@ namespace Saobracaj.Izvoz
             IzPartnera = 3; //Ako je iz adrese
             pAdresa = Adresa;
             ChangeTextBox();
+            PrimeniSava();
         }
         
         private void frmKontaktOsobeMU_Load(object sender, EventArgs e)

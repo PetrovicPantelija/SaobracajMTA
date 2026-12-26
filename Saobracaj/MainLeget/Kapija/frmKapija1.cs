@@ -33,8 +33,7 @@ namespace Saobracaj.MainLeget.Kapija
 
         private void sfButton4_Click(object sender, EventArgs e)
         {
-            frmKapijaOtvoreniNalozi on = new frmKapijaOtvoreniNalozi();
-            on.Show();
+            Saobracaj.NewMain.OtvoriIzForme(this, () => new frmKapijaOtvoreniNalozi());
         }
     }
 }

@@ -15,18 +15,20 @@ Verzija 1, 14.12.2026. Specifikacija „Comboboxovi-i-MDI“, Zadatak 2 (tačke 
 
 | Br. | Meni | Pločica | Forma | Sada | Napomena |
 |---|---|---|---|---|---|
-| M-01 | `IntermodalniKomN` | Lista otvorenih naloga | `frmRadniNalogInterniPregled` | `Show` | Ista forma se sa susedne pločice (`btmKomercijalni6`) već otvara ugrađena, sa pravom |
-| M-02 | `frmKapija1` | Lista naloga u NAJAVI | `frmKapijaOtvoreniNalozi` | `Show` | Susedne pločice koriste `ShowChild`, bez provere prava |
+| M-01 | `IntermodalniKomN` | Lista otvorenih naloga | `frmRadniNalogInterniPregled` | **ugrađena 25.12.2026.** | Ista forma se sa susedne pločice (`btmKomercijalni6`) već otvara ugrađena, sa pravom |
+| M-02 | `frmKapija1` | Lista naloga u NAJAVI | `frmKapijaOtvoreniNalozi` | **ugrađena 25.12.2026.** | Susedne pločice koriste `ShowChild`, bez provere prava |
 | M-03 | `Podesavanje1` | Partneri | `frmPartnerji` | **već ugrađena** | `OtvoriFormuSaPravom`; stari `Show()` je u komentaru. Nema izmene |
-| M-04 | `PretovariPrijem` | Prijem | `frmPretovarPrijem` | `Show` | |
-| M-05 | `frmPrijemIOtpremaKamiona1` | PREGLEDAČ | `Pregledac` | `Show` | **Ugradnja je postojala, pa je stavljena u komentar** i vraćena na `Show()`. Pre izmene treba saznati zašto |
+| M-04 | `PretovariPrijem` | Prijem | `frmPretovarPrijem` | **ugrađena 25.12.2026.** | |
+| M-05 | `frmPrijemIOtpremaKamiona1` | PREGLEDAČ | `Pregledac` | **ugrađena 25.12.2026.** | `OtvoriIzForme`, bez provere prava. Zakomentarisana ugradnja sa pravom i `Show()` su nastali u istom commit-u (feefc8fe), razlog nije zapisan |
 | M-06 | `frmPrijemIOtpremaPlatforma` | Prijem | `frmPlatforma` | **ugrađena 17.12.2026.** | `OtvoriIzForme`, bez provere prava (kartica nije proverena) |
 | M-07 | isti | Otprema | `frmPlatformaOtprema` | **ugrađena 17.12.2026.** | isto |
 | M-08 | isti | Vaga | `VaganjePregled` | **ugrađena 17.12.2026.** | isto; tabela je sada Syncfusion `GridGroupingControl` sa Excel filterom |
-| M-09 | `frmPrijemIOtpremaCerada` | Prijem | `frmCerada` | `Show` | |
-| M-10 | isti | Otprema | `frmCeradaOtprema` | `Show` | |
-| M-11 | isti | Vaga | `VaganjePregled(2)` | `ShowDialog` | Posle `ShowDialog` nema koda koji čeka rezultat, pa ugradnja ne menja ponašanje |
-| M-12 | `VSD/VSDMain` | Planovi mesečni | `frmPlan` | `Show` | Samo za firmu VSD; za Leget je dugme sakriveno. `frmDnevniExcel` i `DnevniAnaliza` (`ShowDialog`) ostaju kako jesu |
+| M-09 | `frmPrijemIOtpremaCerada` | Prijem | `frmCerada` | **ugrađena 25.12.2026.** | |
+| M-10 | isti | Otprema | `frmCeradaOtprema` | **ugrađena 25.12.2026.** | |
+| M-11 | isti | Vaga | `VaganjePregled(2)` | **ugrađena 25.12.2026.** | Posle `ShowDialog` nema koda koji čeka rezultat, pa ugradnja ne menja ponašanje |
+| M-12 | `VSD/VSDMain` | Planovi mesečni | `frmPlan` | **ugrađena 25.12.2026.** | Samo za firmu VSD. Ugrađeni su i `frmDnevniExcel` i `DnevniAnaliza` (ranije `ShowDialog`, bez koda koji čeka rezultat) |
+
+**Urađeno 25.12.2026.** Sve pločice menija iz ove tabele otvaraju formu u glavnom prozoru preko `NewMain.OtvoriIzForme(this, () => new X())`, u jezičku sa tekstom pločice. Prava se ne proveravaju, kao ni ranije sa `Show()`. Pretraga menija (Ctrl K, `NewMain.Katalog.cs`) za iste stavke takođe otvara jezičak. Kad se kartice iz upita ispod potvrde, pločica može da pređe na `OtvoriFormuSaPravom`.
 
 **Prava nisu proverena.** Za proveru kartica i prava pristupa nije bilo dozvoljeno čitanje baze, pa upit treba pokrenuti ručno u SSMS-u, nad bazom TESTIRANJE:
 

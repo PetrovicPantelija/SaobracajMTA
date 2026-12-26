@@ -17,6 +17,7 @@ namespace Saobracaj.MainLeget.Intermodalni
         public Intermodalni1()
         {
             InitializeComponent();
+            PrimeniSava();
         }
 
         private void btnIntermodalni11_Click(object sender, EventArgs e)

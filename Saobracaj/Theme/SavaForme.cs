@@ -123,6 +123,21 @@ namespace Saobracaj.Theme
             }
         }
 
+        // Oznake koje su u Designer-u bile u dva reda (prelom po širini, bez \n): pre OznakeAutoSize dobijaju najveću
+        // širinu kakva je bila, pa se i dalje prelamaju u dva reda umesto jednog dugog reda preko susednih kontrola
+        public static void OznakeUDvaReda(Control root)
+        {
+            foreach (var l in SveKontrole(root).OfType<Label>())
+            {
+                if (l.AutoSize || l.BorderStyle != BorderStyle.None || l.Dock != DockStyle.None || string.IsNullOrEmpty(l.Text)
+                    || l.Text.Contains("\n"))
+                    continue;
+                int red = TextRenderer.MeasureText("Ag", l.Font).Height;
+                if (l.Height >= 2 * red - 4 && TextRenderer.MeasureText(l.Text, l.Font).Width > l.Width)
+                    l.MaximumSize = new Size(l.Width, 0);
+            }
+        }
+
         // Dugmad kojima posle Segoe UI tekst ne staje: visina 32 px (ili bar koliko tekst traži) i širina po tekstu,
         // ali samo ako je mesto slobodno (ne preklapa drugu vidljivu kontrolu istog roditelja i ostaje u roditelju).
         // Pozicija (gornji levi ugao) se ne menja. Dugme koje nema mesta ostaje kakvo je.
@@ -210,6 +225,14 @@ namespace Saobracaj.Theme
                     b.Text = ThemeHelper.NormalnaSlova(b.Text);
         }
 
+        // Nazivi kartica (TabPage, stranice TabSplitterContainer-a) napisani VELIKIM SLOVIMA dobijaju obična slova
+        public static void KarticeNormalnimSlovima(Control root)
+        {
+            foreach (var c in SveKontrole(root))
+                if (c is TabPage || c is Syncfusion.Windows.Forms.Tools.TabSplitterPage)
+                    c.Text = ThemeHelper.NormalnaSlova(c.Text);
+        }
+
         // Stavke trake (ToolStrip, MenuStrip) napisane VELIKIM SLOVIMA dobijaju obična slova
         public static void StavkeNormalnimSlovima(ToolStrip traka)
         {
@@ -219,6 +242,82 @@ namespace Saobracaj.Theme
                 if (s is ToolStripDropDownItem dd)
                     foreach (ToolStripItem d in dd.DropDownItems)
                         d.Text = ThemeHelper.NormalnaSlova(d.Text);
+            }
+        }
+
+        // Forma za unos sa trakom iz starih formi (panelHeader: ikonice Novo / Sačuvaj / Obriši levo, akcije forme desno) i
+        // mnogo polja jedno do drugog. Traka: 52 px, ikonice postaju dugmad sa tekstom (Sačuvaj plavo, Obriši crveno), akcije
+        // u istom redu (obična slova, Refresh -> Osveži), prazan deo trake se sakriva; polja 9 pt (ApplyZbijeno); paneli i
+        // stranice TabSplitterContainer-a u boji radne površine; oznake bez obojene pozadine, običnim slovima, tik iznad
+        // polja; meni sa stavkama (ostale firme) dobija obična slova. Traka postoji samo za Leget (ChangeTextBox je za
+        // ostale firme sakriva, pa se tada ništa ne pomera). novo i obrisi mogu biti null (forma nema to dugme).
+        public static void ZbijenaFormaSaTrakom(Form forma, Panel traka, Panel ikonice, Panel akcije, ToolStrip meni,
+            Button novo, Button sacuvaj, Button obrisi, params Control[] akcijeForme)
+        {
+            if (novo != null) DugmeSaTekstom(novo, "Novo", null);
+            if (sacuvaj != null) DugmeSaTekstom(sacuvaj, "Sačuvaj", "primary");
+            if (obrisi != null) DugmeSaTekstom(obrisi, "Obriši", "danger");
+            foreach (var b in akcijeForme.OfType<Button>())
+                b.Text = Natpis(ThemeHelper.NormalnaSlova(b.Text.Trim()));
+
+            ThemeHelper.ApplyZbijeno(forma);
+            foreach (var tsc in SveKontrole(forma).OfType<Syncfusion.Windows.Forms.Tools.TabSplitterContainer>())
+                Stranice(tsc);
+            foreach (var p in SveKontrole(forma).OfType<Panel>())
+                if (p != traka && p.Parent != traka && p.BackColor != SavaTheme.White && p.BackColor != Color.Transparent
+                    && !(p is Syncfusion.Windows.Forms.Tools.TabSplitterPage))
+                    p.BackColor = SavaTheme.Surface;   // stari paneli sa poljima u boji pozadine (#CFD8DC i sl.)
+            OznakeBezPozadine(forma);
+            ThemeHelper.OznakeNormalnimSlovima(forma);
+            KarticeNormalnimSlovima(forma);
+            OznakeUDvaReda(forma);
+            OznakeAutoSize(forma);
+            ThemeHelper.OznakeIznadPolja(forma);
+            if (meni != null)
+                Meni(meni);
+
+            if (traka == null)
+                return;   // forma bez trake (samo meni sa stavkama)
+            TrakaURed(traka, ikonice, new Control[] { novo, sacuvaj, obrisi }.Concat(akcijeForme).Where(c => c != null).ToArray());
+            if (akcije != null && akcije.Controls.Count == 0)
+                akcije.Visible = false;   // akcije su prešle u isti red sa Novo / Sačuvaj / Obriši
+        }
+
+        // Polja za prikaz (NumericUpDown) koja kod nikad ne uključuje: samo za čitanje umesto isključenih, strelice ne rade
+        public static void SamoZaCitanje(params NumericUpDown[] polja)
+        {
+            foreach (var n in polja)
+            {
+                var polje = n;
+                polje.ReadOnly = true;
+                polje.TabStop = false;
+                polje.InterceptArrowKeys = false;
+                polje.Enabled = true;
+                polje.BackColor = SavaTheme.Surface;
+                if (polje.Controls.Count > 0)
+                    polje.Controls[0].Enabled = false;
+                polje.EnabledChanged += (s, e) => { if (!polje.Enabled) polje.Enabled = true; };
+            }
+        }
+
+        // Meni sa stavkama (ToolStrip, ostale firme umesto trake): obična slova, a stavke sa obojenom pozadinom (tamno
+        // crvene, zelene) dobijaju belu, jer ThemeHelper tekst stavki boji u tamnu boju teksta
+        public static void Meni(ToolStrip meni)
+        {
+            meni.BackgroundImage = null;   // neke trake imaju tamnu sliku pozadine, a tekst stavki je sada taman
+            StavkeNormalnimSlovima(meni);
+            foreach (ToolStripItem s in meni.Items)
+            {
+                if (s.BackColor != meni.BackColor && s.BackColor != SavaTheme.BezFunkcije)   // stavka bez funkcije ostaje narandžasta
+                    s.BackColor = SavaTheme.White;
+                // tekst umesto šarenih ikonica (kao frmValute, frmTipPalete); Novo / Sačuvaj / Obriši po imenu stavke
+                string tekst = s.Name == "tsNew" ? "Novo" : s.Name == "tsSave" ? "Sačuvaj" : s.Name == "tsDelete" ? "Obriši" : s.Text;
+                if (s is ToolStripSeparator || string.IsNullOrWhiteSpace(tekst) || tekst.StartsWith("toolStrip"))
+                    continue;
+                s.Text = Natpis(tekst.Trim());
+                s.DisplayStyle = ToolStripItemDisplayStyle.Text;
+                s.Font = SavaTheme.ButtonFont;
+                s.ForeColor = SavaTheme.Text;
             }
         }
 
@@ -235,6 +334,59 @@ namespace Saobracaj.Theme
                     return "Sačuvaj";
                 default:
                     return tekst;
+            }
+        }
+
+        // Oznake iz starih formi sa obojenom pozadinom (žute, narandžaste) ili isključene (izbledele): bez pozadine i
+        // uključene. Oznake sa okvirom (polja za prikaz) se ne diraju.
+        public static void OznakeBezPozadine(Control root)
+        {
+            foreach (var l in SveKontrole(root).OfType<Label>())
+                if (l.BorderStyle == BorderStyle.None)
+                {
+                    l.BackColor = Color.Transparent;
+                    l.Enabled = true;
+                }
+        }
+
+        // Syncfusion TabSplitterContainer (polja gore, tabela dole): stranice u boji radne površine umesto tamno sive
+        public static void Stranice(Syncfusion.Windows.Forms.Tools.TabSplitterContainer tsc)
+        {
+            tsc.BackColor = SavaTheme.Surface;
+            tsc.SplitterBackColor = SavaTheme.Line;   // traka sa nazivima stranica (bila tamno siva)
+            foreach (var p in SveKontrole(tsc).OfType<Syncfusion.Windows.Forms.Tools.TabSplitterPage>())
+                p.BackColor = SavaTheme.Surface;
+        }
+
+        // Polje koje samo prikazuje podatak (kod ga nikad ne uključuje za unos): samo za čitanje umesto isključenog, da
+        // tekst bude taman i čitljiv. Ako ga kod isključi (npr. Novo), odmah se vraća na uključeno, a ostaje samo za čitanje.
+        public static void SamoZaCitanje(params TextBox[] polja)
+        {
+            foreach (var t in polja)
+            {
+                var polje = t;
+                polje.ReadOnly = true;
+                polje.TabStop = false;
+                polje.Enabled = true;
+                polje.BackColor = SavaTheme.Surface;
+                polje.EnabledChanged += (s, e) => { if (!polje.Enabled) polje.Enabled = true; };
+            }
+        }
+
+        // Pločice menija u pravilnoj mreži: redovi pločica od (x, y), isti razmak vodoravno i uspravno, veličina pločice
+        // ostaje kakva je u Designer-u
+        public static void MrezaPlocica(int x, int y, int razmak, params Control[][] redovi)
+        {
+            foreach (var red in redovi)
+            {
+                int levo = x, visina = 0;
+                foreach (var p in red)
+                {
+                    p.Location = new Point(levo, y);
+                    levo = p.Right + razmak;
+                    visina = System.Math.Max(visina, p.Height);
+                }
+                y += visina + razmak;
             }
         }
 

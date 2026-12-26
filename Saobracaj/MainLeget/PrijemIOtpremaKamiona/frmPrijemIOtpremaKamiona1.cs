@@ -60,20 +60,10 @@ namespace Saobracaj.MainLeget.PrijemIOtpremaKamiona
            
         }
 
+        // Pregledač u glavnom prozoru, bez provere prava (kartica PREGLEDAČ nije proverena u bazi)
         private void btnPrijemIOtpremaKamiona11_Click(object sender, EventArgs e)
         {
-            var main = this.TopLevelControl as NewMain;
-            if (main == null) return;
-            /*
-            main.OtvoriFormuSaPravom(
-                btnPrijemIOtpremaKamiona11.Text,
-                () => new Pregledac()
-            );
-            */
-           
-            Pregledac pr = new Pregledac();
-            pr.Show();
-          
+            Saobracaj.NewMain.OtvoriIzForme(this, () => new Pregledac());
         }
 
         private void btnPrijemIOtpremaKamiona8_Click(object sender, EventArgs e)

@@ -115,26 +115,7 @@ namespace Saobracaj.RadniNalozi
         }
         private void PodesiDatagridView(DataGridView dgv)
         {
-
-            dgv.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            dgv.DefaultCellStyle.SelectionBackColor = Color.FromArgb(90, 199, 249); // Selektovana boja
-            dgv.DefaultCellStyle.SelectionForeColor = Color.White;
-            dgv.BackgroundColor = Color.White;
-
-            dgv.DefaultCellStyle.Font = new Font("Helvetica", 12F, GraphicsUnit.Pixel);
-            dgv.DefaultCellStyle.ForeColor = Color.FromArgb(51, 51, 54);
-            dgv.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(240, 240, 248);
-            dgv.RowHeadersDefaultCellStyle.BackColor = Color.FromArgb(240, 240, 248);
-
-
-            //Header
-            dgv.EnableHeadersVisualStyles = false;
-            //   header.Style.Font = new Font("Arial", 12F, FontStyle.Bold);
-            dgv.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dgv.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(51, 51, 54);
-            dgv.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-            dgv.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
-            dgv.ColumnHeadersHeight = 30;
+            Saobracaj.Theme.ThemeHelper.StyleGrid(dgv);   // redizajn Sava
         }
 
 
@@ -145,6 +126,7 @@ namespace Saobracaj.RadniNalozi
             FillGV();
             FillCombo();
             ChangeTextBox();
+            PrimeniSava();
         }
 
         public RN2OtpremaVoza(int brojrn)
@@ -154,6 +136,7 @@ namespace Saobracaj.RadniNalozi
             FillGVIzRNI();
             FillCombo();
             ChangeTextBox();
+            PrimeniSava();
         }
 
         private void VratiSkladisteIzTekuceg(string ID)
@@ -191,7 +174,7 @@ namespace Saobracaj.RadniNalozi
             txtOtpremaID.Text = OtpremaID;
             ChangeTextBox();
            // RefreshStavkeVoza(OtpremaID);
-
+            PrimeniSava();
         }
         /*
         private void RefreshStavkeVoza(string OtpremaID)
@@ -232,17 +215,7 @@ namespace Saobracaj.RadniNalozi
             dataGridView2.ReadOnly = false;
             dataGridView2.DataSource = ds.Tables[0];
 
-            dataGridView2.BorderStyle = BorderStyle.None;
-            dataGridView2.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(238, 239, 249);
-            dataGridView2.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            dataGridView2.DefaultCellStyle.SelectionBackColor = Color.DarkTurquoise;
-            dataGridView2.DefaultCellStyle.SelectionForeColor = Color.WhiteSmoke;
-            dataGridView2.BackgroundColor = Color.White;
-
-            dataGridView2.EnableHeadersVisualStyles = false;
-            dataGridView2.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dataGridView2.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(20, 25, 72);
-            dataGridView2.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
+            Saobracaj.Theme.ThemeHelper.StyleGrid(dataGridView2);   // redizajn Sava
 
         }
         */

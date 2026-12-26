@@ -18,11 +18,10 @@ namespace Saobracaj.MainLeget.Pretovari
             PrimeniSava();
         }
 
+        // Pločica otvara formu u glavnom prozoru (Povratak vraća na ovaj meni); van NewMain ostaje poseban prozor
         private void btnPretovarPrijem_Click(object sender, EventArgs e)
         {
-
-            frmPretovarPrijem pl = new frmPretovarPrijem();
-            pl.Show();
+            Saobracaj.NewMain.OtvoriIzForme(this, () => new frmPretovarPrijem());
         }
     }
 }

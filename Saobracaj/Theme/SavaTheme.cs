@@ -29,6 +29,12 @@ namespace Saobracaj.Theme
         // Dugme koje još nema funkciju: u Designer-u ima ovu boju, a tema i stari kod forme je ne prefarbavaju
         public static readonly Color BezFunkcije = Color.Orange;
 
+        // Glavni prozor Leget+ (NewMain): modul i stavka menija koji još nemaju formu („u pripremi“), stavka bočnog menija
+        // pod mišem. Na belim karticama modula „u pripremi“ je tamnija nijansa iste boje, da tekst ostane čitljiv.
+        public static readonly Color UPripremi = ColorTranslator.FromHtml("#E0A83C");
+        public static readonly Color UPripremiTekst = ColorTranslator.FromHtml("#9A6A12");
+        public static readonly Color MenuHover = ColorTranslator.FromHtml("#1B3F63");
+
         // Fontovi (polu-masni je posebna porodica "Segoe UI Semibold", ne FontStyle.Bold)
         public static readonly Font HeaderTitleFont = new Font("Segoe UI Semibold", 11f);
         public static readonly Font FormTitleFont = new Font("Segoe UI Semibold", 14f);

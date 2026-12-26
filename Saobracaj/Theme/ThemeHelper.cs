@@ -212,7 +212,8 @@ namespace Saobracaj.Theme
         static readonly string[] Skracenice =
         {
             "ID", "MB", "CP", "CI", "JCI", "PIB", "ADR", "JM", "NHM", "RB", "RN", "LO", "PDV", "EUR", "USD", "RSD",
-            "SD", "CMR", "TIR", "PL", "MP", "CNT", "HS", "UN", "EU", "BD", "LK", "CRM"
+            "SD", "CMR", "TIR", "PL", "MP", "CNT", "HS", "UN", "EU", "BD", "LK", "CRM",
+            "CIR", "VP", "ETA", "ETD", "ATA", "ATD", "BTTO", "NTTO", "VGM", "BL", "RTC", "LGT", "SRB", "HR", "OJ", "RL", "VO"
         };
 
         public static string NormalnaSlova(string tekst)
@@ -224,6 +225,8 @@ namespace Saobracaj.Theme
                 string rec = m.Value;
                 if (rec.Any(char.IsDigit) || Array.IndexOf(Skracenice, rec) >= 0)
                     return rec;
+                if (rec == "LEGET")   // naziv firme
+                    return "Leget";
                 return rec.ToLowerInvariant();
             });
             int prvo = rezultat.TakeWhile(ch => !char.IsLetter(ch)).Count();

@@ -30,17 +30,7 @@ namespace Saobracaj
 {
     public partial class NewMain : Form
     {
-        private sealed class NavItem
-        {
-            public Form Form { get; set; }
-            public bool PopKarticaOnBack { get; set; }
-        }
-
-        private readonly Stack<NavItem> nav = new Stack<NavItem>();
-
-        private Form aktivna = null;
-        private List<Control> homeCtrl;
-        private Form menuHome = null;
+        // Istorija, jezičci i otvaranje formi: NewMain.Navigacija.cs; izgled: NewMain.NoviIzgled.cs; meni: NewMain.Katalog.cs
         private int _savedLeftPanelWidth = 260;
         private readonly Dictionary<Control, Image> _originalButtonImages = new Dictionary<Control, Image>();
         private readonly Dictionary<Control, Font> _originalButtonFonts = new Dictionary<Control, Font>();
@@ -55,12 +45,13 @@ namespace Saobracaj
         {
             InitializeComponent();
             PostaviMaksimalneGranice();
-            ShowHome();
             Korisnik = korisnik.ToLower().TrimEnd();
-            // korisnik i „Skupi meni“ na dnu levog menija (NewMain.Meni.cs)
+            // korisnik, „Odjava“ i „Skupi meni“ na dnu levog menija (NewMain.Meni.cs)
             PostaviDonjiDeoMenija(korisnik.Trim());
             // tabela Podesavanja (firma, putanje, mail, HR pravila); bez tabele program radi kao do sada
             Saobracaj.Administracija.Podesavanja.Ucitaj();
+            // izgled Leget+: gornja traka sa jezičcima, meni po modulima, Dashboard (NewMain.NoviIzgled.cs)
+            PrimeniNoviIzgled();
         }
 
         // Forma bez okvira u Maximized stanju inače zauzme ceo ekran (i ispod taskbara);
@@ -300,179 +291,58 @@ namespace Saobracaj
                 return count > 0;
             }
         }
+        // Forma bez provere prava: nov jezičak sa modulom i putanjom kartice stranice koja se vidi (pločica menija se ne
+        // otvara dvaput; NewMain.Navigacija.cs)
         public void OtvoriFormuBezPrava(Func<Form> createForm)
         {
-            var frm = createForm();
-            ShowChild(frm, true, false);
+            OtvoriIzMenijaIliForme(TrenutniKontekst(), createForm, null);
         }
 
         // Ekran otvoren iz druge forme (MDI-popis.md, deo B): kad je izvorna forma ugrađena u NewMain, i nova se otvara
-        // u glavnom prozoru (Povratak vraća na izvornu); kad je izvorna poseban prozor ili stari izgled, nova je poseban prozor.
+        // u glavnom prozoru (u novom jezičku, sa kontekstom izvorne forme); kad je izvorna poseban prozor ili stari izgled,
+        // nova je poseban prozor.
         public static void OtvoriIzForme(Control izvor, Func<Form> napravi)
         {
             var main = izvor == null ? null : izvor.TopLevelControl as NewMain;
             if (main == null)
                 napravi().Show();
             else
-                main.OtvoriFormuBezPrava(napravi);
+                main.OtvoriIzMenijaIliForme(main.KontekstKontrole(izvor), napravi, null);
         }
 
+        // Pločica starog menija sa proverom prava: kartica se traži pod poslednjom karticom stranice koja se vidi, a forma
+        // dobija nov jezičak sa putanjom proširenom ovom karticom (NewMain.Navigacija.cs)
         public void OtvoriFormuSaPravom(string karticaNaziv, Func<Form> createForm)
         {
-            if (_currentMainId == 0)
-            {
-                MessageBox.Show("Nije odabran modul (MainID).",
-                                "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-
-            int? parentId = _karticaStack.Count > 0 ? _karticaStack.Peek() : (int?)null;
-
-            var karticaId = GetKarticaId(_currentMainId, karticaNaziv, parentId);
-            if (karticaId == null)
-            {
-                MessageBox.Show(
-                    $"Kartica '{karticaNaziv}' nije pronađena u bazi za ovaj modul.",
-                    "Greška", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
-
-            if (!ProveraPrava(_currentMainId, karticaId.Value))
-            {
-                MessageBox.Show("Nemate pravo pristupa ovoj funkciji!",
-                                "Pristup zabranjen", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
-            }
-
-            _karticaStack.Push(karticaId.Value);
-
-            var frm = createForm();
-            ShowChild(frm, true, false, true);
+            OtvoriSaPravom(karticaNaziv, createForm);
         }
+
+        // Potpis ostaje zbog formi koje ga zovu (npr. Kapija, Nalog za drumski transport); forma dobija nov jezičak
         public void ShowChild(
     Form child,
     bool addToHistory = true,
     bool setAsMenuHome = false,
     bool popKarticaOnBack = false)
         {
-            if (setAsMenuHome) menuHome = child;
-
-            if (aktivna != null)
-            {
-                if (addToHistory)
-                {
-                    nav.Push(new NavItem
-                    {
-                        Form = aktivna,
-                        PopKarticaOnBack = popKarticaOnBack
-                    });
-                }
-
-                aktivna.Hide();
-                RemoveChildFromPanel1();
-            }
-
-            aktivna = child;
-            child.TopLevel = false;
-            child.FormBorderStyle = FormBorderStyle.None;
-            child.Dock = DockStyle.Fill;
-            splitContainer3.Panel1.Controls.Add(child);
-            child.Show();
-            child.BringToFront();
-            child.Focus();
-            UpdateBackEnabled();
+            OtvoriIzMenijaIliForme(TrenutniKontekst(), null, child);
         }
 
         public void NavigateBack()
         {
-            if (nav.Count == 0)
-            {
-                ShowHome();
-                return;
-            }
-
-            var prevItem = nav.Pop();
-
-            if (prevItem.PopKarticaOnBack && _karticaStack.Count > 0)
-                _karticaStack.Pop();
-
-            if (aktivna != null)
-            {
-                aktivna.Hide();
-                RemoveChildFromPanel1();
-                aktivna = null;
-            }
-
-            var prev = prevItem.Form;
-            prev.TopLevel = false;
-            prev.FormBorderStyle = FormBorderStyle.None;
-            prev.Dock = DockStyle.Fill;
-
-            splitContainer3.Panel1.Controls.Add(prev);
-            prev.Show();
-            prev.BringToFront();
-            prev.Focus();
-
-            aktivna = prev;
-            UpdateBackEnabled();
+            Nazad();
         }
 
         private void ShowHome()
         {
-            if (aktivna != null)
-            {
-                aktivna.Hide();
-                RemoveChildFromPanel1();
-                aktivna = null;
-            }
-            while (nav.Count > 0)
-            {
-                var item = nav.Pop();
-                item.Form.Hide();
-            }
-
-            _karticaStack.Clear();
-            _currentMainId = 0;
-
-            var home = new GlavniEkran();
-            aktivna = home;
-
-            home.TopLevel = false;
-            home.FormBorderStyle = FormBorderStyle.None;
-            home.Dock = DockStyle.Fill;
-
-            splitContainer3.Panel1.Controls.Clear();
-            splitContainer3.Panel1.Controls.Add(home);
-            home.Show();
-            home.BringToFront();
-            home.Focus();
-            splitContainer3.Panel2.Hide();
+            PrikaziDashboard();
         }
 
-        private void RemoveChildFromPanel1()
-        {
-            var toRemove = new List<Control>();
-            foreach (Control c in splitContainer3.Panel1.Controls)
-                if (c is Form) toRemove.Add(c);
-
-            foreach (var c in toRemove)
-                splitContainer3.Panel1.Controls.Remove(c);
-        }
-
-        private void UpdateBackEnabled() => btnNazad.Enabled = nav.Count > 0;
-        private void BtnNazad_Click(object sender, EventArgs e) => NavigateBack();
+        // Donja traka se više ne prikazuje (NewMain.NoviIzgled.cs); dugmad rade isto što i gornja traka i bočni meni
+        private void BtnNazad_Click(object sender, EventArgs e) => Nazad();
 
         private void btnHome_Click(object sender, EventArgs e)
         {
-            // If a menu-home form was set (form opened from left panel), show that form.
-            if (menuHome != null)
-            {
-                ShowChild(menuHome, false);
-                splitContainer3.Panel2.Show();
-                return;
-            }
-
-            ShowHome();
+            NaMeni();
         }
         private void btnLogistikaIzvoza_Click(object sender, EventArgs e)
         {
@@ -1007,40 +877,10 @@ namespace Saobracaj
             }
         }
 
+        // Odjava vraća na prijavu (odluka od 25.12.2026); zatvaranje formi je u NewMain.Navigacija.cs
         private void btnLogout_Click(object sender, EventArgs e)
         {
-            try
-            {
-                // Close any child forms hosted in splitContainer3.Panel1
-                foreach (Control c in splitContainer3.Panel1.Controls)
-                {
-                    if (c is Form f)
-                    {
-                        try { f.Close(); } catch { }
-                    }
-                }
-
-                // Close any other open forms in the application except this one
-                var openForms = new List<Form>();
-                foreach (Form frm in Application.OpenForms)
-                {
-                    if (frm != this)
-                        openForms.Add(frm);
-                }
-
-                foreach (var frm in openForms)
-                {
-                    try { frm.Close(); } catch { }
-                }
-
-                // Finally close main form and exit
-                this.Close();
-                Application.Exit();
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show("Greška prilikom izlaska: " + ex.Message);
-            }
+            Odjava();
         }
 
         private void AttachFocusHandlersToLeftPanelButtons()

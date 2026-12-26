@@ -130,26 +130,7 @@ namespace Saobracaj.Dokumenta
 
         private void PodesiDatagridView(DataGridView dgv)
         {
-
-            dgv.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            dgv.DefaultCellStyle.SelectionBackColor = Color.FromArgb(90, 199, 249); // Selektovana boja
-            dgv.DefaultCellStyle.SelectionForeColor = Color.White;
-            dgv.BackgroundColor = Color.White;
-
-            dgv.DefaultCellStyle.Font = new Font("Helvetica", 12F, GraphicsUnit.Pixel);
-            dgv.DefaultCellStyle.ForeColor = Color.FromArgb(51, 51, 54);
-            dgv.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(240, 240, 248);
-            dgv.RowHeadersDefaultCellStyle.BackColor = Color.FromArgb(240, 240, 248);
-
-
-            //Header
-            dgv.EnableHeadersVisualStyles = false;
-            //   header.Style.Font = new Font("Arial", 12F, FontStyle.Bold);
-            dgv.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dgv.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(51, 51, 54);
-            dgv.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-            dgv.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
-            dgv.ColumnHeadersHeight = 30;
+            Saobracaj.Theme.ThemeHelper.StyleGrid(dgv);   // redizajn Sava
         }
 
         public frmCIR()
@@ -157,6 +138,7 @@ namespace Saobracaj.Dokumenta
             InitializeComponent();
             Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense("NjgxNjY5QDMxMzkyZTM0MmUzMFVQcWRYSEJHSzU3b3kxb0xiYXhKbTR2WUQyZmhWTitWdFhjUEsvUXBPQ1E9");
             ChangeTextBox();
+            PrimeniSava();
         }
 
         public frmCIR(int PrijemID, int Leget)
@@ -168,6 +150,7 @@ namespace Saobracaj.Dokumenta
             ChangeTextBox();
             txtDokument.Text = PrijemID.ToString();
             VratiPodatkePoPrijemuStavkeID(PrijemID);
+            PrimeniSava();
         }
 
         public frmCIR(int PrijemID, int Leget, string TIPRN, int RNIDu, int NalogID)
@@ -186,6 +169,7 @@ namespace Saobracaj.Dokumenta
             // RN4 je prijem: Sačuvaj ide u UpdateCIRPrijem sa ID-jem stavke prijema, ostalo (RN6) u UpdateCIROtprema
             chkPrijem.Checked = (TIPRN == "RN4");
             chkincoming.Checked = !chkPrijem.Checked;
+            PrimeniSava();
         }
 
         private void VratiPodatkePoPrijemuStavkeID(int PrijemID, bool Otprema = false)
@@ -246,6 +230,7 @@ namespace Saobracaj.Dokumenta
             ChangeTextBox();
             txtSifra.Text = Dokument.ToString();
             VratiPodatkeCIR(Dokument);
+            PrimeniSava();
         }
 
         public frmCIR(string Korisnik)
@@ -254,7 +239,7 @@ namespace Saobracaj.Dokumenta
             KorisnikCene = Korisnik;
             Syncfusion.Licensing.SyncfusionLicenseProvider.RegisterLicense("NjgxNjY5QDMxMzkyZTM0MmUzMFVQcWRYSEJHSzU3b3kxb0xiYXhKbTR2WUQyZmhWTitWdFhjUEsvUXBPQ1E9");
             ChangeTextBox();
-
+            PrimeniSava();
         }
 
         public frmCIR(string Korisnik, int dDokument, int dPrijem, string Kontejner, string Vagon, double Tara, string BrojKamiona, double Neto, int TipKon, DateTime DatumUlaza, string sPlomba, string sPlomba2)
@@ -299,6 +284,7 @@ namespace Saobracaj.Dokumenta
                 chkPrazan.Checked = true;
             }
             txtDelivery.Text = Korisnik;
+            PrimeniSava();
         }
         //Panta vrati podatke zadnji
         private void VratiPodatkeZadnjiCIR(int prijem)

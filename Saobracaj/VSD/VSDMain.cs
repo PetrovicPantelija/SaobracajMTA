@@ -17,22 +17,21 @@ namespace Saobracaj.VSD
             InitializeComponent();
         }
 
+        // Pločice otvaraju formu u glavnom prozoru (Povratak vraća na ovaj meni); van NewMain ostaje poseban prozor.
+        // Dnevni uvoz i Dnevne analize su ranije bili ShowDialog, ali posle zatvaranja nije bilo koda koji čeka rezultat.
         private void btnLogistikaIzvozaPM2_Click(object sender, EventArgs e)
         {
-            frmDnevniExcel dn = new frmDnevniExcel();
-            dn.ShowDialog();
+            Saobracaj.NewMain.OtvoriIzForme(this, () => new frmDnevniExcel());
         }
 
         private void btnLogistikaIzvozaPM1_Click(object sender, EventArgs e)
         {
-            frmPlan pl = new frmPlan();
-            pl.Show();
+            Saobracaj.NewMain.OtvoriIzForme(this, () => new frmPlan());
         }
 
         private void btnLogistikaIzvozaPM3_Click(object sender, EventArgs e)
         {
-            DnevniAnaliza dan = new DnevniAnaliza();
-            dan.ShowDialog();
+            Saobracaj.NewMain.OtvoriIzForme(this, () => new DnevniAnaliza());
         }
     }
 }

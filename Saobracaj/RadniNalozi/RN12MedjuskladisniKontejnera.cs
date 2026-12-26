@@ -116,26 +116,7 @@ namespace Saobracaj.RadniNalozi
         }
         private void PodesiDatagridView(DataGridView dgv)
         {
-
-            dgv.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            dgv.DefaultCellStyle.SelectionBackColor = Color.FromArgb(90, 199, 249); // Selektovana boja
-            dgv.DefaultCellStyle.SelectionForeColor = Color.White;
-            dgv.BackgroundColor = Color.White;
-
-            dgv.DefaultCellStyle.Font = new Font("Helvetica", 12F, GraphicsUnit.Pixel);
-            dgv.DefaultCellStyle.ForeColor = Color.FromArgb(51, 51, 54);
-            dgv.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(240, 240, 248);
-            dgv.RowHeadersDefaultCellStyle.BackColor = Color.FromArgb(240, 240, 248);
-
-
-            //Header
-            dgv.EnableHeadersVisualStyles = false;
-            //   header.Style.Font = new Font("Arial", 12F, FontStyle.Bold);
-            dgv.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.None;
-            dgv.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(51, 51, 54);
-            dgv.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-            dgv.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
-            dgv.ColumnHeadersHeight = 30;
+            Saobracaj.Theme.ThemeHelper.StyleGrid(dgv);   // redizajn Sava
         }
 
         public RN12MedjuskladisniKontejnera()
@@ -145,6 +126,7 @@ namespace Saobracaj.RadniNalozi
             FillGV();
             FillCombo();
             ChangeTextBox();
+            PrimeniSava();
         }
 
         public RN12MedjuskladisniKontejnera(int brojrn)
@@ -155,6 +137,7 @@ namespace Saobracaj.RadniNalozi
             FillGVIzRNI();
             FillCombo();
             ChangeTextBox();
+            PrimeniSava();
         }
         private void NapuniVrstuUsluge(string IDUsluga)
         {
@@ -187,6 +170,7 @@ namespace Saobracaj.RadniNalozi
             KorisnikTekuci = Saobracaj.Sifarnici.frmLogovanje.user;
             txtDatumRasporeda.Value = DateTime.Now;
             VratiOstaloIzTekuceg(BrojKontejnera);
+            PrimeniSava();
         }
 
         private void FillGV()

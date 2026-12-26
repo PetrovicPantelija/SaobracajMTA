@@ -43,6 +43,7 @@ namespace Saobracaj.Testiranje
             cboPrimalac.DataSource = ds5.Tables[0];
             cboPrimalac.DisplayMember = "PaNaziv";
             cboPrimalac.ValueMember = "PaSifra";
+            PrimeniSava();
         }
 
         public frmTovarniList(int Sifra)
@@ -79,9 +80,7 @@ namespace Saobracaj.Testiranje
 
 
             VratiPodatke(Sifra);
-
-
-
+            PrimeniSava();
         }
 
         private void VratiPodatke(int Sifra)
