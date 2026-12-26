@@ -141,6 +141,9 @@ namespace Saobracaj.Theme.Controls
         // Aktivni jezičak je uvek među prikazanima.
         private void RasporediJezicke(int levo, int desno)
         {
+            // Clear ne oslobađa stavke, a one drže jezičke i forme (raspored ide na svaku navigaciju i promenu veličine)
+            foreach (ToolStripItem stavka in _skriveni.Items.Cast<ToolStripItem>().ToList())
+                stavka.Dispose();
             _skriveni.Items.Clear();
             int mesto = Math.Max(0, desno - levo);
             const int najmanja = 110, razmak = 2;

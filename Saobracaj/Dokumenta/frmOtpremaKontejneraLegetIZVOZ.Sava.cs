@@ -13,7 +13,8 @@ namespace Saobracaj.Dokumenta
             button3.Tag = "danger";
             SavaForme.ZbijenaFormaSaTrakom(this, panelHeader, panel9, panel8, meniHeader, button22, button21, button20,
                 button23, button24, button10, button11, button7);
-            ThemeHelper.ZameniOznake(this, "KONTEJNERID", "Kontejner ID", "NALOG UV ID", "Nalog uvoz ID");
+            // „NALOG UV ID“ je prepisano iz uvoza; polje se ovde puni iz IzvozKonacnaVrstaManipulacije.ID (izvozna usluga)
+            ThemeHelper.ZameniOznake(this, "KONTEJNERID", "Kontejner ID", "NALOG UV ID", "Nalog ID");
             SavaForme.RedDugmadi(button1.Left, button1.Top, button1, button2, button3, button4, button9);
         }
     }

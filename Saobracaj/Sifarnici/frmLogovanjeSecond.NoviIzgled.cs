@@ -80,8 +80,9 @@ namespace Saobracaj.Sifarnici
                 e.SuppressKeyPress = true;
                 txtPassword.Focus();
             };
-            // lista korisnika se sužava dok se kuca (Pomocni/ComboPretraga); uključuje se posle punjenja liste u Load-u
-            Load += (s, e) => global::Saobracaj.Pomocni.ComboPretraga.Ukljuci(cboKorisnik);
+            // lista korisnika se sužava dok se kuca (Pomocni/ComboPretraga); uključuje se posle punjenja liste u Load-u.
+            // Slobodan unos: nepotpuno ime ostaje kako je otkucano (prijava ga odbije), a ne postaje prvi korisnik sa liste.
+            Load += (s, e) => global::Saobracaj.Pomocni.ComboPretraga.Ukljuci(cboKorisnik, true);
             y += visinaPolja + 14;
 
             Oznaka("Lozinka", y);
@@ -122,12 +123,21 @@ namespace Saobracaj.Sifarnici
             Controls.Add(_levo);
             sfButton1.BringToFront();
 
+            // redosled Tab tastera u kartici određuju okviri polja (Korisnik i Lozinka su u njima), ne sama polja
+            cboKorisnik.Parent.TabIndex = 1;
+            _okvirLozinke.TabIndex = 2;
             cboKorisnik.TabIndex = 1;
             txtPassword.TabIndex = 2;
             checkBox1.TabIndex = 3;
             checkBox2.TabIndex = 4;
             button1.TabIndex = 5;
-            Shown += (s, e) => (cboKorisnik.Text.Length > 0 ? (Control)txtPassword : cboKorisnik).Focus();
+            // prvi prikaz: lista je već izabrala prvog korisnika, pa fokus ide na korisnika (kucanje zamenjuje ime), da se
+            // lozinka ne otkuca za tuđe ime; posle Odjave fokus ide u Lozinku (GlavniProzorZatvoren)
+            Shown += (s, e) =>
+            {
+                cboKorisnik.Focus();
+                cboKorisnik.SelectAll();
+            };
             Disposed += (s, e) => { _krst.Dispose(); _savet.Dispose(); };
             ResumeLayout(true);
         }

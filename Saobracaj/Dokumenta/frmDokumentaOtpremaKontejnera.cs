@@ -207,11 +207,11 @@ namespace Saobracaj.Dokumenta
             int idDokumenta;
             if (!int.TryParse(txtSifra.Text.Trim(), out idDokumenta) || idDokumenta <= 0)
             {
-                MessageBox.Show("Izaberite dokument koji se briše.", "Brisanje", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Izaberite dokument koji se briše.", "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
 
-            DialogResult dialogResult = MessageBox.Show("Da li ste sigurni da želite da obrišete dokument " + idDokumenta + " (" + txtPutanja.Text.Trim() + ")? Briše se 1 dokument.", "Brisanje",
+            DialogResult dialogResult = MessageBox.Show("Da li ste sigurni da želite da obrišete dokument " + idDokumenta + " (" + txtPutanja.Text.Trim() + ")? Briše se 1 dokument.", "Obriši",
                 MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
 
             if (dialogResult == DialogResult.Yes)
@@ -225,10 +225,10 @@ namespace Saobracaj.Dokumenta
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show(ex.Message, "Brisanje", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show(ex.Message, "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
-                MessageBox.Show("Dokument " + idDokumenta + " je obrisan.", "Brisanje", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Dokument " + idDokumenta + " je obrisan.", "Obriši", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             else if (dialogResult == DialogResult.No)
             {

@@ -15,6 +15,7 @@ namespace Saobracaj.Dokumenta
             button7.Text = "Štampaj";
             button2.Text = "Povuci manipulacije";
             chkInterni.Text = "Interni";
+            tsDelete.BackColor = SavaTheme.BezFunkcije;   // „Obriši“ u meniju ima prazan handler (tsDelete_Click_1)
             SavaForme.ZbijenaFormaSaTrakom(this, panel1, panel4, null, meniHeader, button6, button5, button4,
                 button7, button8, button9, button10);
             ThemeHelper.ZameniOznake(this, "NA SKLADISTE", "Na skladište");

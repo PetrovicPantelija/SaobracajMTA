@@ -36,8 +36,7 @@ namespace Saobracaj.Uvoz
         // Syncfusion GradientPanel kao bela kartica sa okvirom boje Linija (bez gradijenta i 3D ivice)
         private static void Kartica(GradientPanel p)
         {
-            p.GradientBackground = false;
-            p.BackgroundColor = new BrushInfo(SavaTheme.White);
+            p.BackgroundColor = new BrushInfo(SavaTheme.White);   // pun BrushInfo = bez gradijenta (GradientBackground je zastareo)
             p.BackColor = SavaTheme.White;
             p.BorderStyle = BorderStyle.FixedSingle;
             p.BorderSingle = ButtonBorderStyle.Solid;

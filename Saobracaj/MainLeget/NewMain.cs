@@ -327,9 +327,16 @@ namespace Saobracaj
             OtvoriIzMenijaIliForme(TrenutniKontekst(), null, child);
         }
 
+        // Forma koja vraća na prethodnu (OtpremaLager posle „Kreiraj“) je završila posao: njen jezičak se zatvara, pa se
+        // prikazuje stranica pre nje. Ranije je forma sklanjana sa ekrana; otvoren jezičak bi i dalje upisivao u Otpremu.
         public void NavigateBack()
         {
-            Nazad();
+            if (_prikazana?.Jezicak == null)
+            {
+                Nazad();
+                return;
+            }
+            _prikazana.Jezicak.Forma.Close();
         }
 
         private void ShowHome()
@@ -824,9 +831,11 @@ namespace Saobracaj
             }
         }
 
+        // ✕ vraća na prijavu kao Odjava, pa zatvara i posebne prozore: inače bi posle prijave drugog korisnika ti prozori
+        // snimali pod njegovim imenom (frmLogovanje.user)
         private void btnClose_Click(object sender, EventArgs e)
         {
-            this.Close();
+            Odjava();
         }
 
         private void btnToggleLeftPanel_Click(object sender, EventArgs e)

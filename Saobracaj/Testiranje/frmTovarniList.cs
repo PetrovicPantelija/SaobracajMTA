@@ -134,7 +134,7 @@ namespace Saobracaj.Testiranje
                 txtObavestenjePosiljaoca.Text = dr["ObavestenjePosiljaoca"].ToString();
                 txtIzjavePosiljaoca.Text = dr["IzjavePosiljaoca"].ToString();
                 txtNeFrankiraneTroskove.Text = dr["NeFrankiraneTroskove"].ToString();
-                //  txtFrankiraneTroskove.Text = dr["FrankiraneTroskove"].ToString();
+                txtFrankiraneTroskove.Text = dr["FrankiraneTroskove"].ToString();   // Sačuvaj upisuje ovo polje; bez učitavanja bi ga ispraznio
                 txtKorisnickaSifraPrimalac.Text = dr["KorisnickaSifraPrimalac"].ToString();
                 txtKorisnickaSIfraPosiljalac.Text = dr["KorisnickaSIfraPosiljalac"].ToString();
                 txtCIMBroj.Text = dr["CIMBroj"].ToString();

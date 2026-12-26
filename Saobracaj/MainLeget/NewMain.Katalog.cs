@@ -452,12 +452,14 @@ namespace Saobracaj
                 grupe);
         }
 
-        // Stavka menija: ista stavka se ne otvara dvaput (prikazuje se njen jezičak); pravo se proverava na sve kartice
-        // putanje, i kad se stavka pokrene iz pretrage
+        // Stavka menija: ista stavka se ne otvara dvaput (prikazuje se njen jezičak, osim forme za nov unos); pravo se
+        // proverava na sve kartice putanje, i kad se stavka pokrene iz pretrage
         private void OtvoriStavku(StavkaMenija s)
         {
             if (s.Forma == null) return;
-            Jezicak otvoren = _jezicci.Find(j => j.Stavka == s.Id);
+            // putanja je ista kao kod pločice starog menija, pa se nalazi i jezičak koji je otvorila pločica
+            string putanja = s.Grupa.Modul.Naziv + (s.Grupa.Naziv == null ? "" : " › " + s.Grupa.Naziv) + " › " + s.Naziv;
+            Jezicak otvoren = _jezicci.Find(j => (j.Stavka == s.Id || IstaPutanja(j.Putanja, putanja)) && !JeNovUnos(j));
             if (otvoren != null)
             {
                 IdiNa(new Stranica { Jezicak = otvoren });
@@ -478,8 +480,7 @@ namespace Saobracaj
                         forma.ShowDialog(this);
                     break;
                 default:
-                    string opis = s.Grupa.Modul.Naziv + (s.Grupa.Naziv == null ? "" : " › " + s.Grupa.Naziv) + " › " + s.Naziv;
-                    OtvoriJezicak(forma, s.NazivJezicka, opis, kontekst, s.Id);
+                    OtvoriJezicak(forma, s.NazivJezicka, putanja, kontekst, s.Id, putanja);
                     break;
             }
         }

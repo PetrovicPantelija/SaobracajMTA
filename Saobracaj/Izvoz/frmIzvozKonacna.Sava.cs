@@ -16,6 +16,7 @@ namespace Saobracaj.Izvoz
             button5.Text = "Vrati u neraspoređene";
             SavaForme.ZbijenaFormaSaTrakom(this, panelHeader, panel3, null, meniHeader, null, null, null,
                 button23, button24, button25, button26, button27, button5, button28, button31, button32);
+            SavaForme.SamoZaCitanje(txtID, txtNadredjeni, txtUvozniID);   // ID-jevi se samo prikazuju (Enabled = false u Designer-u)
             SavaForme.RedDugmadi(button1.Left, button1.Top, button1, button3);
         }
     }

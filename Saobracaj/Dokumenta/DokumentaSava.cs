@@ -22,7 +22,9 @@ namespace Saobracaj.Dokumenta
                 obrisi.Text = "Obriši";
             }
             ThemeHelper.Apply(forma);
-            if (traka.Items.Cast<ToolStripItem>().All(s => s is ToolStripSeparator))
+            // traka bez ijedne stavke koja radi (samo razdelnici ili narandžaste stavke bez funkcije) se sakriva: inače bi
+            // „Sačuvaj“ bez funkcije stajao iznad pravog plavog „Sačuvaj“
+            if (traka.Items.Cast<ToolStripItem>().All(s => s is ToolStripSeparator || s.BackColor == SavaTheme.BezFunkcije))
                 traka.Visible = false;
             else
                 SavaForme.Meni(traka);

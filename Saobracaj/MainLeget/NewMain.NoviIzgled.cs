@@ -51,12 +51,12 @@ namespace Saobracaj
             Disposed += (s, e) => Application.RemoveMessageFilter(_mis);
 
             // Posle MainLeget_Load: PravaMain sakriva module bez prava (i Dashboard, jer ga nema u MainNovi), a VSD se
-            // vidi samo za firmu VSD. Pretraga traži samo po modulima koje korisnik vidi.
+            // vidi samo za firmu VSD. Pretraga traži samo po modulima na koje korisnik ima pravo (VSD i samo za firmu VSD).
             Load += (s, e) =>
             {
                 _dugmeDashboard.Visible = true;
                 foreach (string kljuc in _dugmadModula.Values)
-                    if (kljuc == "vsd" ? frmLogovanje.company == "VSD" : _mainMap.ContainsKey(kljuc))
+                    if (_mainMap.ContainsKey(kljuc) && (kljuc != "vsd" || frmLogovanje.company == "VSD"))
                         _vidljiviModuli.Add(kljuc);
                 RasporediMeni();
             };
@@ -216,6 +216,13 @@ namespace Saobracaj
                 MessageBox.Show("Modul je u pripremi.", dugme.Text.Trim(), MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
+            // VSD se za firmu VSD vidi i bez prava (ostale module bez prava PravaMain sakriva), pa se pravo proverava ovde,
+            // kao u starom sfButton1_Click; pločice VSD menija otvaraju forme bez provere prava
+            if (kljuc == "vsd" && !_mainMap.ContainsKey(kljuc))
+            {
+                MessageBox.Show("Nemate pravo pristupa ovom modulu!", "Pristup zabranjen", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
             IdiNa(new Stranica { Modul = kljuc });
         }
 
@@ -317,7 +324,8 @@ namespace Saobracaj
             string upit = _traka.Pretraga.Unos.Text.Trim();
             if (upit.Length == 0)
             {
-                if (_prikazana != null) Prikazi(_prikazana);
+                // tekst obrisan kucanjem (Backspace): stranica se vraća, a fokus ostaje u pretrazi; Esc vraća i fokus
+                if (_prikazana != null) Prikazi(_prikazana, false);
                 return;
             }
             _stranicaModula.Visible = true;
@@ -331,7 +339,8 @@ namespace Saobracaj
             if (e.KeyCode == Keys.Escape)
             {
                 e.SuppressKeyPress = true;
-                unos.Clear();
+                OcistiPretragu();
+                if (_prikazana != null) Prikazi(_prikazana);   // stranica pre pretrage, fokus nazad u formu
             }
             else if (e.KeyCode == Keys.Enter && unos.Text.Trim().Length > 0)
             {

@@ -34,14 +34,17 @@ namespace Saobracaj
             public string Naziv;
             public string Opis;
             public string Stavka;           // oznaka stavke kataloga (pretraga); null = forma otvorena iz menija ili forme
-            public object Izvor;            // meni iz koga je pločica otvorila formu (ključ modula ili jezičak podmenija)
+            // „Modul › Podmeni › Pločica“ za formu otvorenu pločicom ili iz pretrage (isti oblik kao opis stavke kataloga);
+            // null = forma otvorena iz radne forme. Po putanji pločica i pretraga nalaze već otvoren jezičak, i kad je
+            // podmeni u međuvremenu zatvoren i ponovo otvoren.
+            public string Putanja;
             public KontekstPrava Kontekst;
         }
 
-        // Pločica starog menija koja je pokrenula otvaranje: meni (izvor) i tekst pločice
+        // Pločica starog menija koja je pokrenula otvaranje: tekst pločice i putanja (putanja menija › tekst pločice)
         private sealed class Okidac
         {
-            public object Izvor;
+            public string Putanja;
             public string Naziv;
         }
 
@@ -77,6 +80,38 @@ namespace Saobracaj
             return forma is global::Saobracaj.MainLeget.Zeleznicki.ZeleznickiKartice || TipoviPodmenija.Contains(forma.GetType());
         }
 
+        // Forme za nov unos („Novi dolazak“, „Kreiraj novi“, novi dokument skladišta): posle prvog snimanja forma zadrži ID,
+        // pa bi sledeće Sačuvaj prepisalo taj zapis. Zato ih pločica i pretraga svaki put otvaraju u novom jezičku.
+        private static readonly HashSet<Type> TipoviNovogUnosa = new HashSet<Type>
+        {
+            typeof(global::Saobracaj.Kapija.frmKamionDetalji),
+            typeof(global::Saobracaj.Izvoz.frmProdajniNalogIzvoz),
+            typeof(global::Saobracaj.Izvoz.frmProdajniNalogIzvozTabela),
+            typeof(global::Saobracaj.Drumski.frmDrumski1),
+            typeof(global::Saobracaj.Skladista_main.frmNalogPrijem),
+            typeof(global::Saobracaj.Skladista_main.Dokumenta.Otprema),
+            typeof(global::Saobracaj.Skladista_main.Dokumenta.Pretovar),
+            typeof(global::Saobracaj.Skladista_main.Dokumenta.InterniPrenos),
+            typeof(global::Saobracaj.Skladista_main.Dokumenta.VanredniPoslovi),
+            typeof(global::Saobracaj.Skladista_main.Dokumenta.InterniPoslovi)
+        };
+
+        private static bool JeNovUnos(Jezicak j)
+        {
+            return j != null && TipoviNovogUnosa.Contains(j.Forma.GetType());
+        }
+
+        // Drugi jezičak forme za nov unos sa iste pločice dobija broj: „Novi dolazak (2)“
+        private string JedinstvenNaziv(Form forma, string naziv)
+        {
+            if (!TipoviNovogUnosa.Contains(forma.GetType()) || !_jezicci.Any(j => j.Naziv == naziv))
+                return naziv;
+            int broj = 2;
+            while (_jezicci.Any(j => j.Naziv == naziv + " (" + broj + ")"))
+                broj++;
+            return naziv + " (" + broj + ")";
+        }
+
         // Stranica istorije: Dashboard (bez modula i jezička), meni modula ili jezičak
         private sealed class Stranica
         {
@@ -96,21 +131,22 @@ namespace Saobracaj
         private int _pozicija;
         private Stranica _prikazana;
 
-        private Form OtvoriJezicak(Form forma, string naziv, string opis, KontekstPrava kontekst, string stavka, object izvor = null)
+        private Form OtvoriJezicak(Form forma, string naziv, string opis, KontekstPrava kontekst, string stavka, string putanja = null)
         {
             var j = new Jezicak
             {
                 Forma = forma,
-                Naziv = naziv,
+                Naziv = JedinstvenNaziv(forma, naziv),
                 Opis = opis ?? naziv,
                 Stavka = stavka,
-                Izvor = izvor,
+                // podmeni otvoren iz radne forme dobija putanju po modulu, da bi njegove pločice znale svoj meni
+                Putanja = putanja ?? (JePodmeni(forma) ? opis ?? naziv : null),
                 Kontekst = kontekst ?? new KontekstPrava()
             };
             Ugradi(forma);
             forma.FormClosed += (s, e) => JezicakZatvoren(forma);
             forma.Disposed += (s, e) => JezicakZatvoren(forma);
-            if (stavka == null && izvor == null)
+            if (stavka == null && putanja == null)
                 forma.TextChanged += (s, e) =>
                 {
                     j.Naziv = NaslovForme(forma);
@@ -190,22 +226,28 @@ namespace Saobracaj
             var dugme = Control.FromChildHandle(GetFocus()) as Syncfusion.WinForms.Controls.SfButton;
             Form meni = dugme?.FindForm();
             if (meni == null) return null;
-            object izvor = null;
+            string meniPutanja = null;
             foreach (KeyValuePair<string, Form> par in _menijiModula)
-                if (par.Value == meni) izvor = "modul:" + par.Key;
-            if (izvor == null && JePodmeni(meni))
-                izvor = _jezicci.Find(j => j.Forma == meni);
-            if (izvor == null) return null;
+                if (par.Value == meni) meniPutanja = NazivModula(par.Key);
+            if (meniPutanja == null && JePodmeni(meni))
+                meniPutanja = _jezicci.Find(j => j.Forma == meni)?.Putanja;
+            if (meniPutanja == null) return null;
             // brojač na pločici („Potrebe za nabavkom (3)“) nije deo naziva
             string naziv = System.Text.RegularExpressions.Regex.Replace(JedanRed(dugme.Text), @"\s*\(\d+\)$", "");
-            return new Okidac { Izvor = izvor, Naziv = naziv };
+            return new Okidac { Putanja = meniPutanja + " › " + naziv, Naziv = naziv };
         }
 
-        // Ista pločica istog menija se ne otvara dvaput: prikazuje se jezičak koji je ona već otvorila
+        // Ista pločica istog menija se ne otvara dvaput: prikazuje se jezičak koji je ona (ili ista stavka iz pretrage) već
+        // otvorila, osim forme za nov unos
         private Jezicak JezicakPlocice(Okidac okidac)
         {
             if (okidac == null) return null;
-            return _jezicci.Find(j => j.Izvor != null && j.Izvor.Equals(okidac.Izvor) && j.Naziv == okidac.Naziv);
+            return _jezicci.Find(j => IstaPutanja(j.Putanja, okidac.Putanja) && !JeNovUnos(j));
+        }
+
+        private static bool IstaPutanja(string a, string b)
+        {
+            return a != null && b != null && string.Equals(JedanRed(a), JedanRed(b), StringComparison.CurrentCultureIgnoreCase);
         }
 
         // Forma otvorena bez provere prava (ShowChild, OtvoriFormuBezPrava, OtvoriIzForme): iz pločice menija dobija naziv
@@ -223,7 +265,7 @@ namespace Saobracaj
             }
             Form forma = gotova ?? napravi();
             string naziv = okidac?.Naziv ?? NaslovForme(forma);
-            OtvoriJezicak(forma, naziv, OpisUModulu(kontekst, naziv), kontekst, null, okidac?.Izvor);
+            OtvoriJezicak(forma, naziv, okidac?.Putanja ?? OpisUModulu(kontekst, naziv), kontekst, null, okidac?.Putanja);
         }
 
         // Pločica sa proverom prava (OtvoriFormuSaPravom): kartica se traži pod poslednjom karticom stranice koja se vidi
@@ -259,7 +301,7 @@ namespace Saobracaj
 
             kontekst.Kartice.Add(karticaId.Value);
             string naziv = okidac?.Naziv ?? JedanRed(karticaNaziv);
-            OtvoriJezicak(napravi(), naziv, OpisUModulu(kontekst, naziv), kontekst, null, okidac?.Izvor);
+            OtvoriJezicak(napravi(), naziv, okidac?.Putanja ?? OpisUModulu(kontekst, naziv), kontekst, null, okidac?.Putanja);
         }
 
         [System.Runtime.InteropServices.DllImport("user32.dll")]
@@ -354,12 +396,14 @@ namespace Saobracaj
             return s.Jezicak != null ? s.Jezicak.Kontekst.Modul : s.Modul;
         }
 
-        private void Prikazi(Stranica s)
+        // fokus = false: stranica se prikaže, a fokus ostaje gde je (pretraga obrisana kucanjem, korisnik i dalje kuca)
+        private void Prikazi(Stranica s, bool fokus = true)
         {
             OcistiPretragu();
             _prikazana = s;
             // jezičak, stari meni modula ili (bez modula) Dashboard
             Form forma = s.Jezicak?.Forma ?? (s.Modul != null ? MeniFormaModula(s.Modul) : null);
+            Exception greska = null;
             _domacin.SuspendLayout();
             try
             {
@@ -371,10 +415,18 @@ namespace Saobracaj
                 if (forma != null)
                 {
                     _glavniEkran.Visible = false;
-                    forma.Show();              // prvi Show pokreće Load forme
-                    if (forma.IsDisposed)      // forma se zatvorila u Load-u; već je prikazana druga stranica
+                    try
+                    {
+                        forma.Show();          // prvi Show pokreće Load forme
+                    }
+                    catch (Exception ex)
+                    {
+                        greska = ex;
+                    }
+                    if (forma.IsDisposed && greska == null)   // forma se zatvorila u Load-u; već je prikazana druga stranica
                         return;
-                    forma.BringToFront();
+                    if (greska == null)
+                        forma.BringToFront();
                 }
                 else
                 {
@@ -386,9 +438,19 @@ namespace Saobracaj
             {
                 _domacin.ResumeLayout(true);
             }
+            if (greska != null)
+            {
+                // greška u Load-u (npr. baza nije dostupna): forma se uklanja, pa se vidi prethodna stranica sa jezičkom
+                // na traci; greška ide dalje i prikazuje se kao i ranije (Application.ThreadException)
+                if (!forma.IsDisposed)
+                    forma.Dispose();              // jezičak: JezicakZatvoren prikazuje prethodnu stranicu
+                if (s.Jezicak == null)
+                    PrikaziDashboard();           // meni modula se pravi ponovo pri sledećem ulasku
+                System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(greska).Throw();
+            }
             OznaciModul(ModulStranice(s));
             OsveziTraku();
-            if (forma != null) forma.Select();
+            if (forma != null && fokus) forma.Select();
         }
 
         private string NazivStranice(Stranica s)
@@ -431,25 +493,37 @@ namespace Saobracaj
             if (_prikazana != null && _prikazana.Jezicak == zatvoren)
             {
                 _prikazana = null;
-                Prikazi(_istorija[_pozicija]);
+                // dok se zatvaraju svi jezičci (Odjava) vidi se Dashboard: prethodna stranica bi ponovo pravila meni modula
+                Prikazi(_zatvaramSve ? new Stranica() : _istorija[_pozicija]);
             }
             else
                 OsveziTraku();
         }
 
+        private bool _zatvaramSve;
+
         // Zatvara sve ugrađene forme; svaka može da pita za nesačuvane izmene. Kad korisnik odustane, ta forma se prikazuje.
         private bool ZatvoriSveJezicke()
         {
-            foreach (Jezicak j in _jezicci.ToList())
+            _zatvaramSve = true;
+            try
             {
-                j.Forma.Close();
-                if (_jezicci.Contains(j))
+                foreach (Jezicak j in _jezicci.ToList())
                 {
-                    IdiNa(new Stranica { Jezicak = j });
-                    return false;
+                    if (!_jezicci.Contains(j)) continue;   // zatvorila ga je forma koja je zatvorena pre njega
+                    j.Forma.Close();
+                    if (_jezicci.Contains(j))
+                    {
+                        IdiNa(new Stranica { Jezicak = j });
+                        return false;
+                    }
                 }
+                return true;
             }
-            return true;
+            finally
+            {
+                _zatvaramSve = false;
+            }
         }
 
         // Odjava: zatvaraju se ugrađene forme i ostali prozori programa (svaki može da odustane), pa glavni prozor.
@@ -459,7 +533,8 @@ namespace Saobracaj
             if (!ZatvoriSveJezicke()) return;
             foreach (Form f in Application.OpenForms.Cast<Form>().ToList())
             {
-                if (f == this || f.IsDisposed || !f.TopLevel || JeProzorPrijave(f)) continue;
+                // prozori prijave ostaju, i oni koje prijava poseduje (lista pretrage korisnika, ComboPretraga)
+                if (f == this || f.IsDisposed || !f.TopLevel || JeProzorPrijave(f) || (f.Owner != null && JeProzorPrijave(f.Owner))) continue;
                 f.Close();
                 if (!f.IsDisposed && Application.OpenForms.Cast<Form>().Contains(f))
                 {

@@ -47,7 +47,11 @@ namespace Saobracaj.Theme.Controls
         {
             SuspendLayout();
             foreach (KarticaGrupe k in _kartice)
+            {
+                foreach (StavkaKartice s in k.Stavke)
+                    _savet.SetToolTip(s, null);   // ToolTip bi inače zadržao oslobođene stavke (pretraga ide na svako slovo)
                 k.Dispose();
+            }
             _kartice.Clear();
             AutoScrollPosition = Point.Empty;
             _naslov.Text = naslov;

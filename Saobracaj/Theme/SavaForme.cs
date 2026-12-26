@@ -283,7 +283,8 @@ namespace Saobracaj.Theme
                 akcije.Visible = false;   // akcije su prešle u isti red sa Novo / Sačuvaj / Obriši
         }
 
-        // Polja za prikaz (NumericUpDown) koja kod nikad ne uključuje: samo za čitanje umesto isključenih, strelice ne rade
+        // Polja za prikaz (NumericUpDown) koja kod nikad ne uključuje: samo za čitanje umesto isključenih, strelice ne rade.
+        // ReadOnly kod NumericUpDown ne zaustavlja točkić miša (menjao bi vrednost, a forma je snima), pa se točkić gasi.
         public static void SamoZaCitanje(params NumericUpDown[] polja)
         {
             foreach (var n in polja)
@@ -296,8 +297,17 @@ namespace Saobracaj.Theme
                 polje.BackColor = SavaTheme.Surface;
                 if (polje.Controls.Count > 0)
                     polje.Controls[0].Enabled = false;
-                polje.EnabledChanged += (s, e) => { if (!polje.Enabled) polje.Enabled = true; };
+                polje.MouseWheel += (s, e) => { if (e is HandledMouseEventArgs h) h.Handled = true; };
+                polje.EnabledChanged += (s, e) => VratiUkljuceno(polje);
             }
+        }
+
+        // Polje koje je kod isključio vraća se na uključeno. Kad je isključen roditelj (panel, forma), polje ostaje
+        // isključeno: upis Enabled = true tada ne menja stanje i opet okida EnabledChanged, što bi išlo u krug.
+        private static void VratiUkljuceno(Control polje)
+        {
+            if (!polje.Enabled && (polje.Parent == null || polje.Parent.Enabled))
+                polje.Enabled = true;
         }
 
         // Meni sa stavkama (ToolStrip, ostale firme umesto trake): obična slova, a stavke sa obojenom pozadinom (tamno
@@ -369,7 +379,7 @@ namespace Saobracaj.Theme
                 polje.TabStop = false;
                 polje.Enabled = true;
                 polje.BackColor = SavaTheme.Surface;
-                polje.EnabledChanged += (s, e) => { if (!polje.Enabled) polje.Enabled = true; };
+                polje.EnabledChanged += (s, e) => VratiUkljuceno(polje);
             }
         }
 
@@ -390,11 +400,15 @@ namespace Saobracaj.Theme
             }
         }
 
+        // Sve kontrole ispod korena; u izveštaj (ReportViewer) i u brojčano polje se ne ulazi, jer su njihove unutrašnje
+        // kontrole (traka izveštaja, paneli, polje za unos broja) deo same kontrole i ne boje se
         public static IEnumerable<Control> SveKontrole(Control root)
         {
             foreach (Control c in root.Controls)
             {
                 yield return c;
+                if (c is Microsoft.Reporting.WinForms.ReportViewer || c is UpDownBase)
+                    continue;
                 foreach (var d in SveKontrole(c))
                     yield return d;
             }

@@ -247,10 +247,11 @@ namespace Saobracaj.Pomocni
                 if (forma == null)
                     return;
 
-                if (lista == null || vlasnik != forma)
+                // lista je posebna forma: neko je mogao da je zatvori (npr. Odjava zatvara prozore programa), pa se pravi nova
+                if (lista == null || lista.IsDisposed || vlasnik != forma)
                 {
                     ZatvoriListu();
-                    if (lista != null)
+                    if (lista != null && !lista.IsDisposed)
                         lista.Dispose();
                     vlasnik = forma;
                     lista = new Lista(cbo.Font) { Owner = forma };

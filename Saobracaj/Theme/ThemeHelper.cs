@@ -37,6 +37,8 @@ namespace Saobracaj.Theme
 
         private static void ApplyControl(Control c)
         {
+            if (c is Microsoft.Reporting.WinForms.ReportViewer)
+                return;   // traka i paneli izveštaja imaju svoj izgled
             if (c is GridGroupingControl ggc)
             {
                 StyleGrid(ggc);
@@ -68,6 +70,7 @@ namespace Saobracaj.Theme
                 numeric.Font = PoljeFont;
                 numeric.ForeColor = SavaTheme.Text;
                 numeric.TextAlign = HorizontalAlignment.Right;
+                return;   // unutrašnje polje je TextBox: dobilo bi svoj okvir unutar okvira polja
             }
             else if (c is CheckedListBox || c is ListBox)
             {
@@ -204,7 +207,7 @@ namespace Saobracaj.Theme
                     continue;
                 if (c is Label || c is CheckBox)
                     c.Text = NormalnaSlova(c.Text);
-                if (!(c is DataGridView) && !(c is GridGroupingControl) && !(c is SfDataGrid))
+                if (!(c is DataGridView) && !(c is GridGroupingControl) && !(c is SfDataGrid) && !(c is Microsoft.Reporting.WinForms.ReportViewer))
                     OznakeNormalnimSlovima(c, izuzeci);
             }
         }
@@ -283,7 +286,8 @@ namespace Saobracaj.Theme
                     l.Top = Math.Max(0, polje.Top - l.Height - 1);
             }
             foreach (Control c in root.Controls)
-                if (!(c is DataGridView) && !(c is GridGroupingControl) && !(c is SfDataGrid) && c.Controls.Count > 0)
+                if (!(c is DataGridView) && !(c is GridGroupingControl) && !(c is SfDataGrid) && !(c is Microsoft.Reporting.WinForms.ReportViewer)
+                    && c.Controls.Count > 0)
                     OznakeIznadPolja(c);
         }
 
