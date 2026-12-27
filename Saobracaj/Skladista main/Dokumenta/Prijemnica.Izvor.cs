@@ -115,6 +115,36 @@ namespace Saobracaj.Skladista_main.Dokumenta
             }
         }
 
+        #region Dodela paleta (tačka 6)
+
+        // Stavka sa izvorom u dodeli paleta nudi samo taj izvor (kontejner, vagon ili kamion) i on je predlog;
+        // prazan red kontejnera dobija izvor. Stavka bez izvora nudi sve kontejnere naloga kao ranije (RAZ-09).
+
+        private string IzvorStavke(int idStavke)
+        {
+            if (!ImaIzvor)
+                return "";
+            var s = list.FirstOrDefault(x => x.ID == idStavke);
+            return s == null ? "" : SkratiIzvor(s.Izvor);
+        }
+
+        // poziva PrikaziPaleteIzabranih pre predloga; "" = sve sa naloga
+        private void PonudiIzvorZaPalete(string izvor)
+        {
+            if (izvor != "")
+                PonudiKontejnere(new List<string> { izvor }, false);
+            else
+                PonudiKontejnere(kontejneriZaPalete, true);
+        }
+
+        private string KontejnerIliIzvor(string kontejner, int idStavke)
+        {
+            kontejner = (kontejner ?? "").Trim();
+            return kontejner != "" ? kontejner : IzvorStavke(idStavke);
+        }
+
+        #endregion
+
         // tok bez packing liste: stavke se brišu i upisuju procedurom koja ne vraća ID, pa se izvor vezuje po RB
         private void SnimiIzvorePoRB(SqlConnection conn, SqlTransaction tran, int idPrijemnice)
         {

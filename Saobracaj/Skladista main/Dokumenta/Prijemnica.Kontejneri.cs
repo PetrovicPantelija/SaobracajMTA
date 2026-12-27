@@ -181,11 +181,31 @@ namespace Saobracaj.Skladista_main.Dokumenta
                 // bez liste: kontejner se kuca kao ranije
             }
 
+            ponudaKontejnera = null;
+            PonudiKontejnere(kontejneriZaPalete, true);
+
+            if (!greskaKontejneraPovezana)
+            {
+                dgvKontejneri.DataError += (s, e) => e.ThrowException = false;
+                greskaKontejneraPovezana = true;
+            }
+        }
+
+        string ponudaKontejnera;   // šta kolona Kontejner trenutno nudi; ista ponuda se ne pravi ponovo
+
+        // kolona Kontejner: lista ponude (sa praznom stavkom = bez kontejnera), a bez ponude tekst; briše redove
+        private void PonudiKontejnere(List<string> ponuda, bool praznaStavka)
+        {
+            string potpis = (praznaStavka ? "1|" : "0|") + string.Join("|", ponuda);
+            if (potpis == ponudaKontejnera)
+                return;
+            ponudaKontejnera = potpis;
+
             int indeks = dgvKontejneri.Columns["Kontejner"].Index;
             dgvKontejneri.Rows.Clear();
             dgvKontejneri.Columns.RemoveAt(indeks);
             DataGridViewColumn kolona;
-            if (kontejneriZaPalete.Count > 0)
+            if (ponuda.Count > 0)
             {
                 var cb = new DataGridViewComboBoxColumn
                 {
@@ -194,20 +214,15 @@ namespace Saobracaj.Skladista_main.Dokumenta
                     DisplayStyle = DataGridViewComboBoxDisplayStyle.DropDownButton,
                     FlatStyle = FlatStyle.Flat
                 };
-                cb.Items.Add("");
-                foreach (var b in kontejneriZaPalete)
+                if (praznaStavka)
+                    cb.Items.Add("");
+                foreach (var b in ponuda)
                     cb.Items.Add(b);
                 kolona = cb;
             }
             else
                 kolona = new DataGridViewTextBoxColumn { Name = "Kontejner", HeaderText = "Kontejner" };
             dgvKontejneri.Columns.Insert(indeks, kolona);
-
-            if (!greskaKontejneraPovezana)
-            {
-                dgvKontejneri.DataError += (s, e) => e.ThrowException = false;
-                greskaKontejneraPovezana = true;
-            }
         }
 
         // vrednost koja sme u kolonu Kontejner: sa liste (ako postoji lista), inače tekst kao ranije

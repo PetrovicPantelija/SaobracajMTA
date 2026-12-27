@@ -283,7 +283,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
         private class PalStavka
         {
             public int ID, RB, Koleta, Rasporedjeno, Paleta, IDArtikla, VrstaPaleta;
-            public string Artikal, Naimenovanje;
+            public string Artikal, Naimenovanje, Izvor;
             public int Preostalo { get { return Koleta - Rasporedjeno; } }
             public string Status
             {
@@ -321,7 +321,8 @@ namespace Saobracaj.Skladista_main.Dokumenta
                             Rasporedjeno = dr.GetInt32(5),
                             Paleta = dr.GetInt32(6),
                             IDArtikla = Convert.ToInt32(dr[7]),
-                            VrstaPaleta = Convert.ToInt32(dr[8])
+                            VrstaPaleta = Convert.ToInt32(dr[8]),
+                            Izvor = IzvorStavke(dr.GetInt32(0))   // Prijemnica.Izvor.cs
                         });
             }
             return rezultat;
@@ -341,16 +342,18 @@ namespace Saobracaj.Skladista_main.Dokumenta
                 dt.Columns.Add("RB", typeof(int));
                 dt.Columns.Add("Artikal", typeof(string));
                 dt.Columns.Add("Naimenovanje", typeof(string));
+                dt.Columns.Add("Izvor", typeof(string));
                 dt.Columns.Add("Koleta", typeof(int));
                 dt.Columns.Add("Raspoređeno", typeof(int));
                 dt.Columns.Add("Preostalo", typeof(int));
                 dt.Columns.Add("Broj paleta", typeof(int));
                 dt.Columns.Add("Status", typeof(string));
                 foreach (var s in stavke)
-                    dt.Rows.Add(s.ID, s.RB, s.Artikal, s.Naimenovanje, s.Koleta, s.Rasporedjeno, s.Preostalo, s.Paleta, s.Status);
+                    dt.Rows.Add(s.ID, s.RB, s.Artikal, s.Naimenovanje, s.Izvor, s.Koleta, s.Rasporedjeno, s.Preostalo, s.Paleta, s.Status);
 
                 dgvPalStavke.DataSource = dt;
                 dgvPalStavke.Columns["ID"].Visible = false;
+                dgvPalStavke.Columns["Izvor"].Visible = ImaIzvor;   // kolona u bazi tek posle skripte (Prijemnica.Izvor.cs)
                 foreach (string k in new[] { "Koleta", "Raspoređeno", "Preostalo", "Broj paleta" })
                 {
                     dgvPalStavke.Columns[k].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
@@ -476,14 +479,18 @@ namespace Saobracaj.Skladista_main.Dokumenta
             predlogKoletaPoPaleti = false;
 
             // predlog koleta: neraspoređena koleta, a ako ih nema, sva koja nisu na paletama sa poljem (CAR-PP04)
+            string izvor = izabrane.Count == 1 ? IzvorStavke(prva.ID) : "";
+            PonudiIzvorZaPalete(izvor);   // tačka 6: stavka sa izvorom nudi samo njega (Prijemnica.Izvor.cs)
             dgvKontejneri.Rows.Clear();
             if (izabrane.Count == 1)
             {
                 int ostatak = Math.Max(prva.Koleta - prva.Rasporedjeno, 0);
                 int bezPolja = Math.Max(prva.Koleta - KoletaNaPozicioniranim(prva.ID), 0);
                 // RAZ-09: stavka sa raspodelom po kontejnerima i bez paleta na polju -> po jedan red za svaki kontejner
-                var poKontejneru = KoletaNaPozicioniranim(prva.ID) == 0 ? RaspodelaStavke(prva.ID) : null;
-                if (poKontejneru != null && poKontejneru.Count > 0)
+                var poKontejneru = izvor == "" && KoletaNaPozicioniranim(prva.ID) == 0 ? RaspodelaStavke(prva.ID) : null;
+                if (izvor != "")
+                    dgvKontejneri.Rows.Add(izvor, ostatak > 0 ? ostatak : bezPolja);
+                else if (poKontejneru != null && poKontejneru.Count > 0)
                     foreach (var k in poKontejneru)
                         dgvKontejneri.Rows.Add(KontejnerZaPaletu(k.Key), k.Value);
                 else
@@ -734,7 +741,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
                     MessageBox.Show("Koleta u svakom redu kontejnera moraju biti ceo broj veći od nule.");
                     return;
                 }
-                redovi.Add(Tuple.Create(Convert.ToString(r.Cells["Kontejner"].Value ?? "").Trim(), k.Value));
+                redovi.Add(Tuple.Create(KontejnerIliIzvor(Convert.ToString(r.Cells["Kontejner"].Value ?? ""), stavka.ID), k.Value));
             }
             if (redovi.Count == 0)
             {
@@ -790,8 +797,10 @@ namespace Saobracaj.Skladista_main.Dokumenta
             }
             int? kpp = CeoBroj(txtKoletaPoPaleti.Text);
             int koleta = kpp.HasValue && kpp.Value > 0 ? Math.Min(kpp.Value, preostalo) : preostalo;
+            string izvor = IzvorStavke(stavka.ID);
             string kontejner = dgvKontejneri.Rows.Count > 0 && !dgvKontejneri.Rows[0].IsNewRow
-                ? Convert.ToString(dgvKontejneri.Rows[0].Cells["Kontejner"].Value ?? "").Trim() : txtKontejnerPrijem.Text.Trim();
+                ? KontejnerIliIzvor(Convert.ToString(dgvKontejneri.Rows[0].Cells["Kontejner"].Value ?? ""), stavka.ID)
+                : izvor != "" ? izvor : txtKontejnerPrijem.Text.Trim();
 
             IzvrsiPalete(conn => NapraviNaBazi(conn, stavka.ID, Convert.ToInt32(cboPalVrsta.SelectedValue), koleta, koleta, kontejner));
         }

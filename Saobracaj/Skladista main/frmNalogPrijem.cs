@@ -544,7 +544,7 @@ namespace Saobracaj.Skladista_main
         {
             try
             {
-                if (!C7SlobodanNaMB() || !KontejneriIspravni())
+                if (!NetoBrutoNalogaUredu() || !C7SlobodanNaMB() || !KontejneriIspravni())
                     return;
 
                 int? nalogodavac = null;
@@ -1810,6 +1810,7 @@ namespace Saobracaj.Skladista_main
                          "   RNCarinskoStavke.PDV AS [PDV], " +
                          "   RNCarinskoStavke.Carina AS [Carinska stopa], " +
                          "   RNCarinskoStavke.VrednostGarancije AS [Vrednost garancije], " +
+                         IzvorUUpitu +   // posle skripte Carina_NaimenovanjeIzvor_2026_12.sql (frmNalogPrijem.Izvor.cs)
                          "   RNCarinskoStavke.Napomena AS [Napomena] " +
                          "FROM RNCarinskoStavke " +
                          "INNER JOIN MagacinskiPredmet ON RNCarinskoStavke.IDNadredjena = MagacinskiPredmet.ID " +
@@ -2458,6 +2459,7 @@ namespace Saobracaj.Skladista_main
                 txtKoletaE.Text = selectedRecord.GetValue("Broj Koleta")?.ToString();
 
                 PostaviValutuStavke(selectedRecord.GetValue("Valuta")?.ToString());   // nalaz 18 (frmNalogPrijem.PaketB.cs)
+                PrikaziIzvorNaimenovanja(selectedRecord);   // frmNalogPrijem.Izvor.cs
                 txtNapomenaE.Text = selectedRecord.GetValue("Napomena")?.ToString();
             }
 
@@ -2473,7 +2475,7 @@ namespace Saobracaj.Skladista_main
 
         private void btnDodajStavku_Click(object sender, EventArgs e)
         {
-            if (!NHMIspravan())   // ISP-04
+            if (!NHMIspravan() || !NetoBrutoNaimenovanjaUredu())   // ISP-04; neto ≤ bruto (frmNalogPrijem.NetoBruto.cs)
                 return;
             try
             {
@@ -2546,6 +2548,7 @@ namespace Saobracaj.Skladista_main
                     return;
                 }
 
+                SnimiIzvorNaimenovanja(0, magacinskiID);   // novo naimenovanje (frmNalogPrijem.Izvor.cs)
                 ZbiroviNaimenovanja.Upisi(connection, Convert.ToInt32(txtID.Text));
                 VratiCarinskeStavke();   // tabela i totali magacinskog predmeta (koleta, bruto, neto, vrednost, valuta)
                 ResetujPoljaArtikli();
@@ -2569,6 +2572,7 @@ namespace Saobracaj.Skladista_main
             txtNaimenovanje.Clear();
           
             txtNapomenaE.Clear();
+            IsprazniIzvorNaimenovanja();
 
             // Ako hoćete fiksno na nulu umesto minimuma, možete i ovako:
             TarifniBrojNaimenovanja = "";
@@ -2593,7 +2597,7 @@ namespace Saobracaj.Skladista_main
         }
         private void btnIzmeniStavku_Click(object sender, EventArgs e)
         {
-            if (!NHMIspravan(true))   // ISP-04; nepromenjen NHM postojećeg naimenovanja prolazi
+            if (!NHMIspravan(true) || !NetoBrutoNaimenovanjaUredu())   // ISP-04; nepromenjen NHM postojećeg naimenovanja prolazi; neto ≤ bruto
                 return;
             try
             {
@@ -2650,6 +2654,7 @@ namespace Saobracaj.Skladista_main
                 string napomena = txtNapomenaE.Text;
 
                 ins.UpdateCarinskoStavke(id, magacinskiID, nhm, naimenovanje, rb, jm, kolicina, koleta, bruto, neto, paleta, vrstaPaleta, vrednost, valuta, pdv, carina, napomena);
+                SnimiIzvorNaimenovanja(id, magacinskiID);   // frmNalogPrijem.Izvor.cs
 
                 ZbiroviNaimenovanja.Upisi(connection, Convert.ToInt32(txtID.Text));
                 VratiCarinskeStavke();
