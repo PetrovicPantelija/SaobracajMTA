@@ -696,6 +696,7 @@ namespace Saobracaj.Skladista_main
                 SnimiIzabranogVlasnika();   // RAZ-07: komercijalni nalog (frmNalogPrijem.VlasnikRobe.cs)
                 PrenesiVlasnikaNaNalog();   // RAZ-06 (frmNalogPrijem.MagacinskiPredmet.cs)
                 PredloziRokSD();            // paket D: SD bez roka dobija 90 dana (frmNalogPrijem.RokZatvaranje.cs)
+                UpisiPrijemniceUKnjigu();   // tačka 8: potvrđene prijemnice u magacinsku knjigu (frmNalogPrijem.Knjiga.cs)
 
 
                 InsertSkladista ins = new InsertSkladista();

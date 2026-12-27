@@ -117,11 +117,13 @@ namespace Saobracaj.Skladista_main.Dokumenta
 
                 // Magacinski predmet mora biti popunjen da bi roba ušla u magacinsku knjigu (primedba klijenta 3.5).
                 // Valuta i vrednost nisu uslov. Isključuje se podešavanjem Carina.MP.ObaveznoZaPotvrdu = 0.
+                // Tačka 8: kad je knjiga odvojena od potvrde (Carina_KnjigaPosebno_2026_12.sql), predmet proverava upis u
+                // knjigu, a potvrda (Promet) prolazi i bez njega (Prijemnica.Knjiga.cs).
                 DopuniC7NaNalogu();   // C7 sa prijemnice na prazan magacinski predmet (Prijemnica.C7NaNalog.cs)
                 int nalogMP;
                 if (int.TryParse(txtID.Text, out nalogMP))
                     ZbiroviNaimenovanja.Upisi(connection, nalogMP);   // koleta, neto, bruto sa naimenovanja
-                if (Administracija.Podesavanja.Get("Carina.MP.ObaveznoZaPotvrdu", "1").Trim() != "0")
+                if (!KnjigaPrijemnica.Odvojena(connection) && Administracija.Podesavanja.Get("Carina.MP.ObaveznoZaPotvrdu", "1").Trim() != "0")
                 {
                     string nepotpuno = NepopunjenaPoljaMagacinskogPredmeta();
                     if (nepotpuno != "")
@@ -139,14 +141,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
                     return;
 
                 int idPrijemnice = Convert.ToInt32(txtPrijemnica.Text);
-                using (var conn = new SqlConnection(connection))
-                using (var cmd = new SqlCommand("PotvrdiPrijem", conn) { CommandType = CommandType.StoredProcedure })
-                {
-                    cmd.Parameters.Add("@Prijemnica", SqlDbType.Int).Value = idPrijemnice;
-                    CarinaPotvrda.DodajKorisnika(cmd);
-                    conn.Open();
-                    cmd.ExecuteNonQuery();
-                }
+                string knjiga = IzvrsiPotvrduPrijema(idPrijemnice);   // PotvrdiPrijem (Prijemnica.Knjiga.cs)
 
                 int nalogID = VratiNalogIDF();
                 if (nalogID > 0)
@@ -157,7 +152,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
                 stavkeSnimak = PotpisStavki();
 
                 MessageBox.Show(StatusPrijemnice == "ZA"
-                    ? "Prijemnica je potvrđena."
+                    ? "Prijemnica je potvrđena." + knjiga
                     : "Procedura potvrde je izvršena, ali status prijemnice je „" + StatusPrijemnice + "“ (očekivano ZA). Proverite proceduru PotvrdiPrijem.");
             }
             catch (Exception ex)

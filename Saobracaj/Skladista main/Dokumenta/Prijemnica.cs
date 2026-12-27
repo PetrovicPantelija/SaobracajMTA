@@ -1472,7 +1472,8 @@ Where RadniNalogSkladista.ID=" + id, conn);
                 if (ImaPLKolone)
                 {
                     // ISP-08: Snimi samo snima; potvrda (interni RN, status ZA, promet) je na dugmetu Potvrdi prijemnicu
-                    MessageBox.Show("Prijemnica snimljena.");
+                    // tačka 8: potvrđena prijemnica ulazi u magacinsku knjigu kad se dopuni predmet (Prijemnica.Knjiga.cs)
+                    MessageBox.Show("Prijemnica snimljena." + UpisiUKnjiguPosleSnimanja());
                     return;
                 }
 

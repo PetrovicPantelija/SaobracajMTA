@@ -17,6 +17,8 @@
       izmena koleta, spajanje) pre COMMIT-a, pa greška poništava celu izmenu.
 
    Skripta se može pustiti više puta.
+   Tačka 8 (27.12.2026): PotvrdiPrijem iz ove skripte upisuje i knjigu; Carina_KnjigaPosebno_2026_12.sql ga zamenjuje
+   (potvrda samo Promet, knjiga posebno). Ako se ova skripta pusti ponovo, posle nje ponovo pustiti i tu.
    ============================================================================================= */
 SET NOCOUNT ON;
 GO

@@ -4118,6 +4118,11 @@
     <Compile Include="Skladista main\BrojC7.cs" />
     <Compile Include="Skladista main\BrojC7Naloga.cs" />
     <Compile Include="Skladista main\ZbiroviNaimenovanja.cs" />
+    <Compile Include="Skladista main\KnjigaPrijemnica.cs" />
+    <Compile Include="Skladista main\Dokumenta\Prijemnica.Knjiga.cs">
+      <DependentUpon>Prijemnica.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Skladista main\Dokumenta\Prijemnica.C7NaNalog.cs">
       <DependentUpon>Prijemnica.cs</DependentUpon>
       <SubType>Form</SubType>
@@ -4232,6 +4237,10 @@
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Skladista main\frmNalogPrijem.C7SaPrijemnice.cs">
+      <DependentUpon>frmNalogPrijem.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\frmNalogPrijem.Knjiga.cs">
       <DependentUpon>frmNalogPrijem.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>

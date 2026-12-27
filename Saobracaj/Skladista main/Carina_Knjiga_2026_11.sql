@@ -15,7 +15,9 @@
 
    Pre ove skripte moraju biti puštene: Carina_Kontejneri_2026_11.sql, Carina_Izlaz_2026_11.sql,
    Carina_MagacinskiBrojGodina_2026_11.sql. Ekran: Carinsko skladište > Carinska knjiga.
-   Skripta se može pustiti više puta. Radi i na bazi sa nivoom kompatibilnosti 100. */
+   Skripta se može pustiti više puta. Radi i na bazi sa nivoom kompatibilnosti 100.
+   Tačka 8 (27.12.2026): Carina_KnjigaPosebno_2026_12.sql dopunjuje uslov prijemnice (ZA i upisana u knjigu, DatumKnjige).
+   Ako se ova skripta pusti ponovo, posle nje ponovo pustiti i tu. */
 
 SET NOCOUNT ON;
 SET ANSI_NULLS ON;
