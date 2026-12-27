@@ -8,9 +8,9 @@ namespace Saobracaj.Skladista_main.Dokumenta
 {
     // Podaci uneti na nalogu za prijem koje VratiPodatke nije prenosio u prijemnicu (27.11.2026). Nalog ih čuva u
     // drugim kolonama nego što ih je prijemnica čitala (NacinPakovanjaInt, KontakOsobaSpediterIntPrijem, AdresaIntPrijem,
-    // KontaktOsobaIstovarIntPrijem, PosebniUslovi kao ID, opis robe na magacinskom predmetu, PIB kod vlasnika robe),
-    // a dodatne usluge u RadniNalogInterni (RN20). Popunjava se samo prazno polje: ono što je na prijemnici već upisano
-    // ostaje. Poziva se iz konstruktora, posle VratiPodatke.
+    // KontaktOsobaIstovarIntPrijem, PosebniUslovi kao ID, PIB kod vlasnika robe), a dodatne usluge u RadniNalogInterni (RN20).
+    // Popunjava se samo prazno polje: ono što je na prijemnici već upisano ostaje. Opis robe je zajednički sa nalogom i
+    // uvek se uzima sa naloga (Prijemnica.OpisRobe.cs). Poziva se iz konstruktora, posle VratiPodatke.
     public partial class Prijemnica
     {
         private void PreuzmiIzNaloga()
@@ -23,6 +23,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
                 {
                     conn.Open();
                     PreuzmiZaglavljeNaloga(conn);
+                    PoveziOpisRobe();   // opis robe zajednički sa nalogom (Prijemnica.OpisRobe.cs)
                     PreuzmiDodatneUslugeNaloga(conn);
                     PopuniMagacinskeBrojeve(conn);
                 }
@@ -46,7 +47,6 @@ namespace Saobracaj.Skladista_main.Dokumenta
         {
             const string sql = @"
 SELECT RTRIM(CONVERT(nvarchar(100), ISNULL(NULLIF(RTRIM(CONVERT(nvarchar(100), rns.SmestajniDokument)), N''), mp.BrojJCI))) AS BrojC7,
-       RTRIM(CONVERT(nvarchar(500), ISNULL(mp.OpisRobe, N''))) AS OpisRobe,
        RTRIM(ISNULL(v.PIB, N'')) AS PIB,
        RTRIM(ISNULL(np.Oznaka + N' ', N'') + ISNULL(np.Naziv, N'')) AS NacinPakovanja,
        RTRIM(ISNULL(pu.Naziv, N'')) AS PosebniUslovi,
@@ -83,7 +83,6 @@ WHERE rns.ID = @RN";
                         txtSmestajniDokument.Text = c7Nalog;
                     else
                         Dopuni(txtSmestajniDokument, c7Nalog);
-                    Dopuni(txtVrstaRobe, dr["OpisRobe"].ToString());
                     Dopuni(txtPIB, dr["PIB"].ToString());
                     Dopuni(txtNacinPakovanja, dr["NacinPakovanja"].ToString());
                     Dopuni(txtKontakOsobaSpediterPrijem, dr["KontaktSpeditera"].ToString());

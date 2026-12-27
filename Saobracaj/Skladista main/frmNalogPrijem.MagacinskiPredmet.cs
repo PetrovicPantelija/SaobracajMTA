@@ -44,7 +44,9 @@ namespace Saobracaj.Skladista_main
             // Smeštajni dokument je broj C7
             lblSmestajniDokument.Text = "BROJ C7 (SMEŠT. DOK.)";
             // broj C7 se slaže u oblik CI/C7/broj/godina (BrojC7.cs); ispostava iz odredišne carinarnice
-            new ToolTip().SetToolTip(txtSmestajniDokument, BrojC7.Opis);
+            // broj se najčešće još ne zna: unosi se na prijemnici i vraća ovde (frmNalogPrijem.C7SaPrijemnice.cs)
+            new ToolTip().SetToolTip(txtSmestajniDokument, BrojC7.Opis
+                + "\nAko broj još nije poznat, ostavite prazno: upisaće se sa prijemnice kad se tamo unese i snimi.");
             txtSmestajniDokument.Leave += (s, e) =>
                 txtSmestajniDokument.Text = BrojC7.Normalizuj(txtSmestajniDokument.Text,
                     BrojC7.OznakaCI(connection, cboCarinarnicaPrijem.SelectedValue), (int)numGodina.Value);
@@ -263,11 +265,10 @@ namespace Saobracaj.Skladista_main
             }
         }
 
-        // Provera redova tabele: format, kontrolna cifra (upozorenje), duplikati, brojevi
+        // Provera redova tabele: format (kontejner 4 slova + 7 cifara, kontrolna cifra se ne proverava), duplikati, brojevi
         private bool ProcitajTabeluKontejnera(DataGridView dgv, out List<KontejnerRed> lista)
         {
             lista = new List<KontejnerRed>();
-            var losaCifra = new List<string>();
 
             foreach (DataGridViewRow r in dgv.Rows)
             {
@@ -332,16 +333,8 @@ namespace Saobracaj.Skladista_main
                     bruto = Math.Round(b, 3);
                 }
 
-                if (tip == TipKontejner && !KontrolnaCifraIspravna(broj))
-                    losaCifra.Add(broj);
-
                 lista.Add(new KontejnerRed { Broj = broj, Koleta = koleta, Bruto = bruto, Napomena = napomena == "" ? null : napomena, Tip = tip });
             }
-
-            if (losaCifra.Count > 0 &&
-                MessageBox.Show("Kontrolna cifra nije ispravna za: " + string.Join(", ", losaCifra) + "\n\nDa li su brojevi ipak tačni?",
-                    "Kontejneri", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
-                return false;
 
             int zbirKoleta = lista.Where(k => k.Koleta.HasValue).Sum(k => k.Koleta.Value);
             if (zbirKoleta > 0 && txtKoleta.Value > 0 && zbirKoleta != txtKoleta.Value &&
@@ -350,31 +343,6 @@ namespace Saobracaj.Skladista_main
                 return false;
 
             return true;
-        }
-
-        // ISO 6346: kontrolna cifra je poslednja cifra broja kontejnera
-        private static bool KontrolnaCifraIspravna(string broj)
-        {
-            int zbir = 0;
-            for (int i = 0; i < 10; i++)
-            {
-                char c = broj[i];
-                int v;
-                if (char.IsDigit(c))
-                    v = c - '0';
-                else
-                {
-                    v = 10;
-                    for (char z = 'A'; z < c; z++)
-                    {
-                        v++;
-                        if (v % 11 == 0)
-                            v++;
-                    }
-                }
-                zbir += v << i;
-            }
-            return zbir % 11 % 10 == broj[10] - '0';
         }
 
         // Stari zapis (tekst u BrojKontejneraPrijem) se deli na brojeve oblika AAAU1234567

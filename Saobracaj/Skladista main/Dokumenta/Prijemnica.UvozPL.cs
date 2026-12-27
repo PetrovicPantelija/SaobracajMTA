@@ -141,7 +141,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
         {
             return string.Join("|", list.Select(s => string.Join(";", new object[] {
                 s.ID, s.RB, s.NHM, s.IDArtikla, s.Naziv, s.Naimenovanje, s.JM, s.Koleta, s.Bruto, s.Neto, s.Vrednost, s.Valuta,
-                s.Pozicija, s.Paleta, s.VrstaPaleta, s.PDV, s.Carina, s.Napomena, s.IDNaimenovanja, s.KoletaPL, s.KolicinaJM, s.IDPLStavke })));
+                s.Pozicija, s.Paleta, s.VrstaPaleta, s.PDV, s.Carina, s.Napomena, s.IDNaimenovanja, s.KoletaPL, s.KolicinaJM, s.IDPLStavke, s.Izvor })));
         }
 
         // Dodatna polja stavke (posle skripte); poziva VratiStavkePrijemnice
@@ -1265,8 +1265,8 @@ namespace Saobracaj.Skladista_main.Dokumenta
             dgvUparivanje.Columns.Add(TekstKolona("KoletaPL", "Koleta PL", 85, true, "N0"));
             dgvUparivanje.Columns.Add(TekstKolona("Koleta", "Koleta", 85, false, "N0"));
             dgvUparivanje.Columns.Add(TekstKolona("KolicinaJM", "Količina JM", 100, true, "N3"));
-            dgvUparivanje.Columns.Add(TekstKolona("Neto", "Neto kg", 100, false, "N3"));
-            dgvUparivanje.Columns.Add(TekstKolona("Bruto", "Bruto kg", 100, false, "N3"));
+            dgvUparivanje.Columns.Add(TekstKolona("Neto", "Neto kg", 100, false, FormatKg));
+            dgvUparivanje.Columns.Add(TekstKolona("Bruto", "Bruto kg", 100, false, FormatKg));
             dgvUparivanje.Columns.Add(TekstKolona("Vrednost", "Vrednost", 110, false, "N2"));
             dgvUparivanje.Columns.Add(TekstKolona("Valuta", "Valuta", 60, true, null));
             dgvUparivanje.Columns.Add(new DataGridViewComboBoxColumn
@@ -1411,6 +1411,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
                 red.Cells["Naimenovanje"].Value = s.IDNaimenovanja.HasValue && dtNaimenovanja.Select("ID = " + s.IDNaimenovanja.Value).Length > 0
                     ? (object)s.IDNaimenovanja.Value : DBNull.Value;
                 red.DefaultCellStyle.BackColor = s.IDNaimenovanja.HasValue || dtNaimenovanja.Rows.Count == 0 ? Color.Empty : Color.MistyRose;
+                ObojiNetoUparivanja(red, s);   // Prijemnica.NetoBruto.cs
             }
             finally
             {
@@ -1439,8 +1440,8 @@ namespace Saobracaj.Skladista_main.Dokumenta
                     }
                     PromeniKoleta(s, broj);
                     break;
-                case "Neto": s.Neto = broj; break;
-                case "Bruto": s.Bruto = broj; break;
+                case "Neto": s.Neto = Kg(broj); break;   // ručni unos na dve decimale (Prijemnica.NetoBruto.cs)
+                case "Bruto": s.Bruto = Kg(broj); break;
                 case "Vrednost": s.Vrednost = broj; break;
                 case "Naimenovanje":
                     DodeliNaimenovanje(s, v == null || v == DBNull.Value ? null : dtNaimenovanja.Select("ID = " + Convert.ToInt32(v)).FirstOrDefault());
@@ -1714,7 +1715,10 @@ namespace Saobracaj.Skladista_main.Dokumenta
                 }
                 cmd.ExecuteNonQuery();
                 if (!obrisi)
+                {
                     s.ID = Convert.ToInt32(id.Value);
+                    SnimiIzvor(conn, tran, s);   // Prijemnica.Izvor.cs
+                }
             }
         }
 

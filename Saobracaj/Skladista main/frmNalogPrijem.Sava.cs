@@ -35,8 +35,10 @@ namespace Saobracaj.Skladista_main
             ThemeHelper.PoredjajLevo(panel2, dugmad);
             lblTitle.Font = SavaTheme.FormTitleFont;
             lblTitle.ForeColor = SavaTheme.Text;
-            foreach (Control c in new Control[] { lblTitle, label20, txtKorisnik })
-                c.Top = (panel2.Height - c.Height) / 2;
+            lblTitle.Top = (panel2.Height - lblTitle.Height) / 2;
+            // korisnik i prazno polje desno od njega se ne prikazuju (samo prikaz, ne čuvaju se)
+            foreach (Control c in new Control[] { label20, txtKorisnik, txtSifra })
+                c.Visible = false;
             foreach (Control c in panelHeader.Controls)   // ostale kontrole trake (van panel2): sredina po visini
                 if (c != panel2)
                     c.Top = (panelHeader.Height - c.Height) / 2;

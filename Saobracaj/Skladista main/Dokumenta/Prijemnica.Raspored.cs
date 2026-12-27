@@ -270,6 +270,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
             gridGroupingControl1.ActivateCurrentCellBehavior = GridCellActivateAction.ClickOnCell;
             gridGroupingControl1.TableControlCellDoubleClick += GridStavke_CellDoubleClick;
             gridGroupingControl1.CurrentRecordContextChange += GridStavke_RecordContextChange;
+            PoveziNetoBruto();   // neto veći od bruto: crvena ćelija (Prijemnica.NetoBruto.cs)
 
             // izbor artikla / NHM iz postojećih panela dodeljuje se stavki iz tabele
             btnDodajArtikal.Click += (s, e) =>
@@ -390,11 +391,16 @@ namespace Saobracaj.Skladista_main.Dokumenta
             {
                 stavkaUIzmeni = StavkaZapisa(e.Record);
                 if (stavkaUIzmeni != null)
+                {
                     koletaPreIzmene = stavkaUIzmeni.Koleta;
+                    ZapamtiKgPreIzmene(stavkaUIzmeni);
+                }
             }
             else if (e.Action == Syncfusion.Grouping.CurrentRecordAction.EndEditComplete)
             {
                 PrijemnicaStavke s = StavkaZapisa(e.Record);
+                if (s != null && ReferenceEquals(s, stavkaUIzmeni) && ZaokruziUnetiKg(s))
+                    BeginInvoke(new Action(() => gridGroupingControl1.Refresh()));
                 if (s != null && ReferenceEquals(s, stavkaUIzmeni) && s.Koleta != koletaPreIzmene
                     && (s.IDPLStavke.HasValue || s.Koeficijent.HasValue))
                 {
@@ -461,7 +467,9 @@ namespace Saobracaj.Skladista_main.Dokumenta
 
                 var redosled = new List<string> { "RB", "Naziv", naimenovanjeIzListe ? "IDNaimenovanja" : "Naimenovanje", "NHM", "JM", "Koleta" };
                 if (ImaPLKolone) redosled.AddRange(new[] { "KoletaPL", "KolicinaJM" });
-                redosled.AddRange(new[] { "Bruto", "Neto", "Vrednost", "Valuta", "Pozicija", "Paleta", "VrstaPaleta", "DimenzijePaleta", "PDV", "Carina", "Napomena" });
+                redosled.AddRange(new[] { "Bruto", "Neto", "Vrednost", "Valuta", "Pozicija", "Paleta", "VrstaPaleta", "DimenzijePaleta", "PDV", "Carina", "Izvor", "Napomena" });
+                if (!ImaIzvor)
+                    redosled.Remove("Izvor");   // kolona u bazi tek posle skripte (Prijemnica.Izvor.cs)
 
                 td.VisibleColumns.Clear();
                 foreach (string k in redosled)
@@ -475,14 +483,16 @@ namespace Saobracaj.Skladista_main.Dokumenta
                 Naslov(td, "Koleta", "Koleta"); Broj(td, "Koleta", "N0");
                 Naslov(td, "KoletaPL", "Koleta PL"); Broj(td, "KoletaPL", "N0"); SamoCitanje(td, "KoletaPL");
                 Naslov(td, "KolicinaJM", "Količina JM"); Broj(td, "KolicinaJM", "N3"); SamoCitanje(td, "KolicinaJM");
-                Naslov(td, "Bruto", "Bruto kg"); Broj(td, "Bruto", "N3");
-                Naslov(td, "Neto", "Neto kg"); Broj(td, "Neto", "N3");
+                Naslov(td, "Bruto", "Bruto kg"); Broj(td, "Bruto", FormatKg);
+                Naslov(td, "Neto", "Neto kg"); Broj(td, "Neto", FormatKg);
                 Naslov(td, "Vrednost", "Vrednost"); Broj(td, "Vrednost", "N2");
                 Naslov(td, "Paleta", "Broj paleta"); Broj(td, "Paleta", "N0");
                 Naslov(td, "DimenzijePaleta", "Dimenzije palete"); SamoCitanje(td, "DimenzijePaleta");
                 Naslov(td, "PDV", "PDV %"); Broj(td, "PDV", "N2");
                 Naslov(td, "Carina", "Carina %"); Broj(td, "Carina", "N2");
                 Naslov(td, "Napomena", "Napomena");
+                if (ImaIzvor)
+                    PodesiKolonuIzvor(td);
 
                 Lista(td, "JM", "JM", cboJM.DataSource, "MeSifra", "MeSifra");
                 Lista(td, "Valuta", "Valuta", cboValutaStavka.DataSource, "VaNaziv", "VaSifra");

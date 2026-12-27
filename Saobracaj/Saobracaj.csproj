@@ -4110,7 +4110,30 @@
       <DependentUpon>Prijemnica.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Skladista main\Dokumenta\Prijemnica.OpisRobe.cs">
+      <DependentUpon>Prijemnica.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\OpisRobeNaloga.cs" />
     <Compile Include="Skladista main\BrojC7.cs" />
+    <Compile Include="Skladista main\BrojC7Naloga.cs" />
+    <Compile Include="Skladista main\ZbiroviNaimenovanja.cs" />
+    <Compile Include="Skladista main\Dokumenta\Prijemnica.C7NaNalog.cs">
+      <DependentUpon>Prijemnica.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\Dokumenta\Prijemnica.NetoBruto.cs">
+      <DependentUpon>Prijemnica.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\Dokumenta\Prijemnica.Izvor.cs">
+      <DependentUpon>Prijemnica.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\Dokumenta\Prijemnica.NoviArtikal.cs">
+      <DependentUpon>Prijemnica.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Skladista main\MagacinskiBrojOznaka.cs" />
     <Compile Include="Skladista main\Dokumenta\Otprema.Raspored.cs">
       <DependentUpon>Otprema.cs</DependentUpon>
@@ -4201,6 +4224,14 @@
     <Compile Include="Skladista main\GrupeForme.cs" />
     <Compile Include="Skladista main\TarifniBroj.cs" />
     <Compile Include="Skladista main\frmNalogPrijem.Ispravke.cs">
+      <DependentUpon>frmNalogPrijem.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\frmNalogPrijem.OpisRobe.cs">
+      <DependentUpon>frmNalogPrijem.cs</DependentUpon>
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Skladista main\frmNalogPrijem.C7SaPrijemnice.cs">
       <DependentUpon>frmNalogPrijem.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>

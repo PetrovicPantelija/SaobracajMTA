@@ -535,6 +535,7 @@ namespace Saobracaj.Skladista_main
                 this.gridGroupingControl1.QueryCustomSummary += GridGroupingControl1_QueryCustomSummary;
 
             }
+            PoveziOpisRobe();   // opis robe zajednički sa prijemnicom (frmNalogPrijem.OpisRobe.cs)
             txtID.ReadOnly = true;
         }
 
@@ -687,8 +688,10 @@ namespace Saobracaj.Skladista_main
                                   txtNapomena.Text.ToString().TrimEnd(), inspekcijskiTretman, vlasnikRobe, opisRobe, magacinskiBroj, ostalaSkladista, smestajniDokument, upisPodatakaUMP, godina);
 
                     SnimiSmestajniDokumentNaloga(Convert.ToInt32(txtID.Text), smestajniDokument);   // 4.1: procedura ga ne upisuje u svakoj bazi
+                    ZbiroviNaimenovanja.Upisi(connection, Convert.ToInt32(txtID.Text));   // koleta, neto, bruto na MP
                     VratiPodatkeMP();
                 }
+                SnimiOpisRobe();            // procedura menja opis samo uz promenu MB (frmNalogPrijem.OpisRobe.cs)
                 SnimiKontejnere();
                 SnimiIzabranogVlasnika();   // RAZ-07: komercijalni nalog (frmNalogPrijem.VlasnikRobe.cs)
                 PrenesiVlasnikaNaNalog();   // RAZ-06 (frmNalogPrijem.MagacinskiPredmet.cs)
@@ -1016,7 +1019,7 @@ namespace Saobracaj.Skladista_main
                     MagacinskiBroj = Convert.ToInt32(dr["MagacinskiBroj"].ToString());
                 }
 
-                txtOpisRobe.Text = dr["OpisRobe"].ToString();
+                // opis robe: UcitajOpisRobe u Load-u (frmNalogPrijem.OpisRobe.cs), sa magacinskog predmeta ili sa naloga
                 if (dr["CarinskiPostupak"] != DBNull.Value)   // OSK-08: NULL ne obara učitavanje
                     cboCarinskiPostupak.SelectedValue = Convert.ToInt32(dr["CarinskiPostupak"].ToString());
                 else
@@ -1146,6 +1149,7 @@ namespace Saobracaj.Skladista_main
                     }
                 }
             }
+            PreuzmiC7SaPrijemnice();   // C7 unet na prijemnici (frmNalogPrijem.C7SaPrijemnice.cs)
         }
 
         int VratiNalogIDF()
@@ -2541,6 +2545,7 @@ namespace Saobracaj.Skladista_main
                     return;
                 }
 
+                ZbiroviNaimenovanja.Upisi(connection, Convert.ToInt32(txtID.Text));
                 VratiCarinskeStavke();   // tabela i totali magacinskog predmeta (koleta, bruto, neto, vrednost, valuta)
                 ResetujPoljaArtikli();
 
@@ -2645,6 +2650,7 @@ namespace Saobracaj.Skladista_main
 
                 ins.UpdateCarinskoStavke(id, magacinskiID, nhm, naimenovanje, rb, jm, kolicina, koleta, bruto, neto, paleta, vrstaPaleta, vrednost, valuta, pdv, carina, napomena);
 
+                ZbiroviNaimenovanja.Upisi(connection, Convert.ToInt32(txtID.Text));
                 VratiCarinskeStavke();
                 ResetujPoljaArtikli();
             }
@@ -2677,6 +2683,7 @@ namespace Saobracaj.Skladista_main
                 InsertSkladista ins = new InsertSkladista();
 
                 ins.DeleteCarinskoStavke(id);
+                ZbiroviNaimenovanja.Upisi(connection, Convert.ToInt32(txtID.Text), true);
 
                 VratiCarinskeStavke();
                 ResetujPoljaArtikli();

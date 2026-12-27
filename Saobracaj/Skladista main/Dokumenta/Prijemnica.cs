@@ -42,6 +42,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
             }
             PosleUcitavanjaStavki();
             InitRaspored();
+            InitNoviArtikal();   // „Novi artikal“ u izboru artikla (Prijemnica.NoviArtikal.cs)
 
             panel6.Visible = false;
             panel7.Visible = false;
@@ -522,6 +523,7 @@ Where RadniNalogSkladista.ID=" + id, conn);
             public decimal PDV { get; set; }
             public decimal Carina { get; set; }
             public string Napomena { get; set; }
+            public string Izvor { get; set; } = "";   // kontejner / vozilo sa naloga (Prijemnica.Izvor.cs)
 
             // Carinski prijem iz packing liste (Prijemnica.UvozPL.cs)
             public int ID { get; set; }
@@ -565,6 +567,8 @@ Where RadniNalogSkladista.ID=" + id, conn);
             s.Napomena,
             TipPalete.Naziv as PaletaOpis,
             TipPalete.Dimenzije as DimenzijePalete"
+            + (ImaIzvor ? @",
+            s.Izvor" : "")
             + (ImaPLKolone ? @",
             s.ID, s.IDNaimenovanja, s.KoletaPL, s.KolicinaJM, s.IDPLStavke,
             pls.Neto as NetoPL, pls.Bruto as BrutoPL, pls.Vrednost as VrednostPL,
@@ -608,6 +612,8 @@ Where RadniNalogSkladista.ID=" + id, conn);
                                 Carina = dr["Carina"] == DBNull.Value ? 0 : Convert.ToDecimal(dr["Carina"]),
                                 Napomena = dr["Napomena"] == DBNull.Value ? "" : dr["Napomena"].ToString()
                             };
+                            if (ImaIzvor)
+                                stavka.Izvor = dr["Izvor"] == DBNull.Value ? "" : dr["Izvor"].ToString().Trim();
                             if (ImaPLKolone)
                                 PopuniPLPolja(stavka, dr);
 
@@ -1284,8 +1290,8 @@ Where RadniNalogSkladista.ID=" + id, conn);
                         NHM = TarifniBroj.Normalizuj(nhmObj),
                         IDArtikla = 0,
                         Koleta = ToDecimalExcel(koletaObj),
-                        Neto = ToDecimalExcel(netoObj),
-                        Bruto = ToDecimalExcel(brutoObj),
+                        Neto = Kg(ToDecimalExcel(netoObj)),
+                        Bruto = Kg(ToDecimalExcel(brutoObj)),
                         Napomena = ToStringExcel(napomenaObj),
 
                         // ostala polja ostaju prazna / 0, korisnik ih kasnije dopunjava
@@ -1395,6 +1401,9 @@ Where RadniNalogSkladista.ID=" + id, conn);
                 if (ImaPLKolone && !ProveriStavkePreSnimanja())
                     return;
 
+                if (!ProveriNetoBrutoPreSnimanja())   // Prijemnica.NetoBruto.cs
+                    return;
+
                 bool novaPrijemnica = txtPrijemnica.Text == "";   // OSK-05
                 if (txtPrijemnica.Text == "")
                 {
@@ -1420,6 +1429,8 @@ Where RadniNalogSkladista.ID=" + id, conn);
                     txtSmestajniDokument.Text.ToString().TrimEnd(), txtRok.Text.ToString().TrimEnd(), Convert.ToInt32(cboPosiljalac.SelectedValue), txtFaktura.Text.ToString().TrimEnd(),
                     txtCRM.Text.ToString().TrimEnd(), ImaPLKolone && StatusPrijemnice != "" ? StatusPrijemnice : "OD", proces);
                 }
+                SnimiOpisRobe();   // na nalog i magacinski predmet (Prijemnica.OpisRobe.cs)
+                VratiC7NaNalog();  // broj C7 na nalog i magacinski predmet (Prijemnica.C7NaNalog.cs)
 
                 if (ImaPLKolone)
                 {
@@ -1447,6 +1458,7 @@ Where RadniNalogSkladista.ID=" + id, conn);
                                 ins.InsertPrijemnicaCarinskaStavke(Convert.ToInt32(txtPrijemnica.Text), i.RB, i.NHM, i.IDArtikla, i.Naziv, i.Naimenovanje, i.JM, i.Koleta, i.Bruto, i.Vrednost, i.Valuta,
                                     i.Pozicija, i.Paleta, i.VrstaPaleta, Convert.ToInt32(i.PDV), Convert.ToInt32(i.Carina), Convert.ToDecimal(i.Neto), i.Napomena, conn, tran);
                             }
+                            SnimiIzvorePoRB(conn, tran, Convert.ToInt32(txtPrijemnica.Text));   // Prijemnica.Izvor.cs
                             tran.Commit();
                         }
                         catch (Exception exStavke)

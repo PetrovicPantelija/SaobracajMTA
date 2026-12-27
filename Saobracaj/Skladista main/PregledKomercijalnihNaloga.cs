@@ -129,7 +129,8 @@ inner join TipKontenjera on TipKontenjera.ID = IzvozKonacna.VrstaKontejnera
                 inner join Partnerji as p1 on RadniNalogSkladista.Nalogodavac=p1.PaSifra 
                INNER JOIN RadniNalogInterni int on  int.BrojRN = RadniNalogSkladista.ID AND int.TipRN = 'RN20' AND IDManipulacijaJED = 74
                 LEFT JOIN RadniNalogInterniPotvrda inp on inp.IDNaloga = int.ID
-                WHere  OjIzdavanja = 7";
+                WHere  OjIzdavanja = 7
+                order by RadniNalogSkladista.ID desc";
             }
 
             var s_connection = Sifarnici.frmLogovanje.connectionString;

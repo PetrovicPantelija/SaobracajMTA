@@ -46,6 +46,8 @@ namespace Saobracaj.Skladista_main.Dokumenta
                 MessageBox.Show("Prijemnica nema stavki.");
                 return;
             }
+            if (!ProveriNetoBruto("Potvrda nije moguća."))   // Prijemnica.NetoBruto.cs
+                return;
 
             try
             {
@@ -115,6 +117,10 @@ namespace Saobracaj.Skladista_main.Dokumenta
 
                 // Magacinski predmet mora biti popunjen da bi roba ušla u magacinsku knjigu (primedba klijenta 3.5).
                 // Valuta i vrednost nisu uslov. Isključuje se podešavanjem Carina.MP.ObaveznoZaPotvrdu = 0.
+                DopuniC7NaNalogu();   // C7 sa prijemnice na prazan magacinski predmet (Prijemnica.C7NaNalog.cs)
+                int nalogMP;
+                if (int.TryParse(txtID.Text, out nalogMP))
+                    ZbiroviNaimenovanja.Upisi(connection, nalogMP);   // koleta, neto, bruto sa naimenovanja
                 if (Administracija.Podesavanja.Get("Carina.MP.ObaveznoZaPotvrdu", "1").Trim() != "0")
                 {
                     string nepotpuno = NepopunjenaPoljaMagacinskogPredmeta();
@@ -186,7 +192,7 @@ namespace Saobracaj.Skladista_main.Dokumenta
                     if (broj("Koleta") <= 0) fali.Add("koleta");
                     if (broj("Neto") <= 0) fali.Add("neto");
                     if (broj("Bruto") <= 0) fali.Add("bruto");
-                    if (dr["BrojJCI"] == DBNull.Value || dr["BrojJCI"].ToString().Trim() == "") fali.Add("broj C7 (smeštajni dokument)");
+                    if (dr["BrojJCI"] == DBNull.Value || dr["BrojJCI"].ToString().Trim() == "") fali.Add("broj C7 (smeštajni dokument: upišite ga na prijemnici i snimite)");
                     return string.Join(", ", fali);
                 }
             }
