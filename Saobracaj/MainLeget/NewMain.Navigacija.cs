@@ -250,6 +250,37 @@ namespace Saobracaj
             return a != null && b != null && string.Equals(JedanRed(a), JedanRed(b), StringComparison.CurrentCultureIgnoreCase);
         }
 
+        // Ponovni klik na pločicu (ili stavku pretrage) čija je forma već otvorena: prikazuje se njen jezičak i forma se
+        // osvežava svojim dugmetom Osveži, kao da ga je korisnik kliknuo (ranije je svaki klik pravio novu formu sa svežom
+        // listom). Forma bez tačno jednog takvog dugmeta ostaje kakva je.
+        private void PrikaziIOsvezi(Jezicak j)
+        {
+            IdiNa(new Stranica { Jezicak = j });
+            if (j.Forma.IsDisposed || _prikazana?.Jezicak != j) return;
+
+            var dugmad = Saobracaj.Theme.SavaForme.SveKontrole(j.Forma)
+                .Where(c => c is IButtonControl && c.Visible && c.Enabled && JeOsvezi(c.Text))
+                .Cast<object>().ToList();
+            foreach (ToolStrip traka in Saobracaj.Theme.SavaForme.SveKontrole(j.Forma).OfType<ToolStrip>())
+                dugmad.AddRange(traka.Items.Cast<ToolStripItem>().Where(s => s.Visible && s.Enabled && JeOsvezi(s.Text)));
+            if (dugmad.Count != 1) return;
+            if (dugmad[0] is IButtonControl dugme) dugme.PerformClick();
+            else ((ToolStripItem)dugmad[0]).PerformClick();
+        }
+
+        private static bool JeOsvezi(string tekst)
+        {
+            switch ((tekst ?? "").Replace("&", "").Trim().ToLowerInvariant())
+            {
+                case "osveži":
+                case "osvezi":
+                case "refresh":
+                    return true;
+                default:
+                    return false;
+            }
+        }
+
         // Forma otvorena bez provere prava (ShowChild, OtvoriFormuBezPrava, OtvoriIzForme): iz pločice menija dobija naziv
         // pločice i ne otvara se dvaput; iz radne forme uvek dobija nov jezičak. Gotova forma (ShowChild) se oslobađa
         // ako je ista pločica već otvorena.
@@ -260,7 +291,7 @@ namespace Saobracaj
             if (otvoren != null)
             {
                 gotova?.Dispose();
-                IdiNa(new Stranica { Jezicak = otvoren });
+                PrikaziIOsvezi(otvoren);
                 return;
             }
             Form forma = gotova ?? napravi();
@@ -275,7 +306,7 @@ namespace Saobracaj
             Jezicak otvoren = JezicakPlocice(okidac);
             if (otvoren != null)
             {
-                IdiNa(new Stranica { Jezicak = otvoren });
+                PrikaziIOsvezi(otvoren);
                 return;
             }
 

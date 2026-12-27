@@ -60,7 +60,7 @@ namespace Saobracaj.Sifarnici
             label1.ForeColor = SavaTheme.Text;
             label1.TextAlign = ContentAlignment.MiddleLeft;
             label1.AutoSize = false;
-            label1.SetBounds(Unutra - 3, y, w, 32);   // klik na naslov i dalje otvara sistemsku tabelu (label1_MouseClick)
+            label1.SetBounds(Unutra - 3, y, w, 32);   // klik na naslov otvara sistemsku tabelu, uz ispravnu lozinku (label1_MouseClick)
             y += 34;
 
             Oznaka("Izaberi korisnika i unesi lozinku.", y);

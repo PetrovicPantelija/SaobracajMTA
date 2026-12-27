@@ -462,7 +462,7 @@ namespace Saobracaj
             Jezicak otvoren = _jezicci.Find(j => (j.Stavka == s.Id || IstaPutanja(j.Putanja, putanja)) && !JeNovUnos(j));
             if (otvoren != null)
             {
-                IdiNa(new Stranica { Jezicak = otvoren });
+                PrikaziIOsvezi(otvoren);
                 return;
             }
 

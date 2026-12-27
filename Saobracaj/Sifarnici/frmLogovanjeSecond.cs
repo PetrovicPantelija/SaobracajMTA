@@ -166,10 +166,37 @@ namespace Saobracaj.Sifarnici
             SakrijDokRadeProzori(otvoreni);
         }
 
+        // Sistemska tabela (podaci firme, logo koji se upisuje u bazu) nema stavku u meniju, pa se i dalje otvara klikom
+        // na naslov, ali tek uz ispravnog korisnika i lozinku (ista provera kao za prijavu)
         private void label1_MouseClick(object sender, MouseEventArgs e)
         {
+            if (!IspravniKorisnikILozinka())
+            {
+                MessageBox.Show("Za sistemsku tabelu unesite korisnika i lozinku.", "Sistemska tabela",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                txtPassword.Focus();
+                return;
+            }
             Administracija.frmSistemskaTabela sis = new Administracija.frmSistemskaTabela();
             sis.Show();
+        }
+
+        private bool IspravniKorisnikILozinka()
+        {
+            if (cboKorisnik.Text.Trim().Length == 0 || txtPassword.TextLength == 0)
+                return false;
+            using (SqlConnection myConnection = new SqlConnection(frmLogovanje.connectionString))
+            using (SqlCommand command = new SqlCommand("SELECT Korisnik FROM Korisnici WHERE RTRIM(Password) = @Lozinka AND RTRIM(Korisnik) = @Korisnik", myConnection))
+            {
+                command.Parameters.AddWithValue("@Lozinka", txtPassword.Text);
+                command.Parameters.AddWithValue("@Korisnik", cboKorisnik.Text);
+                myConnection.Open();
+                using (SqlDataReader reader = command.ExecuteReader())
+                    while (reader.Read())
+                        if (reader.GetString(0).TrimEnd() == cboKorisnik.Text)
+                            return true;
+            }
+            return false;
         }
 
         private void button2_Click(object sender, EventArgs e)
