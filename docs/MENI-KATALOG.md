@@ -73,7 +73,7 @@ Dodela se radi u `AdministracijaPravoPristupa` (Administracija › Prava). Ekran
 | Kapija | `frmKapija1` | [NewMain.cs:707](../Saobracaj/MainLeget/NewMain.cs#L707) | 6 | ne postavlja `_currentMainId` i ne prazni stek |
 | Finansije | — | [NewMain.cs:717](../Saobracaj/MainLeget/NewMain.cs#L717) | 0 | u pripremi |
 | HR modul | `HR.frmHRMeni` | [NewMain.cs:517](../Saobracaj/MainLeget/NewMain.cs#L517) | 9 | pločice se prave u kodu |
-| Podešavanja sistema | `Podesavanje1` | [NewMain.cs:497](../Saobracaj/MainLeget/NewMain.cs#L497) | 9 | |
+| Podešavanja sistema | `Podesavanje1` | [NewMain.cs:497](../Saobracaj/MainLeget/NewMain.cs#L497) | 15 | 6 pločica su grupe šifarnika (podmeni, `SifarniciGrupa`), u njima još 29 pločica |
 | Administracija | `Administracija.Administracija1` | [NewMain.cs:536](../Saobracaj/MainLeget/NewMain.cs#L536) | 3 | |
 | VSD | `VSD.VSDMain` | [NewMain.cs:1222](../Saobracaj/MainLeget/NewMain.cs#L1222) | 6 | samo firma VSD; izlazi iz Leget+ (faza 3a) |
 
@@ -415,8 +415,44 @@ Kartice „Osetljivi podaci“, „Obrada nabavke“, „Zaključavanje meseca�
 | POD.07 | — | Partneri | Partneri | [`Sifarnici.frmPartnerji()`](../Saobracaj/Sifarnici/frmPartnerji.cs) | ugrađeno | [Podesavanje1.cs:165](../Saobracaj/MainLeget/Podesavanjesistema/Podesavanje1.cs#L165) |
 | POD.08 | — | Jedinice mere | Jedinice mere | [`Sifarnici.frmJediniceMere()`](../Saobracaj/Sifarnici/frmJediniceMere.cs) | ugrađeno | [Podesavanje1.Sifarnici.cs:15](../Saobracaj/MainLeget/Podesavanjesistema/Podesavanje1.Sifarnici.cs#L15) |
 | POD.09 | — | Valute | Valute | [`Izvoz.frmValute()`](../Saobracaj/Izvoz/frmValute.cs) | ugrađeno | [Podesavanje1.Sifarnici.cs:16](../Saobracaj/MainLeget/Podesavanjesistema/Podesavanje1.Sifarnici.cs#L16) |
+| — | — | Carina | Carina | [`SifarniciGrupa`](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs) | podmeni | [SifarniciGrupa.cs:46](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs#L46) |
+| — | — | Usluge i scenariji | Usluge i scenariji | [`SifarniciGrupa`](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs) | podmeni | [SifarniciGrupa.cs:52](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs#L52) |
+| — | — | Kontejneri i roba | Kontejneri i roba | [`SifarniciGrupa`](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs) | podmeni | [SifarniciGrupa.cs:57](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs#L57) |
+| — | — | Transport | Transport | [`SifarniciGrupa`](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs) | podmeni | [SifarniciGrupa.cs:66](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs#L66) |
+| — | — | Skladište | Skladište | [`SifarniciGrupa`](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs) | podmeni | [SifarniciGrupa.cs:74](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs#L74) |
+| — | — | CIR | CIR | [`SifarniciGrupa`](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs) | podmeni | [SifarniciGrupa.cs:78](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs#L78) |
+| POD.10 | Carina | Carinarnice | Carina › Carinarnice | [`Uvoz.Carinarnice()`](../Saobracaj/Uvoz/Carinarnice.cs) | ugrađeno | [SifarniciGrupa.cs:47](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs#L47) |
+| POD.11 | Carina | Vrste carinskih postupaka | Carina › Vrste carinskih postupaka | [`Uvoz.frmVrstaCarinskogPostupka()`](../Saobracaj/Uvoz/frmVrstaCarinskogPostupka.cs) | ugrađeno | [SifarniciGrupa.cs:48](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs#L48) |
+| POD.12 | Carina | Vrste postupaka uvoza | Carina › Vrste postupaka uvoza | [`Uvoz.frmVrstePostupakaUvoz()`](../Saobracaj/Uvoz/frmVrstePostupakaUvoz.cs) | ugrađeno | [SifarniciGrupa.cs:49](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs#L49) |
+| POD.13 | Carina | Inspekcijski tretman | Carina › Inspekcijski tretman | [`Izvoz.frmInspekciskiTretman()`](../Saobracaj/Izvoz/frmInspekciskiTretman.cs) | ugrađeno | [SifarniciGrupa.cs:50](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs#L50) |
+| POD.14 | Carina | Tipovi komercijalnih dokumenata | Carina › Tipovi komercijalnih dokumenata | [`Sifarnici.frmTipKomercijalnogDokumenta()`](../Saobracaj/Sifarnici/frmTipKomercijalnogDokumenta.cs) | ugrađeno | [SifarniciGrupa.cs:51](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs#L51) |
+| POD.15 | Usluge i scenariji | Vrste manipulacija | Usluge i scenariji › Vrste manipulacija | [`Testiranje.Sifarnici.frmVrstaManipulacije(Korisnik)`](../Saobracaj/TrackModal/Sifarnici/frmVrstaManipulacije.cs) | ugrađeno | [SifarniciGrupa.cs:53](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs#L53) |
+| POD.16 | Usluge i scenariji | Grupe manipulacija | Usluge i scenariji › Grupe manipulacija | [`TrackModal.Sifarnici.frmGrupaVrsteManipulacije()`](../Saobracaj/TrackModal/Sifarnici/frmGrupaVrsteManipulacije.cs) | ugrađeno | [SifarniciGrupa.cs:54](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs#L54) |
+| POD.17 | Usluge i scenariji | Scenariji | Usluge i scenariji › Scenariji | [`Sifarnici.frmScenario()`](../Saobracaj/Sifarnici/frmScenario.cs) | ugrađeno | [SifarniciGrupa.cs:55](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs#L55) |
+| POD.18 | Usluge i scenariji | Organizacione jedinice | Usluge i scenariji › Organizacione jedinice | [`Testiranje.Sifarnici.frmOrganizacionaJedinica(Korisnik)`](../Saobracaj/TrackModal/Sifarnici/frmOrganizacionaJedinica.cs) | ugrađeno | [SifarniciGrupa.cs:56](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs#L56) |
+| POD.19 | Kontejneri i roba | Kvalitet kontejnera | Kontejneri i roba › Kvalitet kontejnera | [`Uvoz.frmuvKvalitetKontejnera()`](../Saobracaj/Uvoz/frmuvKvalitetKontejnera.cs) | ugrađeno | [SifarniciGrupa.cs:58](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs#L58) |
+| POD.20 | Kontejneri i roba | Statusi kontejnera | Kontejneri i roba › Statusi kontejnera | [`Sifarnici.frmKontejnerStatus()`](../Saobracaj/Sifarnici/frmKontejnerStatus.cs) | ugrađeno | [SifarniciGrupa.cs:59](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs#L59) |
+| POD.21 | Kontejneri i roba | Načini pakovanja | Kontejneri i roba › Načini pakovanja | [`Uvoz.fruvNacinPakovanja()`](../Saobracaj/Uvoz/fruvNacinPakovanja.cs) | ugrađeno | [SifarniciGrupa.cs:60](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs#L60) |
+| POD.22 | Kontejneri i roba | Vrste robe ADR | Kontejneri i roba › Vrste robe ADR | [`Uvoz.frmVrstaRobeADR()`](../Saobracaj/Uvoz/frmVrstaRobeADR.cs) | ugrađeno | [SifarniciGrupa.cs:61](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs#L61) |
+| POD.23 | Kontejneri i roba | Vrste robe HS | Kontejneri i roba › Vrste robe HS | [`Uvoz.frmVrstaRobeHS()`](../Saobracaj/Uvoz/frmVrstaRobeHS.cs) | ugrađeno | [SifarniciGrupa.cs:62](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs#L62) |
+| POD.24 | Kontejneri i roba | Dirigacija kontejnera | Kontejneri i roba › Dirigacija kontejnera | [`Uvoz.frmDirigacijaKontejneraZa()`](../Saobracaj/Uvoz/frmDirigacijaKontejneraZa.cs) | ugrađeno | [SifarniciGrupa.cs:63](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs#L63) |
+| POD.25 | Kontejneri i roba | Napomene za pozicioniranje | Kontejneri i roba › Napomene za pozicioniranje | [`Uvoz.frmNapomenaZaPozicioniranje()`](../Saobracaj/Uvoz/frmNapomenaZaPozicioniranje.cs) | ugrađeno | [SifarniciGrupa.cs:64](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs#L64) |
+| POD.26 | Kontejneri i roba | Predefinisane poruke | Kontejneri i roba › Predefinisane poruke | [`Testiranje.Sifarnici.frmPredefinisanePoruke()`](../Saobracaj/TrackModal/Sifarnici/frmPredefinisanePoruke.cs) | ugrađeno | [SifarniciGrupa.cs:65](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs#L65) |
+| POD.27 | Transport | Vrste vozila | Transport › Vrste vozila | [`Drumski.frmVrstaVozila()`](../Saobracaj/Drumski/frmVrstaVozila.cs) | ugrađeno | [SifarniciGrupa.cs:67](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs#L67) |
+| POD.28 | Transport | Statusi vozila | Transport › Statusi vozila | [`Drumski.frmStatusVozila()`](../Saobracaj/Drumski/frmStatusVozila.cs) | ugrađeno | [SifarniciGrupa.cs:68](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs#L68) |
+| POD.29 | Transport | Kontejnerski terminali | Transport › Kontejnerski terminali | [`Uvoz.frmKontejnerskiTerminali()`](../Saobracaj/Uvoz/frmKontejnerskiTerminali.cs) | ugrađeno | [SifarniciGrupa.cs:69](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs#L69) |
+| POD.30 | Transport | Brodovi | Transport › Brodovi | [`Uvoz.Brodovi()`](../Saobracaj/Uvoz/Brodovi.cs) | ugrađeno | [SifarniciGrupa.cs:70](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs#L70) |
+| POD.31 | Transport | Krajnje destinacije | Transport › Krajnje destinacije | [`Sifarnici.KrajnjeDestinacije()`](../Saobracaj/Sifarnici/KrajnjeDestinacije.cs) | ugrađeno | [SifarniciGrupa.cs:71](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs#L71) |
+| POD.32 | Transport | Stanice | Transport › Stanice | [`Sifarnici.frmStanice()`](../Saobracaj/Sifarnici/frmStanice.cs) | ugrađeno | [SifarniciGrupa.cs:72](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs#L72) |
+| POD.33 | Transport | Serije kola | Transport › Serije kola | [`Uvoz.frmSerijeKola()`](../Saobracaj/Uvoz/frmSerijeKola.cs) | ugrađeno | [SifarniciGrupa.cs:73](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs#L73) |
+| POD.34 | Skladište | Tipovi zona | Skladište › Tipovi zona | [`TrackModal.Sifarnici.frmTipZone(Korisnik)`](../Saobracaj/TrackModal/Sifarnici/frmTipZone.cs) | ugrađeno | [SifarniciGrupa.cs:75](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs#L75) |
+| POD.35 | Skladište | Tipovi skladišta | Skladište › Tipovi skladišta | [`TrackModal.Sifarnici.frmTipSkladista(Korisnik)`](../Saobracaj/TrackModal/Sifarnici/frmTipSkladista.cs) | ugrađeno | [SifarniciGrupa.cs:76](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs#L76) |
+| POD.36 | Skladište | Matični podaci | Skladište › Matični podaci | [`Sifarnici.frmMaticniPodatki()`](../Saobracaj/Sifarnici/frmMaticniPodatki.cs) | ugrađeno | [SifarniciGrupa.cs:77](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs#L77) |
+| POD.37 | CIR | Greške | CIR › Greške | [`Testiranje.Sifarnici.frmGreske(Korisnik)`](../Saobracaj/TrackModal/Sifarnici/frmGreske.cs) | ugrađeno | [SifarniciGrupa.cs:79](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs#L79) |
+| POD.38 | CIR | Delovi | CIR › Delovi | [`Testiranje.Sifarnici.frmDelovi(Korisnik)`](../Saobracaj/TrackModal/Sifarnici/frmDelovi.cs) | ugrađeno | [SifarniciGrupa.cs:80](../Saobracaj/MainLeget/Podesavanjesistema/SifarniciGrupa.cs#L80) |
 
 - Kartice POD.08 i POD.09 pravi `Podesavanja_JM_Valute_2026_12.sql` (kartice 210 i 211 na TESTIRANJE).
+- Grupe (podmeni) i kartice POD.10–POD.38 pravi `Podesavanja_Sifarnici_2026_12.sql` (28.12.2026; na TESTIRANJE grupe su kartice 251–256, šifarnici 257–285): grupa je kartica prvog nivoa, šifarnik je kartica u grupi. To su šifarnici koje Leget forme koriste, a ranije su bili samo u starom meniju (MainP).
 - Kartice POD.03–05 pravi `HijerarhijaSkladista_2026_10.sql`, pored svake kartice „Lokacije“.
 - Za Zone, Lokacije, Tipove kontejnera i Partnere skripta u repou ne postoji. Pretpostavka je da već postoje u bazi.
 
@@ -507,7 +543,7 @@ Svaka stavka sa proverom prava zahteva karticu na tačno ovoj putanji. Upit 5 u 
 | Operacije pretovari | Pretovar; Skladišta | — | nema |
 | Održavanje | Delovi | — | `SER_MagacinDelova_2026_11.sql` |
 | HR modul | Zaposleni; Evidencija rada; Odobravanje zahteva; Godišnji odmori; Kontrolna tabla rokova; Zahtevi za nabavku; Pravila odobravanja; Šifarnici HR; HR log | — | `HR_Modul_2026_10.sql`, `HR_Modul_Faza2_2026_10.sql` |
-| Podešavanja sistema | Zone; Lokacije; Objekti; Polja; Pozicije; Tipovi kontejnera; Partneri; Jedinice mere; Valute | — | delimično (JM/Valute; Objekti/Polja/Pozicije) |
+| Podešavanja sistema | Zone; Lokacije; Objekti; Polja; Pozicije; Tipovi kontejnera; Partneri; Jedinice mere; Valute; Carina; Usluge i scenariji; Kontejneri i roba; Transport; Skladište; CIR | grupe › 29 šifarnika (POD.10–POD.38) | delimično (JM/Valute; Objekti/Polja/Pozicije; `Podesavanja_Sifarnici_2026_12.sql` za grupe) |
 | Administracija | Korisnici; Prava; Podešavanja | — | `Administracija1.sql`, `HR_Modul_Faza2_2026_10.sql` |
 
 Kapija i VSD ne traže kartice, samo pravo na modul. Dijakritici se ne izjednačavaju: „Carinsko skladiste“ bez š se ne poklapa sa pločicom.

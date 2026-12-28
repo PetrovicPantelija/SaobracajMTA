@@ -328,6 +328,14 @@ namespace Saobracaj
             Stavka(g, "POD.07", "Partneri", "Partneri", () => new global::Saobracaj.Sifarnici.frmPartnerji());
             Stavka(g, "POD.08", "Jedinice mere", "Jedinice mere", () => new global::Saobracaj.Sifarnici.frmJediniceMere());
             Stavka(g, "POD.09", "Valute", "Valute", () => new global::Saobracaj.Izvoz.frmValute());
+            // POD.10–POD.38: grupe šifarnika iz starog menija, redom kao na ekranu (SifarniciGrupa.cs)
+            int rbPod = 10;
+            foreach (var sg in global::Saobracaj.MainLeget.LegNew.Podesavanjesistema.SifarniciGrupa.Grupe)
+            {
+                g = Grupa(m, sg.Naziv, sg.Naziv);
+                foreach (var s in sg.Stavke)
+                    Stavka(g, "POD." + rbPod++, s.Kartica, s.Kartica, s.Forma);
+            }
 
             // 3.14 Administracija
             m = Modul(k, "Administracija");

@@ -2645,6 +2645,9 @@
       <DependentUpon>Podesavanje1.cs</DependentUpon>
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="MainLeget\Podesavanjesistema\SifarniciGrupa.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="MainLeget\Pretovari\frmPretovariSkladista.cs">
       <SubType>Form</SubType>
     </Compile>
